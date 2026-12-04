@@ -130,7 +130,7 @@ Dao 里加两条「统计用」的查询——这是记账本的灵魂：
 @Dao
 interface RecordDao {
  @Query("SELECT * FROM records ORDER BY date DESC, id DESC")
- fun getAll(): Flow&lt;List&lt;Record&gt;&gt;
+ fun getAll(): Flow<List<Record>>
 
  @Insert
  suspend fun insert(record: Record)
@@ -290,7 +290,7 @@ AndroidViewModel 是「需要一个 Application 上下文的 ViewModel」的现�
 
 ```
 data class RecordUiState(
- val monthRecords: List&lt;Record&gt; = emptyList(),
+ val monthRecords: List<Record> = emptyList(),
  val month: String = LocalDate.now().toString().take(7), // "2026-08"
  val showAddDialog: Boolean = false
 )
@@ -321,7 +321,7 @@ fun RecordListScreen(vm: RecordViewModel) {
 
  // 流水列表
  LazyColumn {
- items(records, key = { it.id }) { record -&gt;
+ items(records, key = { it.id }) { record ->
  RecordRow(record) { vm.deleteRecord(record) }
  }
  }
@@ -334,7 +334,7 @@ fun RecordListScreen(vm: RecordViewModel) {
 }
 
 @Composable
-fun RecordRow(record: Record, onDelete: () -&gt; Unit) {
+fun RecordRow(record: Record, onDelete: () -> Unit) {
  Row(Modifier.fillMaxWidth().padding(12.dp)) {
  Text(record.category, fontWeight = FontWeight.Bold)
  Spacer(Modifier.weight(1f))
@@ -360,7 +360,7 @@ RecordRow 的排版也有讲究：Row 里放 <code class="inline">Spacer(Modifie
 
 ```
 @Composable
-fun AddRecordDialog(vm: RecordViewModel, onDismiss: () -&gt; Unit) {
+fun AddRecordDialog(vm: RecordViewModel, onDismiss: () -> Unit) {
  var type by remember { mutableStateOf("expense") }
  var amountText by remember { mutableStateOf("") }
  var category by remember { mutableStateOf("餐饮") }
@@ -419,8 +419,8 @@ fun validateAmount(input: String): String? {
  val text = input.trim()
  if (text.isEmpty()) return "金额不能为空"
  val value = text.toDoubleOrNull() ?: return "金额得是数字，比如 12.5"
- if (value &lt;= 0) return "金额要大于 0"
- if (value &gt; 99_999_999) return "金额太大了，检查一下是不是多按了个零"
+ if (value <= 0) return "金额要大于 0"
+ if (value > 99_999_999) return "金额太大了，检查一下是不是多按了个零"
  return null
 }
 ```
@@ -474,7 +474,7 @@ suspend fun deleteById(id: Long)
 ```
 // 列表项：长按弹菜单（combinedClickable 是实验性 API，按编译器提示加 @OptIn）
 @Composable
-fun RecordRow(record: Record, onEdit: (Record) -&gt; Unit, onDelete: (Record) -&gt; Unit) {
+fun RecordRow(record: Record, onEdit: (Record) -> Unit, onDelete: (Record) -> Unit) {
  var menuOpen by remember { mutableStateOf(false) }
  Box(Modifier.combinedClickable(onLongClick = { menuOpen = true },
  onClick = { onEdit(record) })) {
@@ -525,10 +525,10 @@ if (pendingDelete != null) {
 ```
 // 当前选中的月份，形如 "2026-08"
 private val _month = MutableStateFlow(LocalDate.now().toString().take(7))
-val month: StateFlow&lt;String&gt; = _month.asStateFlow()
+val month: StateFlow<String> = _month.asStateFlow()
 
 // 当前月份的流水：记录或月份任一变化，就重新算一遍
-val monthRecords = combine(records, month) { list, m -&gt;
+val monthRecords = combine(records, month) { list, m ->
  list.filter { it.date.startsWith(m) }
 }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), emptyList())
 
@@ -562,7 +562,7 @@ val balance = income - expense
 // 卡片：本月收入 / 本月支出 / 结余 三列；结余为负时换个警示色
 // 卡片下面一排月份 Chip：
 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
- recentMonths().forEach { m -&gt;
+ recentMonths().forEach { m ->
  FilterChip(selected = m == month,
  onClick = { vm.switchMonth(m) },
  label = { Text(m) })
@@ -588,7 +588,7 @@ remember(monthList) 的意思是「列表没变就不重算」，界面重组再
 
 ```
 @Composable
-fun rememberBizColors(): Pair&lt;Color, Color&gt; {
+fun rememberBizColors(): Pair<Color, Color> {
  val dark = isSystemInDarkTheme()
  return if (dark) Color(0xFF7BD3A2) to Color(0xFFE58A8A) // 深色：更亮、更柔
  else Color(0xFF1E8E5A) to Color(0xFFC0392B) // 浅色
@@ -704,7 +704,7 @@ data class CategoryTotal(val category: String, val total: Double)
 @Query("SELECT category, SUM(amount) AS total FROM records " +
  "WHERE type='expense' AND date LIKE :month || '%' " +
  "GROUP BY category ORDER BY total DESC")
-suspend fun categoryTotals(month: String): List&lt;CategoryTotal&gt;
+suspend fun categoryTotals(month: String): List<CategoryTotal>
 ```
 :::
 
@@ -717,7 +717,7 @@ GROUP BY category 把同分类的账归堆，SUM 求和，ORDER BY 排出「花�
 
 ```
 val maxTotal = totals.maxOfOrNull { it.total } ?: return
-totals.forEach { t -&gt;
+totals.forEach { t ->
  Row(verticalAlignment = Alignment.CenterVertically) {
  Text(t.category, Modifier.width(56.dp))
  Box(
@@ -745,9 +745,9 @@ fillMaxWidth(fraction) 接受 0 到 1 的小数，正好拿来画占比。不需
 :::
 
 ```
-fun exportCsv(records: List&lt;Record&gt;): String = buildString {
+fun exportCsv(records: List<Record>): String = buildString {
  appendLine("type,amount,category,note,date")
- records.forEach { r -&gt;
+ records.forEach { r ->
  appendLine(
  listOf(
  r.type,
@@ -778,11 +778,11 @@ fun escapeCsv(s: String): String = "\"${s.replace("\"", "\"\"")}\""
 
 ```
 @Composable
-fun CategoryPie(totals: List&lt;CategoryTotal&gt;, colorFor: (String) -&gt; Color) {
- val grand = totals.sumOf { it.total }.takeIf { it &gt; 0 } ?: return
+fun CategoryPie(totals: List<CategoryTotal>, colorFor: (String) -> Color) {
+ val grand = totals.sumOf { it.total }.takeIf { it > 0 } ?: return
  Canvas(Modifier.size(160.dp)) {
  var start = -90f // 从正上方开始扫
- totals.forEach { t -&gt;
+ totals.forEach { t ->
  val sweep = (t.total / grand * 360.0).toFloat()
  drawArc(
  color = colorFor(t.category),
@@ -861,9 +861,9 @@ fun CategoryPie(totals: List&lt;CategoryTotal&gt;, colorFor: (String) -&gt; Colo
 ```
 class RecordRepository(private val dao: RecordDao) {
 
- fun getAll(): Flow&lt;List&lt;Record&gt;&gt; = dao.getAll()
+ fun getAll(): Flow<List<Record>> = dao.getAll()
 
- fun observeMonth(month: String): Flow&lt;List&lt;Record&gt;&gt; =
+ fun observeMonth(month: String): Flow<List<Record>> =
  dao.recordsOfMonth(month) // Dao 里补一条按月查询
 
  suspend fun add(record: Record) = dao.insert(record)
@@ -899,7 +899,7 @@ class RecordDaoTest {
  private lateinit var dao: RecordDao
 
  @Before fun setUp() {
- val context = ApplicationProvider.getApplicationContext&lt;Context&gt;()
+ val context = ApplicationProvider.getApplicationContext<Context>()
  db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
  .allowMainThreadQueries() // 测试里图省事，允许主线程访问
  .build()

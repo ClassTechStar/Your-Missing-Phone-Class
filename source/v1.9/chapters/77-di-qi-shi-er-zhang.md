@@ -189,7 +189,7 @@ list.push({ title: '购物', done: false }) // 字面量有类型可归，合法
 :::
 
 ```
-let ages: Map&lt;string, number&gt; = new Map()
+let ages: Map<string, number> = new Map()
 ages.set('阿黄', 3) // 存
 ages.set('小美', 5)
 
@@ -220,7 +220,7 @@ Set 只回答一个问题：「这个东西在不在？」加过多少遍都算�
 :::
 
 ```
-let seen: Set&lt;string&gt; = new Set()
+let seen: Set<string> = new Set()
 seen.add('点赞')
 seen.add('点赞') // 重复加，没用，还是一条
 console.info('' + seen.has('点赞')) // true
@@ -515,8 +515,8 @@ Promise&lt;T&gt; 表示「将来会给你一个 T」。它有等待、成功、�
 :::
 
 ```
-function fetchQuote(): Promise&lt;string&gt; {
- return new Promise&lt;string&gt;(
+function fetchQuote(): Promise<string> {
+ return new Promise<string>(
  (resolve: (v: string) => void, reject: (e: Error) => void) => {
  setTimeout(() => {
  // 假装这里是网络请求
@@ -544,7 +544,7 @@ fetchQuote().then((quote: string) => {
 :::
 
 ```
-async function showQuote(): Promise&lt;void&gt; {
+async function showQuote(): Promise<void> {
  try {
  let quote: string = await fetchQuote()
  console.info('拿到：' + quote)
@@ -567,7 +567,7 @@ async function showQuote(): Promise&lt;void&gt; {
 :::
 
 ```
-async function loadPage(): Promise&lt;void&gt; {
+async function loadPage(): Promise<void> {
  // 三个请求一起发，全部完成才往下走
  let quotes: string[] = await Promise.all([
  fetchQuote(), fetchQuote(), fetchQuote()
@@ -594,7 +594,7 @@ Button('换一句')
  })
 
 // 纠正：async 方法内部自己兜底，把错误消化在方法里
-async function loadQuote(): Promise&lt;void&gt; {
+async function loadQuote(): Promise<void> {
  try {
  let quote: string = await fetchQuote()
  this.current = quote
@@ -842,7 +842,7 @@ try {
 
 ```
 // 错误示范：忘写 await
-async function load(): Promise&lt;void&gt; {
+async function load(): Promise<void> {
  try {
  fetchSlow() // fetchSlow 内部抛的错，这里接不到
  } catch (e) {
@@ -851,7 +851,7 @@ async function load(): Promise&lt;void&gt; {
 }
 
 // 纠正：await 一写，错误才会落到这个 try 里
-async function load(): Promise&lt;void&gt; {
+async function load(): Promise<void> {
  try {
  await fetchSlow()
  } catch (e) {
@@ -935,7 +935,7 @@ let c: Config = { a: 1, b: 2 }
 let va: number = c.a
 
 // 修法二：键真的是动态的，用 Record
-let scores: Record&lt;string, number&gt; = {}
+let scores: Record<string, number> = {}
 scores['math'] = 90
 let ms = scores['math'] // Record 允许下标访问
 ```
@@ -1199,7 +1199,7 @@ class Ledger {
  return false // 人都不在账上，销个啥
  }
  row.amount = row.amount - amount
- if (row.amount &lt;= 0) {
+ if (row.amount <= 0) {
  this.rows = this.rows.filter(r => r.name !== name)
  }
  return true
@@ -1268,7 +1268,7 @@ export function topDebtor(rows: DebtRow[]): string | undefined {
 ```
 import { BusinessError } from '@kit.BasicServicesKit'
 
-async function saveLedger(rows: DebtRow[]): Promise&lt;void&gt; {
+async function saveLedger(rows: DebtRow[]): Promise<void> {
  try {
  await saveToDisk(rows) // 假想的存储调用
  } catch (err) {
@@ -1343,7 +1343,7 @@ import { sumDebts, topDebtor } from '../utils/stats'
 :::
 
 ```
-function pick&lt;T&gt;(items: T[], index: number): T {
+function pick<T>(items: T[], index: number): T {
  return items[index]
 }
 
@@ -1372,7 +1372,7 @@ let s: string = pick(['a', 'b'], 0) // 'a'
 ```
 let ages: number[] = [12, 17, 30, 44]
 
-let hasTeen: boolean = ages.some((a: number) => a >= 13 && a &lt;= 19)
+let hasTeen: boolean = ages.some((a: number) => a >= 13 && a <= 19)
 // some：只要有一个满足就 true
 let allAdult: boolean = ages.every((a: number) => a >= 18)
 // every：全部满足才 true
@@ -1443,7 +1443,7 @@ let sorted: Order[] = orders.slice().sort((a: Order, b: Order) => {
 ```
 function toCount(text: string): number {
  let n: number = Number(text)
- if (Number.isNaN(n) || n &lt; 0) {
+ if (Number.isNaN(n) || n < 0) {
  return 0 // 不是数、是负数，都按 0 算
  }
  return Math.floor(n)

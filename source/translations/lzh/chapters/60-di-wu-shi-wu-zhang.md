@@ -40,7 +40,7 @@ API Key 者，猶汝「錢囊之密碼」也，一書入代碼而提交於 GitHu
 ```
 // JSON: {"weather":[{"description":"晴"}],"main":{"temp":26.5,"humidity":40},"name":"北京"}
 data class WeatherResponse(
- val weather: List&lt;Weather&gt;,
+ val weather: List<Weather>,
  val main: Main,
  val name: String
 )
@@ -91,9 +91,9 @@ fun search(city: String) {
 
 // 界面中：
 when (val s = state) {
- is UiState.Loading -&gt; CircularProgressIndicator() // 旋轉
- is UiState.Success -&gt; WeatherContent(s.data) // 展示
- is UiState.Error -&gt; Text(s.message) // 報錯
+ is UiState.Loading -> CircularProgressIndicator() // 旋轉
+ is UiState.Success -> WeatherContent(s.data) // 展示
+ is UiState.Error -> Text(s.message) // 報錯
 }
 ```
 :::

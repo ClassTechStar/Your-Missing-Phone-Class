@@ -66,7 +66,7 @@ export class TodoDb {
  '(id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, done INTEGER DEFAULT 0)')
  }
 
- async list(): Promise&lt;Todo[]&gt; {
+ async list(): Promise<Todo[]> {
  let out: Todo[] = []
  let rs = await this.rdb?.querySql(
  'SELECT id, title, done FROM todo ORDER BY id DESC')
@@ -107,7 +107,7 @@ struct TodoPage {
  private db: TodoDb = new TodoDb()
 
  aboutToAppear() {
- this.db.init(this.getUIContext().getHostContext()).then(async () =&gt; {
+ this.db.init(this.getUIContext().getHostContext()).then(async () => {
  this.todos = await this.db.list()
  })
  }
@@ -115,12 +115,12 @@ struct TodoPage {
  build() {
  Column() {
  List({ space: 8 }) {
- ForEach(this.todos, (t: Todo) =&gt; {
+ ForEach(this.todos, (t: Todo) => {
  ListItem() {
  Row() {
  Checkbox().select(t.done)
- .onChange((v: boolean) =&gt; {
- this.db.toggle(t.id, v).then(async () =&gt; {
+ .onChange((v: boolean) => {
+ this.db.toggle(t.id, v).then(async () => {
  this.todos = await this.db.list()
  })
  })
@@ -133,7 +133,7 @@ struct TodoPage {
  }
  .width('100%').padding(12)
  }
- }, (t: Todo) =&gt; t.id.toString())
+ }, (t: Todo) => t.id.toString())
  }
  .layoutWeight(1)
  }
@@ -176,7 +176,7 @@ if (this.todos.length === 0) {
  Text('☑').fontSize(48).opacity(0.4)
  Text('还没有待办，添加第一条吧').margin({ top: 8 })
  Button('添加待办').margin({ top: 16 })
- .onClick(() =&gt; { this.showInput() })
+ .onClick(() => { this.showInput() })
  }
  .justifyContent(FlexAlign.Center)
  .layoutWeight(1)
@@ -212,14 +212,14 @@ ListItem() {
 }
 .swipeAction({
  end: {
- builder: () =&gt; {
+ builder: () => {
  Text('删除')
  .fontColor(Color.White)
  .backgroundColor(Color.Red)
  .borderRadius(8)
  .padding({ left: 14, right: 14 })
- .onClick(() =&gt; {
- this.db.remove(t.id).then(async () =&gt; {
+ .onClick(() => {
+ this.db.remove(t.id).then(async () => {
  this.todos = await this.db.list()
  })
  })
@@ -299,7 +299,7 @@ ArkUI 里做输入弹窗有好几条路：AlertDialog 放自定义内容、Custo
 @CustomDialog
 struct TodoInputDialog {
  controller?: CustomDialogController
- onConfirm: (title: string) =&gt; void = () =&gt; {}
+ onConfirm: (title: string) => void = () => {}
  @State text: string = ''
 
  build() {
@@ -307,14 +307,14 @@ struct TodoInputDialog {
  Text('添加待办').fontSize(18).fontWeight(FontWeight.Bold)
  TextInput({ placeholder: '要做什么？' })
  .margin({ top: 12 })
- .onChange((v: string) =&gt; { this.text = v })
- .onSubmit(() =&gt; { this.confirm() })
+ .onChange((v: string) => { this.text = v })
+ .onSubmit(() => { this.confirm() })
  Row({ space: 12 }) {
  Button('取消')
  .backgroundColor(Color.Gray)
- .onClick(() =&gt; { this.controller?.close() })
+ .onClick(() => { this.controller?.close() })
  Button('添加')
- .onClick(() =&gt; { this.confirm() })
+ .onClick(() => { this.confirm() })
  }
  .margin({ top: 16 })
  .justifyContent(FlexAlign.End)
@@ -341,7 +341,7 @@ struct TodoInputDialog {
 ```
 dialogController: CustomDialogController = new CustomDialogController({
  builder: TodoInputDialog({
- onConfirm: (title: string) =&gt; { this.addTodo(title) }
+ onConfirm: (title: string) => { this.addTodo(title) }
  })
 })
 
@@ -369,7 +369,7 @@ async addTodo(raw: string) {
  this.toast('先写点内容再添加吧')
  return
  }
- if (title.length &gt; 50) { // 阈值是示例，自己定
+ if (title.length > 50) { // 阈值是示例，自己定
  this.toast('标题太长了，拆成几条更清爽')
  return
  }
@@ -464,12 +464,12 @@ confirmClearDone() {
  message: '把已完成的所有待办清掉？',
  primaryButton: {
  value: '取消',
- action: () =&gt; {}
+ action: () => {}
  },
  secondaryButton: {
  value: '清掉',
- action: () =&gt; {
- this.db.removeDone().then(async () =&gt; {
+ action: () => {
+ this.db.removeDone().then(async () => {
  this.todos = await this.db.list()
  })
  }
@@ -533,7 +533,7 @@ Row() {
 }
 .gesture(
  LongPressGesture()
- .onAction(() =&gt; { this.showEdit(t) })
+ .onAction(() => { this.showEdit(t) })
 )
 ```
 :::
@@ -621,7 +621,7 @@ export interface TodoStat {
  done: number
 }
 
-async stat(): Promise&lt;TodoStat&gt; {
+async stat(): Promise<TodoStat> {
  let out: TodoStat = { total: 0, done: 0 }
  let rs = await this.rdb?.querySql(
  'SELECT COUNT(*) AS total, SUM(done) AS done FROM todo')
@@ -651,7 +651,7 @@ Row({ space: 12 }) {
  Column() {
  Text(`${this.stat.done}/${this.stat.total} 已完成`)
  .fontSize(16)
- Text(this.stat.total &gt; 0 &amp;&amp; this.stat.done === this.stat.total
+ Text(this.stat.total > 0 && this.stat.done === this.stat.total
  ? '今天全清完啦' : '再接再厉')
  .fontSize(13).opacity(0.6)
  }

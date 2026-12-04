@@ -40,7 +40,7 @@ kind: chapter
 ```
 // JSON: {"weather":[{"description":"صافٍ"}],"main":{"temp":26.5,"humidity":40},"name":"الرياض"}
 data class WeatherResponse(
- val weather: List&lt;Weather&gt;,
+ val weather: List<Weather>,
  val main: Main,
  val name: String
 )
@@ -91,9 +91,9 @@ fun search(city: String) {
 
 // في الواجهة:
 when (val s = state) {
- is UiState.Loading -&gt; CircularProgressIndicator() // مؤشر تحميل دائري
- is UiState.Success -&gt; WeatherContent(s.data) // يعرض
- is UiState.Error -&gt; Text(s.message) // يعرض الخطأ
+ is UiState.Loading -> CircularProgressIndicator() // مؤشر تحميل دائري
+ is UiState.Success -> WeatherContent(s.data) // يعرض
+ is UiState.Error -> Text(s.message) // يعرض الخطأ
 }
 ```
 :::

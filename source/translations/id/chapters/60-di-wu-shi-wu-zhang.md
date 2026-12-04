@@ -40,7 +40,7 @@ Pertama definisikan 'model data' sesuai JSON yang dikembalikan API; kolom yang t
 ```
 // JSON: {"weather":[{"description":"Cerah"}],"main":{"temp":26.5,"humidity":40},"name":"Beijing"}
 data class WeatherResponse(
- val weather: List&lt;Weather&gt;,
+ val weather: List<Weather>,
  val main: Main,
  val name: String
 )
@@ -91,9 +91,9 @@ fun search(city: String) {
 
 // Di tampilan:
 when (val s = state) {
- is UiState.Loading -&gt; CircularProgressIndicator() // berputar
- is UiState.Success -&gt; WeatherContent(s.data) // tampilkan
- is UiState.Error -&gt; Text(s.message) // tampilkan error
+ is UiState.Loading -> CircularProgressIndicator() // berputar
+ is UiState.Success -> WeatherContent(s.data) // tampilkan
+ is UiState.Error -> Text(s.message) // tampilkan error
 }
 ```
 :::

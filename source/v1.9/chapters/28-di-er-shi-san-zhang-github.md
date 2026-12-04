@@ -506,7 +506,7 @@ git remote add upstream https://github.com/原作者/那个项目.git
 git fetch upstream
 git switch fix-install-command
 git merge upstream/main
-（打开提示冲突的文件，找 &lt;&lt;&lt;&lt;&lt;&lt;&lt; 标记）
+（打开提示冲突的文件，找 <<<<<<< 标记）
 ```
 :::
 
@@ -518,11 +518,11 @@ git merge upstream/main
 :::
 
 ```
-&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+<<<<<<< HEAD
 你分支里的内容
 =======
 主分支上的内容
-&gt;&gt;&gt;&gt;&gt;&gt;&gt; upstream/main
+>>>>>>> upstream/main
 ```
 :::
 
@@ -789,7 +789,7 @@ GitHub 网页端就够用：仓库里 Add file，文件名写成 LICENSE 时会�
 ## 本周在读
 - 第三章的比喻很妙，下周写读后感
 
-&gt; 年度目标：读完 **20** 本。
+> 年度目标：读完 **20** 本。
 ```
 :::
 

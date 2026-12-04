@@ -271,7 +271,7 @@ val constraints = Constraints.Builder()
  .build()
 
 // 3. 入队（周期性：每 6 小时一次）
-val request = PeriodicWorkRequestBuilder&lt;SyncWorker&gt;(6, TimeUnit.HOURS)
+val request = PeriodicWorkRequestBuilder<SyncWorker>(6, TimeUnit.HOURS)
  .setConstraints(constraints)
  .build()
 WorkManager.getInstance(context).enqueueUniquePeriodicWork(
@@ -509,7 +509,7 @@ Compose + Navigation 的世界里，这些 Flag 大多数被 Navigation 组件�
 ```
 class CounterViewModel : ViewModel() {
  private val _count = MutableStateFlow(0)
- val count: StateFlow&lt;Int&gt; = _count.asStateFlow() // 对外只读
+ val count: StateFlow<Int> = _count.asStateFlow() // 对外只读
 
  fun increment() {
  _count.value += 1
@@ -610,7 +610,7 @@ fun CounterScreen(viewModel: CounterViewModel = viewModel()) {
 class MyLocationListener(
  private val context: Context,
  private val lifecycle: Lifecycle,
- private val callback: (Location) -&gt; Unit
+ private val callback: (Location) -> Unit
 ) : DefaultLifecycleObserver {
 
  override fun onStart(owner: LifecycleOwner) {

@@ -821,7 +821,7 @@ for (name, price) in prices {
 :::
 
 ```
-var visited: Set&lt;String&gt; = ["北京", "上海"]
+var visited: Set<String> = ["北京", "上海"]
 visited.insert("广州")
 visited.insert("广州") // 重复的自动忽略
 print(visited.count) // 3

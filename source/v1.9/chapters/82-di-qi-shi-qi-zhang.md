@@ -53,7 +53,7 @@ export interface Weather {
 }
 
 export class WeatherService {
- async fetch(city: string): Promise&lt;Weather&gt; {
+ async fetch(city: string): Promise<Weather> {
  let req = http.createHttp()
  try {
  let resp = await req.request(
@@ -140,11 +140,11 @@ export interface Forecast {
  days: DailyItem[]
 }
 
-async fetchForecast(city: string): Promise&lt;Forecast&gt; {
+async fetchForecast(city: string): Promise<Forecast> {
  let req = http.createHttp()
  try {
  let resp = await req.request(
- 'https://api.example.com/forecast?city=' + encodeURIComponent(city) + '&amp;days=7',
+ 'https://api.example.com/forecast?city=' + encodeURIComponent(city) + '&days=7',
  { method: http.RequestMethod.GET,
  connectTimeout: 10000, readTimeout: 10000,
  expectDataType: http.HttpDataType.STRING })
@@ -153,8 +153,8 @@ async fetchForecast(city: string): Promise&lt;Forecast&gt; {
  if (Array.isArray(raw.daily)) {
  for (let d of raw.daily) {
  // 逐条校验：缺关键字段的那天直接跳过
- if (typeof d.date === 'string' &amp;&amp;
- typeof d.tempMax === 'number' &amp;&amp;
+ if (typeof d.date === 'string' &&
+ typeof d.tempMax === 'number' &&
  typeof d.tempMin === 'number') {
  list.push({ date: d.date,
  textDay: typeof d.textDay === 'string' ? d.textDay : '未知',
@@ -212,7 +212,7 @@ Column({ space: 4 }) {
  Text('未来 7 天').fontSize(14).fontColor('#888888')
  Scroll() {
  Row({ space: 12 }) {
- ForEach(this.forecast!.days, (d: DailyItem) =&gt; {
+ ForEach(this.forecast!.days, (d: DailyItem) => {
  Column({ space: 6 }) {
  Text(weekdayLabel(d.date, this.todayStr)).fontSize(13)
  Text(d.textDay).fontSize(12).fontColor('#888888')
@@ -220,7 +220,7 @@ Column({ space: 4 }) {
  }
  .padding(10).borderRadius(12)
  .backgroundColor('#F2F3F5')
- }, (d: DailyItem) =&gt; d.date) // 键值用日期，别用下标
+ }, (d: DailyItem) => d.date) // 键值用日期，别用下标
  }.padding({ left: 12, right: 12 })
  }
  .scrollable(ScrollDirection.Horizontal)
@@ -287,7 +287,7 @@ async locateAndLoad() {
  let mgr = abilityAccessCtrl.createAtManager()
  let result = await mgr.requestPermissionsFromUser(this.context,
  ['ohos.permission.LOCATION', 'ohos.permission.APPROXIMATE_LOCATION'])
- let granted = result.authResults.every((r: number) =&gt; r === 0)
+ let granted = result.authResults.every((r: number) => r === 0)
  // 授权判定细节以官方文档为准
  if (!granted) {
  this.city = '北京' // 回退默认城市，别让页面卡在空白
@@ -337,12 +337,12 @@ Refresh({ refreshing: this.refreshing }) {
  }
  .width('100%')
 }
-.onRefreshing(() =&gt; {
+.onRefreshing(() => {
  if (this.loading) { // 上一次请求还没回来就别发了
  this.refreshing = false
  return
  }
- this.load().finally(() =&gt; { this.refreshing = false })
+ this.load().finally(() => { this.refreshing = false })
 })
 ```
 :::
@@ -386,7 +386,7 @@ export interface CityItem {
 ```
 async addCity(id: string, name: string) {
  // 去重：同一个 ID 只加一次
- let exists = this.cities.some((c: CityItem) =&gt; c.id === id)
+ let exists = this.cities.some((c: CityItem) => c.id === id)
  if (exists) {
  this.hint = '这个城市已经在列表里了'
  return
@@ -414,11 +414,11 @@ ArkUI 的 List 自带侧滑删除，给 ListItem 挂上 swipeAction，再把一�
 deleteButton(index: number) {
  Button('删除')
  .backgroundColor('#E5484D')
- .onClick(() =&gt; this.removeCity(index))
+ .onClick(() => this.removeCity(index))
 }
 
 List({ space: 8 }) {
- ForEach(this.cities, (c: CityItem, i: number) =&gt; {
+ ForEach(this.cities, (c: CityItem, i: number) => {
  ListItem() {
  Row() {
  Text(c.name).fontSize(16).layoutWeight(1)
@@ -427,7 +427,7 @@ List({ space: 8 }) {
  .padding(14).borderRadius(12)
  }
  .swipeAction({ end: this.deleteButton(i) })
- }, (c: CityItem) =&gt; c.id)
+ }, (c: CityItem) => c.id)
 }
 ```
 :::
@@ -442,7 +442,7 @@ List({ space: 8 }) {
 ```
 removeCity(index: number) {
  this.cities.splice(index, 1)
- if (this.current &gt; index) {
+ if (this.current > index) {
  this.current-- // 删的是前面的城市，选中下标左移
  } else if (this.current === index) {
  this.current = Math.max(0, Math.min(index, this.cities.length - 1))
@@ -488,24 +488,24 @@ export class WeatherCache {
  private store: preferences.Preferences | null = null
 
  // context 从 Ability 里传进来
- async init(context: Context): Promise&lt;void&gt; {
+ async init(context: Context): Promise<void> {
  this.store = await preferences.getPreferences(context, 'weather_cache')
  }
 
- async save(cityId: string, rawJson: string): Promise&lt;void&gt; {
+ async save(cityId: string, rawJson: string): Promise<void> {
  if (this.store === null) { return }
  await this.store.put('raw_' + cityId, rawJson)
  await this.store.put('time_' + cityId, Date.now())
  await this.store.flush()
  }
 
- async load(cityId: string): Promise&lt;string | null&gt; {
+ async load(cityId: string): Promise<string | null> {
  if (this.store === null) { return null }
  let raw = await this.store.get('raw_' + cityId, '') as string
  return raw === '' ? null : raw
  }
 
- async savedAt(cityId: string): Promise&lt;number&gt; {
+ async savedAt(cityId: string): Promise<number> {
  if (this.store === null) { return 0 }
  return await this.store.get('time_' + cityId, 0) as number
  }
@@ -548,7 +548,7 @@ applyData(rawJson: string, fromCache: boolean) {
  let at = this.lastSavedAt
  this.updatedText = '数据更新于 ' + formatTime(at)
  // 过期线自己定：比如超过 3 小时就算"可能过期"，按天气数据的更新节奏来
- this.stale = Date.now() - at &gt; 3 * 3600 * 1000
+ this.stale = Date.now() - at > 3 * 3600 * 1000
  }
 }
 ```
@@ -580,7 +580,7 @@ applyData(rawJson: string, fromCache: boolean) {
 :::
 
 ```
-const ICON_MAP: Record&lt;string, string&gt; = {
+const ICON_MAP: Record<string, string> = {
  '晴': 'ic_sunny',
  '多云': 'ic_partly',
  '阴': 'ic_overcast',
@@ -619,32 +619,32 @@ struct TempChart {
  build() {
  // 示例按固定尺寸示意；要做自适应，可在 onReady 里取实际宽高后再画
  Canvas(this.ctx).width(336).height(120)
- .onReady(() =&gt; this.draw())
+ .onReady(() => this.draw())
  }
 
  draw() {
- if (this.days.length &lt; 2) { return } // 一天画不成线，也防除以 0
+ if (this.days.length < 2) { return } // 一天画不成线，也防除以 0
  let w = 336
  let h = 120
  let max = this.days[0].tempMax
  let min = this.days[0].tempMin
  for (let d of this.days) {
- if (d.tempMax &gt; max) { max = d.tempMax }
- if (d.tempMin &lt; min) { min = d.tempMin }
+ if (d.tempMax > max) { max = d.tempMax }
+ if (d.tempMin < min) { min = d.tempMin }
  }
  let span = Math.max(1, max - min) // 温度都一样时也别除以 0
  let step = w / (this.days.length - 1)
  // 上下各留 20 像素边距，把温度映射成 y 坐标
- let y = (t: number): number =&gt; 20 + (max - t) / span * (h - 40)
+ let y = (t: number): number => 20 + (max - t) / span * (h - 40)
 
- this.drawLine(this.days.map((d: DailyItem) =&gt; d.tempMax), y, step, '#FF7D00')
- this.drawLine(this.days.map((d: DailyItem) =&gt; d.tempMin), y, step, '#4D88FF')
+ this.drawLine(this.days.map((d: DailyItem) => d.tempMax), y, step, '#FF7D00')
+ this.drawLine(this.days.map((d: DailyItem) => d.tempMin), y, step, '#4D88FF')
  }
 
- private drawLine(vals: number[], y: (t: number) =&gt; number,
+ private drawLine(vals: number[], y: (t: number) => number,
  step: number, color: string) {
  this.ctx.beginPath()
- for (let i = 0; i &lt; vals.length; i++) {
+ for (let i = 0; i < vals.length; i++) {
  if (i === 0) { this.ctx.moveTo(i * step, y(vals[i])) }
  else { this.ctx.lineTo(i * step, y(vals[i])) }
  }
@@ -817,7 +817,7 @@ private lastCity: string = ''
 async load() {
  let now = Date.now()
  // 同一城市一分钟内重复触发，直接复用上一次结果
- if (this.city === this.lastCity &amp;&amp; now - this.lastFetchAt &lt; 60 * 1000) {
+ if (this.city === this.lastCity && now - this.lastFetchAt < 60 * 1000) {
  return
  }
  this.lastFetchAt = now

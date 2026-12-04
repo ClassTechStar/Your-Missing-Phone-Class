@@ -100,7 +100,7 @@ router.pushUrl({
 })
 
 // B 页面：接收参数 + 返回并回传
-let params = router.getParams() as Record&lt;string, number | string&gt;
+let params = router.getParams() as Record<string, number | string>
 console.info('收到 id: ' + params.id)
 router.back() // 复杂回传可用 emitter 事件或 AppStorage
 ```
@@ -185,9 +185,9 @@ struct DetailPage {
  }
  }
  .title('详情')
- .onReady((context: NavDestinationContext) =&gt; {
+ .onReady((context: NavDestinationContext) => {
  // 从路径信息里取参数
- let param = context.pathInfo.param as Record&lt;string, number | string&gt;
+ let param = context.pathInfo.param as Record<string, number | string>
  console.info('id = ' + param.id)
  // 存下栈的引用，本页内部还能继续往深处跳
  this.pathStack = context.pathStack
@@ -219,7 +219,7 @@ AppStorage.setOrCreate('pendingId', 42)
 this.pathStack.pushPathByName('Detail', '') // 参数位空着
 
 // Detail 页面里：
-let id = AppStorage.get&lt;number&gt;('pendingId') // 谁都能改，谁都能读
+let id = AppStorage.get<number>('pendingId') // 谁都能改，谁都能读
 
 // 纠正：参数跟着路径走
 this.pathStack.pushPathByName('Detail', { id: 42 })
@@ -247,8 +247,8 @@ onPageHide(): void {
 
 // 应用重启后：按名字逐条压回，参数另存一份映射
 onPageShow(): void {
- let names = AppStorage.get&lt;string&gt;('nav_snapshot') ?? ''
- names.split(',').forEach(n =&gt; this.pathStack.pushPathByName(n, null))
+ let names = AppStorage.get<string>('nav_snapshot') ?? ''
+ names.split(',').forEach(n => this.pathStack.pushPathByName(n, null))
 }
 ```
 :::
@@ -306,7 +306,7 @@ AppStorage 是应用级的键值仓库，任何页面、任何 Ability 都能读
 
 ```
 // 任意地方写入
-AppStorage.setOrCreate&lt;string&gt;('userName', '小王')
+AppStorage.setOrCreate<string>('userName', '小王')
 
 // 页面里订阅：值一变，界面自动刷新
 @StorageLink('userName') userName: string = ''
@@ -385,7 +385,7 @@ struct ArchivePage {
 this.context.eventHub.emit('avatarChanged', newUri)
 
 // 接收方（一般在 aboutToAppear 里注册）
-this.context.eventHub.on('avatarChanged', (uri: string) =&gt; {
+this.context.eventHub.on('avatarChanged', (uri: string) => {
  this.avatarUri = uri
 })
 
@@ -411,9 +411,9 @@ let subscriber: commonEventManager.CommonEventSubscriber | undefined
 // aboutToAppear 里订阅
 commonEventManager.createSubscriber(
  { events: ['usual.event.SCREEN_ON'] },
- (err, sub) =&gt; {
+ (err, sub) => {
  subscriber = sub
- commonEventManager.subscribe(sub, (err, data) =&gt; {
+ commonEventManager.subscribe(sub, (err, data) => {
  // 系统亮屏事件到了，做你的响应
  })
  }
@@ -634,7 +634,7 @@ onForeground(): void {
  let store = preferences.getPreferencesSync(this.context, { name: 'draft' })
  let saved = store.getSync('draft_text', '') as string
  let savedTime = store.getSync('draft_time', 0) as number
- if (saved !== '' &amp;&amp; savedTime &gt; this.lastRestoreTime) {
+ if (saved !== '' && savedTime > this.lastRestoreTime) {
  this.draftText = saved // 接上被回收前的草稿
  this.lastRestoreTime = savedTime
  }
@@ -729,7 +729,7 @@ function compressCount(paths: string[]): number {
 }
 
 // 主线程：扔进去，等结果
-taskpool.execute(compressCount, pathList).then((count: number) =&gt; {
+taskpool.execute(compressCount, pathList).then((count: number) => {
  console.info('压缩完成: ' + count)
  this.refreshUI() // 结果回到主线程，这里可以更新 UI
 })
@@ -755,12 +755,12 @@ aboutToAppear(): void {
 }
 
 // 纠正：扔给 TaskPool，回来再赋值
-async loadCities(): Promise&lt;string[]&gt; {
+async loadCities(): Promise<string[]> {
  // 内部把"读文件 + 解析"包成 @Concurrent 任务丢进 taskpool
  return await taskpool.execute(parseCitiesTask, filePath)
 }
 
-async aboutToAppear(): Promise&lt;void&gt; {
+async aboutToAppear(): Promise<void> {
  this.cityList = await this.loadCities()
 }
 ```
@@ -784,7 +784,7 @@ async aboutToAppear(): Promise&lt;void&gt; {
 import { worker, messageEvents } from '@kit.ArkTS'
 
 let pipeline = new worker.ThreadWorker('entry/ets/workers/PipelineWorker.ets')
-pipeline.onmessage = (e: messageEvents) =&gt; {
+pipeline.onmessage = (e: messageEvents) => {
  this.progress = e.data.step // 子线程的进度回到主线程
 }
 pipeline.postMessage({ cmd: 'start' })
@@ -794,7 +794,7 @@ pipeline.postMessage({ cmd: 'start' })
 import { worker, ThreadWorkerGlobalScope, messageEvents } from '@kit.ArkTS'
 
 const workerPort: ThreadWorkerGlobalScope = worker.threadWorkerGlobalScope
-workerPort.onmessage = (e: messageEvents) =&gt; {
+workerPort.onmessage = (e: messageEvents) => {
  // ...干长活，随时 postMessage 汇报进度...
  workerPort.postMessage({ step: 1 })
 }

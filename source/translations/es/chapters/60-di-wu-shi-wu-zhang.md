@@ -40,7 +40,7 @@ Define primero el "modelo de datos" según el JSON que devuelve la API; los camp
 ```
 // JSON: {"weather":[{"description":"Despejado"}],"main":{"temp":26.5,"humidity":40},"name":"Madrid"}
 data class WeatherResponse(
- val weather: List&lt;Weather&gt;,
+ val weather: List<Weather>,
  val main: Main,
  val name: String
 )
@@ -91,9 +91,9 @@ fun search(city: String) {
 
 // en la interfaz:
 when (val s = state) {
- is UiState.Loading -&gt; CircularProgressIndicator() // rueda de carga
- is UiState.Success -&gt; WeatherContent(s.data) // muestra
- is UiState.Error -&gt; Text(s.message) // muestra el error
+ is UiState.Loading -> CircularProgressIndicator() // rueda de carga
+ is UiState.Success -> WeatherContent(s.data) // muestra
+ is UiState.Error -> Text(s.message) // muestra el error
 }
 ```
 :::

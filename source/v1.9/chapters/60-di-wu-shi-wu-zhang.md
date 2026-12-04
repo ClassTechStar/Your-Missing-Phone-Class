@@ -225,7 +225,7 @@ android {
 ```
 // JSON: {"weather":[{"description":"晴"}],"main":{"temp":26.5,"humidity":40},"name":"北京"}
 data class WeatherResponse(
- val weather: List&lt;Weather&gt;,
+ val weather: List<Weather>,
  val main: Main,
  val name: String
 )
@@ -344,7 +344,7 @@ import retrofit2.http.GET
 import retrofit2.http.Query
 
 data class WeatherResponse(
- val weather: List&lt;Weather&gt;,
+ val weather: List<Weather>,
  val main: Main,
  val name: String
 )
@@ -383,7 +383,7 @@ INTERNET 权限只要在 Manifest 里加一行，放在 application 标签外面
 :::
 
 ```
-&lt;uses-permission android:name="android.permission.INTERNET" /&gt;
+<uses-permission android:name="android.permission.INTERNET" />
 ```
 :::
 
@@ -444,9 +444,9 @@ fun search(city: String) {
 
 // 界面里：
 when (val s = state) {
- is UiState.Loading -&gt; CircularProgressIndicator() // 转圈
- is UiState.Success -&gt; WeatherContent(s.data) // 展示
- is UiState.Error -&gt; Text(s.message) // 报错
+ is UiState.Loading -> CircularProgressIndicator() // 转圈
+ is UiState.Success -> WeatherContent(s.data) // 展示
+ is UiState.Error -> Text(s.message) // 报错
 }
 ```
 :::
@@ -470,7 +470,7 @@ sealed class 的核心好处是「穷举」：它的子类只能写在同一个�
 
 ```
 class WeatherViewModel : ViewModel() {
- private val _state = MutableStateFlow&lt;UiState&gt;(UiState.Loading)
+ private val _state = MutableStateFlow<UiState>(UiState.Loading)
  val state = _state.asStateFlow() // 对外只读，改状态只走内部
 
  fun search(city: String) {
@@ -510,14 +510,14 @@ class WeatherViewModel : ViewModel() {
 
 ```
 fun toMessage(e: Exception): String = when (e) {
- is IOException -&gt; "网络连不上，检查一下 Wi-Fi 或流量"
- is HttpException -&gt; when (e.code()) {
- 401 -&gt; "密钥没配对，去控制台核对一下 Key"
- 404 -&gt; "找不到这个城市，换个拼写试试"
- 429 -&gt; "请求太频繁啦，休息一会儿再来"
- else -&gt; "服务开小差了，稍后再试"
+ is IOException -> "网络连不上，检查一下 Wi-Fi 或流量"
+ is HttpException -> when (e.code()) {
+ 401 -> "密钥没配对，去控制台核对一下 Key"
+ 404 -> "找不到这个城市，换个拼写试试"
+ 429 -> "请求太频繁啦，休息一会儿再来"
+ else -> "服务开小差了，稍后再试"
  }
- else -&gt; "出了点意外：${e.localizedMessage ?: "未知错误"}"
+ else -> "出了点意外：${e.localizedMessage ?: "未知错误"}"
 }
 ```
 :::
@@ -668,7 +668,7 @@ TextField(
 val CITY_KEY = stringPreferencesKey("cities")
 
 // 存：列表拼成一个字符串
-suspend fun saveCities(cities: List&lt;String&gt;) {
+suspend fun saveCities(cities: List<String>) {
  context.dataStore.edit { it[CITY_KEY] = cities.joinToString(",") }
 }
 
@@ -883,8 +883,8 @@ Manifest 里加定位权限：
 :::
 
 ```
-&lt;uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /&gt;
-&lt;uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" /&gt;
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 ```
 :::
 
@@ -898,7 +898,7 @@ COARSE 是大致位置，FINE 是精确定位。天气 App 申请 COARSE 就够�
 ```
 val permissionLauncher = rememberLauncherForActivityResult(
  ActivityResultContracts.RequestPermission()
-) { granted -&gt;
+) { granted ->
  if (granted) viewModel.locate() else viewModel.useManualCity()
 }
 

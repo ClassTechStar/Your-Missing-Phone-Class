@@ -215,7 +215,7 @@ class MainActivity : ComponentActivity() {<br>&nbsp;&nbsp;override fun onCreate(
 :::
 
 ```
-fun 最低价(价格列表: List&lt;Double&gt;): Double? {
+fun 最低价(价格列表: List<Double>): Double? {
  return 价格列表.minOrNull()
 }
 ```

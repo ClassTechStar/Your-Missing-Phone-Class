@@ -211,7 +211,7 @@ struct TodoCard {
  }
  .justifyContent(FlexAlign.Center)
  .padding(12)
- .onClick(() =&gt; {
+ .onClick(() => {
  postCardAction(this, { 'action': 'router', 'abilityName': 'EntryAbility' })
  })
  }
@@ -238,7 +238,7 @@ onClick 里真正的关键在 postCardAction，卡片环境的跳转受限，一
 
 ```
 Button('打卡一条')
- .onClick(() =&gt; {
+ .onClick(() => {
  postCardAction(this, {
  'action': 'message',
  'params': { 'cmd': 'checkLatest' }
@@ -475,7 +475,7 @@ import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit'
 
 export default class EntryAbility extends UIAbility {
  // 流转发起时系统回调：你负责把"恢复任务所需"装进 wantParam
- onContinue(wantParam: Record&lt;string, Object&gt;): AbilityConstant.OnContinueResult {
+ onContinue(wantParam: Record<string, Object>): AbilityConstant.OnContinueResult {
  wantParam['noteId'] = TodoStore.currentEditingId()
  wantParam['draftText'] = TodoStore.currentDraft()
  return AbilityConstant.OnContinueResult.AGREE
@@ -520,7 +520,7 @@ import { distributedDataObject } from '@kit.ArkData'
 
 // 组网与账号条件满足时，两端对同一对象，一边改字段，另一端收到回调
 let obj = distributedDataObject.create(this.context, { title: '买菜', done: false })
-obj.on('change', (newVal: Object) =&gt; {
+obj.on('change', (newVal: Object) => {
  this.title = newVal.title as string
  this.done = newVal.done as boolean
 })
@@ -768,9 +768,9 @@ if (canIUse('SystemCapability.DistributedDataManager.DataObject')) {
 
 ```
 // 窗口尺寸变化时更新 isWide，接口以官方文档为准
-window.getLastWindow(this.context).then((w: window.Window) =&gt; {
- w.on('windowSizeChange', (size: window.Size) =&gt; {
- this.isWide = size.windowWidth &gt; this.wideThreshold
+window.getLastWindow(this.context).then((w: window.Window) => {
+ w.on('windowSizeChange', (size: window.Size) => {
+ this.isWide = size.windowWidth > this.wideThreshold
  })
 })
 

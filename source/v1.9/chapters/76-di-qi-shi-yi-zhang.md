@@ -122,7 +122,7 @@ struct Index {
  .fontSize(32)
  .fontWeight(FontWeight.Bold)
  Button('点我')
- .onClick(() =&gt; {
+ .onClick(() => {
  this.message = '你点了按钮 🎉'
  })
  }

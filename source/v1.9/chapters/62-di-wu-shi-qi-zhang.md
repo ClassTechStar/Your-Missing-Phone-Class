@@ -46,7 +46,7 @@ kind: chapter
 
 ```
 // Manifest 里先声明：
-// &lt;uses-permission android:name="android.permission.CAMERA" /&gt;
+// <uses-permission android:name="android.permission.CAMERA" />
 
 @Composable
 fun CameraButton() {
@@ -58,14 +58,14 @@ fun CameraButton() {
  }
  val launcher = rememberLauncherForActivityResult(
  ActivityResultContracts.RequestPermission()
- ) { ok -&gt; granted = ok }
+ ) { ok -> granted = ok }
  Button(onClick = {
  when {
- granted -&gt; openCamera()
+ granted -> openCamera()
  ActivityCompat.shouldShowRequestPermissionRationale(
  context as Activity, android.Manifest.permission.CAMERA)
- -&gt; showExplainDialog()
- else -&gt; launcher.launch(android.Manifest.permission.CAMERA)
+ -> showExplainDialog()
+ else -> launcher.launch(android.Manifest.permission.CAMERA)
  }
  }) { Text("拍照") }
 }
@@ -140,10 +140,10 @@ fun CameraButton() {
 
 ```
 when {
- hasPermission -&gt; useIt() // 已授权：直接干活
- shouldShowRationale -&gt; explainThenAsk() // 拒绝过一次：先讲理由再问
- askedBefore -&gt; guideToSettings() // 问过仍被拒：引导去设置页
- else -&gt; launcher.launch(permission) // 从没问过：直接申请
+ hasPermission -> useIt() // 已授权：直接干活
+ shouldShowRationale -> explainThenAsk() // 拒绝过一次：先讲理由再问
+ askedBefore -> guideToSettings() // 问过仍被拒：引导去设置页
+ else -> launcher.launch(permission) // 从没问过：直接申请
 }
 ```
 :::
@@ -342,7 +342,7 @@ ViewModel 有一个让新手惊喜的特性：旋转屏幕这类「配置变化�
 
 ```
 data class LedgerUiState(
- val records: List&lt;Record&gt; = emptyList(),
+ val records: List<Record> = emptyList(),
  val totalAmount: Double = 0.0,
  val loading: Boolean = false
 )
@@ -350,7 +350,7 @@ data class LedgerUiState(
 class LedgerViewModel(private val repo: LedgerRepository) : ViewModel() {
 
  private val _uiState = MutableStateFlow(LedgerUiState())
- val uiState: StateFlow&lt;LedgerUiState&gt; = _uiState.asStateFlow()
+ val uiState: StateFlow<LedgerUiState> = _uiState.asStateFlow()
 
  init { loadRecords() }
 
@@ -359,7 +359,7 @@ class LedgerViewModel(private val repo: LedgerRepository) : ViewModel() {
  _uiState.update { it.copy(loading = true) }
  val list = repo.getAllRecords()
  _uiState.update {
- it.copy(records = list, totalAmount = list.sumOf { r -&gt; r.amount },
+ it.copy(records = list, totalAmount = list.sumOf { r -> r.amount },
  loading = false)
  }
  }
@@ -592,7 +592,7 @@ class ReminderWorker(context: Context, params: WorkerParameters) :
  }
 }
 
-val request = PeriodicWorkRequestBuilder&lt;ReminderWorker&gt;(1, TimeUnit.DAYS).build()
+val request = PeriodicWorkRequestBuilder<ReminderWorker>(1, TimeUnit.DAYS).build()
 WorkManager.getInstance(context).enqueueUniquePeriodicWork(
  "daily_reminder", // 唯一名字，防止重复注册
  ExistingPeriodicWorkPolicy.KEEP,

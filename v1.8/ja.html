@@ -8706,7 +8706,7 @@ client = OpenAI(
  base_url="https://api.deepseek.com"
 )
 
-def summarize(text: str, max_length: int = 200) -> dict:
+def summarize(text: str, max_length: int = 200) -&gt; dict:
  """テキスト要約
 
  Args:
@@ -9008,16 +9008,16 @@ Record { id, amount, type, category, note, date }
 <pre>calculate_discount関数のユニットテストを書いてください。
 テストケースは以下をカバーすべきです：
 1. 正常系：
- - 100元の商品を20%引き -> 80
- - 200元の商品を50%引き -> 100
+ - 100元の商品を20%引き -&gt; 80
+ - 200元の商品を50%引き -&gt; 100
 2. 境界値：
- - 0元の商品を20%引き -> 0
- - 100元の商品を値引きなし -> 100（割引なし）
- - 100元の商品を0%引き -> 100（定価）
+ - 0元の商品を20%引き -&gt; 0
+ - 100元の商品を値引きなし -&gt; 100（割引なし）
+ - 100元の商品を0%引き -&gt; 100（定価）
 3. 異常系：
- - マイナスの価格 -> エラーを投げること
- - 割引率 > 1 -> エラーを投げること
- - 数値以外の入力 -> エラーを投げること
+ - マイナスの価格 -&gt; エラーを投げること
+ - 割引率 &gt; 1 -&gt; エラーを投げること
+ - 数値以外の入力 -&gt; エラーを投げること
 Vitestフレームワークを使い、完全なテストファイルを示してください。</pre>
 </div>
 <p class="mb-2">この指示の特徴に注目してください。テストケースの3分類（正常・境界・異常）を明示していて、AIが「都合の良いところだけテストする」余地を与えていません。AIはときどき正常系のテストだけ書いて「手早く済ませよう」とします。すべての分類を明示すれば、この問題を避けられます。</p>
@@ -9432,7 +9432,7 @@ println(add(3, 5)) // 出力：8</pre>
 <div class="code-head"><span>KOTLIN · 条件分岐とループ</span><span class="dots">···</span></div>
 <pre>// 判断：if / else
 val age = 17
-if (age >= 18) {
+if (age &gt;= 18) {
  println("大人")
 } else {
  println("未成年者")
@@ -9441,9 +9441,9 @@ if (age >= 18) {
 // 多分岐：when（switchの百倍使いやすい）
 val score = 85
 val level = when {
- score >= 90 -> "優秀"
- score >= 60 -> "合格"
- else -> "その調子！"
+ score &gt;= 90 -&gt; "優秀"
+ score &gt;= 60 -&gt; "合格"
+ else -&gt; "その調子！"
 }
 
 // 繰り返し：forループ
@@ -9504,7 +9504,7 @@ val result2 = listOf(1, 2, 3).map { it * 2 } // it = 現在の要素
 
 // 絞り込み + 変換の連携（実際のプロジェクトで非常によくある形）
 val bills = listOf(12.5, 88.0, 5.0, 200.0)
-val bigBills = bills.filter { it > 50 }.sorted()
+val bigBills = bills.filter { it &gt; 50 }.sorted()
 // [88.0, 200.0]——「50を超える請求を並べ替え」</pre>
 </div>
 <p class="mb-2">使用頻度の高い「コレクションの連係技」を覚えましょう。filter（しぼり込み）、map（変換）、sorted（並べ替え）、sum（合計）。この先のリスト処理の90%は、この4つの組み合わせです。Kotlinの哲学はこうです。1言で言い切れるロジックを、5言で書く必要はない。</p>
@@ -9754,7 +9754,7 @@ startActivity(web) // システムがブラウザを開く/または選択させ
 
 NavHost(navController, startDestination = "home") {
  composable("home") { HomeScreen(navController) }
- composable("detail/{name}") { entry ->
+ composable("detail/{name}") { entry -&gt;
  val name = entry.arguments?.getString("name")
  DetailScreen(name ?: "不明")
  }
@@ -9817,13 +9817,13 @@ navController.popBackStack() // 前のページへ戻る</pre>
 
 // 書く：値を保存
 suspend fun saveTheme(isDark: Boolean) {
- context.dataStore.edit { prefs ->
+ context.dataStore.edit { prefs -&gt;
  prefs[THEME_KEY] = isDark
  }
 }
 
 // 読む：取り出す（Flowが変化を自動通知）
-val themeFlow: Flow<Boolean> = context.dataStore.data
+val themeFlow: Flow&lt;Boolean&gt; = context.dataStore.data
  .map { it[THEME_KEY] ?: false }</pre>
 </div>
 <p class="mb-2">返ってくるのがFlow、つまり「流れる」データの流れである点に注目しましょう。値がひとたび変われば。それを監視しているすべての場所に新しい値が自動で届きます。この概念（リアクティブ）が現代Android開発の土台で、第五十四章で実戦します。</p>
@@ -9845,7 +9845,7 @@ data class Record(
 @Dao
 interface RecordDao {
  @Query("SELECT * FROM records ORDER BY date DESC")
- fun getAll(): Flow<List<Record>>
+ fun getAll(): Flow&lt;List&lt;Record&gt;&gt;
 
  @Insert
  suspend fun insert(record: Record)
@@ -9899,7 +9899,7 @@ val result = api.getWeather("北京")</pre>
 <pre>// data classに@Serializableアノテーションを付ける
 @Serializable
 data class WeatherResponse(
- val weather: List<Weather>,
+ val weather: List&lt;Weather&gt;,
  val main: Main,
  val name: String
 )
@@ -10262,7 +10262,7 @@ fun WeatherContent(data: WeatherResponse) {
 <pre>// 「金額文字列を数値へ変換」するロジックを純粋関数として切り出す
 fun parseAmount(input: String): Double? {
  val v = input.trim().toDoubleOrNull()
- return if (v != null && v > 0) v else null
+ return if (v != null &amp;&amp; v &gt; 0) v else null
 }
 
 // テストする（JUnit4）
@@ -10765,7 +10765,7 @@ print(len)</pre>
 <div class="code-block">
 <div class="code-head"><span>SWIFT · 関数とクロージャ</span><span class="dots">···</span></div>
 <pre>// 関数：名前が先、引数と戻り値の型が後
-func greet(name: String) -> String {
+func greet(name: String) -&gt; String {
  return "こんにちは、\(name)！"
 }
 print(greet(name: "たろう")) // 呼び出すときは引数名を付ける
@@ -10775,7 +10775,7 @@ let numbers = [1, 2, 3, 4]
 let doubled = numbers.map { $0 * 2 } // $0 = 現在の要素
 // [2, 4, 6, 8]
 
-let big = numbers.filter { $0 > 2 } // 絞り込み
+let big = numbers.filter { $0 &gt; 2 } // 絞り込み
 // [3, 4]</pre>
 </div>
 <p class="mb-2">SwiftUIではクロージャが至るところに登場します。ボタンのButton("押して") { ... }の後ろの中かっこもクロージャです。map、filter、sortedという「コレクションのコンボ」はしっかり覚えておきましょう，この先のリスト処理の90％は、この組み合わせです。</p>
@@ -11238,7 +11238,7 @@ print(result.weather[0].description) // "晴れ"</pre>
 <div class="code-head"><span>SWIFT · URLSession + async/await</span><span class="dots">···</span></div>
 <pre>struct WeatherService {
  // 非同期関数：asyncは「少し待つ」の印、throwsは「失敗するかも」の印
- func fetchWeather(city: String) async throws -> WeatherResponse {
+ func fetchWeather(city: String) async throws -&gt; WeatherResponse {
  let url = URL(string:
  "https://api.example.com/weather?city=\(city)")!
  let (data, _) = try await URLSession.shared.data(from: url)
@@ -11266,7 +11266,7 @@ print(result.weather[0].description) // "晴れ"</pre>
 <p class="mb-2">通信断、タイムアウト、404、サーバー500……エラーの種類によって、ユーザーに見せる言葉は変わるべきです：</p>
 <div class="code-block">
 <div class="code-head"><span>SWIFT · エラーの段階別処理</span><span class="dots">···</span></div>
-<pre>func friendlyMessage(_ error: Error) -> String {
+<pre>func friendlyMessage(_ error: Error) -&gt; String {
  if let urlError = error as? URLError {
  switch urlError.code {
  case .notConnectedToInternet: return "ネットが切れました。接続を確認してみますか？"
@@ -11356,7 +11356,7 @@ class RecordViewModel {
 
  func load() {
  // SwiftDataの#Predicateで絞り込み + 並べ替え
- let descriptor = FetchDescriptor<Record>(
+ let descriptor = FetchDescriptor&lt;Record&gt;(
  sortBy: [SortDescriptor(\.date, order: .reverse)]
  )
  records = (try? context.fetch(descriptor)) ?? []
@@ -11425,7 +11425,7 @@ class RecordViewModel {
 </ul>
 <div class="code-block">
 <div class="code-head"><span>SWIFT · 月次集計の計算</span><span class="dots">···</span></div>
-<pre>func monthSummary(_ records: [Record]) -> (income: Double, expense: Double) {
+<pre>func monthSummary(_ records: [Record]) -&gt; (income: Double, expense: Double) {
  let cal = Calendar.current
  let monthRecords = records.filter {
  cal.isDate($0.date, equalTo: Date(), toGranularity: .month)
@@ -11497,7 +11497,7 @@ struct Main: Codable { let temp: Double; let humidity: Int }
 struct WeatherService {
  let key: String // xcconfigから読み込む
 
- func fetchWeather(city: String) async throws -> WeatherResponse {
+ func fetchWeather(city: String) async throws -&gt; WeatherResponse {
  var comps = URLComponents(string: "https://api.openweathermap.org/data/2.5/weather")!
  comps.queryItems = [
  URLQueryItem(name: "q", value: city),
@@ -11635,9 +11635,9 @@ case .error(let msg): Text(msg).foregroundColor(.secondary)
 <pre>import XCTest
 
 // 「金額文字列を数値へ変換」するロジックを純粋関数として切り出す
-func parseAmount(_ input: String) -> Double? {
+func parseAmount(_ input: String) -&gt; Double? {
  guard let v = Double(input.trimmingCharacters(in: .whitespaces)),
- v > 0 else { return nil }
+ v &gt; 0 else { return nil }
  return v
 }
 

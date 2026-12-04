@@ -67,7 +67,7 @@ Dao에 "통계용" 쿼리 두 개를 추가하세요. 이것이 가계부의 영
 @Dao
 interface RecordDao {
  @Query("SELECT * FROM records ORDER BY date DESC, id DESC")
- fun getAll(): Flow&lt;List&lt;Record&gt;&gt;
+ fun getAll(): Flow<List<Record>>
 
  @Insert
  suspend fun insert(record: Record)
@@ -155,7 +155,7 @@ fun RecordListScreen(vm: RecordViewModel) {
 
  // 내역 목록
  LazyColumn {
- items(records, key = { it.id }) { record -&gt;
+ items(records, key = { it.id }) { record ->
  RecordRow(record) { vm.deleteRecord(record) }
  }
  }
@@ -168,7 +168,7 @@ fun RecordListScreen(vm: RecordViewModel) {
 }
 
 @Composable
-fun RecordRow(record: Record, onDelete: () -&gt; Unit) {
+fun RecordRow(record: Record, onDelete: () -> Unit) {
  Row(Modifier.fillMaxWidth().padding(12.dp)) {
  Text(record.category, fontWeight = FontWeight.Bold)
  Spacer(Modifier.weight(1f))

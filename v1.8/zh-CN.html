@@ -8842,7 +8842,7 @@ client = OpenAI(
  base_url="https://api.deepseek.com"
 )
 
-def summarize(text: str, max_length: int = 200) -> dict:
+def summarize(text: str, max_length: int = 200) -&gt; dict:
  """生成文本摘要
 
  Args:
@@ -9127,16 +9127,16 @@ Record { id, amount, type, category, note, date }
 <pre>请为 calculate_discount 函数编写单元测试。
 测试用例应覆盖：
 1. 正常路径：
- - 100元商品打8折 -> 80
- - 200元商品打5折 -> 100
+ - 100元商品打8折 -&gt; 80
+ - 200元商品打5折 -&gt; 100
 2. 边界情况：
- - 0元商品打8折 -> 0
- - 100元商品打0折 -> 100（不打折）
- - 100元商品打10折 -> 100（全价）
+ - 0元商品打8折 -&gt; 0
+ - 100元商品打0折 -&gt; 100（不打折）
+ - 100元商品打10折 -&gt; 100（全价）
 3. 异常情况：
- - 负数价格 -> 应抛出错误
- - 折扣率 > 1 -> 应抛出错误
- - 非数字输入 -> 应抛出错误
+ - 负数价格 -&gt; 应抛出错误
+ - 折扣率 &gt; 1 -&gt; 应抛出错误
+ - 非数字输入 -&gt; 应抛出错误
 使用Vitest框架，给出完整测试文件。</pre>
 </div>
 <p class="mb-2">注意这个指令的特点：它<strong>明确列出了三类测试用例</strong>（正常、边界、异常），不给 AI 自由发挥的空间去「选择性测试」。AI 有时候会只写正常路径的测试来「快速交差」，明确列出所有类别可以避免这个问题。</p>
@@ -9557,7 +9557,7 @@ println(add(3, 5)) // 输出：8</pre>
 <div class="code-head"><span>KOTLIN · 条件与循环</span><span class="dots">···</span></div>
 <pre>// 判断：if / else
 val age = 17
-if (age >= 18) {
+if (age &gt;= 18) {
  println("成年人")
 } else {
  println("未成年")
@@ -9566,9 +9566,9 @@ if (age >= 18) {
 // 多分支：when（比 switch 好用一百倍）
 val score = 85
 val level = when {
- score >= 90 -> "优秀"
- score >= 60 -> "及格"
- else -> "再接再厉"
+ score &gt;= 90 -&gt; "优秀"
+ score &gt;= 60 -&gt; "及格"
+ else -&gt; "再接再厉"
 }
 
 // 重复：for 循环
@@ -9629,7 +9629,7 @@ val result2 = listOf(1, 2, 3).map { it * 2 } // it = 当前元素
 
 // 筛选 + 变换连招（真实项目里极常见）
 val bills = listOf(12.5, 88.0, 5.0, 200.0)
-val bigBills = bills.filter { it > 50 }.sorted()
+val bigBills = bills.filter { it &gt; 50 }.sorted()
 // [88.0, 200.0]——"超过 50 的账单，排好序"</pre>
 </div>
 <p class="mb-2">几个高频「集合连招」记一下：<code class="inline">filter</code>（筛选）、<code class="inline">map</code>（变换）、<code class="inline">sorted</code>（排序）、<code class="inline">sum</code>（求和）。你未来 90% 的列表处理，都是这四招的组合。Kotlin 的哲学就是：<strong>能用一句话说清楚的逻辑，绝不写五句</strong>。</p>
@@ -9879,7 +9879,7 @@ startActivity(web) // 系统会打开浏览器/或让你选</pre>
 
 NavHost(navController, startDestination = "home") {
  composable("home") { HomeScreen(navController) }
- composable("detail/{name}") { entry ->
+ composable("detail/{name}") { entry -&gt;
  val name = entry.arguments?.getString("name")
  DetailScreen(name ?: "未知")
  }
@@ -9934,13 +9934,13 @@ navController.popBackStack() // 返回上一页</pre>
 
 // 写：存一个值
 suspend fun saveTheme(isDark: Boolean) {
- context.dataStore.edit { prefs ->
+ context.dataStore.edit { prefs -&gt;
  prefs[THEME_KEY] = isDark
  }
 }
 
 // 读：取出来（Flow 会自动通知变化）
-val themeFlow: Flow<Boolean> = context.dataStore.data
+val themeFlow: Flow&lt;Boolean&gt; = context.dataStore.data
  .map { it[THEME_KEY] ?: false }</pre>
 </div>
 <p class="mb-2">注意返回的是 <strong>Flow</strong>——一个会「流动」的数据流。值一旦改变，所有观察它的地方自动收到新值。这个概念（响应式）是安卓现代的基石，第 54 章会实战。</p>
@@ -9962,7 +9962,7 @@ data class Record(
 @Dao
 interface RecordDao {
  @Query("SELECT * FROM records ORDER BY date DESC")
- fun getAll(): Flow<List<Record>>
+ fun getAll(): Flow&lt;List&lt;Record&gt;&gt;
 
  @Insert
  suspend fun insert(record: Record)
@@ -10016,7 +10016,7 @@ val result = api.getWeather("北京")</pre>
 <pre>// 给数据类加 @Serializable 注解
 @Serializable
 data class WeatherResponse(
- val weather: List<Weather>,
+ val weather: List&lt;Weather&gt;,
  val main: Main,
  val name: String
 )
@@ -10379,7 +10379,7 @@ fun WeatherContent(data: WeatherResponse) {
 <pre>// 把"金额字符串转数字"这种逻辑抽成纯函数
 fun parseAmount(input: String): Double? {
  val v = input.trim().toDoubleOrNull()
- return if (v != null && v > 0) v else null
+ return if (v != null &amp;&amp; v &gt; 0) v else null
 }
 
 // 测试它（JUnit4）
@@ -10879,7 +10879,7 @@ print(len)</pre>
 <div class="code-block">
 <div class="code-head"><span>SWIFT · 函数与闭包</span><span class="dots">···</span></div>
 <pre>// 函数：名字在前，参数和返回类型在后
-func greet(name: String) -> String {
+func greet(name: String) -&gt; String {
  return "你好，\(name)！"
 }
 print(greet(name: "张三")) // 调用时要带参数名
@@ -10889,7 +10889,7 @@ let numbers = [1, 2, 3, 4]
 let doubled = numbers.map { $0 * 2 } // $0 = 当前元素
 // [2, 4, 6, 8]
 
-let big = numbers.filter { $0 > 2 } // 筛选
+let big = numbers.filter { $0 &gt; 2 } // 筛选
 // [3, 4]</pre>
 </div>
 <p class="mb-2">SwiftUI 里闭包无处不在：按钮的 <code class="inline">Button(「点我」) { ... }</code> 后面的大括号就是一个闭包。<code class="inline">map</code>、<code class="inline">filter</code>、<code class="inline">sorted</code> 这几个「集合连招」请记牢，未来 90% 的列表处理都是它们的组合。</p>
@@ -11352,7 +11352,7 @@ print(result.weather[0].description) // "晴"</pre>
 <div class="code-head"><span>SWIFT · URLSession + async/await</span><span class="dots">···</span></div>
 <pre>struct WeatherService {
  // 异步函数：async 标记"我要等一会儿"，throws 标记"可能失败"
- func fetchWeather(city: String) async throws -> WeatherResponse {
+ func fetchWeather(city: String) async throws -&gt; WeatherResponse {
  let url = URL(string:
  "https://api.example.com/weather?city=\(city)")!
  let (data, _) = try await URLSession.shared.data(from: url)
@@ -11380,7 +11380,7 @@ print(result.weather[0].description) // "晴"</pre>
 <p class="mb-2">断网、超时、404、服务器 500……不同的错，用户该看到的话不一样：</p>
 <div class="code-block">
 <div class="code-head"><span>SWIFT · 错误分级处理</span><span class="dots">···</span></div>
-<pre>func friendlyMessage(_ error: Error) -> String {
+<pre>func friendlyMessage(_ error: Error) -&gt; String {
  if let urlError = error as? URLError {
  switch urlError.code {
  case .notConnectedToInternet: return "网络断了，检查一下连接？"
@@ -11470,7 +11470,7 @@ class RecordViewModel {
 
  func load() {
  // SwiftData 的 #Predicate 筛选 + 排序
- let descriptor = FetchDescriptor<Record>(
+ let descriptor = FetchDescriptor&lt;Record&gt;(
  sortBy: [SortDescriptor(\.date, order: .reverse)]
  )
  records = (try? context.fetch(descriptor)) ?? []
@@ -11539,7 +11539,7 @@ class RecordViewModel {
 </ul>
 <div class="code-block">
 <div class="code-head"><span>SWIFT · 月度汇总计算</span><span class="dots">···</span></div>
-<pre>func monthSummary(_ records: [Record]) -> (income: Double, expense: Double) {
+<pre>func monthSummary(_ records: [Record]) -&gt; (income: Double, expense: Double) {
  let cal = Calendar.current
  let monthRecords = records.filter {
  cal.isDate($0.date, equalTo: Date(), toGranularity: .month)
@@ -11611,7 +11611,7 @@ struct Main: Codable { let temp: Double; let humidity: Int }
 struct WeatherService {
  let key: String // 从 xcconfig 读入
 
- func fetchWeather(city: String) async throws -> WeatherResponse {
+ func fetchWeather(city: String) async throws -&gt; WeatherResponse {
  var comps = URLComponents(string: "https://api.openweathermap.org/data/2.5/weather")!
  comps.queryItems = [
  URLQueryItem(name: "q", value: city),
@@ -11749,9 +11749,9 @@ case .error(let msg): Text(msg).foregroundColor(.secondary)
 <pre>import XCTest
 
 // 把"金额字符串转数字"这种逻辑抽成纯函数
-func parseAmount(_ input: String) -> Double? {
+func parseAmount(_ input: String) -&gt; Double? {
  guard let v = Double(input.trimmingCharacters(in: .whitespaces)),
- v > 0 else { return nil }
+ v &gt; 0 else { return nil }
  return v
 }
 

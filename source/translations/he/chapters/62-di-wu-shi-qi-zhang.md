@@ -23,7 +23,7 @@ kind: chapter
 
 ```
 // מצהירים קודם ב-Manifest:
-// &lt;uses-permission android:name="android.permission.CAMERA" /&gt;
+// <uses-permission android:name="android.permission.CAMERA" />
 
 @Composable
 fun CameraButton() {
@@ -32,9 +32,9 @@ fun CameraButton() {
  )
  Button(onClick = {
  when {
- permission.status.isGranted -&gt; openCamera()
- permission.status.shouldShowRationale -&gt; showExplainDialog()
- else -&gt; permission.launchPermissionRequest()
+ permission.status.isGranted -> openCamera()
+ permission.status.shouldShowRationale -> showExplainDialog()
+ else -> permission.launchPermissionRequest()
  }
  }) { Text("לצלם") }
 }

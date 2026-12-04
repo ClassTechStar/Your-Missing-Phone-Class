@@ -58,7 +58,7 @@ async function saveTheme(dark: boolean) {
 }
 
 // 读
-async function loadTheme(): Promise&lt;boolean&gt; {
+async function loadTheme(): Promise<boolean> {
  return (await store?.get('dark_mode', false)) as boolean ?? false
 }
 ```
@@ -128,7 +128,7 @@ async function saveDraft(context: Context, text: string) {
  fs.closeSync(file.fd)
 }
 
-async function loadDraft(context: Context): Promise&lt;string&gt; {
+async function loadDraft(context: Context): Promise<string> {
  let path = context.filesDir + '/draft.txt'
  if (!fs.accessSync(path)) return '' // 文件不存在先兜底，别直接读
  return fs.readTextSync(path)
@@ -207,7 +207,7 @@ async function saveToGallery(context: Context, srcPath: string) {
 ```
 import { http } from '@kit.NetworkKit'
 
-async function fetchTodos(): Promise&lt;string&gt; {
+async function fetchTodos(): Promise<string> {
  let req = http.createHttp()
  try {
  let resp = await req.request(
@@ -236,7 +236,7 @@ async function fetchTodos(): Promise&lt;string&gt; {
 :::
 
 ```
-async function createTodo(title: string): Promise&lt;void&gt; {
+async function createTodo(title: string): Promise<void> {
  let req = http.createHttp()
  try {
  let resp = await req.request(
@@ -276,10 +276,10 @@ interface TodoItem {
 
 function safeParseTodos(text: string): TodoItem[] {
  try {
- let obj = JSON.parse(text) as Record&lt;string, object&gt;
+ let obj = JSON.parse(text) as Record<string, object>
  // 别假设字段一定在：可选链 + 类型判断 + 默认值
  let list = obj?.['data'] as TodoItem[] ?? []
- return list.filter(item =&gt; typeof item?.title === 'string')
+ return list.filter(item => typeof item?.title === 'string')
  } catch (e) {
  console.error('parse todos failed') // 只打结论，不打完整报文
  return []
@@ -334,17 +334,17 @@ class ApiClient {
  private baseUrl = 'https://api.example.com'
  private token: string = '' // 登录后由外部注入
 
- async get(path: string): Promise&lt;object&gt; {
+ async get(path: string): Promise<object> {
  return this.request(path, http.RequestMethod.GET)
  }
 
- async post(path: string, body: object): Promise&lt;object&gt; {
+ async post(path: string, body: object): Promise<object> {
  return this.request(path, http.RequestMethod.POST,
  JSON.stringify(body))
  }
 
  private async request(path: string, method: http.RequestMethod,
- body?: string): Promise&lt;object&gt; {
+ body?: string): Promise<object> {
  let req = http.createHttp()
  try {
  let resp = await req.request(this.baseUrl + path, {
@@ -421,9 +421,9 @@ token 过期自动刷新也是在这层做：收到「凭证失效」的响应�
 import { fileIo as fs } from '@kit.CoreFileKit'
 
 class TwoLevelCache {
- private mem = new Map&lt;string, string&gt;()
+ private mem = new Map<string, string>()
 
- async get(context: Context, key: string, ttlMs: number): Promise&lt;string | null&gt; {
+ async get(context: Context, key: string, ttlMs: number): Promise<string | null> {
  // 1. 内存层
  let hit = this.mem.get(key)
  if (hit) return hit
@@ -432,7 +432,7 @@ class TwoLevelCache {
  if (fs.accessSync(path)) {
  try {
  let obj = JSON.parse(fs.readTextSync(path))
- if (Date.now() - obj.t &lt; ttlMs) { // 没过期才可用
+ if (Date.now() - obj.t < ttlMs) { // 没过期才可用
  this.mem.set(key, obj.v as string)
  return obj.v as string
  }
@@ -442,7 +442,7 @@ class TwoLevelCache {
  return null // 3. 未命中，交给网络层
  }
 
- async put(context: Context, key: string, value: string): Promise&lt;void&gt; {
+ async put(context: Context, key: string, value: string): Promise<void> {
  this.mem.set(key, value)
  let path = context.cacheDir + '/' + encodeURIComponent(key)
  let f = fs.openSync(path, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE | fs.OpenMode.TRUNC)
@@ -690,7 +690,7 @@ class ExpenseRepository {
  }
  }
 
- async listExpenses(): Promise&lt;Expense[]&gt; {
+ async listExpenses(): Promise<Expense[]> {
  let out: Expense[] = []
  let rs = await this.rdb?.querySql(
  'SELECT id, note, amount, synced FROM expense ORDER BY id DESC LIMIT 100')
@@ -736,9 +736,9 @@ class ExpenseRepository {
 :::
 
 ```
-async function todayTotal(rdb: relationalStore.RdbStore, dayStart: number): Promise&lt;number&gt; {
+async function todayTotal(rdb: relationalStore.RdbStore, dayStart: number): Promise<number> {
  let rs = await rdb.querySql(
- 'SELECT SUM(amount) AS t FROM expense WHERE id &gt; ? AND synced IN (0, 1)',
+ 'SELECT SUM(amount) AS t FROM expense WHERE id > ? AND synced IN (0, 1)',
  [dayStart])
  let total = rs.getLong(rs.getColumnIndex('t'))
  rs.close()
@@ -788,11 +788,11 @@ struct BookPage {
  this.list = await this.repo.listExpenses()
  })
  List() {
- ForEach(this.list, (item: Expense) =&gt; {
+ ForEach(this.list, (item: Expense) => {
  ListItem() {
  Text(item.note + ' ¥' + (item.amount / 100).toFixed(2))
  }
- }, (item: Expense) =&gt; item.id.toString())
+ }, (item: Expense) => item.id.toString())
  }
  }
  }
@@ -867,7 +867,7 @@ import { hilog } from '@kit.PerformanceAnalysisKit'
 
 const TAG = 'DATANET'
 hilog.info(0x0000, TAG, 'list refreshed, count=%{public}d', this.list.length)
-// 占位符默认按 private 处理，参数值会被打码成 &lt;private&gt;
+// 占位符默认按 private 处理，参数值会被打码成 <private>
 // 需要"看得见"的参数要显式声明 %{public}——
 // 这个设计正好提醒你：每一个可见的日志字段，都应该是你确认过不敏感的
 hilog.error(0x0000, TAG, 'sync failed for id=%{public}d, retry later', this.lastId)
@@ -919,7 +919,7 @@ await rdb?.executeSql(
  'CREATE INDEX IF NOT EXISTS idx_expense_note ON expense (note)')
 
 // 分页查询：每页只取一页的量，翻页用 OFFSET
-async function pageExpenses(page: number, size: number): Promise&lt;Expense[]&gt; {
+async function pageExpenses(page: number, size: number): Promise<Expense[]> {
  let rs = await rdb?.querySql(
  'SELECT id, note, amount FROM expense ORDER BY id DESC LIMIT ? OFFSET ?',
  [size, page * size])
@@ -987,12 +987,12 @@ const DB_VERSION = 2
 async function migrateIfNeeded(context: Context) {
  let meta = await preferences.getPreferences(context, { name: 'db_meta' })
  let current = (await meta.get('version', 1)) as number
- if (current &gt;= DB_VERSION) return
+ if (current >= DB_VERSION) return
 
- if (current &lt; 2) { // v1 -&gt; v2：新增"备注"列
+ if (current < 2) { // v1 -> v2：新增"备注"列
  await rdb?.executeSql('ALTER TABLE expense ADD COLUMN remark TEXT')
  }
- // if (current &lt; 3) { ... 未来的 v2 -&gt; v3，照这个格式接着写 ... }
+ // if (current < 3) { ... 未来的 v2 -> v3，照这个格式接着写 ... }
 
  await meta.put('version', DB_VERSION)
  await meta.flush()
@@ -1024,13 +1024,13 @@ async function migrateIfNeeded(context: Context) {
 :::
 
 ```
-async function exportAll(): Promise&lt;string&gt; {
+async function exportAll(): Promise<string> {
  let list = await repo.listExpenses()
  return JSON.stringify({ app: 'expense', version: 1, items: list })
 }
 
-async function importAll(text: string): Promise&lt;number&gt; {
- let obj = JSON.parse(text) as Record&lt;string, object&gt;
+async function importAll(text: string): Promise<number> {
+ let obj = JSON.parse(text) as Record<string, object>
  // 校验：来源对不对、结构全不全，不对就拒绝
  if (obj?.['app'] !== 'expense') throw new Error('不是本应用的备份文件')
  let items = obj?.['items'] as Expense[] ?? []

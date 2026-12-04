@@ -40,7 +40,7 @@ kind: chapter
 ```
 // JSON: {"weather":[{"description":"Αίθριο"}],"main":{"temp":26.5,"humidity":40},"name":"Πεκίνο"}
 data class WeatherResponse(
- val weather: List&lt;Weather&gt;,
+ val weather: List<Weather>,
  val main: Main,
  val name: String
 )
@@ -91,9 +91,9 @@ fun search(city: String) {
 
 // Στην οθόνη:
 when (val s = state) {
- is UiState.Loading -&gt; CircularProgressIndicator() // περιστροφή
- is UiState.Success -&gt; WeatherContent(s.data) // εμφάνιση
- is UiState.Error -&gt; Text(s.message) // εμφάνιση σφάλματος
+ is UiState.Loading -> CircularProgressIndicator() // περιστροφή
+ is UiState.Success -> WeatherContent(s.data) // εμφάνιση
+ is UiState.Error -> Text(s.message) // εμφάνιση σφάλματος
 }
 ```
 :::

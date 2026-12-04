@@ -43,7 +43,7 @@ API 키는 "지갑 비밀번호"와 같아서, 코드에 넣어 GitHub에 올리
 ```
 // JSON: {"weather":[{"description":"맑음"}],"main":{"temp":26.5,"humidity":40},"name":"베이징"}
 data class WeatherResponse(
- val weather: List&lt;Weather&gt;,
+ val weather: List<Weather>,
  val main: Main,
  val name: String
 )
@@ -94,9 +94,9 @@ fun search(city: String) {
 
 // 화면 안에서:
 when (val s = state) {
- is UiState.Loading -&gt; CircularProgressIndicator() // 로딩
- is UiState.Success -&gt; WeatherContent(s.data) // 표시
- is UiState.Error -&gt; Text(s.message) // 오류
+ is UiState.Loading -> CircularProgressIndicator() // 로딩
+ is UiState.Success -> WeatherContent(s.data) // 표시
+ is UiState.Error -> Text(s.message) // 오류
 }
 ```
 :::

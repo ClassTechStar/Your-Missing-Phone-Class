@@ -8,6 +8,7 @@
 渲染是转换的逆运算，`bookkit build --verify` 会用文本摘要与结构摘要做等价性校验。
 """
 
+import html
 import re
 
 from .htmlparse import Comment, Node, serialize_child
@@ -174,6 +175,8 @@ def _block_to_md(node, depth: int) -> str:
         attrs = _attrs_of(node, DEFAULT_CLASSES[tag])
         if attrs is None:
             return _fence(serialize_child(node), 'html')
+        # start 已体现在第一项的序号里，不再写成属性行（否则反解会多出一行）
+        attrs = [(k, v) for k, v in attrs if k != 'start']
         line = _attr_line(attrs)
         return f'{line}\n{md}' if line else md
 
@@ -181,7 +184,9 @@ def _block_to_md(node, depth: int) -> str:
         return '---'
 
     if tag == 'pre':
-        return _fence(node.text(), '')
+        # text() 返回的是 HTML 原文（实体未解码），反解时必须还原，
+        # 否则 build 转义的 &gt; 会被当成代码内容写回源稿
+        return _fence(html.unescape(node.text()), '')
 
     if tag in RAW_BLOCKS:
         return _fence(serialize_child(node), 'html')
@@ -223,6 +228,11 @@ def _list_to_md(node: Node, depth: int):
     lines = []
     ordered = node.tag == 'ol'
     index = 1
+    if ordered:
+        try:
+            index = int(node.get('start') or 1)
+        except (TypeError, ValueError):
+            index = 1
     # 允许 ul/ol 直接含 li（本仓库如此）；若含其它块则不支持
     for child in node.children:
         if isinstance(child, str):
@@ -316,6 +326,9 @@ def _tag_open(tag: str, attrs, default_class=None) -> str:
     return f'<{tag} ' + ' '.join(f'{k}="{v}"' for k, v in attrs) + '>'
 
 
+RE_FENCE_INFO = re.compile(r'[\w+#.\-]*')
+
+
 def from_markdown(text: str) -> str:
     lines = text.split('\n')
     out = []
@@ -326,7 +339,13 @@ def from_markdown(text: str) -> str:
         nonlocal pending_attrs
         pending_attrs = None
 
+    prev_i = -1
     while i < len(lines):
+        # 保险：任何分支忘记推进行指针都会立刻报错，而不是静默死循环
+        # （审计方案 P0-3：`---` 分支曾让 build/lint/CI 全部挂起）。
+        if i == prev_i:
+            raise ValueError(f'渲染器未前进：第 {i + 1} 行 {lines[i][:40]!r}')
+        prev_i = i
         line = lines[i]
         stripped = line.strip()
 
@@ -364,19 +383,26 @@ def from_markdown(text: str) -> str:
         m = RE_FENCE.match(stripped)
         if m:
             fence = m.group(1)
-            info = m.group(2)
+            info = (m.group(2) or '').strip()
             i += 1
             body = []
             while i < len(lines) and lines[i].strip() != fence:
                 body.append(lines[i])
                 i += 1
+            if i >= len(lines):
+                # 未闭合围栏以前会静默吞掉后文；现在直接报错（审计方案 P2-7）
+                raise ValueError(f'代码围栏未闭合：{fence} {info}'.strip())
             i += 1  # 跳过结束围栏
             content = '\n'.join(body)
             if info == 'html':
                 out.append(content)
             else:
+                if not RE_FENCE_INFO.fullmatch(info):
+                    raise ValueError(f'围栏 info 串非法：{info!r}')
                 cls = f' class="{info}"' if info else ''
-                out.append(f'<pre{cls}>{content}</pre>')
+                # 代码里的尖括号必须转义，否则 <commit>、List<Double> 会被浏览器当标签吞掉。
+                # quote=False：文本节点里的引号无需转义，转了反而让 extract 反解出 &#x27;
+                out.append(f'<pre{cls}>{html.escape(content, quote=False)}</pre>')
             continue
 
         # 标题
@@ -393,6 +419,7 @@ def from_markdown(text: str) -> str:
         # 分隔线
         if stripped in ('---', '***', '___'):
             out.append('<hr class="my-6 border-gray-200 dark:border-gray-700">')
+            i += 1
             continue
 
         # 列表
@@ -452,9 +479,13 @@ def _collect_directive_body(lines, i):
 
 def _render_list(lines, i, pending_attrs):
     first = lines[i]
-    ordered = bool(RE_OL.match(first.strip()))
+    m_first_ol = RE_OL.match(first.strip())
+    ordered = bool(m_first_ol)
     tag = 'ol' if ordered else 'ul'
     attrs = pending_attrs
+    # 源稿里从「4.」开始的有序列表要保留起始序号，否则反解会变成 1.
+    if ordered and m_first_ol and int(m_first_ol.group(2)) != 1:
+        attrs = list(attrs or []) + [('start', m_first_ol.group(2))]
     items = []          # (depth, text)
     while i < len(lines):
         line = lines[i]

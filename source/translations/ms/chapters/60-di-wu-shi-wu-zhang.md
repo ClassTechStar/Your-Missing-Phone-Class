@@ -40,7 +40,7 @@ Takrifkan dahulu 'model data' ikut JSON yang dipulangkan API; medan yang tidak s
 ```
 // JSON: {"weather":[{"description":"Cerah"}],"main":{"temp":26.5,"humidity":40},"name":"Beijing"}
 data class WeatherResponse(
- val weather: List&lt;Weather&gt;,
+ val weather: List<Weather>,
  val main: Main,
  val name: String
 )
@@ -91,9 +91,9 @@ fun search(city: String) {
 
 // Dalam paparan:
 when (val s = state) {
- is UiState.Loading -&gt; CircularProgressIndicator() // berpusing
- is UiState.Success -&gt; WeatherContent(s.data) // papar
- is UiState.Error -&gt; Text(s.message) // papar ralat
+ is UiState.Loading -> CircularProgressIndicator() // berpusing
+ is UiState.Success -> WeatherContent(s.data) // papar
+ is UiState.Error -> Text(s.message) // papar ralat
 }
 ```
 :::

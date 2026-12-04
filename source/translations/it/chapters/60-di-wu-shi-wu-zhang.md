@@ -40,7 +40,7 @@ Prima definisci il «modello dati» sul calco del JSON restituito dall'API; i ca
 ```
 // JSON: {"weather":[{"description":"Sereno"}],"main":{"temp":26.5,"humidity":40},"name":"Pechino"}
 data class WeatherResponse(
- val weather: List&lt;Weather&gt;,
+ val weather: List<Weather>,
  val main: Main,
  val name: String
 )
@@ -91,9 +91,9 @@ fun search(city: String) {
 
 // Nell'interfaccia:
 when (val s = state) {
- is UiState.Loading -&gt; CircularProgressIndicator() // spinner
- is UiState.Success -&gt; WeatherContent(s.data) // mostra
- is UiState.Error -&gt; Text(s.message) // errore
+ is UiState.Loading -> CircularProgressIndicator() // spinner
+ is UiState.Success -> WeatherContent(s.data) // mostra
+ is UiState.Error -> Text(s.message) // errore
 }
 ```
 :::

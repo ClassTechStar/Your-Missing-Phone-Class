@@ -72,7 +72,7 @@ suspend fun saveTheme(isDark: Boolean) {
 }
 
 // 读：取出来（Flow 会自动通知变化）
-val themeFlow: Flow&lt;Boolean&gt; = context.dataStore.data
+val themeFlow: Flow<Boolean> = context.dataStore.data
  .map { it[THEME_KEY] ?: false }
 ```
 :::
@@ -265,7 +265,7 @@ viewModelScope.launch {
 interface RecordDao {
  // 单条查询也返回 Flow：这条记录一变，观察它的界面自动刷新
  @Query("SELECT * FROM records WHERE id = :id")
- fun getById(id: Long): Flow&lt;Record?&gt;
+ fun getById(id: Long): Flow<Record?>
 
  @Update
  suspend fun update(record: Record)
@@ -401,13 +401,13 @@ val api = Retrofit.Builder()
 
 ```
 // 三种状态，少了哪种编译器都会提醒你
-sealed interface UiState&lt;out T&gt; {
- data object Loading : UiState&lt;Nothing&gt;
- data class Success&lt;T&gt;(val data: T) : UiState&lt;T&gt;
- data class Error(val message: String) : UiState&lt;Nothing&gt;
+sealed interface UiState<out T> {
+ data object Loading : UiState<Nothing>
+ data class Success<T>(val data: T) : UiState<T>
+ data class Error(val message: String) : UiState<Nothing>
 }
 
-private val _weather = MutableStateFlow&lt;UiState&lt;WeatherResponse&gt;&gt;(UiState.Loading)
+private val _weather = MutableStateFlow<UiState<WeatherResponse>>(UiState.Loading)
 val weather = _weather.asStateFlow()
 
 fun load(city: String) {
@@ -446,11 +446,11 @@ Flow 默认是「冷」的：构建它的代码写在那里并不执行，每次
 
 ```
 dao.getAll()
- .map { list -&gt; list.filter { it.amount &gt; 0 } } // 只看收入
+ .map { list -> list.filter { it.amount > 0 } } // 只看收入
  .onEach { println("拿到 ${it.size} 条") } // 途中做点副作用
  .distinctUntilChanged() // 数据没变就别惊动界面
  .flowOn(Dispatchers.Default) // 上面的加工放后台算
- .collect { list -&gt; render(list) } // 收集：数据在这被真正消费
+ .collect { list -> render(list) } // 收集：数据在这被真正消费
 ```
 :::
 
@@ -466,8 +466,8 @@ dao.getAll()
 :::
 
 ```
-val visible: Flow&lt;List&lt;Record&gt;&gt; =
- combine(dao.getAll(), keyword) { list, kw -&gt;
+val visible: Flow<List<Record>> =
+ combine(dao.getAll(), keyword) { list, kw ->
  if (kw.isBlank()) list
  else list.filter {
  it.note.contains(kw) || it.category.contains(kw)
@@ -486,7 +486,7 @@ val visible: Flow&lt;List&lt;Record&gt;&gt; =
 :::
 
 ```
-val records: StateFlow&lt;List&lt;Record&gt;&gt; = dao.getAll()
+val records: StateFlow<List<Record>> = dao.getAll()
  .stateIn(
  scope = viewModelScope,
  started = SharingStarted.WhileSubscribed(), // 有人看才开工，短暂离开不重启
@@ -523,7 +523,7 @@ class WeatherRepository(
  private val dao: WeatherDao
 ) {
  // 界面只订阅这个：永远读库
- val cached: Flow&lt;List&lt;Weather&gt;&gt; = dao.getAll()
+ val cached: Flow<List<Weather>> = dao.getAll()
 
  // 有网才调这个：拉最新 → 写库。界面不直接碰它
  suspend fun refresh(city: String) {
@@ -617,7 +617,7 @@ class LedgerRepository(
  private val api: LedgerApi
 ) {
  // 界面唯一的数据入口：永远读 Room
- val records: Flow&lt;List&lt;Record&gt;&gt; = dao.getAll()
+ val records: Flow<List<Record>> = dao.getAll()
 
  // 记一笔：只写本地，标"待同步"，全程没有网络代码
  suspend fun addRecord(amount: Double, category: String, note: String) {
@@ -1005,8 +1005,8 @@ ViewModel 怎么拿到这些依赖？第 52 章的工厂写法可以起步；项
 ```
 override suspend fun refresh(city: String) {
  val latest = dao.getLatest(city)
- val isFresh = latest != null &amp;&amp;
- System.currentTimeMillis() - latest.fetchedAt &lt; FRESH_MS // 多久算新鲜，视业务定
+ val isFresh = latest != null &&
+ System.currentTimeMillis() - latest.fetchedAt < FRESH_MS // 多久算新鲜，视业务定
  if (isFresh) return // 还新鲜，不打扰服务器
  try {
  dao.insertAll(api.getWeather(city).toEntities())
@@ -1085,8 +1085,8 @@ override suspend fun refresh(city: String) {
 :::
 
 ```
-val locationFlow: Flow&lt;Location&gt; = callbackFlow {
- registerListener { loc -&gt; trySend(loc) } // 回调塞进管道
+val locationFlow: Flow<Location> = callbackFlow {
+ registerListener { loc -> trySend(loc) } // 回调塞进管道
  awaitClose { unregisterListener() } // 管道关闭时反注册，防泄漏
 }
 ```
@@ -1108,7 +1108,7 @@ val locationFlow: Flow&lt;Location&gt; = callbackFlow {
 :::
 
 ```
-val syncRequest = PeriodicWorkRequestBuilder&lt;SyncWorker&gt;(6, TimeUnit.HOURS) // 间隔按业务定
+val syncRequest = PeriodicWorkRequestBuilder<SyncWorker>(6, TimeUnit.HOURS) // 间隔按业务定
  .setConstraints(
  Constraints.Builder()
  .setRequiredNetworkType(NetworkType.CONNECTED)

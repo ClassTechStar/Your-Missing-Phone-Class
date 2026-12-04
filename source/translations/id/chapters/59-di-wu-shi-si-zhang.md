@@ -65,7 +65,7 @@ Di Dao tambahkan dua kueri 'untuk statistik',inilah jiwa aplikasi catatan keuang
 @Dao
 interface RecordDao {
  @Query("SELECT * FROM records ORDER BY date DESC, id DESC")
- fun getAll(): Flow&lt;List&lt;Record&gt;&gt;
+ fun getAll(): Flow<List<Record>>
 
  @Insert
  suspend fun insert(record: Record)
@@ -152,7 +152,7 @@ fun RecordListScreen(vm: RecordViewModel) {
 
  // Daftar mutasi
  LazyColumn {
- items(records, key = { it.id }) { record -&gt;
+ items(records, key = { it.id }) { record ->
  RecordRow(record) { vm.deleteRecord(record) }
  }
  }
@@ -165,7 +165,7 @@ fun RecordListScreen(vm: RecordViewModel) {
 }
 
 @Composable
-fun RecordRow(record: Record, onDelete: () -&gt; Unit) {
+fun RecordRow(record: Record, onDelete: () -> Unit) {
  Row(Modifier.fillMaxWidth().padding(12.dp)) {
  Text(record.category, fontWeight = FontWeight.Bold)
  Spacer(Modifier.weight(1f))

@@ -607,11 +607,11 @@ struct MonthExpenseProvider: TimelineProvider {
  .init(date: .now, total: 0)
  }
  func getSnapshot(in context: Context,
- completion: @escaping (MonthExpenseEntry) -&gt; Void) {
+ completion: @escaping (MonthExpenseEntry) -> Void) {
  completion(.init(date: .now, total: readTotal()))
  }
  func getTimeline(in context: Context,
- completion: @escaping (Timeline&lt;MonthExpenseEntry&gt;) -&gt; Void) {
+ completion: @escaping (Timeline<MonthExpenseEntry>) -> Void) {
  let entry = MonthExpenseEntry(date: .now, total: readTotal())
  completion(Timeline(entries: [entry], policy: .atEnd))
  }
@@ -654,7 +654,7 @@ struct QuickRecordIntent: AppIntent {
  @Parameter(title: "金额")
  var amount: Double
 
- func perform() async throws -&gt; some IntentResult &amp; ProvidesDialog {
+ func perform() async throws -> some IntentResult & ProvidesDialog {
  RecordStore.shared.add(Record(amount: amount, type: .expense))
  return .result(dialog: "记好了，\(amount) 元")
  }

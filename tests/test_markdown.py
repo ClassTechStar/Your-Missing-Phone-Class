@@ -17,6 +17,35 @@ def md_roundtrip(html: str) -> str:
     return M.normalize(M.from_markdown(md))
 
 
+class TestFenceAndHr:
+    """审计方案 P0-3 / P2-7：分隔线不再死循环；围栏转义与未闭合报错。"""
+
+    def test_hr_terminates(self):
+        out = M.from_markdown('段落一\n\n---\n\n段落二')
+        assert '<hr' in out and '段落一' in out and '段落二' in out
+
+    def test_star_and_underscore_hr(self):
+        for marker in ('***', '___'):
+            assert '<hr' in M.from_markdown(f'a\n\n{marker}\n\nb')
+
+    def test_unclosed_fence_raises(self):
+        with pytest.raises(ValueError, match='未闭合'):
+            M.from_markdown('```\ncode\n\n后面的段落')
+
+    def test_fence_content_is_escaped(self):
+        out = M.from_markdown('```kotlin\nval x: List<Double>\n```')
+        assert '&lt;Double&gt;' in out
+        assert '<Double>' not in out
+
+    def test_html_fence_is_raw(self):
+        out = M.from_markdown('```html\n<table><tr><td>x</td></tr></table>\n```')
+        assert out.strip() == '<table><tr><td>x</td></tr></table>'
+
+    def test_fence_info_escape_rejected(self):
+        with pytest.raises(ValueError, match='info'):
+            M.from_markdown('```a"onclick="x\ncode\n```')
+
+
 class TestBlockRoundtrip:
     def test_heading_with_default_class(self):
         assert md_roundtrip('<h3 class="text-xl font-bold text-dark dark:text-gray-200 mb-4">标题</h3>') \

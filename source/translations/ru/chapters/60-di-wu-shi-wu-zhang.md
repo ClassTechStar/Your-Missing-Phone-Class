@@ -40,7 +40,7 @@ API-ключ, это «пароль от кошелька»: закоммити�
 ```
 // JSON: {"weather":[{"description":"Ясно"}],"main":{"temp":26.5,"humidity":40},"name":"Пекин"}
 data class WeatherResponse(
- val weather: List&lt;Weather&gt;,
+ val weather: List<Weather>,
  val main: Main,
  val name: String
 )
@@ -91,9 +91,9 @@ fun search(city: String) {
 
 // В интерфейсе:
 when (val s = state) {
- is UiState.Loading -&gt; CircularProgressIndicator() // спиннер
- is UiState.Success -&gt; WeatherContent(s.data) // показываем
- is UiState.Error -&gt; Text(s.message) // ошибка
+ is UiState.Loading -> CircularProgressIndicator() // спиннер
+ is UiState.Success -> WeatherContent(s.data) // показываем
+ is UiState.Error -> Text(s.message) // ошибка
 }
 ```
 :::

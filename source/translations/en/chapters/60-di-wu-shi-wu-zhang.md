@@ -40,7 +40,7 @@ First define your "data model" based on the JSON the API returns; ignore any fie
 ```
 // JSON: {"weather":[{"description":"Sunny"}],"main":{"temp":26.5,"humidity":40},"name":"Beijing"}
 data class WeatherResponse(
- val weather: List&lt;Weather&gt;,
+ val weather: List<Weather>,
  val main: Main,
  val name: String
 )
@@ -91,9 +91,9 @@ fun search(city: String) {
 
 // In the UI:
 when (val s = state) {
- is UiState.Loading -&gt; CircularProgressIndicator() // spinner
- is UiState.Success -&gt; WeatherContent(s.data) // show
- is UiState.Error -&gt; Text(s.message) // error
+ is UiState.Loading -> CircularProgressIndicator() // spinner
+ is UiState.Success -> WeatherContent(s.data) // show
+ is UiState.Error -> Text(s.message) // error
 }
 ```
 :::

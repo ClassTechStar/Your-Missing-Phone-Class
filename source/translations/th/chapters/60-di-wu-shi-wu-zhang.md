@@ -40,7 +40,7 @@ API Key เทียบเท่า "รหัสกระเป๋าเงิ�
 ```
 // JSON: {"weather":[{"description":"แจ่มใส"}],"main":{"temp":26.5,"humidity":40},"name":"ปักกิ่ง"}
 data class WeatherResponse(
- val weather: List&lt;Weather&gt;,
+ val weather: List<Weather>,
  val main: Main,
  val name: String
 )
@@ -91,9 +91,9 @@ fun search(city: String) {
 
 // ในหน้าจอ:
 when (val s = state) {
- is UiState.Loading -&gt; CircularProgressIndicator() // หมุนรอ
- is UiState.Success -&gt; WeatherContent(s.data) // แสดงผล
- is UiState.Error -&gt; Text(s.message) // แสดงข้อผิดพลาด
+ is UiState.Loading -> CircularProgressIndicator() // หมุนรอ
+ is UiState.Success -> WeatherContent(s.data) // แสดงผล
+ is UiState.Error -> Text(s.message) // แสดงข้อผิดพลาด
 }
 ```
 :::

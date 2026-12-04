@@ -30492,7 +30492,7 @@ client = OpenAI(
  base_url="https://api.deepseek.com"
 )
 
-def summarize(text: str, max_length: int = 200) -> dict:
+def summarize(text: str, max_length: int = 200) -&gt; dict:
  """生成文本摘要
 
  Args:
@@ -31656,16 +31656,16 @@ Record { id, amount, type, category, note, date }
 <pre>请为 calculate_discount 函数编写单元测试。
 测试用例应覆盖：
 1. 正常路径：
- - 100元商品打8折 -> 80
- - 200元商品打5折 -> 100
+ - 100元商品打8折 -&gt; 80
+ - 200元商品打5折 -&gt; 100
 2. 边界情况：
- - 0元商品打8折 -> 0
- - 100元商品打0折 -> 100（不打折）
- - 100元商品打10折 -> 100（全价）
+ - 0元商品打8折 -&gt; 0
+ - 100元商品打0折 -&gt; 100（不打折）
+ - 100元商品打10折 -&gt; 100（全价）
 3. 异常情况：
- - 负数价格 -> 应抛出错误
- - 折扣率 > 1 -> 应抛出错误
- - 非数字输入 -> 应抛出错误
+ - 负数价格 -&gt; 应抛出错误
+ - 折扣率 &gt; 1 -&gt; 应抛出错误
+ - 非数字输入 -&gt; 应抛出错误
 使用Vitest框架，给出完整测试文件。</pre>
 </div>
 <p class="mb-2">注意这个指令的特点：它<strong>明确列出了三类测试用例</strong>（正常、边界、异常），不给 AI 自由发挥的空间去「选择性测试」。AI 有时候会只写正常路径的测试来「快速交差」，明确列出所有类别可以避免这个问题。</p>
@@ -31686,14 +31686,14 @@ Record { id, amount, type, category, note, date }
 <p class="mb-2">「测试先行」听着玄，实际走一遍就四步：写测试、看它红、写实现、看它绿。拿一条真实规则演示，店里满减规则：「满 100 减 30」。第一步，把规则钉进测试，此时功能代码还不存在：</p>
 <div class="code-block">
 <div class="code-head"><span>discount.test.js · 先写测试（红）</span><span class="dots">···</span></div>
-<pre>describe('满减规则', () => {
- test('满 100 减 30：150 元应付 120', () => {
+<pre>describe('满减规则', () =&gt; {
+ test('满 100 减 30：150 元应付 120', () =&gt; {
  expect(calculate(150)).toBe(120);
  });
- test('不满 100：80 元原价', () => {
+ test('不满 100：80 元原价', () =&gt; {
  expect(calculate(80)).toBe(80);
  });
- test('恰好 100：应付 70', () => {
+ test('恰好 100：应付 70', () =&gt; {
  expect(calculate(100)).toBe(70);
  });
 });</pre>
@@ -31703,7 +31703,7 @@ Record { id, amount, type, category, note, date }
 <div class="code-block">
 <div class="code-head"><span>discount.js · 最小实现（绿）</span><span class="dots">···</span></div>
 <pre>function calculate(price) {
- if (price >= 100) {
+ if (price &gt;= 100) {
  return price - 30;
  }
  return price;
@@ -31901,25 +31901,25 @@ Record { id, amount, type, category, note, date }
 <p class="mb-2">把规矩写成一段能直接粘进对话的提示词。它的价值不在文笔，在于把「边界」和「验收」变成 AI 能执行的条款：</p>
 <div class="code-block">
 <div class="code-head"><span>改动任务提示词模板</span><span class="dots">···</span></div>
-<pre>任务：<用一句话说清楚要改什么，例如「给记录列表加分类筛选」>
+<pre>任务：&lt;用一句话说清楚要改什么，例如「给记录列表加分类筛选」&gt;
 
 允许改动的范围：
-- <文件或目录白名单，例如 src/pages/list*、src/api/record*>
+- &lt;文件或目录白名单，例如 src/pages/list*、src/api/record*&gt;
 
 禁止改动（包括"顺手优化"）：
-- <核心禁区文件，例如 src/lib/money*、src/auth/**>
+- &lt;核心禁区文件，例如 src/lib/money*、src/auth/**&gt;
 - 任何函数签名、对外接口的字段名与返回格式
 - 依赖版本（package.json / lock 文件 / requirements.txt）
 - 数据库结构与已有迁移脚本
 
 保持不变的约定：
-- <写死的字段名、返回格式、命名规范，例如返回一律 { success, data, error }>
+- &lt;写死的字段名、返回格式、命名规范，例如返回一律 { success, data, error }&gt;
 
 验收标准（做完要能逐条对照）：
-- <至少三条可验证的，例如「筛选结果只显示该分类记录」>
-- <例如「分类参数为空时返回全部记录」>
+- &lt;至少三条可验证的，例如「筛选结果只显示该分类记录」&gt;
+- &lt;例如「分类参数为空时返回全部记录」&gt;
 
-验证命令：<例如 npm test，或 pytest tests/ -q>
+验证命令：&lt;例如 npm test，或 pytest tests/ -q&gt;
 
 如果发现必须改动范围之外的文件才能完成任务：
 先停下来，列出「为什么非改不可」和「打算怎么改」，等我确认后再动手。</pre>
@@ -31996,7 +31996,7 @@ npm test || { echo "测试未通过"; exit 1; }</pre>
 【改坏了】
 □ 没提交 → git checkout .
 □ 已提交且后面没东西 → git reset --hard HEAD~1
-□ 有别人的东西 → git revert <commit>
+□ 有别人的东西 → git revert &lt;commit&gt;
 □ 只坏一个文件 → git checkout HEAD -- 路径</pre>
 </div>
 <p class="mb-2">这套流程跑熟之后，分工就清楚了：它负责快，你负责圈地。圈得住，改多快都安全；圈不住，改得再慢也一样炸。</p>
@@ -32175,7 +32175,7 @@ npm test || { echo "测试未通过"; exit 1; }</pre>
   <li><strong>只读试探</strong>：让它干一件最安全的事，「列出最近五条提交」。屏幕上会看到它申请调用工具、你批准、然后它报出结果。</li>
 </ol>
 <p class="mb-2">先只读。</p>
-<ol class="list-decimal pl-6 mb-3 space-y-1">
+<ol class="list-decimal pl-6 mb-3 space-y-1" start="5">
   <li><strong>核对照</strong>：拿终端里敲 <code class="inline">git log</code> 的结果跟 AI 报的对照一下，两边一致，说明链路通了。</li>
 </ol>
 <p class="mb-2">第一次接通时那种「AI 突然长出手脚」的感觉挺奇妙的，它不再只会说「你可以运行 git log 查看一下」，而是自己把活干了。这也是从「使用者」迈向「架构师」的第一块砖：你开始<strong>给 AI 补能力</strong>，而不是迁就它没有能力。</p>
@@ -32687,7 +32687,7 @@ npm test || { echo "测试未通过"; exit 1; }</pre>
   <li><strong>备一个玩具项目</strong>：一个没人依赖的小仓库，坏了就坏了。</li>
 </ol>
 <p class="mb-2">先跑玩具项目。</p>
-<ol class="list-decimal pl-6 mb-3 space-y-1">
+<ol class="list-decimal pl-6 mb-3 space-y-1" start="2">
   <li><strong>跑官方快速上手</strong>：照着官方文档走完入门流程，别跳步：跳过的那步往往就是后面卡住的原因。</li>
   <li><strong>用真实小任务试一次</strong>：挑一个你最近真做过的小活（改个组件、修个 bug），看它干得怎么样。</li>
   <li><strong>记录卡点</strong>：哪一步不顺、哪个概念没对上，一句话记一条。</li>
@@ -34170,7 +34170,7 @@ println("每人应付：$share 元") // 每人应付：54.1 元</pre>
 <div class="code-head"><span>KOTLIN · 条件与循环</span><span class="dots">···</span></div>
 <pre>// 判断：if / else
 val age = 17
-if (age >= 18) {
+if (age &gt;= 18) {
  println("成年人")
 } else {
  println("未成年")
@@ -34179,9 +34179,9 @@ if (age >= 18) {
 // 多分支：when（比 switch 好用一百倍）
 val score = 85
 val level = when {
- score >= 90 -> "优秀"
- score >= 60 -> "及格"
- else -> "再接再厉"
+ score &gt;= 90 -&gt; "优秀"
+ score &gt;= 60 -&gt; "及格"
+ else -&gt; "再接再厉"
 }
 
 // 重复：for 循环
@@ -34200,19 +34200,19 @@ for (fruit in fruits) {
 <pre>// 形态一：带主语（对同一个值反复判断）
 val weather = "雨"
 when (weather) {
- "晴" -> println("适合出门")
- "雨" -> println("记得带伞")
- "雪" -> println("注意保暖")
- else -> println("查查天气 App")
+ "晴" -&gt; println("适合出门")
+ "雨" -&gt; println("记得带伞")
+ "雪" -&gt; println("注意保暖")
+ else -&gt; println("查查天气 App")
 }
 
 // 形态二：区间匹配（不用一个个列举）
 val temp = 26
 when (temp) {
- in 35..100 -> println("高温预警")
- in 24..34 -> println("舒适")
- in 10..23 -> println("微凉")
- else -> println("要穿外套了")
+ in 35..100 -&gt; println("高温预警")
+ in 24..34 -&gt; println("舒适")
+ in 10..23 -&gt; println("微凉")
+ else -&gt; println("要穿外套了")
 }</pre>
 </div>
 <p class="mb-2">带主语的 when 读起来像中文的「看天气说话」：是晴就怎样，是雨就怎样，区间匹配用 <code class="inline">in 起点..终点</code>，特别适合「温度、分数、金额」这类连续数值。两种形态都能当表达式赋值给变量，跟入门示例一样。</p>
@@ -34332,7 +34332,7 @@ if (nickname != null) {
 
 val total = expenses.sum() // 总共：240.0
 val biggest = expenses.max() // 最大的一笔：88.0
-val days = expenses.count { it > 0 } // 有花销的天数：6
+val days = expenses.count { it &gt; 0 } // 有花销的天数：6
 
 println("本周合计：$total 元")
 println("最大单笔：$biggest 元")
@@ -34397,9 +34397,9 @@ println(edited) // Record(amount=20.0, category=餐饮, date=10-01)</pre>
 }
 
 fun render(state: UiState): String = when (state) {
- is UiState.Loading -> "加载中…"
- is UiState.Success -> "加载到 ${state.list.size} 条数据"
- is UiState.Error -> "出错了：${state.message}"
+ is UiState.Loading -&gt; "加载中…"
+ is UiState.Success -&gt; "加载到 ${state.list.size} 条数据"
+ is UiState.Error -&gt; "出错了：${state.message}"
 }</pre>
 </div>
 <p class="mb-2">三句话解读。第一句：UiState 是密封类，它圈定了「界面状态只可能是 Loading、Success、Error 三种」，子类必须在花括号里出生：这就是「密封」的含义，圈外不许有第三个可能。第二句：三种可能里有的是「光秃秃的状态」（Loading 用 object），有的是「状态+数据」（Success 带着 list，Error 带着 message）：data class 和 object 各司其职。第三句：when 处理密封类时，编译器知道可能情况全部枚举了。<strong>漏写一个分支直接编译报错</strong>。以后产品加第四种状态「空数据」，你把 when 一编译，所有没处理它的地方全部标红，编译器替你做全局检查。</p>
@@ -34425,7 +34425,7 @@ val result2 = listOf(1, 2, 3).map { it * 2 } // it = 当前元素
 
 // 筛选 + 变换连招（真实项目里极常见）
 val bills = listOf(12.5, 88.0, 5.0, 200.0)
-val bigBills = bills.filter { it > 50 }.sorted()
+val bigBills = bills.filter { it &gt; 50 }.sorted()
 // [88.0, 200.0]——"超过 50 的账单，排好序"</pre>
 </div>
 <p class="mb-2">几个高频「集合连招」记一下：<code class="inline">filter</code>（筛选）、<code class="inline">map</code>（变换）、<code class="inline">sorted</code>（排序）、<code class="inline">sum</code>（求和）。你未来 90% 的列表处理，都是这四招的组合。Kotlin 的哲学就是：<strong>能用一句话说清楚的逻辑，绝不写五句</strong>。</p>
@@ -34435,13 +34435,13 @@ val bigBills = bills.filter { it > 50 }.sorted()
 <p class="mb-2">「高阶函数」听着唬人，定义简单：<strong>参数里有函数、或返回值是函数的函数</strong>。上面的 map 就是，它的参数是「一个变换逻辑」（lambda）。自己写一个，立刻祛魅：</p>
 <div class="code-block">
 <div class="code-head"><span>KOTLIN · 第一个高阶函数</span><span class="dots">···</span></div>
-<pre>fun calc(a: Int, b: Int, op: (Int, Int) -> Int): Int {
+<pre>fun calc(a: Int, b: Int, op: (Int, Int) -&gt; Int): Int {
  return op(a, b)
 }
 
-println(calc(3, 5) { x, y -> x + y }) // 8
-println(calc(3, 5) { x, y -> x * y }) // 15
-println(calc(10, 3) { x, y -> x - y }) // 7</pre>
+println(calc(3, 5) { x, y -&gt; x + y }) // 8
+println(calc(3, 5) { x, y -&gt; x * y }) // 15
+println(calc(10, 3) { x, y -&gt; x - y }) // 7</pre>
 </div>
 <p class="mb-2">读一下签名：<code class="inline">op: (Int, Int) -> Int</code> 的意思是「op 是一个函数，吃两个 Int，吐一个 Int」。调用时把具体的逻辑用 lambda 塞进去：加法、乘法、减法，同一个 calc 全能干。这就是「把行为当参数传」的威力<strong>变化的逻辑写成参数，不变的框架写成函数</strong>。空调的「模式」键就是这个思想的实体：制冷、制热、除湿是传进去的行为，吹风框架是函数本体。</p>
 <p class="mb-2">调用时那个 <code class="inline">calc(3, 5) { ... }</code> 的写法叫「尾 lambda」（trailing lambda）：函数的最后一个参数是 lambda 时，花括号可以挪到括号外面。这是 Kotlin 的招牌排版，Compose 里满屏都是它，以后你写 <code class="inline">Button(onClick = { ... }) { Text("点我") }</code>，用的就是这个语法。现在知道「花括号为什么能在外面」就够了。</p>
@@ -34457,20 +34457,20 @@ val records = listOf(
  Record(20.0, "餐饮"), Record(88.0, "购物")
 )
 
-// groupBy：按某个条件分组，得到"组名 -> 组员列表"的 Map
+// groupBy：按某个条件分组，得到"组名 -&gt; 组员列表"的 Map
 val byCategory = records.groupBy { it.category }
 println(byCategory["餐饮"]?.size) // 2（餐饮组有两条）
 
-// associateBy：按某个字段建立索引，得到"键 -> 对象"的 Map
+// associateBy：按某个字段建立索引，得到"键 -&gt; 对象"的 Map
 val byName = records.associateBy { it.category }
 
 // fold：带着"累积值"遍历——比 sum 更自由的归并
-val total = records.fold(0.0) { acc, r -> acc + r.amount }
+val total = records.fold(0.0) { acc, r -&gt; acc + r.amount }
 println(total) // 150.5
 
 // 组合技：分组后算各组总额
 val sums = records.groupBy { it.category }
- .mapValues { (_, group) -> group.sumOf { it.amount } }
+ .mapValues { (_, group) -&gt; group.sumOf { it.amount } }
 println(sums) // {餐饮=32.5, 交通=30.0, 购物=88.0}</pre>
 </div>
 <p class="mb-2">组合技那几行值得多看两眼，「按分类分组，再把每组的金额加总」，这就是记账 App「分类饼图」背后的全部数据加工。<code class="inline">sumOf { it.amount }</code> 是 sum 的带字段版，专门对付对象列表。<code class="inline">mapValues</code> 是 map 的「只变值不变键」版。连招库比想象的大，但记住本节开头的话：你不需要全记住，需要时查，用三五次就长在脑子里了。</p>
@@ -34592,13 +34592,13 @@ println("总支出：${total.toPrice()} 元")
 
 // 分组统计（groupBy + mapValues 组合技）
 val byCategory = records.groupBy { it.category }
- .mapValues { (_, group) -> group.sumOf { it.amount } }
-byCategory.forEach { (category, sum) ->
+ .mapValues { (_, group) -&gt; group.sumOf { it.amount } }
+byCategory.forEach { (category, sum) -&gt;
  println("$category：${sum.toPrice()} 元")
 }
 
 // 大额消费（filter + sorted 连招）
-val big = records.filter { it.amount > 25 }.sortedByDescending { it.amount }
+val big = records.filter { it.amount &gt; 25 }.sortedByDescending { it.amount }
 big.forEach { println("大额：${it.amount.toPrice()} 元 - ${it.note}") }
 
 // 状态建模（sealed class + when 穷尽检查）
@@ -34610,8 +34610,8 @@ sealed class Report {
 val report = if (records.isEmpty()) Report.Empty
  else Report.Summary(records.size, total)
 when (report) {
- is Report.Empty -> println("本周还没有记账")
- is Report.Summary -> println("共 ${report.count} 笔，合计 ${report.total.toPrice()} 元")
+ is Report.Empty -&gt; println("本周还没有记账")
+ is Report.Summary -&gt; println("共 ${report.count} 笔，合计 ${report.total.toPrice()} 元")
 }</pre>
 </div>
 <p class="mb-2">三十行出头的代码里，val、字符串模板、data class、扩展函数、四招连招、组合技；sealed class、when 穷尽检查全部到场：这一章教的东西，一件不少。跑起来看看输出，然后用「三遍法」通读一遍：第一遍看骨架，第二遍跟 total 这条数据从 sum 到 report 的旅程，第三遍抠你不熟的写法。</p>
@@ -35044,7 +35044,7 @@ fun Counter() {
 <div class="code-head"><span>KOTLIN · 把状态上交</span><span class="dots">···</span></div>
 <pre>// 无状态版本：值从外面来，变化也交回外面
 @Composable
-fun Counter(count: Int, onIncrement: () -> Unit) {
+fun Counter(count: Int, onIncrement: () -&gt; Unit) {
  Column {
  Text("你点了 $count 次")
  Button(onClick = onIncrement) { Text("点我 +1") }
@@ -35081,7 +35081,7 @@ fun CounterScreen() {
 fun MiniForm() {
  var nickname by rememberSaveable { mutableStateOf("") }
  var phone by rememberSaveable { mutableStateOf("") }
- val canSubmit = nickname.isNotBlank() && phone.length == 11
+ val canSubmit = nickname.isNotBlank() &amp;&amp; phone.length == 11
 
  Column(Modifier.padding(16.dp)) {
  TextField(
@@ -35225,7 +35225,7 @@ fun ChatRowPreview() {
 <pre>val contacts = remember { listOf("张三", "李四", "王五", "赵六") }
 
 LazyColumn {
- items(contacts, key = { it }) { name ->
+ items(contacts, key = { it }) { name -&gt;
  ChatRow(name = name, lastMessage = "最近消息", time = "12:30")
  }
 }</pre>
@@ -35252,10 +35252,10 @@ fun App() {
  NavHost(navController = navController, startDestination = "list") {
  composable("list") {
  ContactListScreen(
- onOpenDetail = { id -> navController.navigate("detail/$id") }
+ onOpenDetail = { id -&gt; navController.navigate("detail/$id") }
  )
  }
- composable("detail/{id}") { entry ->
+ composable("detail/{id}") { entry -&gt;
  val id = entry.arguments?.getString("id")
  DetailScreen(id = id, onBack = { navController.popBackStack() })
  }
@@ -35331,7 +35331,7 @@ fun OrderScreen() {
 <div class="code-block">
 <div class="code-head"><span>KOTLIN · 步进器</span><span class="dots">···</span></div>
 <pre>Row(verticalAlignment = Alignment.CenterVertically) {
- OutlinedButton(onClick = { if (quantity > 1) quantity-- }) { Text("−") }
+ OutlinedButton(onClick = { if (quantity &gt; 1) quantity-- }) { Text("−") }
  Text(" $quantity ", style = MaterialTheme.typography.titleMedium)
  OutlinedButton(onClick = { quantity++ }) { Text("+") }
 }</pre>
@@ -35444,7 +35444,7 @@ fun FeedScreen(loading: Boolean) {
  }
  } else {
  LazyColumn {
- items(posts, key = { it.id }) { post ->
+ items(posts, key = { it.id }) { post -&gt;
  PostRow(post)
  }
  }
@@ -35596,7 +35596,7 @@ startActivity(web) // 系统会打开浏览器/或让你选</pre>
 
 NavHost(navController, startDestination = "home") {
  composable("home") { HomeScreen(navController) }
- composable("detail/{name}") { entry ->
+ composable("detail/{name}") { entry -&gt;
  val name = entry.arguments?.getString("name")
  DetailScreen(name ?: "未知")
  }
@@ -36124,7 +36124,7 @@ fun CounterScreen(viewModel: CounterViewModel = viewModel()) {
 
 // 写：存一个值
 suspend fun saveTheme(isDark: Boolean) {
- context.dataStore.edit { prefs ->
+ context.dataStore.edit { prefs -&gt;
  prefs[THEME_KEY] = isDark
  }
 }
@@ -36154,8 +36154,8 @@ data class Record(
 @Dao
 interface RecordDao {
  @Query("SELECT * FROM records ORDER BY date DESC")
- fun getAll(): Flow<List<Record>>
-fun getAll(): Flow<List<Record>>
+ fun getAll(): Flow&lt;List&lt;Record&gt;&gt;
+fun getAll(): Flow&lt;List&lt;Record&gt;&gt;
 
  @Insert
  suspend fun insert(record: Record)
@@ -36211,7 +36211,7 @@ val result = api.getWeather("北京")</pre>
 <pre>// 给数据类加 @Serializable 注解
 @Serializable
 data class WeatherResponse(
- val weather: List<Weather>,
+ val weather: List&lt;Weather&gt;,
  val main: Main,
  val name: String
 )
@@ -36324,7 +36324,7 @@ Room.databaseBuilder(context, AppDatabase::class.java, "ledger.db")
 <pre>val client = OkHttpClient.Builder()
  .connectTimeout(10, TimeUnit.SECONDS) // 连不上就放弃的时间
  .readTimeout(30, TimeUnit.SECONDS) // 连上了但迟迟不给数据的时间
- .addInterceptor { chain ->
+ .addInterceptor { chain -&gt;
  val request = chain.request().newBuilder()
  .addHeader("Authorization", "Bearer $token")
  .build()
@@ -38393,7 +38393,7 @@ Caused by: java.lang.IllegalStateException: record not loaded yet
 <pre>// 把"金额字符串转数字"这种逻辑抽成纯函数
 fun parseAmount(input: String): Double? {
  val v = input.trim().toDoubleOrNull()
- return if (v != null && v > 0) v else null
+ return if (v != null &amp;&amp; v &gt; 0) v else null
 }
 
 // 测试它（JUnit4）
@@ -39367,7 +39367,7 @@ Column {
 <pre>val words = listOf("安卓", "Kotlin", "Compose")
 
 LazyColumn {
- items(words) { word ->
+ items(words) { word -&gt;
  Text(word)
  }
 }</pre>
@@ -41138,12 +41138,12 @@ if hasPaid {
 }
 
 let score = 85
-let passed = score >= 60 // 比较的结果就是 Bool：true
+let passed = score &gt;= 60 // 比较的结果就是 Bool：true
 print(passed)
 
 // if score { } // 报错：条件必须是 Bool，整数不行
 
-let label = score >= 60 ? "及格" : "再补课" // 三目运算符：一行二选一</pre>
+let label = score &gt;= 60 ? "及格" : "再补课" // 三目运算符：一行二选一</pre>
 </div>
 <p class="mb-2">从 JavaScript 或 Python 过来的同学最容易在这里绊一脚：那些语言里 0、空字符串都能「当假」用，Swift 里这种写法直接编译不过。这不是语言死板，是把「条件必须是明确的真假」焊进语法，很多「以为有值其实没有」的崩溃，就是靠真值转换混进程序的。</p>
 <p class="mb-2"><strong>与 Kotlin 对照</strong>：Kotlin 同样要求 if 条件是 Boolean，这点两边一样严。有个小差异：Kotlin 没有三目运算符，二选一用 if 表达式；Swift 有 <code class="inline">? :</code>。另外提醒一句，Swift 的 if、for 的括号可以省略，但大括号不能省——和 C 不同，别学着老代码把大括号也省了。</p>
@@ -41255,7 +41255,7 @@ print(letters) // 0：任何一环断了，整条链安静地变成 nil</pre>
 <div class="code-block">
 <div class="code-head"><span>SWIFT · 函数与闭包</span><span class="dots">···</span></div>
 <pre>// 函数：名字在前，参数和返回类型在后
-func greet(name: String) -> String {
+func greet(name: String) -&gt; String {
  return "你好，\(name)！"
 }
 print(greet(name: "张三")) // 调用时要带参数名
@@ -41265,7 +41265,7 @@ let numbers = [1, 2, 3, 4]
 let doubled = numbers.map { $0 * 2 } // $0 = 当前元素
 // [2, 4, 6, 8]
 
-let big = numbers.filter { $0 > 2 } // 筛选
+let big = numbers.filter { $0 &gt; 2 } // 筛选
 // [3, 4]</pre>
 </div>
 <p class="mb-2">SwiftUI 里闭包无处不在：按钮的 <code class="inline">Button(「点我」) { ... }</code> 后面的大括号就是一个闭包。<code class="inline">map</code>、<code class="inline">filter</code>、<code class="inline">sorted</code> 这几个「集合连招」请记牢：未来 90% 的列表处理都是它们的组合。</p>
@@ -41280,13 +41280,13 @@ let big = numbers.filter { $0 > 2 } // 筛选
 move(from: 1, to: 5) // 读起来像英语句子：从 1 移到 5
 
 // 不想带标签，用下划线省掉：
-func add(_ a: Int, _ b: Int) -> Int {
+func add(_ a: Int, _ b: Int) -&gt; Int {
  return a + b
 }
 print(add(3, 5))
 
 // 参数可以带默认值，不传就用默认的：
-func greet(_ name: String, punctuation: String = "！") -> String {
+func greet(_ name: String, punctuation: String = "！") -&gt; String {
  return "你好，\(name)\(punctuation)"
 }
 print(greet("张三")) // 你好，张三！
@@ -41298,7 +41298,7 @@ print(greet("张三", punctuation: "？")) // 你好，张三？</pre>
 <p class="mb-2">想让一个函数同时带回「最小值和最大值」，不必为它专门造一个类型，元组（Tuple）就是为此准备的临时口袋：</p>
 <div class="code-block">
 <div class="code-head"><span>SWIFT · 元组</span><span class="dots">···</span></div>
-<pre>func minMax(of numbers: [Int]) -> (min: Int, max: Int)? {
+<pre>func minMax(of numbers: [Int]) -&gt; (min: Int, max: Int)? {
  guard let first = numbers.first else { return nil }
  var lo = first
  var hi = first
@@ -41321,7 +41321,7 @@ if let result = minMax(of: [3, 1, 9, 7]) {
 <pre>let names = ["张三", "李四", "王五"]
 
 // 第一张脸：完整写法，什么都写明
-let r1 = names.map { (n: String) -> String in
+let r1 = names.map { (n: String) -&gt; String in
  return "你好，\(n)"
 }
 
@@ -41341,9 +41341,9 @@ print(r3) // ["你好，张三", "你好，李四", "你好，王五"]</pre>
 <div class="code-head"><span>SWIFT · 账单四连</span><span class="dots">···</span></div>
 <pre>let bills = [12.5, 88.0, 5.0, 200.0, 45.0]
 
-let big = bills.filter { $0 > 50 } // 筛：超过 50 的
+let big = bills.filter { $0 &gt; 50 } // 筛：超过 50 的
 // [88.0, 200.0]
-let sorted = bills.sorted(by: >) // 排：从大到小
+let sorted = bills.sorted(by: &gt;) // 排：从大到小
 // [200.0, 88.0, 45.0, 12.5, 5.0]
 let total = bills.reduce(0, +) // 合：全部加起来
 // 350.5
@@ -41361,19 +41361,19 @@ let report = bills.map { "一笔 \($0) 元" } // 变：变成一行行文字
 <p class="mb-2"><div class="case-box"> <div class="case-box-head">翻车现场</div> <p>妈妈发来一句话：「帮我算算这个月水电，水费按吨算，电费分档。」 新手的第一反应是写一个大函数：读入水费、电费、判断分档、拼字符串、打印，五件事堆在三十行里。第二天水价从 3 元涨到 3.2 元，翻这个函数翻到一半，不敢下手——改错了哪个数字都不知道。</p> <p class="case-box-quote">「帮我算算这个月水电，水费按吨算，电费分档」</p> <p class="case-box-src">场景来源：全书通用场景（非特定读者）</p> <p><strong>怎么办</strong>：按「一件事」拆成三个函数：算水费、算电费、汇总。以后水价变了只动 waterFee 一行；要加燃气费，再写一个函数往 report 里加一项。拆分的好处，第一次上手就摸到了。</p> </div></p>
 <div class="code-block">
 <div class="code-head"><span>SWIFT · 水电费三件套</span><span class="dots">···</span></div>
-<pre>func waterFee(_ tons: Double) -> Double {
+<pre>func waterFee(_ tons: Double) -&gt; Double {
  return tons * 3.0 // 假设水价一吨 3 元
 }
 
-func electricFee(_ kwh: Double) -> Double {
- if kwh <= 200 {
+func electricFee(_ kwh: Double) -&gt; Double {
+ if kwh &lt;= 200 {
  return kwh * 0.5 // 第一档
  } else {
  return 200 * 0.5 + (kwh - 200) * 0.8 // 第二档
  }
 }
 
-func report(waterTons: Double, kwh: Double) -> String {
+func report(waterTons: Double, kwh: Double) -&gt; String {
  let water = waterFee(waterTons)
  let electric = electricFee(kwh)
  return "水费 \(water) 元，电费 \(electric) 元，合计 \(water + electric) 元"
@@ -41392,7 +41392,7 @@ print(report(waterTons: 12, kwh: 260))
 }
 
 var money = 50
-doubleIt(&money) // & 表示"我要让你改真的"
+doubleIt(&amp;money) // &amp; 表示"我要让你改真的"
 print(money) // 100</pre>
 </div>
 <p class="mb-2">这个功能要节制使用：能返回新值就别 inout<code class="inline">money = double(money)</code> 的写法更清楚，一眼看出数据往哪流。inout 的正经出场机会不多，遇到「必须原地改」的场合再请它。<strong>与 Kotlin 对照</strong>：Kotlin 没有 inout，靠返回新值表达同样意图；两边的共识是「数据流清晰优先于省一行代码」。</p>
@@ -41458,18 +41458,18 @@ print(c.count) // 1</pre>
 <div class="code-block">
 <div class="code-head"><span>SWIFT · 协议与默认实现</span><span class="dots">···</span></div>
 <pre>protocol Payable {
- func monthlyCost() -> Double
+ func monthlyCost() -&gt; Double
 }
 
 extension Payable {
  // 协议扩展：给所有签合同的类型"批量发装备"
- func description() -> String {
+ func description() -&gt; String {
  "月费用 \(monthlyCost()) 元"
  }
 }
 
 struct VipMember: Payable {
- func monthlyCost() -> Double { 25 }
+ func monthlyCost() -&gt; Double { 25 }
 }
 
 let member = VipMember()
@@ -41661,9 +41661,9 @@ print(Direction.up.rawValue) // 上</pre>
 switch score {
 case 90...100:
  print("优秀")
-case 60..<90:
+case 60..&lt;90:
  print("及格")
-case 0..<60:
+case 0..&lt;60:
  print("补考预备")
 default:
  print("分数不对劲")
@@ -41693,8 +41693,8 @@ default:
  case accountLocked // 账号被锁
 }
 
-func login(name: String, password: String) throws -> String {
- guard password.count >= 6 else {
+func login(name: String, password: String) throws -&gt; String {
+ guard password.count &gt;= 6 else {
  throw LoginError.wrongPassword // 抛出一个"事故"
  }
  return "欢迎回来，\(name)"
@@ -41761,19 +41761,19 @@ print(7.squared) // 49</pre>
 <p class="mb-2">前面说「闭包是没名字的函数」，还有更彻底的一层：在 Swift 里，<strong>函数本身就是一种值</strong>——可以存进变量、当参数传、当返回值带回来。数字有 Int，文字有 String，逻辑就有自己的类型，写法像这样：<code class="inline">(Int, Int) -> Int</code>。</p>
 <div class="code-block">
 <div class="code-head"><span>SWIFT · 函数当值用</span><span class="dots">···</span></div>
-<pre>// 把一段逻辑存进变量：类型是 (Int, Int) -> Int
-let operation: (Int, Int) -> Int = { $0 + $1 }
+<pre>// 把一段逻辑存进变量：类型是 (Int, Int) -&gt; Int
+let operation: (Int, Int) -&gt; Int = { $0 + $1 }
 print(operation(3, 5)) // 8
 
 // 函数当参数传：把"怎么处理"交给调用的人
-func apply(_ x: Int, _ f: (Int) -> Int) -> Int {
+func apply(_ x: Int, _ f: (Int) -&gt; Int) -&gt; Int {
  f(x)
 }
 print(apply(10) { $0 * 2 }) // 20
 print(apply(10) { $0 + 1 }) // 11——同一个 apply，不同的逻辑
 
 // 函数当返回值带出：造一台"逻辑生成器"
-func makeGreeter() -> (String) -> String {
+func makeGreeter() -&gt; (String) -&gt; String {
  return { "你好，\($0)！" }
 }
 let greet = makeGreeter()
@@ -41867,7 +41867,7 @@ let expenses = [
 <p class="mb-2">第二步，写统计函数（默认参数 + filter + reduce）：</p>
 <div class="code-block">
 <div class="code-head"><span>SWIFT · 迷你记账助手 · 第二步</span><span class="dots">···</span></div>
-<pre>func total(of list: [Expense], in category: Category? = nil) -> Double {
+<pre>func total(of list: [Expense], in category: Category? = nil) -&gt; Double {
  list
  .filter { category == nil || $0.category == category }
  .reduce(0) { $0 + $1.amount }
@@ -41879,7 +41879,7 @@ print("餐饮小计：\(total(of: expenses, in: .food).yuan)")</pre>
 <p class="mb-2">第三步，找最大的一笔（可选值 + 解包）：</p>
 <div class="code-block">
 <div class="code-head"><span>SWIFT · 迷你记账助手 · 第三步</span><span class="dots">···</span></div>
-<pre>let biggest = expenses.max(by: { $0.amount < $1.amount })
+<pre>let biggest = expenses.max(by: { $0.amount &lt; $1.amount })
 if let biggest = biggest {
  print("最大一笔：\(biggest.name)，\(biggest.amount.yuan)")
 }
@@ -41888,7 +41888,7 @@ if let biggest = biggest {
 <p class="mb-2">第四步，生成汇报文字（map + 多行字符串）：</p>
 <div class="code-block">
 <div class="code-head"><span>SWIFT · 迷你记账助手 · 第四步</span><span class="dots">···</span></div>
-<pre>func report(_ list: [Expense]) -> String {
+<pre>func report(_ list: [Expense]) -&gt; String {
  let lines = list.map { "\($0.name)：\($0.amount.yuan)" }
  return "共 \(list.count) 笔\n" + lines.joined(separator: "\n")
 }
@@ -42381,7 +42381,7 @@ struct EditSheet: View {
  .buttonStyle(.bordered)
  }
 
- if cups >= 8 {
+ if cups &gt;= 8 {
  Text("今日目标达成！")
  .foregroundColor(.green)
  }
@@ -43344,7 +43344,7 @@ struct RecordListView: View {
  }
  Spacer()
  Text(record.amount, format: .currency(code: "CNY"))
- .foregroundStyle(record.amount >= 0 ? .green : .primary)
+ .foregroundStyle(record.amount &gt;= 0 ? .green : .primary)
  }
  }
 }</pre>
@@ -43443,7 +43443,7 @@ struct MyApp: App {
 <div class="code-head"><span>SWIFT · 校验不过就灰掉保存按钮</span><span class="dots">···</span></div>
 <pre>// 金额合法：能转成数字且大于 0
 var amountIsValid: Bool {
- (Double(amountText) ?? 0) > 0
+ (Double(amountText) ?? 0) &gt; 0
 }
 
 Button("保存") {
@@ -43807,7 +43807,7 @@ func markPaid(_ record: Record) {
 <div class="code-block">
 <div class="code-head"><span>SWIFT · @Query 带过滤条件</span><span class="dots">···</span></div>
 <pre>// 只看"餐饮"分类的账目
-@Query(filter: #Predicate<Record> { $0.category == "餐饮" },
+@Query(filter: #Predicate&lt;Record&gt; { $0.category == "餐饮" },
  sort: \Record.date, order: .reverse)
 var foodRecords: [Record]</pre>
 </div>
@@ -43883,7 +43883,7 @@ struct Weather: Codable {
 <div class="code-head"><span>SWIFT · URLSession + async/await</span><span class="dots">···</span></div>
 <pre>struct WeatherService {
  // 异步函数：async 标记"我要等一会儿"，throws 标记"可能失败"
- func fetchWeather(city: String) async throws -> WeatherResponse {
+ func fetchWeather(city: String) async throws -&gt; WeatherResponse {
  let url = URL(string:
  "https://api.example.com/weather?city=\(city)")!
  let (data, _) = try await URLSession.shared.data(from: url)
@@ -43967,7 +43967,7 @@ struct WeatherView: View {
 <p class="mb-2">断网、超时、404、服务器 500……不同的错，用户该看到的话不一样。接口要登录的，鉴权失效（401）还得单独处理，引导用户重新登录，而不是甩一句「出错了」：</p>
 <div class="code-block">
 <div class="code-head"><span>SWIFT · 错误分级处理</span><span class="dots">···</span></div>
-<pre>func friendlyMessage(_ error: Error) -> String {
+<pre>func friendlyMessage(_ error: Error) -&gt; String {
  if let urlError = error as? URLError {
  switch urlError.code {
  case .notConnectedToInternet: return "网络断了，检查一下连接？"
@@ -44080,9 +44080,9 @@ struct QuoteView: View {
 <div class="code-block">
 <div class="code-head"><span>SWIFT · 计算并显示缓存时间</span><span class="dots">···</span></div>
 <pre>var cacheAgeText: String {
- guard lastFetch > 0 else { return "" }
+ guard lastFetch &gt; 0 else { return "" }
  let minutes = Int(Date().timeIntervalSince1970 - lastFetch) / 60
- if minutes < 1 { return "刚刚更新" }
+ if minutes &lt; 1 { return "刚刚更新" }
  return "更新于 \(minutes) 分钟前"
 }
 
@@ -44409,7 +44409,7 @@ class RecordViewModel {
 
  func load() {
  // SwiftData 的 #Predicate 筛选 + 排序
- let descriptor = FetchDescriptor<Record>(
+ let descriptor = FetchDescriptor&lt;Record&gt;(
  sortBy: [SortDescriptor(\.date, order: .reverse)]
  )
  records = (try? context.fetch(descriptor)) ?? []
@@ -44458,8 +44458,8 @@ class RecordViewModel {
 <p class="mb-2">再看 add：现在它只做「插入、保存、重载」三件事。建议给它加一道安检——金额不合法就拒绝入库，并告诉界面一声：</p>
 <div class="code-block">
 <div class="code-head"><span>SWIFT · add() 带校验返回值</span><span class="dots">···</span></div>
-<pre>func add(type: String, amount: Double, category: String, note: String) -> Bool {
- guard amount > 0 else { return false } // 非法金额直接拒绝
+<pre>func add(type: String, amount: Double, category: String, note: String) -&gt; Bool {
+ guard amount &gt; 0 else { return false } // 非法金额直接拒绝
  let r = Record(type: type, amount: amount, category: category, note: note)
  context.insert(r)
  try? context.save()
@@ -44580,7 +44580,7 @@ class RecordViewModel {
  }
 
  var canSave: Bool {
- (amount ?? 0) > 0
+ (amount ?? 0) &gt; 0
  }
 
  var body: some View {
@@ -44684,7 +44684,7 @@ TextField("0.00", text: $amountText)
 </ul>
 <div class="code-block">
 <div class="code-head"><span>SWIFT · 月度汇总计算</span><span class="dots">···</span></div>
-<pre>func monthSummary(_ records: [Record]) -> (income: Double, expense: Double) {
+<pre>func monthSummary(_ records: [Record]) -&gt; (income: Double, expense: Double) {
  let cal = Calendar.current
  let monthRecords = records.filter {
  cal.isDate($0.date, equalTo: Date(), toGranularity: .month)
@@ -45113,7 +45113,7 @@ struct Main: Codable { let temp: Double; let humidity: Int }
 struct WeatherService {
  let key: String // 从 xcconfig 读入
 
- func fetchWeather(city: String) async throws -> WeatherResponse {
+ func fetchWeather(city: String) async throws -&gt; WeatherResponse {
  var comps = URLComponents(string: "https://api.openweathermap.org/data/2.5/weather")!
  comps.queryItems = [
  URLQueryItem(name: "q", value: city),
@@ -45312,7 +45312,7 @@ class WeatherViewModel {
 <p class="mb-2">返回的 description 是文字，配个图标界面立刻活起来。用 <code class="inline">Image(systemName:)</code> 按描述映射：</p>
 <div class="code-block">
 <div class="code-head"><span>SWIFT · 天气图标映射</span><span class="dots">···</span></div>
-<pre>func icon(for description: String) -> String {
+<pre>func icon(for description: String) -&gt; String {
  switch description {
  case let d where d.contains("雨"): return "cloud.rain"
  case let d where d.contains("雪"): return "snowflake"
@@ -45506,7 +45506,7 @@ print("GET weather q=\(city) key=\(maskedKey)")</pre>
  state = .success(data)
  } catch {
  // 只自动重试一次，且被取消的任务不再重试
- if retryCount < 1, !(error is CancellationError) {
+ if retryCount &lt; 1, !(error is CancellationError) {
  try? await Task.sleep(for: .seconds(2))
  await search(city: city, retryCount: retryCount + 1)
  } else {
@@ -45759,9 +45759,9 @@ if let http = response as? HTTPURLResponse, http.statusCode != 200 {
 <pre>import XCTest
 
 // 把"金额字符串转数字"这种逻辑抽成纯函数
-func parseAmount(_ input: String) -> Double? {
+func parseAmount(_ input: String) -&gt; Double? {
  guard let v = Double(input.trimmingCharacters(in: .whitespaces)),
- v > 0 else { return nil }
+ v &gt; 0 else { return nil }
  return v
 }
 
@@ -46409,7 +46409,7 @@ UNUserNotificationCenter.current().add(request)</pre>
 <div class="code-block">
 <div class="code-head"><span>SWIFT · 协议抽象的 ViewModel</span><span class="dots">···</span></div>
 <pre>protocol RecordStore {
- func all() -> [Record]
+ func all() -&gt; [Record]
  func add(_ record: Record)
 }
 
@@ -46435,7 +46435,7 @@ class RecordListModel {
 <div class="code-head"><span>SWIFT · 用假仓库写测试</span><span class="dots">···</span></div>
 <pre>final class FakeRecordStore: RecordStore {
  var stored: [Record] = []
- func all() -> [Record] { stored }
+ func all() -&gt; [Record] { stored }
  func add(_ record: Record) { stored.append(record) }
 }
 
@@ -46528,7 +46528,7 @@ final class RecordListModelTests: XCTestCase {
 }
 
 struct MonthExpenseProvider: TimelineProvider {
- func placeholder(in context: Context) -> MonthExpenseEntry {
+ func placeholder(in context: Context) -&gt; MonthExpenseEntry {
  .init(date: .now, total: 0)
  }
  func getSnapshot(in context: Context,
@@ -47613,7 +47613,7 @@ struct FirstPage {
  Column() {
  Text(`你点了 ${this.count} 次`)
  Button('点我')
- .onClick(() => {
+ .onClick(() =&gt; {
  this.count++
  })
  }
@@ -48456,14 +48456,14 @@ store.add('学 ArkTS')</pre>
 <div class="code-head"><span>ARKTS · 数组常用操作</span><span class="dots">···</span></div>
 <pre>let names: string[] = ['阿黄', '小美', '老王']
 names.push('大鹏') // 尾部加一个
-names = names.filter(n => n !== '老王') // 过滤，返回新数组
-let found = names.find(n => n.startsWith('小')) // 找第一个匹配的
+names = names.filter(n =&gt; n !== '老王') // 过滤，返回新数组
+let found = names.find(n =&gt; n.startsWith('小')) // 找第一个匹配的
 let hasMei: boolean = names.includes('小美') // 是否存在
 
-let lengths: number[] = names.map(n => n.length) // 一对一变换
+let lengths: number[] = names.map(n =&gt; n.length) // 一对一变换
 
 let scores: number[] = [88, 92, 75]
-scores.sort((a: number, b: number) => a - b) // 从小到大</pre>
+scores.sort((a: number, b: number) =&gt; a - b) // 从小到大</pre>
 </div>
 <p class="mb-2">几个值得说的点。filter、map、find 这些高阶方法的回调参数不用手写类型，因为数组元素类型已经确定了，编译器推得出来。sort 永远给比较函数，JS 里不传比较函数的 sort 会把数字当字符串排（[9, 10] 会排成 [10, 9]），这个默认行为到了 ArkTS 也别赌，比较函数永远写上，一行代码省半天排查。</p>
 <p class="mb-2">新手最常见的数组错误是「不带类型的空数组」和「往里混着塞」。看一组错误示范和纠正：</p>
@@ -48504,7 +48504,7 @@ console.info('' + ages.has('老王')) // 有没有这个键
 ages.delete('小美') // 删
 console.info('' + ages.size) // 几条
 
-ages.forEach((age: number, name: string) => {
+ages.forEach((age: number, name: string) =&gt; {
  console.info(name + ': ' + age) // 遍历
 })</pre>
 </div>
@@ -48537,12 +48537,12 @@ const greet = function (name: string): string {
 }
 
 // 纠正：箭头函数
-const greet = (name: string): string => {
+const greet = (name: string): string =&gt; {
  return '你好，' + name
 }
 
 // 单个表达式还能更短，大括号和 return 一起省
-const greet = (name: string): string => '你好，' + name</pre>
+const greet = (name: string): string =&gt; '你好，' + name</pre>
 </div>
 <p class="mb-2">面板上对应的报错码形如 arkts-no-function-expressions。为什么禁？箭头函数的 this 行为是确定的，继承外层，不会因为「谁调用它」而变，少一大类玄学 bug。注意这条禁令只针对「函数表达式」：class 里的方法还是老老实实写方法（<code class="inline">greet(name: string): string { ... }</code>），那是允许且推荐的。</p>
 <h5 class="font-semibold mt-3 mb-1">参数：可选、默认值、剩余</h5>
@@ -48575,19 +48575,19 @@ function sum(...nums: number[]): number {
 <div class="code-block">
 <div class="code-head"><span>ARKTS · 函数类型与回调</span><span class="dots">···</span></div>
 <pre>// 用 type 给"某种形状的函数"起个名
-type Comparator = (a: number, b: number) => number
+type Comparator = (a: number, b: number) =&gt; number
 
-let byAsc: Comparator = (a: number, b: number) => a - b
-let byDesc: Comparator = (a: number, b: number) => b - a
+let byAsc: Comparator = (a: number, b: number) =&gt; a - b
+let byDesc: Comparator = (a: number, b: number) =&gt; b - a
 
 // 回调作为参数传入时，参数类型写清楚
-function processIds(ids: number[], each: (id: number) => void): void {
+function processIds(ids: number[], each: (id: number) =&gt; void): void {
  for (let id of ids) {
  each(id)
  }
 }
 
-processIds([1, 2, 3], (id: number) => {
+processIds([1, 2, 3], (id: number) =&gt; {
  console.info('处理 ' + id)
 })</pre>
 </div>
@@ -48596,9 +48596,9 @@ processIds([1, 2, 3], (id: number) => {
 <p class="mb-2">闭包听起来吓人，行为很朴素：内层函数引用了外层的变量，外层返回之后，那块变量还活着。最经典的例子是计数器：</p>
 <div class="code-block">
 <div class="code-head"><span>ARKTS · 闭包计数器</span><span class="dots">···</span></div>
-<pre>function makeCounter(): () => number {
+<pre>function makeCounter(): () =&gt; number {
  let count: number = 0
- return (): number => {
+ return (): number =&gt; {
  count++
  return count
  }
@@ -48721,8 +48721,8 @@ draw(b) // 在 TS 里畅通无阻，在 ArkTS 里报错</pre>
 <div class="code-head"><span>ARKTS · 手写一个 Promise</span><span class="dots">···</span></div>
 <pre>function fetchQuote(): Promise&lt;string&gt; {
  return new Promise&lt;string&gt;(
- (resolve: (v: string) => void, reject: (e: Error) => void) => {
- setTimeout(() => {
+ (resolve: (v: string) =&gt; void, reject: (e: Error) =&gt; void) =&gt; {
+ setTimeout(() =&gt; {
  // 假装这里是网络请求
  resolve('今天也要好好吃饭')
  }, 1000)
@@ -48730,9 +48730,9 @@ draw(b) // 在 TS 里畅通无阻，在 ArkTS 里报错</pre>
  )
 }
 
-fetchQuote().then((quote: string) => {
+fetchQuote().then((quote: string) =&gt; {
  console.info(quote)
-}).catch((err: Object) => {
+}).catch((err: Object) =&gt; {
  console.error('失败了')
 })</pre>
 </div>
@@ -48769,7 +48769,7 @@ fetchQuote().then((quote: string) => {
 <div class="code-head"><span>ARKTS · 事件回调与异步</span><span class="dots">···</span></div>
 <pre>// 错误示范：回调里调 async 方法，返回的 Promise 没人管
 Button('换一句')
- .onClick(() => {
+ .onClick(() =&gt; {
  this.loadQuote() // loadQuote 内部若出错，这里无人接住
  })
 
@@ -49092,7 +49092,7 @@ let done: boolean = false</pre>
 <pre>let scores: number[] = [88, 92, 75]
 let pass: number = 0
 for (let s of scores) {
- if (s >= 80) {
+ if (s &gt;= 80) {
  pass++
  }
 }
@@ -49170,13 +49170,13 @@ function addRow(who: string, howMuch: number): void {
  }
 
  settle(name: string, amount: number): boolean {
- let row = this.rows.find(r => r.name === name)
+ let row = this.rows.find(r =&gt; r.name === name)
  if (row === undefined) {
  return false // 人都不在账上，销个啥
  }
  row.amount = row.amount - amount
  if (row.amount &lt;= 0) {
- this.rows = this.rows.filter(r => r.name !== name)
+ this.rows = this.rows.filter(r =&gt; r.name !== name)
  }
  return true
  }
@@ -49212,7 +49212,7 @@ export function sumDebts(rows: DebtRow[]): number {
 export function topDebtor(rows: DebtRow[]): string | undefined {
  let top: DebtRow | undefined = undefined
  for (let r of rows) {
- if (top === undefined || r.amount > top.amount) {
+ if (top === undefined || r.amount &gt; top.amount) {
  top = r
  }
  }
@@ -49287,9 +49287,9 @@ let s: string = pick(['a', 'b'], 0) // 'a'</pre>
 <div class="code-head"><span>ARKTS · 三种常用判定</span><span class="dots">···</span></div>
 <pre>let ages: number[] = [12, 17, 30, 44]
 
-let hasTeen: boolean = ages.some((a: number) => a >= 13 && a &lt;= 19)
+let hasTeen: boolean = ages.some((a: number) =&gt; a &gt;= 13 &amp;&amp; a &lt;= 19)
 // some：只要有一个满足就 true
-let allAdult: boolean = ages.every((a: number) => a >= 18)
+let allAdult: boolean = ages.every((a: number) =&gt; a &gt;= 18)
 // every：全部满足才 true
 let idx: number = ages.indexOf(30)
 // indexOf：找值的位置，找不到是 -1</pre>
@@ -49310,20 +49310,20 @@ let orders: Order[] = [
 ]
 
 let bigUsers: string[] = orders
- .filter((o: Order) => o.amount > 100)
- .map((o: Order) => o.user)
+ .filter((o: Order) =&gt; o.amount &gt; 100)
+ .map((o: Order) =&gt; o.user)
 // 结果：['小美', '老王']</pre>
 </div>
 <p class="mb-2">两三段的链式调用清晰好读，超过三段就建议拆成 for..of 加中间变量，链子一长，后来的人（包括三个月后的你）要从尾往头倒着读，容易断。另外链式每一段都会产生一个中间数组，数据量特别大、又抠性能的时候，写成一个循环更省。</p>
 <h5 class="font-semibold mt-3 mb-1">对象数组排序与多条件</h5>
 <div class="code-block">
 <div class="code-head"><span>ARKTS · 先按金额，再按名字</span><span class="dots">···</span></div>
-<pre>let sorted: Order[] = orders.slice().sort((a: Order, b: Order) => {
+<pre>let sorted: Order[] = orders.slice().sort((a: Order, b: Order) =&gt; {
  if (a.amount !== b.amount) {
  return b.amount - a.amount // 金额大的在前
  }
  if (a.user !== b.user) {
- return a.user > b.user ? 1 : -1 // 同额按名字排
+ return a.user &gt; b.user ? 1 : -1 // 同额按名字排
  }
  return 0
 })</pre>
@@ -51359,7 +51359,7 @@ struct BookPage {
  if (this.offline) {
  Text('当前离线，展示的是上次的数据').fontSize(12)
  }
- Button('记一笔 早餐 12 元').onClick(async () => {
+ Button('记一笔 早餐 12 元').onClick(async () =&gt; {
  await this.repo.addExpense('早餐', 1200) // 单位：分
  this.list = await this.repo.listExpenses()
  })
@@ -55266,7 +55266,7 @@ promptAction.showToast({ message: '已保存' });</pre>
 <pre>private timerId: number = -1;
 
 aboutToAppear(): void {
- this.timerId = setInterval(() => {
+ this.timerId = setInterval(() =&gt; {
  // 周期任务
  }, 1000);
 }
@@ -55279,9 +55279,9 @@ aboutToDisappear(): void {
 <p class="mb-2">数组变界面的最小写法，第三个参数给稳定 key，长列表换 LazyForEach（第八节）。</p>
 <div class="code-block">
 <div class="code-head"><span>ARKTS · ForEach</span><span class="dots">···</span></div>
-<pre>ForEach(this.list, (item: Item) => {
+<pre>ForEach(this.list, (item: Item) =&gt; {
  Text(item.name).fontSize(16)
-}, (item: Item) => item.id)</pre>
+}, (item: Item) =&gt; item.id)</pre>
 </div>
 <h5 class="font-semibold mt-3 mb-1">点击与状态更新</h5>
 <p class="mb-2">状态一改、界面就变，这就是声明式的好处。</p>
@@ -55289,7 +55289,7 @@ aboutToDisappear(): void {
 <div class="code-head"><span>ARKTS · 状态</span><span class="dots">···</span></div>
 <pre>@State count: number = 0;
 
-Button('加一').onClick(() => {
+Button('加一').onClick(() =&gt; {
  this.count += 1;
 })
 Text(`当前：${this.count}`)</pre>
@@ -55343,7 +55343,7 @@ function heavyWork(input: number): number {
  return input * 2; // 真正的重活放这里
 }
 
-taskpool.execute(heavyWork, 100).then((result: number) => {
+taskpool.execute(heavyWork, 100).then((result: number) =&gt; {
  // 回到主线程更新状态
 });</pre>
 </div>
@@ -55360,7 +55360,7 @@ hvigorw clean
 hvigorw assembleHap
 hdc install -r entry-release.hap
 hdc shell aa start -b com.example.myapp -a EntryAbility
-hdc shell hilog -x | grep MyApp > run.log
+hdc shell hilog -x | grep MyApp &gt; run.log
 hdc shell snapshot_display -f /data/local/tmp/run.jpeg
 hdc file recv /data/local/tmp/run.jpeg ./run.jpeg</pre>
 </div>
@@ -65078,7 +65078,7 @@ hdc file recv /data/local/tmp/run.jpeg ./run.jpeg</pre>
   <li><strong>把稿子备好。</strong>在备忘录里写完：两三百字、短句、口语、关键数字用汉字。这一步屏幕上什么都看不到，但它决定后面八步的成败。</li>
 </ol>
 <p class="mb-2">先写稿。</p>
-<ol class="list-decimal pl-6 mb-3 space-y-1">
+<ol class="list-decimal pl-6 mb-3 space-y-1" start="2">
   <li><strong>打开剪映，找数字人入口。</strong>通常在首页工具区，版本不同位置不同，找不到就在首页搜索框里输「数字人」。</li>
   <li><strong>浏览形象库。</strong>屏幕上会出现一排排形象卡片，先按性别、年龄粗筛，再看风格标签。别在此恋战，记住你要「适合念知识/说货」的一张。</li>
   <li><strong>点开候选形象看预览。</strong>每个形象都有示例片段，看十秒钟——重点看说话时的自然度，而不是颜值。挑两个备选就停。</li>
@@ -67456,11 +67456,11 @@ hdc file recv /data/local/tmp/run.jpeg ./run.jpeg</pre>
   <li><strong>擦镜头</strong>：手机在口袋和桌面上躺了一天，镜头上就是一层指纹加绒毛，拍出来画面发蒙，你还以为手机该换了。用超细纤维布（眼镜布也行）擦一下主摄，开机前擦，拍一半手碰过镜头就再擦。这是全流程最便宜的动作，也是被忘得最狠的一个。</li>
 </ol>
 <p class="mb-2">先擦镜头。</p>
-<ol class="list-decimal pl-6 mb-3 space-y-1">
+<ol class="list-decimal pl-6 mb-3 space-y-1" start="2">
   <li><strong>锁曝光与对焦</strong>：点一下屏幕上的人脸完成对焦，再长按住不放，屏幕出现「已锁定」之类的提示（具体样式视机型与系统版本而定）。不锁的后果：演员一抬手、窗外一过车，画面就自己变亮变暗、对焦来回拉风箱，素材直接废。</li>
 </ol>
 <p class="mb-2">锁曝光。</p>
-<ol class="list-decimal pl-6 mb-3 space-y-1">
+<ol class="list-decimal pl-6 mb-3 space-y-1" start="3">
   <li><strong>定参数</strong>：分辨率和帧率在相机设置里选好再进场。选 4K 30fps 还是 1080p 60fps，看下面这段。</li>
   <li><strong>开勿扰或飞行模式</strong>：一通电话能让手机强制弹到通话界面，你最好那条表演就此终结。振动声还会被领夹麦忠实地收进音频。飞行模式一开，世界清净了。</li>
 </ol>
@@ -69804,7 +69804,7 @@ hdc file recv /data/local/tmp/run.jpeg ./run.jpeg</pre>
 <ol class="list-decimal pl-6 mb-3 space-y-1">
   <li>设置搜索框输入「备份」（第零章）：找到入口记下路径；找不到也没关系，记一句「今天没找到」，这半分钟会让你从此爱上设置里的搜索框。</li>
 </ol>
-<ol class="list-decimal pl-6 mb-3 space-y-1">
+<ol class="list-decimal pl-6 mb-3 space-y-1" start="2">
   <li>相册搜"截图"，把上个月的清掉（第二章）：删之前扫一眼，要留的长按收藏再删；通常一次能腾出可观的空间，眼见为实。</li>
   <li>电池耗电排行看一眼（第十五章）：前三名里有不认识的，明天回来限制它；"屏幕"和"系统"占大头属正常，别去动它们。</li>
   <li>支付App的免密扣款列表过一遍（第十章）：想不起来历的，当场退订；退订前截个图，万一哪天又想用，知道当时关的是哪个。</li>
@@ -71248,7 +71248,7 @@ hdc file recv /data/local/tmp/run.jpeg ./run.jpeg</pre>
   <li>每章开头加**版本锚点**：本章路径按 iOS 18.x / HarmonyOS 5.x / Android 15 核对，</li>
 </ol>
 <p class="mb-2">什么时候核对的、你的机型不一样怎么办，都写明。</p>
-<ol class="list-decimal pl-6 mb-3 space-y-1">
+<ol class="list-decimal pl-6 mb-3 space-y-1" start="2">
   <li>路径登记进 **`path_db.json`**（本书的单一真源），正文里的路径可以逐条查、逐条巡检。</li>
   <li>你报路径错，**改的是路径库**，不是把正文换个说法了事。</li>
 </ol>

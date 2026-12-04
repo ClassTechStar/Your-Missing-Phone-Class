@@ -93,7 +93,7 @@ struct SettingItem {
  Row() {
  Text(this.title).fontSize(16).layoutWeight(1)
  Toggle({ type: ToggleType.Switch, isOn: this.isOn })
- .onChange((on: boolean) =&gt; { this.isOn = on })
+ .onChange((on: boolean) => { this.isOn = on })
  }
  .width('100%')
  .padding(12)
@@ -107,7 +107,7 @@ struct SettingsPage {
 
  build() {
  Column() {
- ForEach(this.items, (item: string) =&gt; {
+ ForEach(this.items, (item: string) => {
  SettingItem({ title: item })
  })
  }
@@ -228,15 +228,15 @@ Column({ space: 12 }) {
  TextInput({ placeholder: '手机号' })
  .type(InputType.Normal)
  .maxLength(11)
- .onChange((v: string) =&gt; { this.phone = v })
+ .onChange((v: string) => { this.phone = v })
 
  TextInput({ placeholder: '密码' })
  .type(InputType.Password)
- .onChange((v: string) =&gt; { this.pwd = v })
+ .onChange((v: string) => { this.pwd = v })
 
  Button('登 录', { type: ButtonType.Capsule })
  .width('100%')
- .onClick(() =&gt; { this.doLogin() })
+ .onClick(() => { this.doLogin() })
 }
 ```
 :::
@@ -282,21 +282,21 @@ class MsgDataSource implements IDataSource {
  this.listeners.push(l)
  }
  unregisterDataChangeListener(l: DataChangeListener) {
- this.listeners = this.listeners.filter(x =&gt; x !== l)
+ this.listeners = this.listeners.filter(x => x !== l)
  }
 
  pushFront(m: Msg) {
  this.list.unshift(m)
- this.listeners.forEach(l =&gt; l.onDataAdd(0))
+ this.listeners.forEach(l => l.onDataAdd(0))
  }
 }
 
 List() {
- LazyForEach(this.dataSource, (m: Msg) =&gt; {
+ LazyForEach(this.dataSource, (m: Msg) => {
  ListItem() {
  MsgRow({ msg: m })
  }
- }, (m: Msg) =&gt; m.id)
+ }, (m: Msg) => m.id)
 }
 .cachedCount(5)
 ```
@@ -320,12 +320,12 @@ List() {
 ```
 Refresh({ refreshing: this.isRefreshing }) {
  List() {
- LazyForEach(this.dataSource, (m: Msg) =&gt; {
+ LazyForEach(this.dataSource, (m: Msg) => {
  ListItem() { MsgRow({ msg: m }) }
- }, (m: Msg) =&gt; m.id)
+ }, (m: Msg) => m.id)
  }
 }
-.onRefreshing(() =&gt; {
+.onRefreshing(() => {
  this.reload() // 完成后把 isRefreshing 置回 false
 })
 ```
@@ -354,10 +354,10 @@ cachedCount 不是越大越好。它决定「屏幕外提前多建几条」，�
 build() {
  Column() {
  Text('订单详情')
- .onClick(() =&gt; {
+ .onClick(() => {
  this.getUIContext().animateTo(
  { duration: 250, curve: Curve.EaseInOut },
- () =&gt; { this.expanded = !this.expanded }
+ () => { this.expanded = !this.expanded }
  )
  })
  if (this.expanded) {
@@ -389,11 +389,11 @@ Image($r('app.media.card'))
  .translate({ x: this.offsetX, y: this.offsetY })
  .gesture(
  PanGesture()
- .onActionUpdate((e: GestureEvent) =&gt; {
+ .onActionUpdate((e: GestureEvent) => {
  this.offsetX = e.offsetX
  this.offsetY = e.offsetY
  })
- .onActionEnd(() =&gt; {
+ .onActionEnd(() => {
  // 松手后决定吸附回弹还是留在原地
  })
  )
@@ -609,13 +609,13 @@ struct WeatherDetail {
  // 小时预报：横向滚动
  Scroll() {
  Row({ space: 16 }) {
- ForEach(this.data.hourly, (h: HourWeather) =&gt; {
+ ForEach(this.data.hourly, (h: HourWeather) => {
  Column({ space: 4 }) {
  Text(h.time).fontSize(12)
  Image(h.icon).width(24).height(24)
  Text(`${h.temp}°`).fontSize(14)
  }
- }, (h: HourWeather) =&gt; h.time)
+ }, (h: HourWeather) => h.time)
  }.padding({ left: 16, right: 16 })
  }.scrollable(ScrollDirection.Horizontal)
 
@@ -681,7 +681,7 @@ Toast 由系统的 promptAction 提供，一行代码弹一条短消息，几秒
 import { promptAction } from '@kit.ArkUI'
 
 Button('保存')
- .onClick(() =&gt; {
+ .onClick(() => {
  this.save()
  promptAction.showToast({ message: '已保存' })
  })
@@ -701,17 +701,17 @@ Button('保存')
 
 ```
 Button('删除')
- .onClick(() =&gt; {
+ .onClick(() => {
  AlertDialog.show({
  title: '删除确认',
  message: '删除后无法恢复，确定要删除这条记录吗？',
  primaryButton: {
  value: '取消',
- action: () =&gt; {}
+ action: () => {}
  },
  secondaryButton: {
  value: '删除',
- action: () =&gt; { this.doDelete() }
+ action: () => { this.doDelete() }
  }
  })
  })
@@ -731,10 +731,10 @@ Button('删除')
 
 ```
 Image($r('app.media.ic_more'))
- .onClick(() =&gt; {})
+ .onClick(() => {})
  .bindMenu([
- { value: '置顶', action: () =&gt; { this.pin() } },
- { value: '删除', action: () =&gt; { this.remove() } }
+ { value: '置顶', action: () => { this.pin() } },
+ { value: '删除', action: () => { this.remove() } }
  ])
 
 Image($r('app.media.ic_help'))
@@ -758,7 +758,7 @@ bindPopup 的第一个参数是布尔状态：true 时气泡出现，false 时�
 
 Column() {
  Button('分享')
- .onClick(() =&gt; { this.isShow = true })
+ .onClick(() => { this.isShow = true })
 }
 .bindSheet($$this.isShow, this.shareSheet(), {
  height: 320
@@ -820,7 +820,7 @@ struct MainPage {
  }.tabBar(this.tabBuilder('我的', $r('app.media.ic_me')))
  }
  .scrollable(false)
- .onChange((i: number) =&gt; { this.currentTab = i })
+ .onChange((i: number) => { this.currentTab = i })
  }
 }
 ```
@@ -878,8 +878,8 @@ struct FeedbackPage {
  build() {
  Column({ space: 12 }) {
  TextInput({ placeholder: '一句话描述问题' })
- .onChange((v: string) =&gt; { this.title = v })
- .onBlur(() =&gt; { this.validateTitle() })
+ .onChange((v: string) => { this.title = v })
+ .onBlur(() => { this.validateTitle() })
 
  if (this.titleError !== '') {
  Text(this.titleError).fontSize(12).fontColor(Color.Red)
@@ -887,11 +887,11 @@ struct FeedbackPage {
 
  TextArea({ placeholder: '详细说明（选填）' })
  .height(120)
- .onChange((v: string) =&gt; { this.content = v })
+ .onChange((v: string) => { this.content = v })
 
  Button(this.submitting ? '提交中…' : '提交')
  .enabled(!this.submitting)
- .onClick(() =&gt; { this.submit() })
+ .onClick(() => { this.submit() })
  }
  .padding(16)
  }
@@ -971,7 +971,7 @@ Row() {
  Image($r('app.media.ic_wifi')).width(24).height(24)
  Text('WLAN').fontSize(16).layoutWeight(1).margin({ left: 12 })
  Toggle({ type: ToggleType.Switch, isOn: this.isOn })
- .onChange((on: boolean) =&gt; { this.isOn = on })
+ .onChange((on: boolean) => { this.isOn = on })
 }
 .width('100%') // 行高不写死：让内容撑开
 ```
@@ -991,7 +991,7 @@ Row() {
 ```
 Image($r('app.media.ic_delete'))
  .width(24).height(24)
- .onClick(() =&gt; { this.remove() })
+ .onClick(() => { this.remove() })
  .accessibilityText('删除这条记录')
  .accessibilityDescription('点击后删除当前记录，不可恢复')
 ```

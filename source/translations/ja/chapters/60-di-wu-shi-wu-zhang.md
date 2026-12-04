@@ -40,7 +40,7 @@ APIキーはあなたの「財布のパスワード」みたいなものです�
 ```
 // JSON: {"weather":[{"description":"晴れ"}],"main":{"temp":26.5,"humidity":40},"name":"北京"}
 data class WeatherResponse(
- val weather: List&lt;Weather&gt;,
+ val weather: List<Weather>,
  val main: Main,
  val name: String
 )
@@ -91,9 +91,9 @@ fun search(city: String) {
 
 // 画面側：
 when (val s = state) {
- is UiState.Loading -&gt; CircularProgressIndicator() // 回る
- is UiState.Success -&gt; WeatherContent(s.data) // 表示
- is UiState.Error -&gt; Text(s.message) // エラー表示
+ is UiState.Loading -> CircularProgressIndicator() // 回る
+ is UiState.Success -> WeatherContent(s.data) // 表示
+ is UiState.Error -> Text(s.message) // エラー表示
 }
 ```
 :::

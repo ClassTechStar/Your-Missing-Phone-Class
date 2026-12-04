@@ -40,7 +40,7 @@ Définis d'abord le « modèle de données » d'après le JSON renvoyé par l'AP
 ```
 // JSON: {"weather":[{"description":"Ensoleillé"}],"main":{"temp":26.5,"humidity":40},"name":"Paris"}
 data class WeatherResponse(
- val weather: List&lt;Weather&gt;,
+ val weather: List<Weather>,
  val main: Main,
  val name: String
 )
@@ -91,9 +91,9 @@ fun search(city: String) {
 
 // dans l'interface :
 when (val s = state) {
- is UiState.Loading -&gt; CircularProgressIndicator() // roue de chargement
- is UiState.Success -&gt; WeatherContent(s.data) // affiche
- is UiState.Error -&gt; Text(s.message) // affiche l'erreur
+ is UiState.Loading -> CircularProgressIndicator() // roue de chargement
+ is UiState.Success -> WeatherContent(s.data) // affiche
+ is UiState.Error -> Text(s.message) // affiche l'erreur
 }
 ```
 :::

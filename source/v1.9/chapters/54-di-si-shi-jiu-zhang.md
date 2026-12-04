@@ -433,10 +433,10 @@ res/ 是你最早要熟悉的一块地盘。打开它，会看到几个子文件
 :::
 
 ```
-&lt;resources&gt;
- &lt;string name="app_name"&gt;My First App&lt;/string&gt;
- &lt;string name="welcome_text"&gt;你好，张三！这是我的第一个App&lt;/string&gt;
-&lt;/resources&gt;
+<resources>
+ <string name="app_name">My First App</string>
+ <string name="welcome_text">你好，张三！这是我的第一个App</string>
+</resources>
 ```
 :::
 
@@ -462,22 +462,22 @@ Manifest 文件平时不需要你频繁编辑，但每次加新页面、新权�
 :::
 
 ```
-&lt;manifest ...&gt;
- &lt;application
+<manifest ...>
+ <application
  android:icon="@mipmap/ic_launcher"
  android:label="@string/app_name"
- android:theme="@style/主题..."&gt;
+ android:theme="@style/主题...">
 
- &lt;activity
+ <activity
  android:name=".MainActivity"
- android:exported="true"&gt;
- &lt;intent-filter&gt;
- &lt;action android:name="android.intent.action.MAIN" /&gt;
- &lt;category android:name="android.intent.category.LAUNCHER" /&gt;
- &lt;/intent-filter&gt;
- &lt;/activity&gt;
- &lt;/application&gt;
-&lt;/manifest&gt;
+ android:exported="true">
+ <intent-filter>
+ <action android:name="android.intent.action.MAIN" />
+ <category android:name="android.intent.category.LAUNCHER" />
+ </intent-filter>
+ </activity>
+ </application>
+</manifest>
 ```
 :::
 

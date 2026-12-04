@@ -581,7 +581,7 @@ data class 之后，Kotlin 还有一件配套武器叫 <strong>sealed class（�
 ```
 sealed class UiState {
  object Loading : UiState() // 加载中（没有数据，用 object）
- data class Success(val list: List&lt;String&gt;) : UiState() // 成功（带着数据）
+ data class Success(val list: List<String>) : UiState() // 成功（带着数据）
  data class Error(val message: String) : UiState() // 失败（带着原因）
 }
 
