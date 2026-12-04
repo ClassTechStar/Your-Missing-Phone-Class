@@ -10,10 +10,16 @@ on:
 permissions:
   contents: read
 
+# 同分支只保留最新一次运行，避免旧提交占满队列（审计方案 P2-25）
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   lint:
     name: 全版本门禁与宣称值
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,6 +65,7 @@ jobs:
   build:
     name: 源稿构建可复现性
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -125,6 +132,7 @@ jobs:
   audit:
     name: 全量质检与浏览器冒烟
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -135,13 +143,14 @@ jobs:
         with:
           python-version: '3.x'
 
-      - name: HTML 全量审计（顺序/编号/排版产物/rtl）
-        run: python scripts/html_audit.py
+      - name: HTML 全量审计（v1.8 + v1.9；有 issue 即失败）
+        run: python scripts/html_audit.py v1.8 v1.9
 
-      - name: PDF 目录风格审计（latex/*/main.toc）
-        run: |
-          pip install pymupdf -q
-          python scripts/verify_pdf_toc.py
+      - name: PDF 目录风格审计（latex/*/main.toc；离群即失败）
+        run: python scripts/verify_pdf_toc.py
+
+      - name: 译文结构对齐（存量债务按基线防回归）
+        run: python scripts/i18n_align_check.py --max-hits 800
 
       - name: 翻译源稿保真验证（18 语言逐章等价）
         run: python scripts/extract_translations.py

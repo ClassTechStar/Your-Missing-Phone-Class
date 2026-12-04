@@ -73,6 +73,9 @@ def main() -> int:
     ap.add_argument("--threshold", type=float, default=0.55, help="相关系数低于此值即告警")
     ap.add_argument("--verbose", action="store_true")
     ap.add_argument("--out", default=None, help="JSON 报告路径")
+    ap.add_argument("--strict", action="store_true", help="有任何可疑即返回 1")
+    ap.add_argument("--max-hits", type=int, default=None,
+                    help="可疑数超过该值才返回 1（用于在存量债务上防回归）")
     args = ap.parse_args()
 
     zh = {}
@@ -122,6 +125,12 @@ def main() -> int:
         Path(args.out).write_text(json.dumps(report, ensure_ascii=False, indent=1),
                                   encoding="utf-8")
         print(f"[+] 报告：{args.out}")
+    # 退出码契约：旧实现恒返回 0，CI 里永远绿（审计方案 P0-03）。
+    if args.strict and bad:
+        return 1
+    if args.max_hits is not None and bad > args.max_hits:
+        print(f"!! 可疑数 {bad} 超过基线 {args.max_hits}（视为回归）")
+        return 1
     return 0
 
 

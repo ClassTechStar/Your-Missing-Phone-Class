@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """HTML 全量质量审计：顺序 / 编号 / 排版产物 / 可读性。
 
-用法：python scripts/html_audit.py [版本...]   # 默认 v1.5–v1.8
+用法：python scripts/html_audit.py [--strict] [版本...]   # 默认 v1.8 + v1.9
+退出码：有 issue 即 1；--strict 时提示也算失败
 检查项：
   A 顺序：正文章节顺序 == 同版本 zh-CN；侧栏锚点顺序 == 正文；附录字母 A–H
   B 编号：h3 章前缀风格唯一；h4 序列严格递增；侧栏与正文风格一致
@@ -151,10 +152,16 @@ def audit(path: Path, ver: str, zh_order: list):
             issues.append(f'html 标签缺 dir="rtl"：{tag[:60]}')
     return {'issues': issues, 'warns': warns, 'sections': len(sids)}
 
-def main():
-    safe = '--safe' in sys.argv
-    vers = [a for a in sys.argv[1:] if a.startswith('v1.')] or ['v1.8']
+def main() -> int:
+    """返回退出码：有 issue 即 1；--strict 时提示也视为失败。
+
+    旧实现只打印不返回，CI 里永远绿——这是“假门禁”（审计方案 P0-03）。
+    """
+    strict = '--strict' in sys.argv or '--safe' in sys.argv
+    vers = [a for a in sys.argv[1:] if re.fullmatch(r'v[\d.]+', a)] or ['v1.8', 'v1.9']
+    vers = [v for v in vers if (ROOT / v).is_dir()]
     n_issue_files = 0
+    n_warn_files = 0
     for ver in vers:
         zh_path = ROOT / ver / 'zh-CN.html'
         zh_order = section_ids(zh_path.read_text(encoding='utf-8')) if zh_path.exists() else []
@@ -165,17 +172,26 @@ def main():
                 r = audit(p, ver, zh_order)
             except Exception as e:
                 print(f'✗ {ver}/{p.stem}: 审计失败 {e}')
+                n_issue_files += 1
                 continue
             flag = '✗' if r['issues'] else '✓'
             if r['issues']:
                 n_issue_files += 1
+            if r['warns']:
+                n_warn_files += 1
             print(f'{flag} {ver}/{p.stem} ({r["sections"]}节)')
             for i in r['issues']:
                 print(f'    [问题] {i}')
-            if not safe:
+            if not strict:
                 for w in r['warns'][:3]:
                     print(f'    [提示] {w}')
-    print(f'\n== 含问题文件 {n_issue_files} 个')
+    print(f'\n== 含问题文件 {n_issue_files} 个；含提示文件 {n_warn_files} 个'
+          f'（{"strict" if strict else "非 strict"}）')
+    if n_issue_files:
+        return 1
+    if strict and n_warn_files:
+        return 1
+    return 0
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())
