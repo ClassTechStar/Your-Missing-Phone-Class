@@ -129,3 +129,16 @@ LE Audio と Auracast——Bluetooth オーディオの次世代標準
 - <strong>手順</strong>: ① 設定。バッテリー。消費ランキング確認。② 異常なバックグラウンド App を特定。③ 5G を 4G に切替。④ バックグラウンド制限。⑤ 省電力モード有効化。⑥ 充電時にケースを外して放熱。
 - <strong>期待される結果</strong>: バッテリー持ちが30-50%延長、バッテリー劣化度データが読み取り可能。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+この章のまとめ
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- デバイス間連携：Apple AirDrop/Huaweiマルチスクリーン連携/Xiaomi妙享/Windowsへの接続
+- TVへキャスト：iPhoneは画面ミラーリング、Androidは無線キャスト、失敗したら同じWi-Fiか確認
+- スマートウォッチ＝通知フィルタ＋健康ステーション＋手首で決済、ご両親への贈り物がいざという時に役立つ
+- スマートホームはエコシステムで選ぶ：Apple HomeKit/Xiaomi Mi Home/Huawei HarmonyOS Connect
+- 連携のセキュリティ：公共の場での画面出しはプライバシーに注意、古い端末は早めに解除
+:::

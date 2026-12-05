@@ -108,3 +108,17 @@ Faça agora: um "check-up de segurança" no seu celular
 3. <strong>Faxina de permissões</strong>: vá para Configurações > Privacidade/Gerenciador de permissões, revise as permissões app por app. Marque os apps com permissões suspeitas (como calculadora pedindo acesso aos contatos) e considere desinstalar ou substituir.
 4. <strong>Verifique a segurança das contas</strong>: abra a página de segurança do Apple ID ou da conta Google, veja se há dispositivos desconhecidos conectados, confirme que o 2FA está ativo, verifique se os contatos de recuperação são confiáveis.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- VPN = túnel criptografado; uma VPN gratuita pode ser ela mesma a roubar seus dados
+- Defesa contra homem-do-meio no Wi-Fi público: confie no HTTPS, desligue a conexão automática, tarefas sensíveis só no dados móveis
+- O handshake HTTPS criptografa em quatro trocas, mas sites de phishing também usam HTTPS
+- DoH/DoT criptografam as consultas DNS: a operadora não espia sua navegação
+- Modo anônimo = borracha local, não capa de invisibilidade: operadora e sites continuam vendo você
+- Checklist de segurança: desligue a conexão automática de Wi-Fi, use DNS criptografado, ative o 2FA, revise permissões de apps, bloqueie o Juice Jacking
+:::

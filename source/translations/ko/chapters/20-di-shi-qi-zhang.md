@@ -148,3 +148,16 @@ LE Audio와 Auracast——Bluetooth 오디오의 신세대 표준
 6. 충전 시 케이스 벗기 방열.
 - <strong>예상 결과</strong>: 배터리 타임 30-50% 연장, 배터리 건강도 데이터 가독.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+이 장 요약
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 기기 간 협업: Apple AirDrop/화웨이 멀티스크린/샤오미 먀오샹/Windows 연결
+- TV로 화면 투사: iPhone은 화면 미러링, 안드로이드는 무선 투사, 실패 시 같은 Wi-Fi 확인
+- 스마트워치 = 알림 필터 + 건강 스테이션 + 손목 결제, 부모님께 하나 사두면 위기에 도움
+- 스마트홈은 생태계로 선택: Apple HomeKit/샤오미 미지아/화웨이 하모니
+- 연동 보안: 공공장소 화면 투사 시 개인정보 주의, 오래된 기기는 빨리 해제
+:::

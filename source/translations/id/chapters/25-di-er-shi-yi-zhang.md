@@ -108,3 +108,17 @@ Upgrade DNS
 3. <strong>: Masuk ke Pengaturan &gt; Privasi/Manajemen Izin, periksa izin setiap App satu per satu. Tandai App yang permintaan izinnya tidak masuk akal (misalnya kalkulator meminta kontak), pertimbangkan untuk uninstall atau gunakan alternatif.</strong> Periksa keamanan akun
 4. <strong>: Buka halaman keamanan Apple ID atau akun Google, lihat apakah ada login perangkat yang tidak dikenal, konfirmasi 2FA sudah aktif, periksa apakah kontak pemulihan tepercaya.</strong> Bab 22: Bagaimana AI Bekerja di Ponsel
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- VPN = terowongan terenkripsi; VPN gratis justru bisa mencuri datamu
+- Bertahan dari man-in-the-middle di Wi-Fi publik: percayai HTTPS, matikan koneksi otomatis, urusan sensitif pakai data seluler
+- Jabat tangan HTTPS mengenkripsi dalam empat putaran, tetapi situs phishing juga bisa HTTPS
+- DoH/DoT mengenkripsi kueri DNS: operator tak bisa mengintip penjelajahanmu
+- Mode samaran = penghapus lokal, bukan jubah tak kasat: ISP dan situs tetap melihatmu
+- Checklist keamanan: matikan koneksi Wi-Fi otomatis, pindah ke DNS terenkripsi, aktifkan 2FA, audit izin aplikasi, dan blokir Juice Jacking
+:::

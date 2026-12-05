@@ -222,3 +222,15 @@ Verwendet den APT-Paketmanager (ähnlich wie Debian und Ubuntu), mit dem tausend
 4. Verschlüsselungs-Tools
 5. : Bietet OpenSSL und andere Verschlüsselungs-Tools, unterstützt Datenverschlüsselung und sichere Kommunikation
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Entwicklermodus: siebenmal auf die Build-Nummer tippen zum Einschalten
+- BL-Sperre: Herstellerschutz; nur vorsichtig entsperren
+- Root: das Risiko überwiegt den Nutzen; für normale Nutzer nicht empfohlen
+- Magisk braucht weiterhin den entsperrten BL, kann den Root-Status aber verbergen
+:::

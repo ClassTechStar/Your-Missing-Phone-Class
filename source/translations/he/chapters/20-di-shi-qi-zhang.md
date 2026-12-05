@@ -129,3 +129,16 @@ A2DP הוותיק מוחלף על ידי<strong>LE Audio</strong>(LE Audio), Blu
 - <strong>צעדים</strong>:1) סוללה &gt; דירוג; 2) App חריג; 3) 5G→4G; 4) הגבל רקע; 5) מצב חיסכון; 6) הסר נרתיק.
 - <strong>תוצאה צפויה</strong>:30-50% יותר סוללה, נתוני בריאות.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+סיכום הפרק
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- עבודה בין מכשירים: AirDrop של אפל/Huawei Multi-Screen Collaboration/Xiaomi Mi Share/קישור ל-Windows
+- שידור לטלוויזיה: האייפון דרך שכפול מסך, אנדרואיד דרך שידור אלחוטי; אם נכשל, ודאו שאתם באותו וי-פיי
+- שעון חכם = מסנן התראות + תחנת בריאות + תשלום מהיד; להורים כזה עשוי להציל את היום
+- בית חכם: בחרו לפי אקוסיסטם - Apple HomeKit/Xiaomi Mijia/Huawei HarmonyOS Connect
+- אבטחת קישורים: במקומות ציבוריים שימו לב לפרטיות בזמן שידור, ונתקו מכשירים ישנים בזמן
+:::

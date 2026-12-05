@@ -70,3 +70,16 @@ Dalam WeChat Reading cari satu buku yang mahu baca, tetapkan latar belakang warn
 4. 1. Alat kecekapan: Urus masa &amp; perhatian anda
 5. Senarai tugasan
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- NetEase Cloud Music terkuat dalam senarai main dan komuniti, QQ Music katalog paling luas, Apple Music bersih dan tanpa kehilangan, Spotify hebat dalam cadangan
+- Xiaoyuzhou pilihan pertama podcast bahasa Mandarin; manfaatkan pecutan dan pembersihan automatik
+- Video setempat: VLC (semua format) atau nPlayer (kawalan gerak isyarat)
+- Garis bawah dalam WeChat Read bersifat sosial + segerak Kindle; mod perlindungan mata mesti sentiasa hidup
+- Mod game utamakan kadar bingkai lancar dahulu; bila panas, kipas klip membantu
+:::

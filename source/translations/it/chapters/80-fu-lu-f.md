@@ -160,3 +160,19 @@ Ultimo avvertimento
 {class="mt-1"}
 La tecnologia pieghevole itera ogni anno; questa appendice è scritta nel 2026. Prima di comprare consulta le ultime recensioni e i feedback degli utenti, con attenzione a tre punti: test reali della durata della cerniera, comportamento della piega, politica di riparazione dello schermo interno. Toccarlo di persona in negozio conta sempre più delle recensioni.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- I pieghevoli sono maturi ma non di massa: un “extra” raffinato, non un “soccorso” necessario
+- Piegato in traverso = telefono + tablet; piegato in lungo = tascabilità + sbirciata sullo schermo esterno
+- Adatto a: lettura intensiva/business/creatività in hover/donne che amano la portabilità
+- Sei controlli all’acquisto: tipo di cerniera, schermo interno UTG, piega, dimensione dello schermo esterno, peso e spessore, prezzo della riparazione
+- Trucchi esclusivi: multitasking a schermo diviso, hover a 90 gradi, sbirciata sullo schermo esterno, modalità PC
+- Cura essenziale: non aprirlo/chiuderlo al freddo, tener lontano sporco e sabbia, niente pellicole normali sullo schermo interno, cerniera al riparo dalla polvere
+- Aspettative: la piega resta per sempre, più pesante e spesso, autonomia media, valore di rivendita basso, riparazioni care
+- Filosofia d’acquisto: lo compri per la forma unica, non perché sia “più avanzato”
+:::

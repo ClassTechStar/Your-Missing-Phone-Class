@@ -199,3 +199,18 @@ Praxisübung: Einen WeChat-Chatverlauf auf den PC sichern
 2. Sicherung auf den PC: „Chatverlauf auf den PC sichern“ klicken.
 3. Am Smartphone die Inhalte auswählen und warten, bis die Sicherung abgeschlossen ist.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Anrufaufzeichnung: die Rechtslage beachten
+- iMessage/RCS heben die klassische SMS zu Rich Media
+- Der WeChat-Chatverlauf braucht WeChats eigene Backup-Funktion
+- Mail-Apps verwalten mehrere Konten einheitlich
+- Spam-Blockierung: Systemerkennung + Schwarz-/Weißlisten + SMS-Schlüsselwortfilter
+- „Unbekannte stummschalten“ auf iOS blockt den Ärger, aber Achtung vor verpassten Anrufen
+- Falsche Spam-Markierungen lassen sich über Dianhua Bang/360/Tencent und die Anbieterkanäle anfechten
+:::

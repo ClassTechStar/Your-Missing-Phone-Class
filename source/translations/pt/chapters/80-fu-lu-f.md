@@ -160,3 +160,19 @@ Sugestão de compra: Orçamento alto e busca ecossistema → Huawei Mate X; quer
 {class="mt-1"}
 A tecnologia de telas dobráveis evolui a cada ano. Este apêndice foi escrito em 2026. Antes de comprar, consulte as análises e feedbacks de usuários mais recentes, focando em três pontos: teste real de vida útil da dobradiça, desempenho do vinco, política de reparo da tela interna. Experimentar pessoalmente na loja sempre vale mais do que ver análises.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Dobráveis estão maduros, mas não são mainstream: um “enfeite”, não um “salva-vidas”
+- Dobra na horizontal = celular + tablet; dobra na vertical = bolso + espiadinha na tela externa
+- Ideal para: leitura intensa/negócios/criação em hover/mulheres que valorizam portabilidade
+- Seis checagens na compra: tipo da dobradiça, tela interna UTG, marca da dobra, tamanho da tela externa, peso e espessura, preço do reparo fora da garantia
+- Truques exclusivos: multitarefa em tela dividida, hover a 90 graus, espiadinha na tela externa, modo PC
+- Cuidados essenciais: não abrir/fechar no frio, proteger de poeira e areia, nunca película comum na tela interna, dobradiça livre de poeira
+- Expectativas: a marca da dobra é permanente, é mais pesado e grosso, a bateria é mediana, a revenda desvaloriza, o reparo é caro
+- Filosofia de compra: você o compra pela forma única, não porque é “mais avançado”
+:::

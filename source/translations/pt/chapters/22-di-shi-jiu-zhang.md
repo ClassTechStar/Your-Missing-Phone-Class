@@ -104,3 +104,16 @@ Anote agora: estas operações de emergência devem estar na ponta da língua
 4. <strong>Ativar/desativar Modo Avião</strong>: Deslize para baixo no Centro de Controle, ative o Modo Avião, conte mentalmente 5 segundos, desative e veja se a rede voltou.
 5. Tire print dos passos dessas operações ou anote nas Notas. Quando encontrar um problema, não precisa pesquisar desesperadamente, é só abrir as Notas.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Travamento e aquecimento em quatro passos: lembre o que mudou → confira o armazenamento → confira o consumo → confira o sinal
+- Rotina para app que trava: feche e reabra → atualize → confira permissões → limpe o cache → reinstale
+- Não carrega: primeiro limpe a porta, depois cruze cabos e carregadores para isolar o culpado
+- Sem rede: ligue e desligue o modo avião → esqueça o Wi-Fi e reconecte → reinicie o roteador
+- A reinicialização universal resolve a maioria dos problemas estranhos; para conserto escolha assistências autorizadas, antes faça backup e saia das contas
+:::

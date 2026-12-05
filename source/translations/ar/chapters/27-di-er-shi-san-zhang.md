@@ -123,3 +123,16 @@ MacroDroid
 - <strong>الخطوات</strong>: iOS: Shortcuts ← Automation ← Time trigger ← أضف "Get Weather" + "Set Volume" + "Open App"؛ Android: MacroDroid ← Trigger (Time 7:00) ← Actions (Media Volume/Open URL/TTS Weather).
 - <strong>النتيجة المتوقعة</strong>: يمكن تحقيقه دون تثبيت، يخفض عتبة البدء.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+خلاصة الفصل
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- عناصر الأتمتة: مُشغِّل + إجراء + منطق قرار اختياري
+- اختصارات iOS: روتين الصباح بلمسة، وتوفير الطاقة تلقائيًا، وتسجيل المصاريف بالمسح
+- أندرويد: النقر التلقائي (ماكرو الشاشة)، وTasker (أقوى أتمتة)، وMacroDroid (ودود للمبتدئين)
+- المصائد: مشغلات الموقع غير الدقيقة، وiOS لا يعمل تلقائيًا دون تأكيد يدوي، وTasker يحتاج إذن إمكانية الوصول
+- عقلية الأتمتة: حوّل العمل المتكرر إلى «شرط → إجراء»، ويصبح الهاتف مساعدك الشخصي
+:::

@@ -160,3 +160,19 @@ Letzte Erinnerung
 {class="mt-1"}
 Faltbare Displays entwickeln sich jedes Jahr weiter. Dieser Anhang wurde 2026 verfasst. Vor dem Kauf unbedingt aktuelle Testberichte und Nutzer-Feedback prüfen – Schwerpunkte: Scharnierlebensdauer im Test, Falz-Darstellung, Reparaturrichtlinie für Innenbildschirm. Selber Anfassen im Laden ist immer wichtiger als Testberichte.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Faltbare sind ausgereift, aber nicht Mainstream: ein „Draufgabe“-Gerät, kein „Rettungsanker“
+- Quer gefaltet = Handy + Tablet; längs gefaltet = Hosentasche + Blick aufs Außendisplay
+- Geeignet für: intensives Lesen/Business/Kreatives im Hover/Frauen, die Mobilität schätzen
+- Sechs Prüfpunkte beim Kauf: Scharniertyp, UTG-Innendisplay, Falz, Größe des Außendisplays, Gewicht und Dicke, Reparaturpreis nach Garantie
+- Exklusive Spielereien: Split-Screen-Multitasking, 90-Grad-Hover, Blick aufs Außendisplay, PC-Modus
+- Pflegekern: bei Kälte nicht öffnen und schließen, vor Fremdkörpern schützen, kein normales Schutzglas aufs Innendisplay, Scharnier staubfrei halten
+- Erwartungen: die Falz bleibt für immer, schwerer und dicker, durchschnittliche Akkulaufzeit, geringer Wiederverkaufswert, teure Reparaturen
+- Kaufphilosophie: Man kauft es wegen seiner einzigartigen Form, nicht weil es „fortschrittlicher“ wäre
+:::

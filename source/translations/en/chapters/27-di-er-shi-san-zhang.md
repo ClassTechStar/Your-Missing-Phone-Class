@@ -121,3 +121,16 @@ Case 3: Automated "Good Morning Routine"
 - <strong>Steps</strong>: iOS: Shortcuts → Automation → Time Trigger → Add "Get Weather" + "Set Volume" + "Open App"; Android: MacroDroid → Trigger (Time 7:00) → Actions (Media Volume / Open URL / TTS Read Weather).
 - <strong>Expected Result</strong>: Can be implemented without installation, lowering the barrier to entry.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Automation elements: trigger + action + optional decision logic
+- iOS Shortcuts: one-tap morning routine, auto low-power mode, scan-to-log expenses
+- Android: auto clickers (screen macros), Tasker (the most powerful automation), MacroDroid (beginner friendly)
+- Pitfalls: imprecise location triggers, iOS needs manual confirmation to auto-run, Tasker needs accessibility permission
+- Automation mindset: turn repetitive chores into condition → action, and the phone becomes your personal assistant
+:::

@@ -70,3 +70,16 @@ Practica: crea tu sistema de entretenimiento móvil
 4. En WeChat Read, busca un libro que quieras leer; configura fondo cálido y modo protección visual; ajusta el tamaño de fuente a tu gusto.
 5. Si juegas, abre el modo juego y revisa qué ajustes puedes optimizar (no molestar, prioridad de frames, etc.).
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- NetEase Cloud Music es la mejor en listas y comunidad, QQ Music tiene el catálogo más amplio, Apple Music es sobria y sin pérdidas, Spotify tiene recomendaciones muy fuertes
+- Xiaoyuzhou es la primera elección de podcasts en chino; aprovecha la velocidad y la limpieza automática
+- Vídeo local: VLC (todos los formatos) o nPlayer (control por gestos)
+- Los subrayados de WeChat Read son sociales + sincronización con Kindle; el modo de cuidado ocular siempre activado
+- El modo de juego prioriza la fluidez de los fotogramas; contra el calor ayuda la refrigeración con pinza
+:::

@@ -548,3 +548,28 @@ Hands-on: Run the cross-device chain once
 3. Turn on 2FA for your email or WeChat (if supported), bind it to Aegis or Microsoft Authenticator, and save backup codes.
 4. Install Sunlogin or ToDesk on your own computer, connect once from your own phone, then sign out or strengthen the password: learn the flow without leaving a back door.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Productivity tools: to-dos + pomodoro + calendar
+- Health and fitness: Apple Health/Google Fit as the data hub
+- Browser: Edge first, paired with Copilot to boost productivity
+- Search fact from fake: trust official domains, avoid cheap suffixes like .xyz
+- Prefer built-in cleanup; third-party apps like Qingzhuo are supplements only - never one-tap wipe all
+- Anti-harassment apps: National Anti-Fraud Center + brand guards + carrier blocking
+- Built-in blocking: iOS Silence Unknown Callers; enable it inside each Android brand’s phone app
+- Three layers combined: system blocking + carrier + anti-fraud center; mind the whitelist to avoid false positives
+- Weather alerts: system weather app + official meteorological channels; respond by the blue/yellow/orange/red levels
+- Natural disaster alerts: weather + emergency channels; in heavy rain or typhoon stay away from low-lying areas and billboards
+- Earthquake early warning is not prediction: seconds to tens of seconds ahead; on Android it is usually in security settings
+- TickTick: lists + calendar + pomodoro, natural-language scheduling
+- Paper scanning: system camera/Scan Genie/Lens; shoot sharp, then OCR
+- Remote PC control: Sunflower/ToDesk; a stranger asking you to install remote control = scam
+- AI office work: Trae and more; heavy work on the computer, follow up remotely from the phone
+- LAN fast transfer: LocalSend/AirDrop/Feige; clipboard: KDE Connect/brand tools
+- 2FA one-time codes: Aegis/Microsoft Authenticator, keep paper copies of backup codes
+:::

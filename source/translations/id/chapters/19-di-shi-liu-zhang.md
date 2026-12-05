@@ -116,3 +116,16 @@ Buka pengaturan ponsel, masuk ke halaman akun, konfirmasikan autentikasi dua fak
 4. Jika Anda menggunakan Android, periksa apakah pencadangan cloud merek, pencadangan Google, dan pencadangan WeChat semuanya tercakup.
 5. Bab 17: Integrasi ponsel dengan perangkat lain.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Akun adalah akta kelahiran kehidupan digitalmu: menyatukan kontak, foto, pembelian, dan Temukan Ponsel
+- Tiga wajib: aktifkan 2FA, tetapkan kunci pemulihan, pastikan Temukan Ponsel menyala
+- iCloud 5GB tidak cukup: rapikan atau naik ke 50GB sekitar ¥1/bulan
+- Sinkronisasi dua arah (hapus di sini, hilang di mana-mana), cadangan potret satu arah (hapus di sini, tetap ada di sana)
+- Pengguna Android, periksa terpisah: cadangan cloud merek, cadangan Google, cadangan WeChat
+:::

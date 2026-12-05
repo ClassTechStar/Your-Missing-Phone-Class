@@ -199,3 +199,18 @@ Amali: Sandarkan sekali rekod perbualan WeChat ke komputer
 2. Pilih sandar ke komputer: Klik "Sandarkan rekod perbualan ke komputer".
 3. Pilih kandungan sandaran pada telefon, tunggu sehingga sandaran selesai.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Rakaman panggilan: perhatikan sisi undang-undangnya
+- iMessage/RCS menaikkan SMS tradisional kepada media kaya
+- Sejarah sembang WeChat perlukan fungsi sandaran terbina WeChat sendiri
+- Aplikasi mel mengurus berbilang akaun secara bersepadu
+- Sekatan gangguan: pengenalan sistem + senarai hitam/putih + penapis kata kunci SMS
+- "Senyak Pemanggil Tidak Dikenali" di iOS menyekat gangguan, tetapi berhati-hati dengan panggilan tertinggal
+- Penandaan spam yang salah boleh dirayu melalui Dianhua Bang/360/Tencent dan saluran pengendali
+:::

@@ -75,3 +75,15 @@ Appleエコシステム → iCloud
 3. Notionまたは飛書で新規ページを作成し、簡単な「作業ログ」テンプレートを構築してみる。
 4. 第十章：モバイル決済と生活サービス。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+この章のまとめ
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- WPS Officeは中国国内で最高の体験、Microsoft 365は互換性が最良
+- ノート3段階戦略：とりあえず記録→あとで読む→知識体系化
+- スマホスキャン：メモ/Microsoft Lens/白描/全能掃描王
+- クラウドストレージは目的別に組み合わせ：iCloud/OneDrive/百度/阿里雲盤、それぞれ得意な用途
+:::

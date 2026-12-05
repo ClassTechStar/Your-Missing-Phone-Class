@@ -176,3 +176,15 @@ Q2: 잠금 해제 후 Root를 얻는 방법은?
 1. 커스텀 Recovery 플래싱(예: TWRP).
 2. Recovery를 통해 Magisk 등 Root 관리자를 플래싱하여 boot 이미지를 패치하여 Root 권한을 얻음.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+이 장 요약
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Bootloader는 부팅의 문지기, 서명 검증으로 변조를 막아요
+- BL 해제는 브랜드별 정책이 달라요(샤오미 가능/화웨이 잠금)
+- Root 방법: Magisk/KernelSU/SuperSU
+- 롬 변경 3유형: 공식 ROM/서드파티 Recovery/서드파티 ROM
+:::

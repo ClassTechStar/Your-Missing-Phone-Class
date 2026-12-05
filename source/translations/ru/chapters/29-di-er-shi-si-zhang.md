@@ -169,3 +169,15 @@ Q2: Как получить Root после разблокировки?
 1. Прошивки пользовательского Recovery (например TWRP).
 2. Через Recovery, прошивки Magisk или другого Root-менеджера для патча boot-образа и получения Root-прав.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Кратко о главе
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Bootloader - привратник на старте; проверка подписей защищает от подмены
+- Политики разблокировки BL у брендов различаются (Xiaomi позволяет/Huawei блокирует)
+- Варианты Root: Magisk/KernelSU/SuperSU
+- Три типа прошивок: официальная ROM/сторонний Recovery/сторонняя ROM
+:::

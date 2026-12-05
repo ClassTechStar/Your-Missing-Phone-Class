@@ -256,3 +256,16 @@ GaN充电器——出差党的好搭档
 2. 分析耗电详情：看电池设置里的图表和App列表，找出耗电元凶。
 3. 制定对策：限制后台耗电异常的App。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小结
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 锂电池：随用随充，怕热，会老化
+- 健康度低于 80% 续航明显变短
+- 快充协议：PD/QC/VOOC/SuperCharge 互不通用
+- 无线充电 Qi2 引入磁吸定位
+- 省电核心：降低屏幕亮度+关后台+切 4G
+:::

@@ -261,3 +261,15 @@ Cuba sendiri: Kenal pasti keupayaan kamera anda
 3. Cari senario dengan mod malam atau mod bintang, tetapkan telefon dan tangkap foto malam.
 4. Cuba guna mod panorama tangkap mendatar satu adegan besar, perhatikan telefon bergerak stabil.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Tiga tunjang video: resolusi, kadar bingkai, bitrate
+- H.265 memampatkan 50% lebih baik daripada H.264
+- ProRes ialah codec profesional Apple: failnya gergasi
+- HDR10/10+/Dolby Vision: setiap satu ada ceruknya sendiri
+:::

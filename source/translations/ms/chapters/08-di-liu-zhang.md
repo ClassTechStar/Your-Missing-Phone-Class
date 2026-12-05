@@ -189,3 +189,19 @@ Bab 7: Analisis Lengkap Fungsi Terkini
 2. Satu, Komunikasi Satelit: Meminta Bantuan Walaupun Tanpa Isyarat.
 3. Komunikasi satelit adalah satu terobosan besar dalam bidang telefon kebelakangan ini. Apabila anda berada di kawasan terpencil, hutan belantara, dan telefon sama sekali tiada isyarat, komunikasi satelit mungkin menjadi penyelamat.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Kata laluan skrin kunci + pengesahan dua faktor ialah garis pertahanan asas
+- Kebenaran aplikasi: aktifkan mengikut keperluan, prinsip kebenaran minimum
+- Tiada bayaran atau log masuk akaun melalui Wi-Fi awam
+- Di era AI, melihat bukan bermakna percaya: wajah dan suara palsu, menyamar sebagai pihak berkuasa, pelaburan palsu ialah helah paling biasa
+- Pelan keluar: pengesahan melalui gerakan + kata kunci bersama + pengesahan kedua
+- Anonimkan sebelum berkongsi: matikan lokasi dan maklumat peranti dalam EXIF
+- Peranti IoT: tukar kata laluan lalai
+- Jika tertipu ingat: jangan mudah percaya, jangan mendedahkan, jangan pindahkan
+:::

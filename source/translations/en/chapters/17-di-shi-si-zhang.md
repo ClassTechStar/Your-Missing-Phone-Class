@@ -405,3 +405,24 @@ Try It Now: Get Started with a Password Manager
 4. Install the browser extension or mobile app, and experience the auto-fill feature.
 5. Check the security audit report to find passwords that need improvement.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- A password manager means remembering only one master password
+- Bitwarden is open source and free, 1Password has the best experience
+- A master password must be long and complex, with two-factor authentication enabled
+- Run a password security audit regularly
+- Zero-knowledge architecture: even the provider cannot see your passwords; encryption happens locally
+- AES-256 + PBKDF2/Argon2 key derivation are the bedrock of password vault security
+- The LastPass 2022 incident is a warning: users with weak master passwords were at most risk
+- Password strength is about “entropy”: length + randomness beats complex symbols
+- HaveIBeenPwned checks leaks, 1Password Watchtower monitors breaches
+- Passkeys are built on FIDO2/WebAuthn: phishing-resistant, no password transmitted
+- Passkey cross-device sync: iCloud Keychain/Google Password Manager already support it
+- Hardware keys (YubiKey/Titan) resist phishing and SIM hijack - ideal for high-risk users
+- 1Password shared vaults + Bitwarden emergency access make family and team sharing safer
+:::

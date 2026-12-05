@@ -312,3 +312,14 @@ Lista de tareas de este mes
 2. Redacta un "Anexo de disposición de activos digitales personales" usando la plantilla de esta sección y habla con tu familia sobre dónde guardarlo.
 3. Comprueba si hay más de 2 teléfonos antiguos sin usar en casa y reserva un reciclaje oficial o de plataforma certificada.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Vender el móvil viejo: primero copia → cierra sesión → borrado cifrado → rellenar y borrar otra vez
+- Herencia digital: Contacto heredado de iCloud/Cuenta inactiva de Google
+- Reciclaje: primero los programas oficiales de entrega a cambio; el móvil viejo aún puede ser cámara o navegador
+:::

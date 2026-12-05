@@ -108,3 +108,17 @@ Permission cleanup
 3. <strong>Welcome to the coolest "magic show" on mobile phones, starring: Artificial Intelligence. The "snap-and-get" beautiful photos you use every day, the voice assistant that responds as soon as you open your mouth, the input method that understands you better the more you use it: all have this invisible brain standing behind them.</strong>1. AI Camera: Your "Post-Production Darkroom" Moved into the Phone
 4. <strong>Today's AI computational photography is like stuffing a professional retoucher and photographer team straight into the shutter button. Before you press the shutter, AI has already started working: scanning the scene, identifying "this is blue sky," "this is a face," "this is a night scene."</strong>2. Voice Assistant: How Does Your "Voice Secretary" Understand You?
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- VPN = an encrypted tunnel; a free VPN may instead steal your data
+- Public Wi-Fi man-in-the-middle defense: prefer HTTPS, turn off auto-connect, use mobile data for sensitive tasks
+- The HTTPS handshake encrypts in four round trips, but phishing sites can use HTTPS too
+- DoH/DoT encrypt DNS queries so your carrier cannot snoop on your browsing
+- Incognito mode = a local eraser, not an invisibility cloak; your ISP and websites still see you
+- Security checklist: turn off auto Wi-Fi connect, switch to encrypted DNS, enable 2FA, audit app permissions, block Juice Jacking
+:::

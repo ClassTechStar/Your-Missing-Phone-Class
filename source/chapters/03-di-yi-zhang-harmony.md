@@ -120,3 +120,15 @@ kind: supplement
 3. 上滑几个常用App图标，看看它们的服务卡片显示什么内容。
 4. 去设置 > 隐私，查看最近哪些应用使用了敏感权限。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小结
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 鸿蒙 = 分布式操作系统，从设计就考虑多设备
+- 鸿蒙 4.3 兼容 AOSP，可运行安卓 App
+- 鸿蒙 NEXT 完全自主，不再支持安卓应用
+- 升级前务必确认常用 App 已有原生版本
+:::

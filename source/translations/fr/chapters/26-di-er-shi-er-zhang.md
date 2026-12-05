@@ -334,3 +334,20 @@ Cas 2 : Processus complet de migration de données lors d'un changement de smart
 - <strong>Étapes</strong> : ① Sauvegarde de l'ancien appareil via iCloud/sauvegarde intégrée WeChat → ② Déconnexion de l'Apple ID + désactivation de « Localiser » → ③ Le nouvel appareil scanne le code QR avec l'application « Xiaomi Switch » → ④ Sélection des éléments à migrer → ⑤ WeChat utilise séparément sa « migration de l'historique des discussions » intégrée → ⑥ Vérification des données clés (contacts/album/WeChat) → ⑦ Effacement chiffré de l'ancien appareil.
 - <strong>Résultat attendu</strong> : Aucune perte de données, l'ancien appareil peut être revendu en toute sécurité.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Caméra IA : reconnaître la scène → fusionner les images → optimiser intelligemment
+- Assistants vocaux : entendre → comprendre → exécuter, en trois temps
+- IA sur l’appareil : rapide, respectueuse de la vie privée, fonctionne hors ligne
+- Les grands modèles d’IA couvrent conversation/écriture/traduction/image/étude
+- Usages typiques : traduction en direct, gomme IA, retouche IA, gestion de documents, recherche d’images par IA
+- Framework de prompts CRISPE : rôle + requête + contexte + sortie + ton + exemples
+- Avec l’IA, gare aux hallucinations et aux fuites de vie privée
+- « Rôle-Contexte-Tâche-Contraintes » est une approche des prompts plus facile pour débuter
+- Qualités d’un bon prompt : précis, avec du contexte, avec un format, avec des limites, vérifiable
+:::

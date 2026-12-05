@@ -131,3 +131,15 @@ Prüfe: Wird dein Smartphone unterstützt?
 3. Wenn du ein Huawei-Smartphone hast, prüfe, ob SparkLink-Geräte unterstützt werden.
 4. Lerne die Verwendung dieser Funktionen kennen – sie könnten im entscheidenden Moment nützlich sein.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Satellit: der „Rettungsanker“ im Notfall
+- Funk ohne Netz: Weitsprechfunk auch ohne Netzabdeckung
+- Unfallerkennung: Sensorfusion erkennt schwere Kollisionen
+- StarFlash: drahtlose Verbindung mit geringer Latenz und großem Potenzial
+:::

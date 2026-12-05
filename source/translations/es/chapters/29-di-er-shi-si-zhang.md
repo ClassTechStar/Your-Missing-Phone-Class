@@ -169,3 +169,15 @@ P2: ¿Cómo hacer Root después de desbloquear?
 1. Flashear un Recovery personalizado (como TWRP).
 2. A través del Recovery, flashear Magisk u otro gestor de Root para parchear la imagen boot y obtener permisos de Root.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- El Bootloader es el guardián del arranque; la verificación de firma impide manipulaciones
+- Las políticas de desbloqueo BL varían por marca (Xiaomi lo permite/Huawei lo bloquea)
+- Opciones de root: Magisk/KernelSU/SuperSU
+- Tres tipos de flasheo: ROM oficial/Recovery de terceros/ROM de terceros
+:::

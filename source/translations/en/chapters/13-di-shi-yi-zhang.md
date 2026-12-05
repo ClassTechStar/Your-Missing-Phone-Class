@@ -58,3 +58,16 @@ Create albums: don't rely solely on default sorting
 
 - <strong>Turn on "Grid Lines" in camera settings, find a spot with natural light, and take three photos (remember to wipe the lens and adjust exposure).</strong> Select the best one, and use Snapseed for basic adjustments (brightness, contrast, cropping).
 - <strong>Create a dedicated album for this photo, named "My Works".</strong> Check whether cloud backup is enabled, to ensure the photo has a copy in the cloud.
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Four common mistakes: dirty lens, no exposure control, flash overuse, misused digital zoom
+- Night mode relies on multi-frame merging; hold steady for 2-4 seconds
+- Pro mode: lower ISO gives cleaner image quality; the shutter controls light
+- Post workflow: correct → basic adjustments → local retouch → stylize
+- Smart search + regular cleanup + manual albums = the photo management trio
+:::

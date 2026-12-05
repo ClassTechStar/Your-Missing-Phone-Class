@@ -85,3 +85,17 @@ Seperti menjaga kesihatan tidak boleh menunggu sakit baru jumpa doktor,<strong>p
 - <strong>Pencegahan utama</strong>: Pasang App hanya dari kedai rasmi, nyahpeka gambar sebelum dihantar, jangan ulang kata laluan, "tindakan kecil" ini kosnya sangat rendah, tetapi boleh menangkis kebanyakan risiko.
 - <strong>Pemeriksaan berkala</strong>: Susun folder muat turun sekali sebulan, audit kebenaran sekali setiap suku tahun, sandaran penuh sekali setiap enam bulan, rentetan tetap 100 kali lebih berkesan daripada memadam kebakaran sementara.
 - <strong>Berikan ruang untuk berundur</strong>: Aktifkan penyegerakan awan, ingat kata laluan akaun, tulis "senarai warisan digital", pastikan apabila kemalangan berlaku, anda dan keluarga boleh menghadapi dengan tenang.
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Fahami kedudukan buku ini: sains digital yang jelas tuturnya dan boleh terus dipraktikkan
+- Kuasai sistem simbol: maksud [butang], >, tebal dan condong
+- Mengapa kapasiti telefon "mengecut": punca utamanya
+- Bina tabiat mencatat spesifikasi telefon sendiri
+- Telefon = peti besi aset digital; pencegahan dahulu ialah idea teras
+- Data seringkali lebih bernilai daripada perkakasannya sendiri
+:::

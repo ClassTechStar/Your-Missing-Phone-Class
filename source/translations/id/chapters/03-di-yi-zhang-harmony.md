@@ -110,3 +110,15 @@ Coba sekarang: Rasakan fitur khas HarmonyOS
 3. Swipe up beberapa icon aplikasi yang sering digunakan, lihat service card menampilkan konten apa.
 4. Ke Pengaturan &gt; Privasi, lihat aplikasi mana yang baru-baru ini menggunakan izin sensitif.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- HarmonyOS = sistem operasi terdistribusi, dirancang untuk banyak perangkat sejak awal
+- HarmonyOS 4.3 kompatibel dengan AOSP dan dapat menjalankan aplikasi Android
+- HarmonyOS NEXT sepenuhnya mandiri dan tak lagi mendukung aplikasi Android
+- Sebelum memperbarui, pastikan aplikasi andalanmu sudah punya versi native
+:::

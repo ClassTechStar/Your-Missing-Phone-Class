@@ -75,3 +75,15 @@ kind: chapter
 3. 擇一網盤App，設爲手機照片自動備份（擇"僅Wi-Fi下備份"以省流量）。
 4. 於Notion或飛書新建一頁，試搭一簡之"工作日誌"模板。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小結
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- WPS Office 於國中其驗最良，Microsoft 365 之兼容最善
+- 記之三段：隨手而記→後而讀之→成其識之統
+- 機之掃：備忘錄/Mic Lens/白描/全能掃描王
+- 雲盤依需而組：iCloud/OneDrive/百度/阿里雲盤，各有其所宜
+:::

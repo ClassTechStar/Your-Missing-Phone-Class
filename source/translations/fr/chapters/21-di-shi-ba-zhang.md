@@ -107,3 +107,15 @@ Exercez-vous : faites un exercice de sauvegarde complet
 4. Sauvegardez l'historique WeChat : ouvrez WeChat → Moi → Réglages → Général → Migration et sauvegarde de l'historique des discussions → Sauvegarder sur l'ordinateur.
 5. Copiez le fichier vcf des contacts exporté et le dossier de photos sur un disque dur externe ou une clé USB, pour accomplir le « une copie hors ligne ailleurs » du principe 3-2-1.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Sauvegarde complète : en local sur ordinateur (la plus fiable) + cloud (la plus tranquille), double protection
+- L’historique WeChat est le cas le plus particulier : seul le système de sauvegarde intégré de WeChat l’emporte, les outils de migration échouent
+- Règle 3-2-1 : 3 copies, 2 types de support, 1 hors du domicile
+- Changement de téléphone : même marque, applis officielle de migration ; entre marques, préparez d’abord un relais de données
+:::

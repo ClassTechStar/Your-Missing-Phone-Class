@@ -193,3 +193,18 @@ Satu, Bunyi dan Getaran
 {class="mt-1"}
 Tetapkan nada dering dan bunyi pemberitahuan yang anda suka. Gunakan mod senyap (mesyuarat) dan mod jangan ganggu (tidur) dengan fleksibel, dunia serta-merta tenang.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Pasang aplikasi terutamanya daripada kedai rasmi
+- Pakej APK = sijil + sumber + konfigurasi + perduaan
+- Berhati-hati dengan aplikasi "pembersih-pemecut"; aplikasi kekal di latar belakang boleh jadi munasabah
+- Pengesahan tandatangan aplikasi menghalang pemutohan: perlindungan aras sistem
+- Mod tulen = pemasangan hanya dari kedai rasmi: tembok pertama melawan perisian berniat jahat
+- "Parasit digital" merujuk kepada aplikasi rompak yang ditanam kuda trojan
+- Mekanisme semakan kedai aplikasi: imbasan virus + semakan kebenaran + pengesahan pembangun
+:::

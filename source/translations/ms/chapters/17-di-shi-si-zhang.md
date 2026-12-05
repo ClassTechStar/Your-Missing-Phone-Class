@@ -405,3 +405,24 @@ Pasang pemalam pelayar atau App telefon, alami fungsi isi automatik.
 4. Bab 15: Sains Bateri &amp; Pengoptimuman Ketahanan.
 5. Bateri ialah "jantung tenaga" telefon pintar anda. Bab ini membantu anda memahami perangai bateri, belajar teknik cas dan ketahanan secara saintifik, dan mengucapkan selamat tinggal kepada kebimbangan paras bateri.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Dengan pengurus kata laluan cukup ingat satu kata laluan utama
+- Bitwarden sumber terbuka dan percuma, 1Password pengalaman terbaik
+- Kata laluan utama mestilah panjang dan rumit, dengan 2FA diaktifkan
+- Audit keselamatan kata laluan secara berkala
+- Seni bina pengetahuan-sifar: malah penyedia tidak melihat kata laluan anda; penyulitan berlaku di setempat
+- AES-256 + terbitan kunci PBKDF2/Argon2 ialah asas keamanan peti besi kata laluan
+- Pengajaran daripada insiden LastPass 2022: yang paling terancam pengguna dengan kata laluan utama lemah
+- Kekuatan kata laluan ada pada "entropi": panjang + rawak mengalahkan simbol rumit
+- HaveIBeenPwned memeriksa kebocoran, 1Password Watchtower memantau insiden
+- Passkey dibina di atas FIDO2/WebAuthn: tahan pancingan data, tiada kata laluan dihantar
+- Segerak Passkey merentas peranti: Rantai Kunci iCloud/Pengurus Kata Laluan Google sudah menyokongnya
+- Kunci perkakasan (YubiKey/Titan) tahan pancingan data dan rampasan SIM - sesuai untuk yang paling terdedah
+- Bilik besi kongsi 1Password + akses kecemasan Bitwarden menjadikan perkongsian keluarga dan pasukan lebih selamat
+:::

@@ -108,3 +108,17 @@ DNS（域名系統）猶如互聯網之電話本：君輸入"baidu.com"，DNS爲
 3. <strong>權限大掃除</strong>：入設置 &gt; 隱私/權限管理，逐個App審查權限。標記出權限要求不合理（譬如計算器要通訊錄）之App，考慮卸載或用替代品。
 4. <strong>檢查賬號安全</strong>：打開Apple ID或Google賬號之安全頁面，觀有無不明設備登錄，確認2FA已開啓，檢查恢復聯繫人為否可信。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小結
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- VPN 者，加密之隧也，免費者反或竊爾之數據
+- 公共 Wi-Fi 防中間人攻：認 HTTPS、閉自連、要密之事用流量
+- HTTPS 握手四對而加密成，然釣魚之網亦能用 HTTPS
+- DoH/DoT 加密 DNS 之詢，防電信者竊觀爾上網之錄
+- 無痕之模 = 本地之拭，非網之隱衣，ISP 與網猶能見爾
+- 安全之單：閉自連之 Wi-Fi、易加密之 DNS、啟 2FA、查 App 之權、防 Juice Jacking
+:::

@@ -85,3 +85,17 @@ Como cuidar la salud no puede esperar a enfermarse para ver al médico,<strong>l
 - <strong>Prevención ante todo</strong>: instalar Apps solo desde tiendas oficiales, desensibilizar fotos antes de enviarlas, no repetir contraseñas: estos "pequeños gestos" tienen un coste bajísimo, pero bloquean la mayoría de los riesgos.
 - <strong>Revisión periódica</strong>: organizar la carpeta de descargas una vez al mes, auditoría de permisos cada trimestre, copia de seguridad completa cada semestre—un ritmo fijo es cien veces más efectivo que apagar fuegos.
 - <strong>Dejar una salida</strong>: activar la sincronización en la nube, anotar bien las cuentas y contraseñas, escribir una "lista de legado digital",para asegurar que cuando ocurra algo imprevisto, tú y tu familia puedan manejarlo con calma.
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Entiende la propuesta del libro: divulgación digital hablada con claridad y con las manos en la masa
+- Domina el sistema de símbolos: qué significan [botones], >, negrita y cursiva
+- Por qué la capacidad del móvil “se encoge”: las razones principales
+- Adquiere el hábito de anotar las especificaciones de tu móvil
+- Móvil = bóveda de activos digitales; prevenir primero es la idea central
+- Los datos suelen valer más que el propio hardware
+:::

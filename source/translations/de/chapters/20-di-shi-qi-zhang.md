@@ -129,3 +129,16 @@ Fallbeispiel 1: Akkulaufzeit-Optimierung in der Praxis
 - <strong>Schritte</strong>: ① Einstellungen → Akku → Verbrauchsstatistik ansehen → ② App mit ungewoehnlich hohem Hintergrundverbrauch identifizieren → ③ 5G ausschalten, auf 4G wechseln → ④ Hintergrundaktivitaet einschraenken → ⑤ Energiesparmodus aktivieren → ⑥ Beim Laden Huelle abnehmen fuer bessere Kuehlung.
 - <strong>Erwartetes Ergebnis</strong>: Akkulaufzeit verlaengert sich um 30-50 %, Batteriezustand ist auslesbar.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Geräteübergreifendes Arbeiten: Apple AirDrop/Huawei Multi-Screen Collaboration/Xiaomi Mi Share/Link zu Windows
+- Auf den TV übertragen: iPhone nutzt Bildschirmsynchronisierung, Android drahtlose Übertragung; klappt es nicht, prüfe das gemeinsame WLAN
+- Smartwatch = Benachrichtigungsfilter + Gesundheitsstation + Zahlung am Handgelenk; für die Eltern kann sie den Tag retten
+- Smart Home nach Ökosystem wählen: Apple HomeKit/Xiaomi Mijia/Huawei HarmonyOS Connect
+- Koppel-Sicherheit: in der Öffentlichkeit beim Streamen auf Privatsphäre achten, alte Geräte rechtzeitig entkoppeln
+:::

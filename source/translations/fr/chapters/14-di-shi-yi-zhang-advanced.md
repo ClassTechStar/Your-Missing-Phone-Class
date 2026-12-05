@@ -261,3 +261,15 @@ Conseils pratiques pour la photographie statique
 3. Trouvez une scène avec un mode nuit ou un mode étoiles, fixez le smartphone et prenez une photo de nuit.
 4. Essayez de prendre un panorama en mode horizontal, en veignant à déplacer le smartphone de manière fluide.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Les trois piliers de la vidéo : résolution, cadence, débit
+- H.265 compresse 50 % de mieux que H.264
+- ProRes est le codec professionnel d’Apple : fichiers énormes
+- HDR10/10+/Dolby Vision : chacun sa niche
+:::

@@ -104,3 +104,16 @@ Los permisos Root son equivalentes al Administrador de Windows; es el nivel máx
 4. <strong>Pérdida de garantía</strong>: la mayoría de fabricantes no garantizan móviles con Root.
 5. Riesgos de seguridad.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Tirones y calor en cuatro pasos: piensa qué cambió → revisa el almacenamiento → revisa el consumo → revisa la señal
+- Rutina para apps que se cierran: cierra y reabre → actualiza → revisa permisos → borra la caché → reinstala
+- No carga: primero limpia el puerto, luego cruza cables y cargadores para aislar al culpable
+- Sin red: apaga y enciende el modo avión → olvida el Wi-Fi y reconecta → reinicia el router
+- El reinicio universal resuelve la mayoría de problemas extraños; para reparar elige servicios autorizados, antes copia los datos y cierra sesión
+:::

@@ -254,3 +254,16 @@ Selbst ausprobieren: Hotspot einrichten und verwalten
 2. Suche mit einem anderen Gerät (z. B. Computer) nach diesem WLAN und verbinde dich.
 3. Prüfe auf dem Smartphone, ob du verbundene Geräte verwalten oder unbekannte Geräte entfernen kannst.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 4G/5G haben je ihren Platz; 5G-A ist die erweiterte Version
+- Zentrale technische Unterschiede von Wi-Fi 6/6E/7
+- Öffentliches WLAN verlangt Wachsamkeit: keine sensiblen Daten eingeben
+- Bluetooth 5.x entwickelt sich weiter, LE Audio beginnt sich zu verbreiten
+- NFC arbeitet bis 10cm: die physische Nähe ist die Sicherheitsgarantie
+:::

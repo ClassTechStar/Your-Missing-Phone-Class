@@ -255,3 +255,20 @@ Aktifkan
 3. ketuk tiga jari <strong>untuk memperbesar teks hingga 200%, rasakan keseharian pengguna low vision;</strong> Matikan semua fitur sebelumnya, pikirkan "jika saya selalu membutuhkan fitur-fitur ini, seperti apa saya berharap didesain"
 4. Bab 6: Melindungi Kehidupan Digital Anda — Keamanan dan Privasi
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Layar: resolusi, laju pembaruan, kecerahan otomatis
+- Suara: volume dering/media/notifikasi diatur terpisah
+- Penyimpanan: bersihkan cache dan berkas tak perlu secara rutin
+- Biometrik: sidik jari lawan wajah; 3D lebih aman dari 2D
+- Pembaca layar: VoiceOver di iOS / TalkBack di Android adalah mata pengguna tunanetra
+- Pembesaran: kontras tinggi, teks tebal, dan filter warna - trio
+- Deskripsi gambar AI: biarkan AI membacakan gambar, menu, dan captcha untukmu
+- Takarir langsung: penyelamat pengguna kurang dengar dan lingkungan bising
+- RTT/TTY: yang kehilangan suara atau pendengaran tetap bisa menelepon
+:::

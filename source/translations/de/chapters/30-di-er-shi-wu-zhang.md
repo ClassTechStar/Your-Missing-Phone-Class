@@ -312,3 +312,14 @@ Zielgerichtete Speicherbereinigung
 2. Mit der Vorlage in diesem Abschnitt eine „Anlage zur Regelung persoenlicher digitaler Vermoegenswerte" entwerfen und den Aufbewahrungsort mit der Familie besprechen.
 3. Pruefen, ob zu Hause 2 oder mehr ungenutzte alte Handys liegen; eine Inzahlungnahme oder Recycling bei einer offiziellen/seriocese Plattform vereinbaren.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Altes Handy verkaufen: erst Backup → abmelden → verschlüsselt löschen → füllen und erneut löschen
+- Digitales Erbe: iCloud-Legacy-Kontakt/Google-Konto für Inaktivität
+- Recycling: zuerst offizielle Rückkaufprogramme; das alte Handy kann Kamera oder Navi spielen
+:::

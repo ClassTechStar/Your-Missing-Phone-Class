@@ -75,3 +75,15 @@ Experimente: Monte Seu Fluxo de Trabalho Móvel
 3. Escolha um app de drive na nuvem e configure o backup automático de fotos do celular (selecione "Somente no Wi-Fi" para economizar dados móveis).
 4. Crie uma nova página no Notion ou Feishu e tente montar um modelo simples de "Diário de Trabalho".
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- WPS Office funciona melhor na China, Microsoft 365 tem a melhor compatibilidade
+- Notas em três etapas: anotou → ler depois → sistema de conhecimento
+- Digitalizar pelo celular: Notas/Mic Lens/Baimiao/CamScanner
+- Nuvem conforme a necessidade: iCloud/OneDrive/Baidu/Aliyun Drive, cada um com seus cenários
+:::

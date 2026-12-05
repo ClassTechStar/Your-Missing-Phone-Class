@@ -235,3 +235,16 @@ Welche Modelle verwenden es bereits?
 2. : Nach Verlust des Smartphones das einzige Werkzeug, um es zu orten, zu sperren oder Daten fernzulöschen.
 3. Wenn Sie ein Apple-Smartphone nutzen, ist all das an Ihre Apple-ID gebunden. Bei Android ist es an Ihr Huawei-/Xiaomi-/OPPO-/vivo-Konto und zusätzlich an Ihr Google-Konto gebunden. Diese Konten sind der „Melderegister-Eintrag" Ihres digitalen Lebens – verlieren Sie den, ist vieles schwer nachzuweisen.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Lithium-Akkus: nach Bedarf laden, Hitze hassen, altern
+- Unter 80 % Akkugesundheit fällt die Laufzeit deutlich ab
+- Schnellladeprotokolle: PD/QC/VOOC/SuperCharge sind nicht austauschbar
+- Qi2-Drahtlosladen bringt magnetische Ausrichtung
+- Kern des Energiesparens: Helligkeit senken + Hintergrund schließen + auf 4G wechseln
+:::

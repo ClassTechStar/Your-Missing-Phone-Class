@@ -104,3 +104,16 @@ Mémorisez maintenant : ces opérations de sauvetage doivent être connues par c
 4. <strong>Activer/désactiver le mode avion</strong>: faites glisser le centre de contrôle vers le bas, activez le mode avion, comptez 5 secondes mentalement, désactivez-le, voyez si le réseau se rétablit.
 5. Capturez les étapes de ces opérations en images, ou écrivez-les dans les notes. En cas de problème, pas besoin de chercher fébrilement, ouvrez simplement les notes.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Lenteurs et chauffe en quatre étapes : rappelez-vous ce qui a changé → vérifiez le stockage → vérifiez la consommation → vérifiez le signal
+- Routine pour applis qui plantent : fermer et rouvrir → mettre à jour → vérifier les permissions → vider le cache → réinstaller
+- Ne charge plus : nettoyez d’abord le port, puis croisez câbles et chargeurs pour isoler le coupable
+- Pas de réseau : mode avion off/on → oublier le Wi-Fi et se reconnecter → redémarrer la box
+- Le redémarrage universel résout la plupart des bizarreries ; pour la réparation, choisissez un service agréé, et avant : sauvegarde + déconnexion des comptes
+:::

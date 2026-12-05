@@ -110,3 +110,15 @@ Jetzt ausprobieren: HarmonyOS-Funktionen erleben
 3. : Vom linken oder rechten Bildschirmrand nach innen wischen und halten, um die Seitenleiste zu öffnen; eine App antippen, um sie als schwebendes Fenster zu öffnen.
 4. Datenschutz.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- HarmonyOS = ein verteiltes Betriebssystem, von Anfang an auf viele Geräte ausgelegt
+- HarmonyOS 4.3 ist AOSP-kompatibel und kann Android-Apps ausführen
+- HarmonyOS NEXT ist vollkommen eigenständig und unterstützt keine Android-Apps mehr
+- Vor dem Upgrade vergewissern, dass die häufig genutzten Apps native Versionen haben
+:::

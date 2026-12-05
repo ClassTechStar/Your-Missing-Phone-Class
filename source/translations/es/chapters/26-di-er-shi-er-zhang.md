@@ -334,3 +334,20 @@ Caso 2: Flujo completo de migración de datos al cambiar de móvil
 - <strong>Pasos</strong>: 1) Copia de seguridad en iCloud/respaldo integrado de WeChat en el teléfono antiguo; 2) Cerrar sesión en Apple ID y desactivar "Buscar"; 3) Usar la app "Mi Mover" en el teléfono nuevo escaneando el código QR; 4) Seleccionar elementos a migrar; 5) Migrar el historial de chat de WeChat usando la función integrada; 6) Verificar datos clave (contactos/álbum/WeChat); 7) Borrado cifrado del teléfono antiguo.
 - <strong>Resultado esperado</strong>: Cero pérdida de datos, el teléfono antiguo se puede vender de forma segura.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Cámara con IA: reconoce la escena → fusiona fotogramas → optimiza con inteligencia
+- Asistentes de voz: oír → entender → ejecutar, en tres pasos
+- IA en el aparato: rápida, privada, funciona sin conexión
+- Los grandes modelos de IA cubren conversación/escritura/traducción/imagen/estudio
+- Usos típicos: traducción en vivo, borrador de IA, retoque de IA, gestión de documentos, búsqueda de imágenes con IA
+- Framework de prompts CRISPE: rol + petición + contexto + salida + tono + ejemplos
+- Con la IA, cuidado con las alucinaciones y las filtraciones de privacidad
+- “Rol-Contexto-Tarea-Restricciones” es un camino más fácil para empezar con los prompts
+- Rasgos de un buen prompt: concreto, con contexto, con formato, con restricciones, verificable
+:::

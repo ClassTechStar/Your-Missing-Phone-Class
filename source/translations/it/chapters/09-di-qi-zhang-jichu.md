@@ -131,3 +131,15 @@ Verifica: il tuo telefono supporta queste funzioni
 3. Se hai un telefono Huawei, verifica se supporta il collegamento ai dispositivi SparkLink.
 4. Impara a usare queste funzioni: potrebbero tornare utili nei momenti cruciali.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Satellitare: la “corda di salvataggio” nelle emergenze
+- Comunicare senza rete: radio a lunga gittata anche senza copertura
+- Rilevamento incidenti: la fusione dei sensori riconosce gli urti gravi
+- StarFlash: collegamento wireless a bassa latenza con un potenziale enorme
+:::

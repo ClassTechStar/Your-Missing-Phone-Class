@@ -160,3 +160,19 @@ Final Reminder
 {class="mt-1"}
 Foldable screen technology iterates every year. This appendix was written in 2026. Before buying, be sure to check the latest reviews and user feedback, focusing on: hinge life tests, crease performance, and inner screen repair policies. Touching it in person at a store is always more important than reading reviews.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Foldables are mature but not mainstream - a “nice to have”, not a “must have”
+- Folding across = phone + tablet; folding along = portability + cover-screen glance
+- Best for: heavy reading/business/hover creation/women who value portability
+- Six checks when buying: hinge type, UTG inner screen, crease, cover screen size, weight and thickness, after-sales repair price
+- Exclusive tricks: split-screen multitasking, 90-degree hover, cover-screen glance, PC mode
+- Care essentials: avoid opening and closing in low temperature, keep grit out of the screen, never put an ordinary film on the inner screen, keep the hinge dust-free
+- Set expectations: the crease is permanent, it is heavier and thicker, battery life is average, resale value is low, repairs are costly
+- Buying philosophy: you buy it for its unique form, not because it is “more advanced”
+:::

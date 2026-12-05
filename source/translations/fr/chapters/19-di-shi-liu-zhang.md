@@ -116,3 +116,16 @@ Pratique : faites un check-up complet de votre compte
 4. Confirmez que « Localiser mon téléphone » est activé.
 5. Si vous utilisez Android, vérifiez que la sauvegarde cloud de la marque, la sauvegarde Google et la sauvegarde WeChat sont toutes couvertes.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Le compte est l’état civil de votre vie numérique : il relie contacts, photos, achats et Localiser mon téléphone
+- Trois indispensables : activer le 2FA, définir une clé de récupération, vérifier que Localiser est activé
+- Les 5 Go d’iCloud ne suffisent pas : nettoyez, ou passez à 50 Go pour environ ¥1/mois
+- La synchronisation est bidirectionnelle (supprimé ici, parti partout), la sauvegarde un instantané à sens unique (supprimé ici, conservé là)
+- Utilisateurs Android, vérifiez séparément : sauvegarde cloud de marque, sauvegarde Google, sauvegarde WeChat
+:::

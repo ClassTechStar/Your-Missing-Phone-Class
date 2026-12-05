@@ -254,3 +254,16 @@ Praktikkan: Mengatur dan Mengelola Hotspot
 2. Gunakan perangkat lain (misalnya komputer) untuk mencari dan menghubungkan Wi-Fi ini.
 3. Di sisi ponsel, lihat apakah bisa mengelola perangkat yang terhubung, atau mengeluarkan perangkat yang tidak dikenal.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 4G/5G punya peran masing-masing; 5G-A adalah versi peningkatan
+- Perbedaan teknis kunci Wi-Fi 6/6E/7
+- Wi-Fi publik menuntut kewaspadaan: jangan mengetik data sensitif
+- Bluetooth 5.x terus berkembang, LE Audio mulai menyebar
+- NFC bekerja dalam 10 cm: kedekatan fisik itu sendiri adalah jaminannya
+:::

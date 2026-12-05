@@ -160,3 +160,19 @@ Dernier Rappel
 {class="mt-1"}
 La technologie des écrans pliables évolue chaque année ; cette annexe est rédigée en 2026. Avant l'achat, consultez les derniers tests et retours utilisateurs, en privilégiant : la durée de vie réelle de la charnière, l'aspect du pli et la politique de réparation de l'écran intérieur. Toucher en magasin reste plus important que lire des tests.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Les pliables sont matures mais pas dominants : un « agrément », pas une « bouée de sauvetage »
+- Pli transversal = téléphone + tablette ; pli longitudinal = poche + coup d’œil sur l’écran externe
+- Idéal pour : lecture intensive/business/création en hover/femmes attachées à la portabilité
+- Six points à vérifier à l’achat : type de charnière, écran interne UTG, pli, taille de l’écran externe, poids et épaisseur, prix de la réparation hors garantie
+- Astuces exclusives : multitâche en écran partag, hover à 90 degrés, coup d’œil sur l’écran externe, mode PC
+- Soins essentiels : pas d’ouverture/fermeture par grand froid, à l’abri des poussières, jamais de film ordinaire sur l’écran interne, charnière protégée de la poussière
+- Attentes : le pli est définitif, c’est plus lourd et plus épais, l’autonomie est moyenne, la valeur de revente est faible, la réparation coûteuse
+- Philosophie d’achat : on l’achète pour sa forme unique, pas parce qu’il serait « plus avancé »
+:::

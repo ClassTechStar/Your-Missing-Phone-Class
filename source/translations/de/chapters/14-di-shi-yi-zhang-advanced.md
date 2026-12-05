@@ -261,3 +261,15 @@ Probier es aus: Lerne deine Kamera kennen
 3. Finde eine Szene mit Nacht- oder Sternenhimmel-Modus, fixiere das Smartphone und mache eine Nachtaufnahme.
 4. Versuche, im Panorama-Modus eine breite Szene quer aufzunehmen; das Smartphone gleichmaessig bewegen.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Die drei Säulen des Videos: Auflösung, Framerate, Bitrate
+- H.265 komprimiert 50 % besser als H.264
+- ProRes ist Apples professioneller Codec: riesige Dateien
+- HDR10/10+/Dolby Vision: jedes hat seine Nische
+:::

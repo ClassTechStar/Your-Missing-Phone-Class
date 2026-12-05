@@ -70,3 +70,16 @@ Mon attitude envers les jeux sur smartphone est : jouer, d'accord, mais ne les l
 4. Dans WeChat Read, trouvez un livre que vous voulez lire, réglez le fond en ton chaud et le mode protection des yeux, ajustez la police à une taille qui vous convient.
 5. Si vous jouez, ouvrez le mode jeu pour voir quels réglages peuvent être optimisés (pas de dérangement, priorité à la fréquence d'images, etc.).
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- NetEase Cloud Music est la meilleure pour les playlists et la communauté, QQ Music a le catalogue le plus vaste, Apple Music est épurée et sans perte, Spotify recommande avec brio
+- Xiaoyuzhou est le premier choix de podcasts en chinois ; exploitez bien vitesse et nettoyage automatique
+- Vidéo locale : VLC (tous formats) ou nPlayer (contrôle par gestes)
+- Les surlignages de WeChat Read sont sociaux + synchronisation Kindle ; le mode confort oculaire toujours activé
+- Le mode jeu privilégie d’abord la fluidité des images ; contre la surchauffe, le ventilateur à pince aide
+:::

@@ -222,3 +222,15 @@ Google 每隔一段時間遂將更新檢測規則，App 廠商亦將與進升級
 4. 覓得"窗口動畫縮放"、"過渡動畫縮放"、"動畫程序時長縮放"，皆設爲0.5x或關閉。
 5. 略感手機為否變快矣。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小結
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 開發者之模：連點版號七而啟
+- BL 鎖：廠家護安之備，解之宜慎
+- Root 之險逾其利，常人勿為
+- Magisk 仍須解 BL，然可匿 Root 之態
+:::

@@ -116,3 +116,16 @@ Praxis: Führen Sie eine umfassende Überprüfung Ihres Kontos durch
 4. Bestätigen Sie, dass „Mein iPhone suchen" aktiviert ist.
 5. Wenn Sie Android nutzen, prüfen Sie, ob Marken-Cloud-Backup, Google-Backup und WeChat-Backup alle abgedeckt sind.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Das Konto ist das Einwohnermeldeamt deines Digitallebens: verknüpft Kontakte, Fotos, Käufe und Handy suchen
+- Drei Pflichten: 2FA aktivieren, Wiederherstellungsschlüssel setzen, prüfen, dass Handy suchen an ist
+- Die 5GB iCloud reichen nicht: aufräumen oder auf 50GB für etwa ¥1/Monat wechseln
+- Synchronisierung ist zweiseitig (gelöscht hier, überall weg), Backup ein einseitiger Schnappschuss (gelöscht hier, dort bleibt es)
+- Android-Nutzer, getrennt prüfen: Cloud-Backup der Marke, Google-Backup, WeChat-Backup
+:::

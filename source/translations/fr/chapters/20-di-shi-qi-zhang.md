@@ -129,3 +129,16 @@ Cas 1 : Optimisation pratique de l'autonomie de la batterie
 - <strong>Étapes</strong> : ① Réglages → Batterie → Consulter le classement de consommation → ② Identifier les applications en arrière-plan anormales → ③ Désactiver la 5G et passer en 4G → ④ Limiter l'arrière-plan → ⑤ Activer le mode économie d'énergie → ⑥ Retirer la coque pendant la charge pour le refroidissement.
 - <strong>Résultat attendu</strong> : Autonomie prolongée de 30-50 %, données de santé de la batterie lisibles.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Collaboration entre appareils : AirDrop d’Apple/Huawei Multi-Screen Collaboration/Xiaomi Mi Share/Lier à Windows
+- Diffuser vers la TV : l’iPhone passe par Recopie de l’écran, Android par la diffusion sans fil ; en cas d’échec, vérifiez que vous êtes sur le même Wi-Fi
+- Montre connectée = filtre de notifications + poste de santé + paiement au poignet ; pour vos parents, cela peut sauver la mise
+- Maison intelligente : choisissez selon l’écosystème - Apple HomeKit/Xiaomi Mijia/Huawei HarmonyOS Connect
+- Sécurité des liens : en public, gare à la vie privée pendant la diffusion, et dissociez à temps les anciens appareils
+:::

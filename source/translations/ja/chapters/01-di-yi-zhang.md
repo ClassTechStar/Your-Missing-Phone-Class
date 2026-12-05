@@ -322,3 +322,17 @@ HDR（High Dynamic Range）は画面に明るい部分と暗い部分を同時�
 {class="mt-1"}
 [設定]で、プロセッサの型番、RAM、ストレージ（ROM）の具体的な容量を見つけられるか試してみよう。スマートフォンの能力を把握しておく。Androidユーザーは「安兔兔」や「DevCheck」をダウンロードして詳細なハードウェア情報を確認できる。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+この章のまとめ
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- SoC＝CPU＋GPU＋NPU＋ISP＋モデムなどの集積
+- CPUのビッグ・リトルコア連携：性能とバッテリー持ちの両立
+- ディスプレイ OLED/LCD、リフレッシュレート、HDRの違い
+- カメラ系統の核心：センサーサイズ＞画素数
+- 端子の進化：Micro USB → Lightning → USB-C へ統一
+- 5G-Aは「通信・センシング融合」の新機能をもたらす
+:::

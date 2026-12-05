@@ -222,3 +222,15 @@ Hands-On: Enable Developer Mode and Adjust Animation Speed
 4. Find "Window animation scale", "Transition animation scale", and "Animator duration scale", and set them all to 0.5x or off.
 5. Feel whether the phone has become faster.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Developer mode: tap the build number 7 times to enable
+- BL lock: vendor security protection; unlock with caution
+- Root: the risk outweighs the benefit; not recommended for ordinary users
+- Magisk still needs BL unlocked, but can hide root status
+:::

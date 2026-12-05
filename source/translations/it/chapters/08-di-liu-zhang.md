@@ -189,3 +189,19 @@ Prova ad attivare e simulare il "blocco remoto"
 2. Su un browser di computer o su un altro telefono, accedi al corrispondente account di servizio cloud (iCloud.com o sito del servizio cloud del marchio).
 3. Trova la funzione "Trova dispositivo", prova a inviare al tuo telefono un comando "Riproduci suono" o simula un "Blocco", per familiarizzare con l'intera procedura.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Password di blocco + autenticazione a due fattori: la difesa di base
+- Permessi delle app: attivali al bisogno, principio del minimo privilegio
+- Niente pagamenti o accessi su Wi-Fi pubblici
+- Nell’epoca dell’AI vedere non è credere: volti e voci clonati, false autorità, falsi investimenti sono le truffe più comuni
+- Manuale di uscita: verifica con un gesto + parola d’ordine + seconda conferma
+- Prima di condividere le foto, anonimizzale: disattiva posizione e dati del dispositivo negli EXIF
+- Dispositivi IoT: cambiare la password predefinita
+- In truffa, ricorda: non fidarti, non svelare, non trasferire
+:::

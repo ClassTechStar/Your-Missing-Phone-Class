@@ -75,3 +75,15 @@ Bina satu halaman baharu dalam Notion atau Lark, cuba bina satu templat "Log Ker
 3. 1. Bagaimana sebenarnya untuk mengikat kad bank?
 4. Sama ada anda guna Alipay atau WeChat, kali pertama mengikat kad perlu lalui langkah ini:
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- WPS Office paling selesa di China, Microsoft 365 paling serasi
+- Nota tiga fasa: dicatat → dibaca kemudian → sistem pengetahuan
+- Imbas dengan telefon: Nota/Mic Lens/Baimiao/CamScanner
+- Awan mengikut keperluan: iCloud/OneDrive/Baidu/Aliyun Drive, setiap satu ada senarionya sendiri
+:::

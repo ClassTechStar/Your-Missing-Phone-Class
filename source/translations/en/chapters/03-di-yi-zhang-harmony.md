@@ -110,3 +110,15 @@ Try It Now: Experience HarmonyOS Features
 3. Swipe up on a few common app icons to see what their service cards display.
 4. Go to Settings &gt; Privacy to see which apps have recently used sensitive permissions.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- HarmonyOS = a distributed operating system, designed for many devices from day one
+- HarmonyOS 4.3 is AOSP-compatible and can run Android apps
+- HarmonyOS NEXT is fully independent and no longer supports Android apps
+- Before upgrading, make sure your frequently used apps have native versions
+:::

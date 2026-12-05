@@ -120,3 +120,15 @@ If your phone is Huawei, see if it supports SparkLink device connections.
 {class="mt-1"}
 Learn how to use these features, they may come in handy at critical moments.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Satellite messaging: the “lifeline” in emergencies
+- Off-network comms: long-distance walkie-talkie without any network
+- Crash detection: sensor fusion recognizes severe collisions
+- StarFlash: low-latency wireless connection with huge potential
+:::

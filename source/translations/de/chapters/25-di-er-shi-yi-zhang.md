@@ -108,3 +108,17 @@ Jetzt machen: Führe einen „Sicherheits-Check" deines Smartphones durch
 3. <strong>Berechtigungs-Großreinemachen</strong>: Einstellungen → Datenschutz/Berechtigungsverwaltung, jede App auf Berechtigungen prüfen. Apps mit unangemessenen Berechtigungsanforderungen (z. B. Taschenrechner will Kontakte) markieren und deinstallieren oder ersetzen.
 4. <strong>Account-Sicherheit prüfen</strong>: Apple-ID- oder Google-Account-Sicherheitsseite öffnen, prüfen, ob unbekannte Geräte eingeloggt sind, 2FA bestätigen und Wiederherstellungskontakte auf Vertrauenswürdigkeit prüfen.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- VPN = verschlüsselter Tunnel; ein Gratis-VPN kann selbst deine Daten stehlen
+- Schutz vor Man-in-the-Middle im öffentlichen WLAN: HTTPS vertrauen, Auto-Connect aus, heikles nur über mobile Daten
+- Der HTTPS-Handshake verschlüsselt in vier Durchläufen, doch auch Phishing-Seiten nutzen HTTPS
+- DoH/DoT verschlüsseln DNS-Anfragen: der Anbieter späht deine Surfrouten nicht mehr aus
+- Inkognito = lokaler Radiergummi, kein Tarnumhang: Anbieter und Websites sehen dich weiterhin
+- Sicherheitscheckliste: automatisches WLAN abschalten, auf verschlüsseltes DNS wechseln, 2FA aktivieren, App-Berechtigungen prüfen, Juice Jacking blockieren
+:::

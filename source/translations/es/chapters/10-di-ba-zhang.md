@@ -199,3 +199,18 @@ Práctica: respaldar una vez el historial de WeChat en la computadora
 2. Elige copiar a la computadora: pulsa «Respaldar historial de chat en la computadora».
 3. En el teléfono, selecciona el contenido a respaldar y espera a que termine.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Grabar llamadas: atención a la legalidad
+- iMessage/RCS elevan los SMS tradicionales a mensajes multimedia
+- El historial de WeChat necesita la propia función de copia de WeChat
+- Las apps de correo gestionan varias cuentas de forma unificada
+- Bloqueo de acoso: detección del sistema + listas negra/blanca + filtros de palabras clave en SMS
+- “Silenciar desconocidos” en iOS frena el acoso, pero ojo con las llamadas perdidas
+- Las marcas erróneas de spam se reclaman vía Dianhua Bang/360/Tencent y los canales del operador
+:::

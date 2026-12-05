@@ -85,3 +85,17 @@ Just as you can't wait until you're sick to see a doctor for wellness,<strong>ph
 - <strong>Prevention first</strong>: Install apps only from official stores, strip metadata from photos before sharing, never reuse passwords, these "small actions" cost very little but block the vast majority of risks.
 - <strong>Regular check-ups</strong>: Organize the download folder once a month, audit permissions once a quarter, do a full backup every six months, a fixed rhythm is a hundred times more effective than ad-hoc firefighting.
 - <strong>Always have a fallback</strong>: Enable cloud sync, keep account passwords recorded, write a "digital estate checklist":so that when accidents happen, you and your family can respond calmly.
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Know this book’s position: a plain-spoken, hands-on tech guide
+- Learn the symbol system: what [buttons], >, bold and italic mean
+- Why phone capacity “shrinks”: the main reasons
+- Build the habit of writing down your own phone’s specs
+- Phone = a digital asset vault; prevention first is the core idea
+- Data is often worth more than the hardware itself
+:::

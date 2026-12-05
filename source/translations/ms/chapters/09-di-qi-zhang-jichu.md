@@ -131,3 +131,15 @@ Fahami kaedah penggunaan fungsi-fungsi ini, mungkin berguna pada saat kritikal.
 3. Bab 8: Komunikasi: SMS, Panggilan &amp; Sosial
 4. Komunikasi adalah misi asal dan terpenting telefon pintar. Kini, ia telah berkembang daripada panggilan dan SMS ringkas kepada ekosistem kompleks yang merangkumi pemesejan segera, rangkaian sosial dan e-mel.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Satelit: "tali penyelamat" dalam kecemasan
+- Berhubung tanpa rangkaian: radio jarak jauh walaupun tanpa liputan
+- Pengesanan kemalangan: gabungan sensor mengenali perlanggaran teruk
+- StarFlash: sambungan tanpa wayar kelewatan rendah dengan potensi besar
+:::

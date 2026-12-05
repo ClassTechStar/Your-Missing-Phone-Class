@@ -552,3 +552,28 @@ Latihan praktik: jalankan sekali rantai "lintas perangkat"
 3. Aktifkan 2FA untuk email atau WeChat (jika didukung), ikatkan dengan Aegis atau Microsoft Authenticator, dan simpan kode cadangan.
 4. Pasang Sunlogin atau ToDesk di komputer sendiri, sambungkan sekali dari ponsel sendiri, lalu keluar atau perkuat kata sandinya, kenali alurnya tanpa meninggalkan pintu belakang keamanan.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Perkakas produktivitas: tugas + pomodoro + kalender
+- Kesehatan dan olahraga: Apple Health/Google Fit sebagai pusat data
+- Peramban: Edge dulu, berpasangan Copilot untuk produktivitas
+- Cari yang benar: percayai domain resmi, hindari akhiran murah seperti .xyz
+- Utamakan pembersih bawaan; pihak ketiga seperti Qingzhuo hanya pelengkap, jangan sekali ketuk bersihkan semua
+- Aplikasi anti-gangguan: Pusat Antipenipuan Nasional + penjaga merek + pemblokiran operator
+- Pemblokiran bawaan: iOS aktifkan Senyap Panggilan Tak Dikenal; Android aktifkan di aplikasi telepon masing-masing merek
+- Tiga lapis digabung: blokir sistem + operator + pusat antipenipuan; jaga daftar putih agar tidak memblokir milik sendiri
+- Peringatan cuaca: aplikasi cuaca sistem + kanal resmi meteorologi; bertindak sesuai tingkat biru/kuning/oranye/merah
+- Peringatan bencana alam: meteorologi + kanal tanggap darurat; hujan lebat dan badai, jauhi dataran rendah dan papan reklame
+- Peringatan dini gempa bukan ramalan: beberapa detik hingga puluhan detik lebih awal; di Android biasanya di pengaturan keamanan
+- TickTick: daftar + kalender + pomodoro, penjadwalan bahasa alami
+- Memindai kertas: kamera sistem/Mic Lens/Baimiao/CamScanner; jepret tajam lalu OCR
+- Kendali jarak jauh PC: Sunflower/ToDesk; orang asing menyuruh memasang kendali jarak jauh = penipuan
+- AI untuk kantor: Trae dan lainnya; pekerjaan berat di komputer, dari ponsel diawasi jarak jauh
+- Transfer cepat di jaringan lokal: LocalSend/AirDrop/Feige; papan klip: KDE Connect/perkakas merek
+- Kode sekali pakai 2FA: Aegis/Microsoft Authenticator, salinan kertas kode cadangan di dua tempat
+:::

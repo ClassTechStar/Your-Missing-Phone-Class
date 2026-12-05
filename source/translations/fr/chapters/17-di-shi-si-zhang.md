@@ -405,3 +405,24 @@ Essayez maintenant : commencez à utiliser un gestionnaire de mots de passe
 4. Installez l'extension de navigateur ou l'application mobile, essayez le remplissage automatique.
 5. Consultez le rapport d'audit de sécurité, identifiez les mots de passe à améliorer.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Avec un gestionnaire de mots de passe, un seul mot de passe maître à retenir
+- Bitwarden est open source et gratuit, 1Password offre la meilleure expérience
+- Le mot de passe maître doit être long et complexe, avec le 2FA activé
+- Auditez régulièrement la sécurité de vos mots de passe
+- Architecture à connaissance zéro : même le fournisseur ne voit pas vos mots de passe ; le chiffrement se fait en local
+- AES-256 + dérivation PBKDF2/Argon2 sont la pierre angulaire de la sécurité d’un coffre à mots de passe
+- La leçon de l’incident LastPass 2022 : les plus exposés sont les utilisateurs à mot de passe maître faible
+- La force du mot de passe est « l’entropie » : longueur + caractère aléatoire valent mieux que les symboles savants
+- HaveIBeenPwned vérifie les fuites, 1Password Watchtower surveille les incidents
+- Les Passkey reposent sur FIDO2/WebAuthn : immunisées contre le phishing, aucun mot de passe transmis
+- Synchronisation des Passkey entre appareils : trousseau iCloud/Google Password Manager la prennent déjà en charge
+- Les clés matérielles (YubiKey/Titan) résistent au phishing et au détournement de SIM : idéales pour les profils très exposés
+- Coffres partagés 1Password + accès d’urgence Bitwarden rendent le partage en famille et en équipe plus sûr
+:::

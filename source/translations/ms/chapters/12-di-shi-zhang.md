@@ -84,3 +84,16 @@ Tengok senarai "Peranti Log Masuk", buang peranti yang tak dikenali.
 4. 1. Adakah anda juga buat kesilapan ini?
 5. Mari cakap beberapa masalah paling biasa, tengok anda kena berapa:
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Siapa melihat kod bayaran dialah yang menerima wang: jangan sesekali hantar tangkapan skrinnya kepada sesiapa
+- Pemeriksaan keselamatan 5 minit: bayaran biometrik + kunci keselamatan + semak bayaran tanpa kata laluan + pengurusan peranti
+- Di LRT dan bas, lebih baik guna kad pengangkutan maya dalam dompet telefon: berfungsi walaupun luar talian
+- Sijil elektronik insurans kesihatan, semakan pencen, pengisian cukai: semuanya boleh dari telefon
+- Empat jangan lawan penipuan: jangan pindahkan ke "akaun selamat", jangan hantar kod bayaran, jangan sentuh pautan asing, jangan beri nombor kad bank
+:::

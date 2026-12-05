@@ -110,3 +110,15 @@ kind: supplement
 3. 上滑幾個常用App圖標，睇下佢哋嘅服務卡片顯示乜嘢內容。
 4. 去設定 > 私隱，查看最近邊啲應用使用咗敏感權限。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小結
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 鴻蒙 = 分佈式操作系統，由設計就考慮多設備
+- 鴻蒙 4.3 兼容 AOSP，行到安卓 App
+- 鴻蒙 NEXT 完全自主，唔再支援安卓應用
+- 升級之前務必確認常用 App 已經有原生版本
+:::

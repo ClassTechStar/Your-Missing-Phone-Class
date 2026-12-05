@@ -193,3 +193,18 @@ Hands-On: Audit 3 Apps' Permissions
 {class="mt-1"}
 Pick 3 commonly used apps (e.g., social, shopping, tool), go to the app permission management page in [Settings], review each item, and turn off or change unnecessary sensitive permissions to "Only while using the app."
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- App installs: official app stores first
+- An APK package = certificate + resources + config + binary
+- Be careful with “cleaner/booster” apps; apps staying in the background can be reasonable
+- App signature verification prevents tampering: system-level protection
+- Pure mode = only official store installs allowed; the first wall against malware
+- “Digital parasites” refers to cracked software with trojans planted inside
+- App store review mechanism: virus scan + permission review + developer verification
+:::

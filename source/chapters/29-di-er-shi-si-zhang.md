@@ -169,3 +169,15 @@ Q2：解锁后如何Root？
 1. 刷入自定义Recovery（如TWRP）。
 2. 通过Recovery刷入Magisk等Root管理器来修补boot镜像，从而获取Root权限。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小结
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Bootloader 是启动守门人，签名验证防篡改
+- BL 解锁各品牌政策不同（小米可/华为锁）
+- Root 方案：Magisk/Kernelsu/SuperSU
+- 刷机三类型：官方 ROM/第三方 Recovery/第三方 ROM
+:::

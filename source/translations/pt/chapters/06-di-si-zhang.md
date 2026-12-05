@@ -193,3 +193,18 @@ Prática: Audite as permissões de 3 apps
 {class="mt-1"}
 Escolha 3 apps comuns (como redes sociais, compras, utilitários), vá até a página de gerenciamento de permissões em [Ajustes], revise item por item e desative ou altere para "Permitir apenas durante o uso" as permissões sensíveis desnecessárias.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Instale apps de preferência nas lojas oficiais
+- Um pacote APK = certificado + recursos + configuração + binário
+- Cuidado com apps “limpadores-aceleradores”; apps residentes em segundo plano podem ser legítimos
+- A verificação de assinatura do app impede adulteração: proteção a nível de sistema
+- Modo puro = só instalações da loja oficial: a primeira muralha contra malware
+- “Parasitas digitais” se refere a versões crackeadas com cavalos de Troia dentro
+- Mecanismo de revisão das lojas de apps: varredura de vírus + revisão de permissões + verificação do desenvolvedor
+:::

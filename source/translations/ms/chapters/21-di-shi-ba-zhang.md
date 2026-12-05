@@ -107,3 +107,15 @@ Sandar rekod sembang WeChat: Buka WeChat → Saya → Tetapan → Umum → Pemin
 4. 1. Telefon Pintar Menjadi Lengah, Panas, Soalan yang Paling Sering Ditanya.
 5. Jujur, telefon pintar mula menjadi lengah selepas digunakan kira-kira setahun, itu sangat biasa. Sebabnya tidak semestinya telefon pintar rosak, lebih kerap adalah "debu terkumpul": fail sampah, proses latar belakang, ruang penyimpanan perlahan-lahan dipenuhi.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Sandaran penuh: setempat dalam komputer (paling dipercayai) + awan (paling tenang), perlindungan berganda
+- Sejarah sembang WeChat paling istimewa: hanya sandaran dalam WeChat sendiri boleh membawanya, alat alih tidak mampu
+- Peraturan 3-2-1: 3 salinan, 2 jenis media, 1 di luar rumah
+- Tukar telefon: jenama sama guna aplikasi migrasi rasmi; merentas jenama sediakan laluan perantara data dahulu
+:::

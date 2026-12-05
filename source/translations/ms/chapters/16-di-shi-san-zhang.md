@@ -548,3 +548,28 @@ Latihan praktikal: jalankan sekali rantaian "merentas peranti"
 3. Aktifkan 2FA untuk e-mel atau WeChat (jika disokong), ikatkan dengan Aegis atau Microsoft Authenticator, dan simpan kod sandaran.
 4. Pasang Sunflower atau ToDesk di komputer anda sendiri, sambung sekali menggunakan telefon anda sendiri, kemudian log keluar atau kukuhkan kata laluan - biasakan diri dengan proses tetapi jangan tinggalkan pintu belakang keselamatan.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Perkakas produktiviti: tugasan + pomodoro + kalendar
+- Kesihatan dan sukan: Apple Health/Google Fit sebagai hab data
+- Pelayar: Edge dahulu, dengan Copilot untuk meningkatkan produktiviti
+- Cari kebenaran: percayai domain rasmi, elak akhiran murah seperti .xyz
+- Utamakan pembersih terbina dalam; pihak ketiga seperti Qingzhuo hanya pelengkap, jangan sekali tekan bersihkan semuanya
+- Aplikasi anti-gangguan: Pusat Antipenipuan Kebangsaan + pengawal jenama + sekatan pengendali
+- Sekatan terbina dalam: iOS hidupkan Senyak Pemanggil Tidak Dikenali; Android hidupkan dalam aplikasi telefon setiap jenama
+- Tiga lapisan digabung: sekatan sistem + pengendali + pusat antipenipuan; jaga senarai putih supaya tidak menyekat orang sendiri
+- Amaran cuaca: aplikasi cuaca sistem + saluran meteorologi rasmi; bertindak mengikut tahap biru/kuning/oren/merah
+- Amaran bencana alam: meteorologi + saluran kesiapsiagaan; hujan lebat dan taufan jauhi kawasan rendah dan papan iklan
+- Amaran awal gempa bukan ramalan: beberapa saat hingga puluhan saat lebih awal; pada Android biasanya dalam tetapan keselamatan
+- TickTick: senarai + kalendar + pomodoro, penjadualan bahasa semula jadi
+- Imbas kertas: kamera sistem/Mic Lens/Baimiao/CamScanner; rakam tajam kemudian OCR
+- Kawalan jauh PC: Sunflower/ToDesk; orang asing menyuruh pasang kawalan jauh = penipuan
+- AI untuk pejabat: Trae dan lain-lain; kerja berat di komputer, dari telefon dipantau jarak jauh
+- Pindah pantas dalam rangkaian setempat: LocalSend/AirDrop/Feige; papan keratan: KDE Connect/perkakas jenama
+- Kod sekali guna 2FA: Aegis/Microsoft Authenticator, salinan kertas kod sandaran di dua tempat
+:::

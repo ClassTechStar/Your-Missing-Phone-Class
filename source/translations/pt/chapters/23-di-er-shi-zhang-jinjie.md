@@ -207,3 +207,15 @@ O modo desenvolvedor é um menu oculto embutido no sistema do celular, com muita
  </div>
  </ul>
 ```
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Modo desenvolvedor: sete toques no número da versão para ativar
+- Bloqueio BL: proteção do fabricante; desbloqueie com cautela
+- Root: o risco supera o benefício; para usuários comuns não é recomendado
+- Magisk ainda exige BL desbloqueado, mas consegue esconder o estado de root
+:::

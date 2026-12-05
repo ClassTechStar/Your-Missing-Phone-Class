@@ -69,3 +69,16 @@ Entraînez-vous : effectuez un cycle complet photo + retouche + organisation sur
 3. Créez un album dédié pour cette photo, nommez-le « Mes œuvres ».
 4. Vérifiez que la sauvegarde cloud est activée, assurez-vous que la photo est déjà stockée dans le cloud.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Quatre erreurs fréquentes : objectif sale, exposition non réglée, abus du flash, zoom numérique mal employé
+- Le mode nuit fusionne plusieurs images ; main stable 2-4 secondes
+- Mode pro : ISO bas, image propre ; l’obturateur commande la lumière
+- Flux de post-traitement : redresser → ajustements de base → retouches locales → styliser
+- Recherche intelligente + nettoyage régulier + albums manuels = le trio de la gestion photo
+:::

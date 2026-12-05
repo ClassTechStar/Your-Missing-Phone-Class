@@ -123,3 +123,16 @@ Caso 3: Automatización del "flujo de buenos días"
 - <strong>Pasos</strong>: iOS: Atajos &gt; Automatización &gt; Activación por hora &gt; añadir "Obtener clima" + "Ajustar volumen" + "Abrir app"; Android: MacroDroid &gt; Disparador (hora 7:00) &gt; Acción (volumen multimedia / abrir URL / TTS leer clima).
 - <strong>Resultado esperado</strong>: Se puede usar sin instalación, reduciendo la barrera de entrada.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Elementos de la automatización: disparador + acción + lógica de decisión opcional
+- Atajos de iOS: rutina de buenos días con un toque, ahorro automático, gastos registrados al escanear
+- Android: clicadores automáticos (macros de pantalla), Tasker (la automatización más potente), MacroDroid (amigable para principiantes)
+- Trampas: disparadores de ubicación imprecisos, iOS no se ejecuta en automático sin confirmación manual, Tasker necesita permiso de accesibilidad
+- Mentalidad de automatización: convierte la rutina en condición → acción, y el móvil será tu asistente personal
+:::

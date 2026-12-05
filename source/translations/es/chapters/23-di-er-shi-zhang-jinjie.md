@@ -222,3 +222,15 @@ pkg update &amp;&amp; pkg upgrade
 4. :usa el comando
 5. termux-change-repo
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Modo desarrollador: siete toques al número de compilación para activarlo
+- Bloqueo BL: protección del fabricante; desbloquéalo con cautela
+- Root: el riesgo supera el beneficio; para usuarios normales no se recomienda
+- Magisk sigue necesitando el BL desbloqueado, pero puede ocultar el estado de root
+:::

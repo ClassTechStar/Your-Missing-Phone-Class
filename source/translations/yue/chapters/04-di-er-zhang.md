@@ -278,3 +278,19 @@ kind: chapter
 - iPhone：[相片] > 選中相片 > 隱藏（僅 Face ID 驗證後可查看）。
 - 華為/小米：[相簿] > 長按照片 > 「移入保險櫃」。
 - 第三方加密 App：<strong>360 安全相簿</strong>、<strong>騰訊相冊管家（私隱相簿）</strong>、<strong>KeepSafe</strong> 等，單獨密碼保護，隱蔽性更好。
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小結
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 三層儲存體系：機身 / SD 卡 / 雲
+- 安卓常見資料夾嘅含義（DCIM、Download 等）
+- 數據備份 = 雲備份 + 本地備份雙保險
+- 刪除唔等於銷毀，要「覆寫」先至真係擦除
+- 常見文件格式速查（圖片/音頻/視頻/文檔）
+- 「時間+事件」命名法係基本規範
+- 72小時自動清理解決社交 App 快取堆積
+- 圖片雙重保護：打碼 + EXIF 剝離
+:::

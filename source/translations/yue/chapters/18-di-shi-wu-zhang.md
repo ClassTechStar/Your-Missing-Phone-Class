@@ -235,3 +235,16 @@ GaN充電器——出差黨嘅好拍檔
 2. 分析耗電詳情：睇電池設定入面嘅圖表同App列表，揾出耗電元兇。
 3. 制定對策：限制後台耗電異常嘅App。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小結
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 鋰電池：隨用隨充，怕熱，會老化
+- 健康度低過 80% 續航明顯變短
+- 快充協議：PD/QC/VOOC/SuperCharge 互唔通用
+- 無線充電 Qi2 加入磁吸定位
+- 慳電核心：較低螢幕亮度+閂後台+轉 4G
+:::

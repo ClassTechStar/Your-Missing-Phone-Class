@@ -110,3 +110,15 @@ Experimente agora: Explore as funções exclusivas do HarmonyOS
 3. Deslize para cima em alguns ícones de aplicativos comuns e veja o que seus cartões de serviço exibem.
 4. Vá para Configurações > Privacidade e veja quais aplicativos usaram permissões sensíveis recentemente.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- HarmonyOS = sistema operacional distribuído, pensado para muitos dispositivos desde o início
+- HarmonyOS 4.3 é compatível com AOSP e pode rodar apps Android
+- HarmonyOS NEXT é totalmente autônomo e não suporta mais apps Android
+- Antes de atualizar, confirme que seus apps de uso diário já têm versões nativas
+:::

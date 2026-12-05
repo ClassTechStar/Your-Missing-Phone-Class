@@ -405,3 +405,24 @@ Bitwarden 之免費版支持個人密碼共享（通過"發送 Send"功能限時
 4. 導入現有密碼（若有）或始添新密碼。
 5. 查安全審計報告，覓需改之密碼。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小結
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 密碼之管，惟記主碼一而已
+- Bitwarden 開源而免費，1Password 用之甚適
+- 主碼宜長而繁，並啟再驗之證
+- 時審密碼之安
+- 零知之構：供者亦莫見爾碼，密於本地而成
+- AES-256 + PBKDF2/Argon2 派生之函，乃密碼庫安全之基石
+- LastPass 2022 之變誡曰：主碼弱者，其險最甚
+- 密碼之強視乎「熵」：長與亂，愈於繁符
+- HaveIBeenPwned 以查洩，1Password Watchtower 以監異
+- Passkey 本於 FIDO2/WebAuthn，抗釣魚而毋須傳碼
+- Passkey 跨器同步：iCloud 鑰匙之串/Google 密碼之管已承之
+- 硬鑰（YubiKey/Titan）抗釣魚與 SIM 之劫，宜高敏之人
+- 1Password 共享保險之庫，兼 Bitwarden 緊急之訪，家室同用彌安
+:::

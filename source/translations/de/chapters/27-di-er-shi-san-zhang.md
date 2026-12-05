@@ -123,3 +123,16 @@ Fallbeispiel 3: Automatisierter „Guten-Morgen-Ablauf"
 - <strong>Schritte</strong>: iOS: Kurzbefehle → Automatisierung → Zeit-Trigger → „Wetter abrufen" + „Lautstaerke einstellen" + „App oeffnen" hinzufuegen; Android: MacroDroid → Ausloeser (Zeit 7:00) → Aktionen (Medienlautstaerke / URL oeffnen / TTS-Wettervorlesung).
 - <strong>Erwartetes Ergebnis</strong>: Ohne Installation realisierbar – senkt die Einstiegshuerde.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Bausteine der Automatisierung: Auslöser + Aktion + optionale Entscheidungslogik
+- iOS-Kurzbefehle: Morgens eins Gute-Morgen-Ritual, automatischer Stromsparmodus, Ausgaben per Scan erfassen
+- Android: Auto-Klicker (Bildschirm-Makros), Tasker (die mächtigste Automatisierung), MacroDroid (einsteigerfreundlich)
+- Stolperfallen: ungenaue Standort-Trigger, iOS läuft nicht automatisch ohne manuelle Bestätigung, Tasker braucht die Bedienungshilfen-Berechtigung
+- Automatisierungs-Denke: wiederkehrende Arbeit in Bedingung → Aktion verwandeln, und das Handy wird dein persönlicher Assistent
+:::

@@ -118,3 +118,17 @@ DNS（域名系统）就像是互联网的电话本：你输入「baidu.com」�
 3. <strong>权限大扫除</strong>：进入设置 > 隐私/权限管理，逐个App审查权限。标记出那些权限要求不合理（比如计算器要通讯录）的App，考虑卸载或用替代品。
 4. <strong>检查账号安全</strong>：打开Apple ID或Google账号的安全页面，看看有没有不明设备登录，确认2FA已开启，检查恢复联系人是否可信。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小结
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- VPN = 加密隧道，免费VPN反而可能偷你的数据
+- 公共Wi-Fi防中间人攻击：认HTTPS、关自动连接、敏感事用流量
+- HTTPS握手四次对话完成加密，但钓鱼网站也能用HTTPS
+- DoH/DoT 加密DNS查询，防止运营商偷看你的上网记录
+- 无痕模式 = 本地擦除器，不是网络隐身衣，ISP和网站依然能看到你
+- 安全清单：关自动连Wi-Fi、换加密DNS、开2FA、查App权限、禁Juice Jacking
+:::

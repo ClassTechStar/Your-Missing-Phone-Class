@@ -193,3 +193,18 @@ IPA（iOS App Store Package）同爲壓縮包，結構略異：
 {class="mt-1"}
 實操之環：審三App之權
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小結
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- App 之裝，首推官用之坊
+- APK 安裝之包 = 證書 + 資源 + 配置之檔 + 二進之制
+- 慎用「清理加速」之屬，恆駐於後者，理也
+- 驗應用之籤以防竄改，系統之護也
+- 純淨之模 = 惟許官坊之裝，防惡軟之首牆也
+- 「電子寄生蟲」者，謂遭植木馬之盜版軟件也
+- 應用之坊審核之制：掃毒+審權+認開發者
+:::

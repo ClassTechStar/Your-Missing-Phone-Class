@@ -75,3 +75,15 @@ Probieren Sie es aus: Bauen Sie Ihren mobilen Arbeitsworkflow auf
 3. Wählen Sie eine Cloud-Speicher-App und richten Sie das automatische Backup von Smartphone-Fotos ein (am besten „Nur über WLAN sichern", um Datenvolumen zu sparen).
 4. Erstellen Sie in Notion oder Feishu eine neue Seite und versuchen Sie, eine einfache „Arbeitsjournal"-Vorlage zu erstellen.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- WPS Office läuft in China am besten, Microsoft 365 hat die beste Kompatibilität
+- Notizen in drei Phasen: hingekritzelt → später lesen → Wissenssystem
+- Mit dem Handy scannen: Notizen/Mic Lens/Baimiao/CamScanner
+- Cloud nach Bedarf: iCloud/OneDrive/Baidu/Aliyun Drive, jedes mit eigenen Stärken
+:::

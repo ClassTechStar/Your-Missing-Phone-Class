@@ -261,3 +261,15 @@ Mãos à Obra: Conheça a Capacidade da Sua Câmera
 3. Encontre uma cena adequada para modo noturno ou modo estrelas; fixe o celular e fotografe uma foto noturna.
 4. Experimente o modo panorama na horizontal para uma grande cena, cuidando para mover o celular de forma estável.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Os três elementos do vídeo: resolução, taxa de quadros, bitrate
+- H.265 comprime 50% a mais que o H.264
+- ProRes é o codec profissional da Apple: arquivos enormes
+- HDR10/10+/Dolby Vision: cada um tem seu nicho
+:::

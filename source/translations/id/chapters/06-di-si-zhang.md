@@ -193,3 +193,18 @@ Pilih 3 aplikasi yang sering digunakan (seperti sosial, belanja, alat), masuk ke
 {class="mt-1"}
 Bab 5: Membuat Ponsel Lebih Memahami Anda, Pengaturan Dasar
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Pasang aplikasi terutama dari toko resmi
+- Paket APK = sertifikat + sumber daya + konfigurasi + biner
+- Hati-hati aplikasi "pembersih-pengakselerasi"; aplikasi bertahan di latar belakang bisa jadi wajar
+- Verifikasi tanda tangan aplikasi mencegah manipulasi: perlindungan di level sistem
+- Mode murni = pemasangan hanya dari toko resmi: tembok pertama melawan malware
+- "Parasit digital" berarti aplikasi bajakan yang ditanami trojan
+- Mekanisme tinjauan toko aplikasi: pemindaian virus + tinjauan izin + verifikasi pengembang
+:::

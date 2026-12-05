@@ -254,3 +254,16 @@ Hands-On: Set Up and Manage a Hotspot
 2. Use another device (like a computer) to search for and connect to this Wi-Fi.
 3. On your phone, see if you can manage connected devices or kick off unrecognized ones.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 4G/5G each have their place; 5G-A is the enhanced version
+- Key technical differences of Wi-Fi 6/6E/7
+- Public Wi-Fi demands caution; avoid entering sensitive information
+- Bluetooth 5.x keeps improving, LE Audio has started to spread
+- NFC works within 10cm; physical proximity is the security guarantee
+:::

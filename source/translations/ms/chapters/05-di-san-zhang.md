@@ -251,3 +251,16 @@ Bab 4: Pasang dan Urus Aplikasi — "Pakej Kemahiran" Telefon
 2. Satu, Kedai Rasmi: "Supermarket Aplikasi" Paling Selamat
 3. Android
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 4G/5G masing-masing ada peranan; 5G-A ialah versi dipertingkat
+- Perbezaan teknikal utama Wi-Fi 6/6E/7
+- Wi-Fi awam menuntut keberhatan: jangan taip maklumat sensitif
+- Bluetooth 5.x terus berkembang, LE Audio mula meluas
+- NFC berfungsi dalam 10cm: kedekatan fizikal itu sendiri ialah jaminannya
+:::

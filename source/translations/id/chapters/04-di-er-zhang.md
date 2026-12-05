@@ -278,3 +278,19 @@ Untuk gambar sensitif yang perlu <strong>disimpan jangka panjang</strong>(KTP, k
 - iPhone: [Foto] &gt; pilih foto &gt; Hide (hanya bisa dilihat setelah verifikasi Face ID);
 - Huawei/Xiaomi: [Album] &gt; long press foto &gt; "Pindahkan ke Brankas";
 - Aplikasi enkripsi pihak ketiga:<strong>360 Secure Album</strong>,<strong>Tencent Album Manager (Album Privat)</strong>,<strong>KeepSafe</strong> , dll, perlindungan kata sandi terpisah, lebih tersembunyi
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Penyimpanan tiga lapis: perangkat / kartu SD / cloud
+- Arti folder umum di Android (DCIM, Download, dll.)
+- Cadangan data = cadangan cloud + cadangan lokal, perlindungan ganda
+- Menghapus bukan memusnahkan; hanya "menimpa" yang benar-benar menghapus
+- Panduan cepat format berkas umum (gambar/audio/video/dokumen)
+- Penamaan "tanggal + peristiwa" adalah konvensi dasar
+- Pembersihan otomatis 72 jam menyelesaikan menumpuknya cache aplikasi sosial
+- Perlindungan ganda foto: penyamaran + pengupasan EXIF
+:::

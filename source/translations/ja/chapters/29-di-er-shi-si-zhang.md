@@ -169,3 +169,15 @@ Q2：ロック解除後にRoot化するには？
 1. カスタムRecovery（TWRPなど）のフラッシュ。
 2. Recovery経由でMagiskなどのRoot管理ツールをフラッシュし、bootイメージをパッチしてRoot権限を取得。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+この章のまとめ
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Bootloaderは起動の門番、署名検証で改ざんを防ぐ
+- BL解除はブランドごとに方針が異なる（Xiaomi可/Huawei不可）
+- Rootの方法：Magisk/KernelSU/SuperSU
+- ROM書き換えの3類型：公式ROM/サードパーティRecovery/サードパーティROM
+:::

@@ -193,3 +193,18 @@ Exercice pratique : examiner les autorisations de 3 applications
 {class="mt-1"}
 Choisissez 3 applications courantes (comme sociale, shopping, utilitaire), accédez à la page de gestion des autorisations des applications dans [Paramètres], examinez chaque autorisation et désactivez ou modifiez en « Autoriser uniquement pendant l'utilisation » les autorisations sensibles non nécessaires.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Installez les applis d’abord depuis les boutiques officielles
+- Un paquet APK = certificat + ressources + configuration + binaire
+- Méfiez-vous des applis « nettoyeurs-accélérateurs » ; qu’une appli résidente en arrière-plan est raisonnable
+- La vérification de signature des applis empêche la falsification : protection au niveau du système
+- Mode pur = installations uniquement depuis la boutique officielle : le premier mur contre les maliciels
+- « Parasites numériques » désigne les versions piratées avec des chevaux de Troie à l’intérieur
+- Mécanisme de revue des boutiques : analyse antivirale + revue des permissions + vérification des développeurs
+:::

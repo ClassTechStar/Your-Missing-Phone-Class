@@ -250,3 +250,20 @@ Reserve um momento livre para experimentar o seguinte:
 3. Use o <strong>toque com três dedos</strong> para ampliar um texto em 200% e experimente o cotidiano de um usuário com deficiência visual;
 4. Desative todas as funções anteriores e reflita: "Se eu precisasse dessas funções para sempre, como eu gostaria que fossem projetadas?"
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Tela: resolução, taxa de atualização, brilho automático
+- Som: volumes de toque/mídia/notificações geridos separadamente
+- Armazenamento: limpe com regularidade cache e arquivos desnecessários
+- Biometria: digital contra rosto; 3D vence 2D em segurança
+- Leitores de tela: VoiceOver no iOS / TalkBack no Android são os olhos de usuários com deficiência visual
+- Ampliação: alto contraste, texto em negrito e filtros de cor - o trio
+- Descrição de imagens por IA: a IA lê imagens, cardápios e captchas para você
+- Legendas ao vivo: um salva-vidas para quem não ouve e para ambientes barulhentos
+- RTT/TTY: quem perdeu a voz ou a audição também pode telefonar
+:::

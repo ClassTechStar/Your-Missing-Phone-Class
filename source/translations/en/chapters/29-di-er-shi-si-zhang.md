@@ -169,3 +169,15 @@ Q2: How to Root After Unlocking?
 1. Flashing a custom Recovery (such as TWRP).
 2. Flashing Magisk or other Root managers through Recovery to patch the boot image and gain Root access.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- The Bootloader is the gatekeeper at startup; signature verification prevents tampering
+- BL unlock policies differ by brand (Xiaomi allows it/Huawei locks it)
+- Root options: Magisk/KernelSU/SuperSU
+- Three flashing types: official ROM/third-party recovery/third-party ROM
+:::

@@ -116,3 +116,16 @@ Prática: faça um check-up completo na sua conta
 4. Confirme que o "Buscar meu celular" está ativado.
 5. Se você usa Android, verifique se o backup em nuvem da marca, backup do Google e backup do WeChat estão todos cobertos.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- A conta é o registro civil da sua vida digital: junta contatos, fotos, compras e Encontrar o celular
+- Três obrigações: ative o 2FA, defina a chave de recuperação, confirme que Encontrar o celular está ativo
+- Os 5GB do iCloud não bastam: limpe ou passe para 50GB por cerca de ¥1/mês
+- Sincronização é bidirecional (apagou aqui, some em todo lugar), backup é retrato de mão única (apagou aqui, lá fica)
+- Usuários Android, confiram separadamente: backup na nuvem da marca, backup Google, backup WeChat
+:::

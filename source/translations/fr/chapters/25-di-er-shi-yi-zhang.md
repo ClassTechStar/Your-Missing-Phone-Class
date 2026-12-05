@@ -108,3 +108,17 @@ Faites-le maintenant : faites un « check-up de sécurité » de votre smartphon
 3. <strong>Grand nettoyage des permissions</strong>: entrez dans Réglages &gt; Confidentialité/Gestion des permissions, passez en revue les permissions application par application. Marquez les applications aux exigences de permissions déraisonnables (comme une calculatrice demandant les contacts), envisagez de les désinstaller ou de trouver des alternatives.
 4. <strong>Vérifiez la sécurité du compte</strong>: ouvrez la page de sécurité de votre identifiant Apple ou compte Google, regardez s'il y a des connexions d'appareils inconnus, confirmez que 2FA est activé, vérifiez que les contacts de récupération sont fiables.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- VPN = tunnel chiffré ; un VPN gratuit peut être lui-même à voler vos données
+- Défense contre l’homme du milieu en Wi-Fi public : faites confiance à HTTPS, coupez la connexion automatique, le sensible uniquement en données mobiles
+- La poignée de main HTTPS chiffre en quatre échanges, mais les sites de phishing font aussi du HTTPS
+- DoH/DoT chiffrent les requêtes DNS : votre opérateur n’espionne plus votre navigation
+- Le mode incognito est une gomme locale, pas une cape d’invisibilité : votre fournisseur d’accès et les sites vous voient toujours
+- Liste de sécurité : coupez la connexion Wi-Fi automatique, passez à un DNS chiffré, activez le 2FA, vérifiez les permissions des applis, bloquez le Juice Jacking
+:::

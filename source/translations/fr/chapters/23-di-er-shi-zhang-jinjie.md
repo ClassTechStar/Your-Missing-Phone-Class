@@ -222,3 +222,15 @@ Google met à jour les règles de détection de temps en temps, et les éditeurs
 4. Trouvez « Échelle d'animation de fenêtre », « Échelle d'animation de transition », « Échelle de durée d'animation », réglez-les toutes sur 0,5x ou désactivez-les.
 5. Sentez si le téléphone est devenu plus rapide.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Mode développeur : sept pressions sur le numéro de build pour l’activer
+- Verrou BL : protection du fabricant ; déverrouillez avec prudence
+- Root : le risque l’emporte sur le bénéfice ; déconseillé aux utilisateurs ordinaires
+- Magisk exige toujours le BL déverrouillé, mais sait masquer l’état de root
+:::

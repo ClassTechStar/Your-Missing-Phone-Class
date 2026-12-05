@@ -254,3 +254,16 @@ NFC本於RFID技而變，支持三作之模：
 2. 用另一設備（如電腦）搜而連此Wi-Fi。
 3. 於手機端觀之，能否理已連之設備，或踢去不識之設備。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小結
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 4G/5G 各有所司，5G-A 乃其增強之版
+- Wi-Fi 6/6E/7 關鍵技術之異
+- 公共之 Wi-Fi 必警惕，勿輸要密之訊
+- 藍牙 5.x 進而不已，LE Audio 始普
+- NFC 之作，距不逾十公分，其要乃物理之保安
+:::

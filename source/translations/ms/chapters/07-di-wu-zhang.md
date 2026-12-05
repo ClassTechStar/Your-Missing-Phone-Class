@@ -257,3 +257,20 @@ Buka
 3. Bab 6: Lindungi Kehidupan Digital Anda, Keselamatan &amp; Privasi <strong>Keselamatan telefon = keselamatan privasi + keselamatan harta. Dalam era data sebagai aset ini, melindungi telefon bermaksud melindungi diri anda.</strong> Satu, Kunci Skrin: Garis Pertahanan Fizikal Pertama
 4. Kunci skrin adalah garis pertahanan pertama telefon anda, dan juga yang paling mudah diabaikan.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Skrin: resolusi, kadar segar semula, kecerahan automatik
+- Bunyi: volum dering/media/pemberitahuan diurus berasingan
+- Storan: bersihkan cache dan fail tidak perlu secara berkala
+- Biometrik: cap jari lawan wajah; 3D lebih selamat daripada 2D
+- Pembaca skrin: VoiceOver pada iOS / TalkBack pada Android ialah mata pengguna cacat penglihatan
+- Pembesaran: kontras tinggi, teks tebal, dan penapis warna - trio
+- Perihalan imej AI: biar AI membacakan imej, menu dan captcha untuk anda
+- Sari kata langsung: penyelamat pengguna kurang dengar dan persekitaran bising
+- RTT/TTY: yang hilang suara atau pendengaran tetap boleh menelefon
+:::

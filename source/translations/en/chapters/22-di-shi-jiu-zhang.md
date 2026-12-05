@@ -104,3 +104,16 @@ Memorize Now: These Lifesaving Operations Should Be Second Nature
 4. <strong>Toggle Airplane Mode</strong>: Swipe down to Control Center, turn on Airplane Mode, count to 5 in your head, turn it off, see if network recovers.
 5. Screenshot the steps for these operations, or write them in Notes. When problems arise, you don't need to frantically search, just flip through Notes.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Lag and overheating in four steps: recall recent changes → check storage → check power drain → check signal
+- App crash routine: close and reopen → update → check permissions → clear cache → reinstall
+- Will not charge: clean the port first, then swap cable and plug to locate the fault
+- No network: toggle airplane mode → forget the Wi-Fi and reconnect → reboot the router
+- The universal restart fixes most odd problems; choose authorized repair points, and back up plus sign out before handing it in
+:::

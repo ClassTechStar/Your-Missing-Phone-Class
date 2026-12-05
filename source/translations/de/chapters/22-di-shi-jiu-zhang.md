@@ -104,3 +104,16 @@ Android
 4. <strong>USB-Debugging</strong>: Verbindung zum Computer für fortgeschrittene Operationen wie Flashen, Datenwiederherstellung
 5. Animationsgeschwindigkeit anpassen
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Ruckeln und Hitze in vier Schritten: Änderungen Revue passieren lassen → Speicher prüfen → Verbrauch prüfen → Signal prüfen
+- Routine bei App-Abstürzen: schließen und neu öffnen → aktualisieren → Berechtigungen prüfen → Cache leeren → neu installieren
+- Lädt nicht: erst die Buchse reinigen, dann Kabel und Netzteil kreuzweise tauschen, um den Schuldigen zu finden
+- Kein Netz: Flugmodus aus/ein → WLAN vergessen und neu verbinden → Router neu starten
+- Der Allround-Neustart löst die meisten seltsamen Probleme; zur Reparatur nur autorisierte Werkstätten, vorher Backup + Abmelden
+:::

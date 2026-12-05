@@ -69,3 +69,16 @@ Pratique: Complete um Ciclo de Fotografar + Editar + Organizar com o Celular
 3. Crie um álbum exclusivo para essa foto, com o nome "Minhas Obras".
 4. Verifique se o backup na nuvem está ativado e garanta que a foto já tem uma cópia salva na nuvem.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Quatro erros comuns: lente suja, exposição sem ajuste, abuso do flash, zoom digital mal usado
+- O modo noturno funde vários quadros; mão firme por 2-4 segundos
+- Modo pro: ISO mais baixo, imagem mais limpa; o obturador comanda a luz
+- Fluxo de pós-produção: corrija → ajustes básicos → retoque local → estilize
+- Busca inteligente + limpeza regular + álbuns manuais = o trio do gerenciamento de fotos
+:::

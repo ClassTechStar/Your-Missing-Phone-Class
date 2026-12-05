@@ -312,3 +312,14 @@ Lista delle mansioni del mese
 2. Usa il modello di questa sezione per redigere un "Allegato per la gestione degli asset digitali personali" , e accordati con la famiglia sul luogo di conservazione.
 3. Verifica se in casa ci sono 2 o più vecchi telefoni inutilizzati e prenota un ritiro ufficiale o su piattaforma regolare.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Vendere il vecchio telefono: prima backup → esci dagli account → cancellazione cifrata → riempi e ricancella
+- Eredità digitale: Contatto legacy iCloud/Account inattivo Google
+- Ritiro: prima i programmi ufficiali di trade-in; il vecchio telefono può fare da telecamera o navigatore
+:::

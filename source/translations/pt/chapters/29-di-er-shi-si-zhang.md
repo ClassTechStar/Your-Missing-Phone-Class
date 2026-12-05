@@ -169,3 +169,15 @@ Q2: Como obter Root após o desbloqueio?
 1. Instalar um Recovery personalizado (como TWRP).
 2. Através do Recovery, instalar um gerenciador de Root como Magisk para corrigir a imagem de boot e obter privilégios Root.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- O Bootloader é o porteiro da inicialização; a verificação de assinatura impede adulteração
+- Políticas de desbloqueio BL variam por marca (Xiaomi permite/Huawei bloqueia)
+- Opções de root: Magisk/KernelSU/SuperSU
+- Três tipos de flash: ROM oficial/Recovery de terceiros/ROM de terceiros
+:::

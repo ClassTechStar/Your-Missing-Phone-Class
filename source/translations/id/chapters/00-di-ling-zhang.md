@@ -85,3 +85,17 @@ Sama seperti menjaga kesehatan tidak bisa menunggu sakit baru ke dokter,<strong>
 - <strong>Pencegahan utama</strong>: Instal aplikasi hanya dari toko resmi, hilangkan informasi sensitif foto sebelum dikirim, jangan gunakan kata sandi yang sama berulang,"tindakan kecil" ini biayanya sangat rendah, tapi bisa menangkal sebagian besar risiko.
 - <strong>Pemeriksaan berkala</strong>: Atur folder unduhan sebulan sekali, audit izin sekali per kuartal, cadangan penuh sekali per enam bulan, ritme tetap jauh lebih efektif daripada pemadam kebakaran sesaat.
 - <strong>Sisakan jalan mundur</strong>: Aktifkan sinkronisasi cloud, catat akun dan kata sandi dengan baik, tulis sebuah "daftar warisan digital",pastikan ketika kejadian tak terduga terjadi, Anda dan keluarga bisa menghadapinya dengan tenang.
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Pahami posisi buku ini: sains digital yang bicara lugas dan bisa langsung dipraktikkan
+- Kuasai sistem simbol: arti [tombol], >, tebal, dan miring
+- Mengapa kapasitas ponsel "menyusut": penyebab utamanya
+- Bangun kebiasaan mencatat spesifikasi ponselmu sendiri
+- Ponsel = brankas aset digital; pencegahan lebih dulu adalah gagasan inti
+- Data seringkali lebih berharga daripada perangkat kerasnya sendiri
+:::

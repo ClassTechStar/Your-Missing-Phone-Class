@@ -85,3 +85,17 @@ Wie bei der Gesundheit man nicht erst zum Arzt geht, wenn man krank ist.<strong>
 - <strong>Prävention zuerst</strong>: Apps nur aus offiziellen Stores, Fotos vor dem Teilen anonymisieren, keine doppelten Passwörter – diese "kleinen Handgriffe" kosten kaum Zeit, wehren aber die meisten Risiken ab.
 - <strong>Regelmäßige Kontrollen</strong>: Einmal pro Monat Download-Ordner aufräumen, einmal pro Quartal Berechtigungen prüfen, alle sechs Monate ein Voll-Backup – ein fester Rhythmus ist hundertmal wirksamer als Notfall-Fehlerbehebung.
 - <strong>Puffer einplanen</strong>: Cloud-Sync aktivieren, Zugangsdaten sicher notieren, eine "digitale Erbe-Liste" anlegen – damit du und deine Familie bei einem Notfall ruhig reagieren könnt.
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Die Position des Buchs verstehen: eine klare, hands-on Tech-Einführung zum Mitmachen
+- Beherrsche das Symbolsystem: was [Tasten], >, Fett und Kursiv bedeuten
+- Warum der Telefonspeicher „schrumpft“: die Hauptgründe
+- Gewohnheit entwickeln: die Specs des eigenen Handys aufschreiben
+- Handy = Tresor digitaler Werte; Vorsorge zuerst ist die Kernidee
+- Daten sind oft mehr wert als die Hardware selbst
+:::

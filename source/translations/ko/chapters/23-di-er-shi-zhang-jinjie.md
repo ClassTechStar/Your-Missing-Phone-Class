@@ -232,3 +232,15 @@ Shamiko는 LSPosed 저장소 또는 GitHub를 통해 배포됩니다.</li> <li><
 </li> </ul> <div class="practice-box rounded-lg p-4 mt-4"> <p class="font-semibold">직접 해보기: 개발자 모드를 켜고 애니메이션 속도 조정</p> <ol class="list-decimal pl-6 mt-1 space-y-1"> <li>설정 > 휴대전화 정보로 진입.</li> <li>"빌드 번호"를 7회 연속 탭하여 개발자 모드가 활성화되었다는 알림이 나타날 때까지.
 </li> <li>설정으로 돌아가 "개발자 옵션" 찾기(보통 설정 하단 또는 "시스템" 안에 있음).</li> <li>"창 애니메이션 배율", "전환 애니메이션 배율", "애니메이터 기간 배율"을 찾아 모두 0.5x로 설정하거나 끄기.
 </li> <li>스마트폰이 빨라졌는지 느껴보세요.</li> </ol> </div> </p>
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+이 장 요약
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 개발자 모드: 빌드 번호 7회 연타로 활성화
+- BL 잠금: 제조사 보호 장치, 해제는 신중하게
+- Root는 위험이 이득보다 커서 일반 사용자에게는 비추천이에요
+- Magisk도 BL 해제가 필요하지만 Root 상태를 숨길 수 있어요
+:::

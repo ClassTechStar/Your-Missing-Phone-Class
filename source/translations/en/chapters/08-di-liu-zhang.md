@@ -189,3 +189,19 @@ Try Enabling and Simulating "Remote Lock"
 2. On a computer browser or another phone, log into the corresponding cloud service account (iCloud.com or brand cloud service website).
 3. Find the "Find Device" feature, try initiating a "Play Sound" or simulating a "Lock" command on your own phone to familiarize yourself with the entire process.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Lock screen password + two-factor authentication are the baseline defense
+- App permissions: enable as needed, least-privilege principle
+- No payments or logins over public Wi-Fi
+- In the AI era seeing is not believing: face and voice clones, fake authority and fake investments are the most common tricks
+- Defense playbook: action verification + secret code check + second confirmation
+- Strip photos before sharing: turn off location and device info in EXIF
+- IoT devices: change the default password
+- When scammed, remember: do not trust easily, do not disclose, do not transfer
+:::

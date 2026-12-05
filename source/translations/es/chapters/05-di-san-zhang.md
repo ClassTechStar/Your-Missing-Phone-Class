@@ -254,3 +254,16 @@ Manos a la obra: configura y gestióna el punto de acceso
 2. Con otro dispositivo (por ejemplo, la computadora), busca y conéctate a este Wi-Fi.
 3. Comprueba desde el teléfono si puedes gestionar los dispositivos conectados o expulsar a los desconocidos.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 4G/5G tienen papeles distintos; el 5G-A es la versión reforzada
+- Diferencias técnicas clave del Wi-Fi 6/6E/7
+- El Wi-Fi público exige cautela: no introduzcas información sensible
+- El Bluetooth 5.x sigue mejorando, el LE Audio empieza a popularizarse
+- El NFC trabaja a 10cm o menos: la cercanía física es la propia garantía
+:::

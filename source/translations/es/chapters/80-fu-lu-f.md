@@ -160,3 +160,19 @@ Recordatorio Final
 {class="mt-1"}
 Usa la traducción de imágenes con IA
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Los plegables están maduros pero no son de masas: un “adorno”, no un “socorro”
+- Doblar a lo ancho = móvil + tableta; doblar a lo largo = bolsillo + mirada rápida en la pantalla externa
+- Ideal para: lectura intensiva/negocios/creación en hover/mujeres que valoran la portabilidad
+- Seis comprobaciones al comprar: tipo de bisagra, pantalla interna UTG, marca del pliegue, tamaño de la pantalla externa, peso y grosor, precio de la reparación
+- Trucos exclusivos: multitarea en pantalla dividida, hover a 90 grados, mirada rápida en la pantalla externa, modo PC
+- Cuidados esenciales: no abrirlo y cerrarlo con frío, protegerlo de arena y polvo, nunca película normal en la pantalla interna, bisagra a salvo del polvo
+- Expectativas: la marca del pliegue es permanente, es más pesado y grueso, la batería es normal, la reventa pierde valor, reparar es caro
+- Filosofía de compra: lo compras por su forma única, no porque sea “más avanzado”
+:::

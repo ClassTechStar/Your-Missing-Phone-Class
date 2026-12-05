@@ -278,3 +278,19 @@ kind: chapter
 - iPhone：[照片] &gt; 選中照片 &gt; 隱藏（僅Face ID驗證後可覽）。
 - iPhone：[照片] &gt; 選中照片 &gt; 隱藏（僅Face ID驗證後可覽）。
 - 第三方加密App：<strong>360安全相冊</strong>、<strong>騰訊相冊管家（隱私相冊）</strong>、<strong>KeepSafe</strong> 等，單獨密碼保護，隱蔽性更佳。
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小結
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 三層儲存之制：機身 / SD 卡 / 雲
+- 安卓常見之夾，其義若何（DCIM、Download 等）
+- 數據之備 = 雲備 + 本地備，兩全之策
+- 刪者非毀也，必「覆寫」方能真除
+- 常見檔式之速查（圖/音/視/文）
+- 「時+事」命名之法，斯為常式
+- 七十二時自動清理，以解社交 App 快取之積
+- 圖之重護：掩其碼 + 去 EXIF
+:::

@@ -70,3 +70,16 @@ If you play games, open Game Mode and see what settings you can optimize (do-not
 4. To-Do Lists
 5. : System memo, Microsoft To Do (lightweight); TickTick, Todoist (full-featured)
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- NetEase Cloud Music leads for playlists, QQ Music has the widest catalog, Apple Music is clean and lossless, Spotify has strong recommendations
+- Xiaoyuzhou is the first choice for Chinese-language podcasts; make good use of speed boost + auto cleanup
+- Local video: VLC (all formats) or nPlayer (gesture control)
+- WeChat Read highlights are social + Kindle sync; always turn on eye-care mode
+- Game mode keeps the frame rate smooth first; a cooling clip helps an overheating phone
+:::

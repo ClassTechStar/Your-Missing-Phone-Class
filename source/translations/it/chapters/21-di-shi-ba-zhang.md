@@ -107,3 +107,15 @@ Allenati: fai una prova completa di backup
 4. Fai il backup della cronologia chat di WeChat: apri WeChat → Io → Impostazioni → Generale → Migrazione e backup cronologia chat → Backup su computer.
 5. Copia il file vcf dei contatti e la cartella delle foto su un disco esterno o una chiavetta USB, completando il "3-2-1" con "una copia offline altrove".
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Backup completo: locale sul PC (il più affidabile) + cloud (il più comodo), doppia protezione
+- La cronologia di WeChat è il caso più particolare: la porta via solo il backup interno di WeChat, gli strumenti di migrazione no
+- Regola 3-2-1: 3 copie, 2 tipi di supporto, 1 fuori casa
+- Cambio telefono: stessa marca, app ufficiale di migrazione; tra marche diverse prepara prima un passaggio di dati
+:::

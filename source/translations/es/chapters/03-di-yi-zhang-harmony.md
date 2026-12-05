@@ -110,3 +110,15 @@ Prueba ahora: experimenta las funciones carácterísticas de HarmonyOS
 3. Desliza hacía arriba varios iconos de App de uso frecuente y observa qué contenido muestran sus tarjetas de servicio.
 4. Ve a Configuración &gt; Privacidad y revisa qué aplicaciones han usado permisos sensibles recientemente.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- HarmonyOS = sistema operativo distribuido, pensado para muchos dispositivos desde su nacimiento
+- HarmonyOS 4.3 es compatible con AOSP y puede ejecutar apps de Android
+- HarmonyOS NEXT es totalmente autónomo y ya no admite apps de Android
+- Antes de actualizar, asegúrate de que tus apps habituales tienen versiones nativas
+:::

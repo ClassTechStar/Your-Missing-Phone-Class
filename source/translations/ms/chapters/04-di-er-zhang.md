@@ -278,3 +278,19 @@ Kaedah biasa pembersihan metadata (EXIF) (operasi asas, perlindungan mendalam li
 - ,
 - Pengurus Album Tencent (Album Privasi)
 - ,<strong>KeepSafe</strong> AI. AI tanpa peranan ialah seorang "ahli serba boleh tetapi tidak mahir dalam apa-apa"; dengan peranan, ia boleh "memasuki" identiti itu, berfikir seperti profesional tersebut.<strong>Bab 3: Sambungkan Telefon ke "Garis Hayat", Rangkaian</strong> AI. AI tanpa peranan ialah seorang "ahli serba boleh tetapi tidak mahir dalam apa-apa"; dengan peranan, ia boleh "memasuki" identiti itu, berfikir seperti profesional tersebut.<strong>Sifar, Tidak Keliru dengan Rangkaian, Bezakan "Jalan" dan "Kenderaan" Wi-Fi dan Data Mudah Alih</strong> Ramai orang mempunyai ,ikon Wi-Fi dan isyarat yang menyala serentak di bahagian atas skrin telefon, tetapi keliru tentang perbezaan asas antara keduanya. Kesalahpahaman klasik ialah:
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Storan tiga lapis: peranti / kad SD / awan
+- Maksud folder biasa di Android (DCIM, Download dan lain-lain)
+- Sandaran data = sandaran awan + sandaran setempat, perlindungan berganda
+- Padam bukan memusnahkan; hanya "menimpa" yang benar-benar memadam
+- Panduan pantas format fail biasa (imej/audio/video/dokumen)
+- Penamaan "tarikh + peristiwa" ialah konvensyen asas
+- Pembersihan automatik 72 jam menyelesaikan penumpukan cache aplikasi sosial
+- Perlindungan berganda gambar: kaburkan + tanggalkan EXIF
+:::

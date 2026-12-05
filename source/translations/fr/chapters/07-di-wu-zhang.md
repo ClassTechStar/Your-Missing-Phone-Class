@@ -250,3 +250,20 @@ Trouvez un moment libre et faites les expériences suivantes :
 3. Utilisez le <strong>tap à trois doigts</strong> pour agrandir un texte à 200 %, vivez le quotidien d'un utilisateur malvoyant ;
 4. Désactivez toutes les fonctionnalités précédentes, et réfléchissez à « si j'avais besoin de ces fonctionnalités en permanence, comment je voudrais qu'elles soient conçues »
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Écran : résolution, taux de rafraîchissement, luminosité automatique
+- Son : volumes sonnerie/média/notifications gérés séparément
+- Stockage : nettoyez régulièrement cache et fichiers inutiles
+- Biométrie : empreinte contre visage ; le 3D l’emporte sur le 2D en sécurité
+- Lecteurs d’écran : VoiceOver sur iOS / TalkBack sur Android sont les yeux des utilisateurs malvoyants
+- Agrandissement : contraste élevé, texte en gras, filtres de couleur : le trio
+- Description d’images par l’IA : l’IA lit pour vous images, menus et captchas
+- Les sous-titres en direct : une bouée pour les malentendants et les environnements bruyants
+- RTT/TTY : ceux qui ont perdu la voix ou l’ouïe peuvent téléphoner
+:::

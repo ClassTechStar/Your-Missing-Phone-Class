@@ -75,3 +75,15 @@ Prueba: monta tu flujo de ofimática móvil
 3. Elige una App de disco en la nube y configúrala para la copia de seguridad automática de fotos (elige "Solo con Wi-Fi" para ahorrar datos).
 4. Crea una página en Notíon o Lark e intenta montar una plantilla sencilla de "registro de trabajo".
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- WPS Office funciona mejor en China, Microsoft 365 tiene la mejor compatibilidad
+- Notas en tres fases: anotado → para leer después → sistema de conocimiento
+- Escaneo con el móvil: Notas/Mic Lens/Baimiao/CamScanner
+- Nube según la necesidad: iCloud/OneDrive/Baidu/Aliyun Drive, cada uno con sus escenarios
+:::

@@ -189,3 +189,19 @@ Essayez d'activer et de simuler un « verrouillage à distance »
 2. Sur le navigateur d'un ordinateur ou un autre smartphone, connectez-vous au compte de service cloud correspondant (iCloud.com ou le site du service cloud de la marque).
 3. Trouvez la fonction « Localiser l'appareil », essayez d'envoyer une commande « Jouer un son » ou de simuler une commande « Verrouiller » sur votre propre smartphone, pour vous familiariser avec le processus complet.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Mot de passe de verrouillage + authentification à deux facteurs : la défense de base
+- Permissions des applis : activer selon le besoin, principe du moindre privilège
+- Aucun paiement ni connexion sur un Wi-Fi public
+- À l’ère de l’IA, voir n’est pas croire : visages et voix clonés, fausse autorité, faux investissements sont les arnaques les plus courantes
+- Plan de sortie : vérification par un geste + mot de contrôle + seconde confirmation
+- Anonymisez avant de partager : coupez la localisation et les données d’appareil dans les EXIF
+- Appareils IoT : changez le mot de passe par défaut
+- Face à l’arnaque, retenez : ne pas croire à la légère, ne pas divulguer, ne pas virer
+:::

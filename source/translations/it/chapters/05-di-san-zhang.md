@@ -254,3 +254,16 @@ Prova sul campo: configura e gestisci l'hotspot
 2. Con un altro dispositivo (ad esempio il computer) cerca e connettiti a questo Wi-Fi.
 3. Sul telefono verifica se riesci a gestire i dispositivi connessi o a espellere quelli sconosciuti.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 4G/5G hanno ruoli diversi; il 5G-A è la versione potenziata
+- Differenze tecniche chiave di Wi-Fi 6/6E/7
+- Con il Wi-Fi pubblico massima cautela: non digitare dati sensibili
+- Bluetooth 5.x continua a crescere, il LE Audio inizia a diffondersi
+- L’NFC lavora entro 10cm: la prossimità fisica è essa stessa la garanzia
+:::

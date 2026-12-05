@@ -131,3 +131,15 @@ Comprueba si tu teléfono admite estas funciones
 3. Si tu teléfono es Huawei, comprueba si admite la conexión de dispositivos SparkLink.
 4. Conoce cómo se usan estas funciones; en un momento crítico pueden ser de gran ayuda.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Satélite: la “cuerda de salvamento” en emergencias
+- Comunicar sin red: radiocomunicación de larga distancia sin cobertura
+- Detección de accidentes: la fusión de sensores reconoce colisiones graves
+- StarFlash: conexión inalámbrica de baja latencia con un potencial enorme
+:::

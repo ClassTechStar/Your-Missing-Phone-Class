@@ -278,3 +278,19 @@ Per le immagini sensibili da <strong>conservare a lungo</strong> (carta d'identi
 - iPhone: [Foto] > seleziona la foto > Nascondi (visibile solo dopo verifica Face ID);
 - Huawei/Xiaomi: [Galleria] > tieni premuto sulla foto > "Sposta nella cassaforte";
 - App di crittografia di terze parti: <strong>360 Safe Album</strong>, <strong>Tencent Album Manager (album privato)</strong>, <strong>KeepSafe</strong> ecc., con password separata e maggiore occultabilità
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Archiviazione a tre livelli: telefono / scheda SD / cloud
+- Cosa significano le cartelle Android più comuni (DCIM, Download ecc.)
+- Backup dei dati = cloud + locale, doppia protezione
+- Cancellare non è distruggere; solo “sovrascrivere” cancella davvero
+- Rapida guida ai formati di file più comuni (immagine/audio/video/documento)
+- Nomenclatura “data + evento”: la convenzione di base
+- La pulizia automatica a 72 ore risolve l’accumulo di cache delle app social
+- Doppia protezione per le foto: oscuramento + rimozione EXIF
+:::

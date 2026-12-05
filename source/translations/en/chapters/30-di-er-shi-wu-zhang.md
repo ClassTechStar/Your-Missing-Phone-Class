@@ -312,3 +312,14 @@ This Month's Task List
 2. Draft a "Personal Digital Asset Disposition Addendum" using this section's template, and discuss storage location with family.
 3. Check if you have 2+ idle old phones at home, and schedule an official or certified platform recycling.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Selling an old phone: back up first → sign out → encrypt and erase → fill and erase again
+- Digital legacy: iCloud Legacy Contact/Google Inactive Account Manager
+- Recycling: prefer official trade-in programs; old phones can serve as cameras or navigators
+:::

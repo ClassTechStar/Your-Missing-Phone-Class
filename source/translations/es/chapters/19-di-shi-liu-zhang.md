@@ -116,3 +116,16 @@ Practica: haz un chequeo completo de tu cuenta
 4. Confirma que "Buscar mi móvil" está activado.
 5. Si usas Android, verifica que las tres copias (de marca, Google y WeChat) estén cubiertas.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- La cuenta es el registro civil de tu vida digital: ata contactos, fotos, compras y Buscar mi móvil
+- Tres obligaciones: activa el 2FA, define la clave de recuperación, confirma que Buscar mi móvil está activado
+- Los 5GB de iCloud no bastan: limpia o pasa a 50GB por unos ¥1/mes
+- La sincronización es bidireccional (borras aquí, desaparece en todas partes), la copia es una instantánea de ida (borras aquí, allí queda)
+- Usuarios de Android, comprobad por separado: copia en la nube de la marca, copia de Google, copia de WeChat
+:::

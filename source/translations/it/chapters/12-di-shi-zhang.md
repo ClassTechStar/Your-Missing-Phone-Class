@@ -84,3 +84,16 @@ Fallo ora: fai un controllo di sicurezza alla tua app di pagamento
 4. Visualizza l'elenco "Dispositivi di accesso" e rimuovi quelli non riconosciuti.
 5. Attiva la tua credenziale elettronica dell'assicurazione sanitaria, così la prossima volta in ospedale non dovrai portare la carta fisica.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Chi vede il codice di pagamento incassa: mai mandarlo a chiunque in screenshot
+- Check-up di sicurezza in 5 minuti: pagamento biometrico + lucchetto di sicurezza + verifica dei pagamenti senza password + gestione dispositivi
+- In metro e autobus meglio la tessera virtuale nel portafoglio del telefono: funziona anche offline
+- Certificato sanitario elettronico, domande pensione, dichiarazione dei redditi: tutto dal telefono
+- Quattro no contro le truffe: mai bonifici al “conto sicuro”, mai mandare il codice di pagamento, mai toccare link sconosciuti, mai dare il numero della carta
+:::

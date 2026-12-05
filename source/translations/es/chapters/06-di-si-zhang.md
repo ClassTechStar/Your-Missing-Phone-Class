@@ -193,3 +193,18 @@ Práctica: audita los permisos de 3 App
 {class="mt-1"}
 Elige 3 App de uso habitual (por ejemplo, social, compras, herramientas), entra en la página de gestión de permisos de [Configuración], revísalas una por una y desactiva los permisos sensibles innecesarios o cámbialos a "Permitir solo durante el uso".
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Instala las apps, ante todo, en tiendas oficiales
+- Un paquete APK = certificado + recursos + configuración + binario
+- Cuidado con las apps “limpiadoras-aceleradoras”; que las apps vivan en segundo plano puede ser razonable
+- La verificación de firma de las apps impide manipulaciones: protección a nivel de sistema
+- Modo puro = solo instalaciones de la tienda oficial: el primer muro contra el malware
+- “Parásitos digitales” se refiere a versiones piratas con troyanos dentro
+- Mecanismo de revisión de las tiendas: análisis antivirus + revisión de permisos + verificación de desarrolladores
+:::

@@ -199,3 +199,18 @@ Pratique : sauvegarder une fois l'historique WeChat sur l'ordinateur
 2. Choisissez la sauvegarde vers l'ordinateur : cliquez sur « Sauvegarder l'historique de discussion sur l'ordinateur ».
 3. Sélectionnez sur le téléphone le contenu à sauvegarder, puis attendez la fin de la sauvegarde.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Enregistrement des appels : attention à la légalité
+- iMessage/RCS font passer le SMS traditionnel aux messages enrichis
+- L’historique WeChat exige la fonction de sauvegarde propre à WeChat
+- Les applis de messagerie gèrent plusieurs comptes de façon unifiée
+- Filtrage du harcèlement : reconnaissance système + listes noire/blanche + filtres par mots-clés des SMS
+- « Ignorer les appelants inconnus » sur iOS bloque le harcèlement, mais attention aux appels manqués
+- Les signalements erronés se contestent via Dianhua Bang/360/Tencent et les canaux de l’opérateur
+:::

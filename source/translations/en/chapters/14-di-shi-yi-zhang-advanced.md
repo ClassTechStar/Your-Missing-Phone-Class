@@ -261,3 +261,15 @@ Try It Yourself: Understand Your Camera's Capabilities
 3. Find a scene with Night Mode or Starry Sky Mode, secure the phone, and take a night photo.
 4. Try shooting a wide scene in Panorama Mode, keeping the phone moving smoothly and steadily.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- The three elements of video: resolution, frame rate, bitrate
+- H.265 improves compression by 50% over H.264
+- ProRes is Apple’s professional codec; files are huge
+- HDR10/10+/Dolby Vision each serve their own niche
+:::

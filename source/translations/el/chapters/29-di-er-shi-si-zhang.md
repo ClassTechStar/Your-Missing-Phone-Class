@@ -169,3 +169,15 @@ Q2: Πώς γίνεται Root μετά το Unlock;
 1. FlashRecovery (π.χ. TWRP).
 2. RecoveryMagiskRootbootImage, Root Δικαίωμα.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Σύνοψη κεφαλαίου
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Ο Bootloader είναι ο θυρωρός της εκκίνησης· η επαλήθευση υπογραφής εμποδίζει την παραποίηση
+- Οι πολιτικές ξεκλειδώματος BL διαφέρουν ανά μάρκα (η Xiaomi επιτρέπει/η Huawei κλειδώνει)
+- Επιλογές root: Magisk/KernelSU/SuperSU
+- Τρία είδη flash: επίσημο ROM/Recovery τρίτων/ROM τρίτων
+:::

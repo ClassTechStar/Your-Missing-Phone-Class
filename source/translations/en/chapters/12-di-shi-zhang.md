@@ -84,3 +84,16 @@ Activate your electronic medical insurance certificate, so next time you visit t
 4. Let's first talk about the most common problems: see how many you've hit:
 5. The lens is dirty
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Whoever sees the payment code gets the money - never screenshot it for anyone
+- 5-minute security checkup: biometric payment + security lock + password-free payment check + device management
+- On buses and subways, prefer a virtual transit card in your phone wallet; it works offline too
+- Medical insurance e-certificate, pension queries, annual tax filing - all doable on a phone
+- Four anti-scam rules: never transfer to a “safe account”, never send payment codes, never tap unknown links, never give bank card numbers
+:::

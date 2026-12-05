@@ -405,3 +405,24 @@ Jetzt ausprobieren: Starten Sie mit einem Passwortmanager
 4. Installieren Sie das Browser-Plugin oder die Smartphone-App und testen Sie das automatische Ausfüllen.
 5. Prüfen Sie den Sicherheits-Audit-Bericht und finden Sie Passwörter, die verbessert werden sollten.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Mit einem Passwort-Manager genügt ein Masterpasswort im Kopf
+- Bitwarden ist quelloffen und gratis, 1Password bietet das beste Erlebnis
+- Das Masterpasswort muss lang und komplex sein, mit aktivierter 2FA
+- Passwortsicherheit regelmäßig prüfen
+- Zero-Knowledge-Architektur: selbst der Anbieter sieht deine Passwörter nicht; die Verschlüsselung passiert lokal
+- AES-256 + Schlüsselableitung PBKDF2/Argon2 sind das Fundament der Sicherheit eines Passwort-Tresors
+- Die Lehre aus dem LastPass-Vorfall 2022: Nutzer mit schwachem Masterpasswort sind am stärksten gefährdet
+- Passwortstärke ist „Entropie“: Länge + Zufall schlagen komplizierte Symbole
+- HaveIBeenPwned prüft Leaks, 1Password Watchtower überwacht Vorfälle
+- Passkeys bauen auf FIDO2/WebAuthn: phishing-resistent, kein Passwort wird übertragen
+- Passkey-Geräteübergreifende Synchronisierung: iCloud-Schlüsselbund/Google Password Manager unterstützen sie schon
+- Hardware-Schlüssel (YubiKey/Titan) trotzen Phishing und SIM-Hijacking - ideal für besonders Betroffene
+- Gemeinsame 1Password-Tresore + Bitwarden-Notzugang machen Familie und Team sicherer
+:::

@@ -405,3 +405,24 @@ Bitwarden 嘅免費版支援個人密碼共享（通過「發送 Send」功能�
 4. 安裝瀏覽器插件或手機App，體驗自動填充功能。
 5. 檢查安全審計報告，揾出需要改進嘅密碼。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小結
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 密碼管理器只需記一個主密碼
+- Bitwarden 開源免費，1Password 體驗好
+- 主密碼要長而且複雜，並開雙重認證
+- 定期做密碼安全審計
+- 零知識架構：服務商都睇唔到你嘅密碼，加密喺本地完成
+- AES-256 + PBKDF2/Argon2 衍生函數係密碼庫嘅安全基石
+- LastPass 2022 事件警示：主密碼弱嘅用戶最危險
+- 密碼強度睇「熵」：長度+隨機性 > 複雜符號
+- HaveIBeenPwned 查洩漏，1Password Watchtower 監控異常
+- Passkey 基於 FIDO2/WebAuthn，防釣魚又唔使傳密碼
+- Passkey 跨設備同步：iCloud 鑰匙圈/Google 密碼管理器已支援
+- 硬件金鑰（YubiKey/Titan）防釣魚防 SIM 劫持，適合高敏感人群
+- 1Password 共享保險庫 + Bitwarden 緊急存取，家庭團隊共用更安全
+:::

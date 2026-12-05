@@ -169,3 +169,15 @@ Q2: Setelah unlock bagaimana Root?
 1. Flash custom Recovery (seperti TWRP).
 2. Via Recovery flash Magisk dan Root manager lain untuk patch boot image, lalu mendapatkan Root permission.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Bootloader penjaga gerbang saat booting; verifikasi tanda tangan mencegah manipulasi
+- Kebijakan buka kunci BL berbeda per merek (Xiaomi mengizinkan/Huawei mengunci)
+- Pilihan root: Magisk/KernelSU/SuperSU
+- Tiga jenis flash: ROM resmi/Recovery pihak ketiga/ROM pihak ketiga
+:::

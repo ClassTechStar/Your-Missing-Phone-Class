@@ -75,3 +75,15 @@ Pilih aplikasi dokumen utama Anda (WPS atau Microsoft 365), login dan kaitkan de
 3. Buat halaman baru di Notion atau Feishu, coba bangun template "Log Kerja" sederhana.
 4. Bab 10: Pembayaran Mobile dan Layanan Kehidupan.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- WPS Office paling nyaman di Tiongkok, Microsoft 365 paling kompatibel
+- Catatan tiga tahap: tercatat → dibaca nanti → sistem pengetahuan
+- Memindai dengan ponsel: Catatan/Mic Lens/Baimiao/CamScanner
+- Cloud sesuai kebutuhan: iCloud/OneDrive/Baidu/Aliyun Drive, masing-masing punya skenario sendiri
+:::

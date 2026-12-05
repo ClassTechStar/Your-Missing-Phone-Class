@@ -129,3 +129,16 @@ LE Audio與Auracast——藍牙音頻之新一代標準
 - <strong>步驟</strong>：① 設 → 電池 → 觀耗電排行 → ② 識別異常後臺 App → ③ 閉 5G 切 4G → ④ 限後臺 → ⑤ 開啓省電模式 → ⑥ 充電時摘殼散熱。
 - <strong>預期果</strong>：續航延 30-50%，電池健康度數據可讀。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小結
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 跨器之協：蘋 AirDrop/華多屏之協/小米妙享/連於 Windows
+- 投屏於電視：iPhone 用屏鏡，安卓用無線之投，不濟則查同 Wi-Fi 否
+- 智錶 = 濾知+健驛+腕上之付，奉二親其一，或能救急
+- 智家依生態而擇：蘋 HomeKit/小米米家/華鴻蒙智聯
+- 聯動之安：公眾之處投屏慎其私，舊器速解其綁
+:::

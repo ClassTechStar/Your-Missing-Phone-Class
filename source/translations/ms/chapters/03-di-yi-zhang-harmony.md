@@ -110,3 +110,15 @@ Cuba Sekarang: Alami Ciri Khas HarmonyOS
 3. Sapu ke atas beberapa ikon App biasa, lihat kandungan yang dipaparkan oleh kad perkhidmatan mereka.
 4. Pergi ke Tetapan &gt; Privasi, lihat aplikasi yang baru menggunakan kebenaran sensitif.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- HarmonyOS = sistem pengendalian teragih, direka untuk pelbagai peranti sejak awal
+- HarmonyOS 4.3 serasi dengan AOSP dan boleh menjalankan aplikasi Android
+- HarmonyOS NEXT sepenuhnya berdikari dan tidak lagi menyokong aplikasi Android
+- Sebelum naik taraf, pastikan aplikasi kerapan sudah punya versi natif
+:::

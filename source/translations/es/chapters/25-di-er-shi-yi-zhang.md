@@ -108,3 +108,17 @@ Hazlo ya: haz un "chequeo de seguridad" completo a tu móvil
 3. <strong>Auditoría de permisos</strong>:ve a Ajustes &gt; Privacidad/Gestión de permisos y revisa los permisos de cada App una por una. Marca aquellas Apps cuyos permisos sean irracionales (por ejemplo, una calculadora que pide acceso a contactos) y considera desinstalarlas o usar alternativas.
 4. <strong>Verificar seguridad de cuenta</strong>:abre la página de seguridad de tu Apple ID o cuenta Google, verifica si hay dispositivos desconectados desconocidos, confirma que 2FA está activado y comprueba si los contactos de recuperación son confiables.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- VPN = túnel cifrado; una VPN gratuita puede ser ella la que te roba los datos
+- Defensa del intermediario en Wi-Fi público: confía en HTTPS, desactiva la conexión automática, lo delicado solo con datos móviles
+- El saludo HTTPS cifra en cuatro intercambios, pero las webs de phishing también usan HTTPS
+- DoH/DoT cifran las consultas DNS: tu operador no espía tu navegación
+- El modo incógnito es una goma local, no una capa de invisibilidad: tu operador y las webs siguen viéndote
+- Lista de seguridad: desactiva la conexión automática de Wi-Fi, cambia a DNS cifrado, activa el 2FA, revisa los permisos de las apps, bloquea el Juice Jacking
+:::

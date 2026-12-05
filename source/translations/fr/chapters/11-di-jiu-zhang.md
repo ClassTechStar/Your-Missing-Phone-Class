@@ -75,3 +75,15 @@ Essayez : construisez votre flux de travail mobile
 3. Choisissez une application cloud, configurez la sauvegarde automatique des photos du smartphone (choisissez « Sauvegarde uniquement en Wi-Fi » pour économiser les données).
 4. Créez une nouvelle page dans Notion ou Feishu, essayez de construire un modèle simple de « journal de travail ».
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- WPS Office est le meilleur en Chine, Microsoft 365 offre la meilleure compatibilité
+- Notes en trois phases : griffonné → à lire plus tard → système de connaissances
+- Scanner au téléphone : Notes/Mic Lens/Baimiao/CamScanner
+- Cloud au fil des besoins : iCloud/OneDrive/Baidu/Aliyun Drive, chacun ses scénarios
+:::

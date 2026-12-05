@@ -160,3 +160,19 @@ Peringatan Akhir
 {class="mt-1"}
 Teknologi skrin lipat sentiasa diiterasi setiap tahun, lampiran ini ditulis pada 2026. Sebelum beli semestinya semak ulasan terkini dan maklum balas pengguna, fokus pada: Ujian hayat engsel, prestasi kedutan, polisi pembaikan skrin dalam tiga perkara ini. Pergi ke kedai fizikal sentuh selalu lebih penting daripada lihat ulasan.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Boleh lipat sudah matang tetapi belum arus perdana: peranti "hiasan", bukan "penyelamat"
+- Lipat melintang = telefon + tablet; lipat memanjang = muat saku + intaian skrin luar
+- Sesuai untuk: membaca berat/urgan/kerja kreatif ketika lipat gantung/wanita yang mengutamakan mudah alih
+- Enam semakan semasa membeli: jenis engsel, skrin dalaman UTG, kesan lipatan, saiz skrin luar, berat dan tebal, harga pembaikan selepas jaminan
+- Trik eksklusif: pelbagai tugas skrin berbelah, lipat gantung 90 darjah, intai skrin luar, mod PC
+- Teras penjagaan: jangan buka-tutup dalam sejuk, jaga daripada habuk dan pasir, jangan tampal filem biasa pada skrin dalam, engsel bebas habuk
+- Jangkaan: kesan lipatan kekal, lebih berat dan tebal, hayat bateri sederhana, nilai jual semula rendah, pembaikan mahal
+- Falsafah membeli: dibeli kerana bentuknya unik, bukan kerana "lebih maju"
+:::

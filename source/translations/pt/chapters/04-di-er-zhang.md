@@ -278,3 +278,19 @@ Para imagens sensíveis que precisam de <strong>armazenamento de longo prazo</st
 - iPhone: [Fotos] > Selecione a foto > Ocultar (visível somente após verificação por Face ID);
 - Huawei/Xiaomi: [Álbum] > Pressione longamente a foto > "Mover para Cofre";
 - Apps de criptografia de terceiros: <strong>360 Álbum Seguro</strong>, <strong>Tencent Gerenciador de Álbum (Álbum Privado)</strong>, <strong>KeepSafe</strong>, etc., com proteção por senha separada e melhor discrição
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Armazenamento em três camadas: aparelho / cartão SD / nuvem
+- O que significam as pastas comuns do Android (DCIM, Download etc.)
+- Backup de dados = cópia na nuvem + cópia local, proteção dupla
+- Apagar não é destruir; só “sobrescrever” elimina de verdade
+- Guia rápido dos formatos de arquivo comuns (imagem/áudio/vídeo/documento)
+- Nomenclatura “data + evento” é a convenção básica
+- A limpeza automática de 72 horas resolve o acúmulo de cache dos apps sociais
+- Proteção dupla para fotos: ocultação + remoção de EXIF
+:::

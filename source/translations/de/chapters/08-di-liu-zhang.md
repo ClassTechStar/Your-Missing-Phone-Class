@@ -189,3 +189,19 @@ Versuche, „Sperren aus der Ferne" zu aktivieren und zu simulieren
 2. Öffne auf einem Computer-Browser oder einem anderen Smartphone den entsprechenden Cloud-Dienst (iCloud.com oder die Marken-Cloud-Website).
 3. Finde die Funktion „Gerät finden" und versuche, eine „Ton abspielen"- oder „Sperren"-Anweisung an dein eigenes Smartphone zu senden, um den Ablauf kennenzulernen.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Sperrbildschirm-Passwort + Zwei-Faktor sind die Grundlinie der Verteidigung
+- App-Berechtigungen: nach Bedarf einschalten, Minimalprinzip
+- Keine Zahlungen oder Logins im öffentlichen WLAN
+- Im KI-Zeitalter ist Sehen nicht Glauben: geklonte Gesichter und Stimmen, falsche Autorität, falsche Anlagen sind die häufigsten Maschen
+- Ausweg-Plan: Handlungsprüfung + Geheimwort + zweite Bestätigung
+- Vor dem Teilen anonymisieren: Standort und Geräteinfos in den EXIF deaktivieren
+- IoT-Geräte: Standardpasswort ändern
+- Im Betrugsfall merken: nicht leichtgläubig, nichts verraten, nichts überweisen
+:::

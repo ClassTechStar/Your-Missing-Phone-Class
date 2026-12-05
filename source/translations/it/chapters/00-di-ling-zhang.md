@@ -85,3 +85,17 @@ Come per la salute non si può aspettare di ammalarsi per andare dal medico, <st
 - <strong>Prevenzione prima</strong>: installare app solo dallo store ufficiale, rimuovere dati sensibili dalle foto prima di inviarle, non usare password duplicate, queste "piccole azioni" costano pochissimo ma bloccano la maggior parte dei rischi.
 - <strong>Controlli periodici</strong>: riorganizzare la cartella download una volta al mese, audit dei permessi una volta per trimestre, backup completo una volta ogni semestre, un ritmo fisso è cento volte più efficace del soccorso d'emergenza.
 - <strong>Lasciarsi una via d'uscita</strong>: attivare la sincronizzazione cloud, annotare account e password, scrivere un "inventario del patrimonio digitale", per garantire che tu e la tua famiglia possiate gestire con calma in caso di imprevisti.
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Capire la collocazione del libro: divulgazione tech parlata chiara e con le mani in pasta
+- Impara il sistema di simboli: cosa significano [pulsanti], >, grassetto e corsivo
+- Perché la capacità del telefono “si sgonfia”: le cause principali
+- Prenditi l’abitudine di annotare le specifiche del tuo telefono
+- Telefono = caveau di asset digitali; la prevenzione è l’idea centrale
+- I dati spesso valgono più dell’hardware stesso
+:::

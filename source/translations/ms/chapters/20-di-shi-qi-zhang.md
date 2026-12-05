@@ -129,3 +129,16 @@ Kes 1: Pengoptimuman jangka hayat bateri praktikal
 - <strong>Setiap telefon ada fungsi "tersembunyi" yang tidak digunakan kebanyakan orang: ia bukan Easter Egg sengaja tersembunyi oleh jurutera, tetapi ditimbus dalam lapisan tetapan dalam, atau tidak diperkenalkan dengan jelas oleh pengiklanan. Bab ini akan kumpulkan beberapa fungsi paling praktikal yang patut anda cuba.</strong>: Tetapan -&gt; Bateri -&gt; Lihat ranking penggunaan kuasa -&gt; Kenal pasti App latar belakang abnormal -&gt; Tutup 5G tukar 4G -&gt; Had latar belakang -&gt; Buka mod jimat kuasa -&gt; Cabut sarung semasa cas untuk dissipasi haba.
 - <strong>"Pilihan pembangun" adalah mod kawalan khas yang disediakan Android untuk jurutera, biasanya tidak ditunjukkan kepada pengguna biasa. Tetapi beberapa fungsi praktikal di dalamnya sangat berbaloi untuk dibuka.</strong>: Jangka hayat dipanjangkan 30-50%, data kesihatan bateri boleh dibaca.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Kerja merentas peranti: AirDrop Apple/Huawei Multi-Screen Collaboration/Xiaomi Mi Share/Pautkan ke Windows
+- Hantar ke TV: iPhone guna Screen Mirroring, Android guna penghantaran tanpa wayar; jika gagal, pastikan berada dalam Wi-Fi yang sama
+- Jam pintar = penapis pemberitahuan + pos kesihatan + bayar dari pergelangan tangan; untuk ibu bapa mungkin menyelamatkan keadaan
+- Rumah pintar dipilih mengikut ekosistem: Apple HomeKit/Xiaomi Mijia/Huawei HarmonyOS Connect
+- Keselamatan sambungan: semasa menghantar di tempat awam jaga privasi, dan nyahpaut peranti lama pada waktunya
+:::

@@ -405,3 +405,24 @@ Practica ahora: empieza a usar un gestor de contraseñas
 4. Instala la extensión del navegador o la App móvil; prueba el relleno automático.
 5. Revisa el informe de auditoría de seguridad; encuentra contraseñas que mejorar.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Con un gestor de contraseñas basta con recordar una contraseña maestra
+- Bitwarden es de código abierto y gratis, 1Password ofrece la mejor experiencia
+- La contraseña maestra debe ser larga y compleja, con la doble verificación activada
+- Audita la seguridad de tus contraseñas con regularidad
+- Arquitectura de conocimiento cero: ni el proveedor ve tus contraseñas; el cifrado ocurre en local
+- AES-256 + derivación PBKDF2/Argon2 son la piedra angular de la seguridad de una bóveda de contraseñas
+- La lección del caso LastPass 2022: los más expuestos fueron los usuarios con contraseña maestra débil
+- La fuerza de la contraseña es la “entropía”: longitud + aleatoriedad vencen a los símbolos complejos
+- HaveIBeenPwned comprueba filtraciones, 1Password Watchtower vigila incidentes
+- Las Passkeys se basan en FIDO2/WebAuthn: inmunes al phishing, no se transmite ninguna contraseña
+- Sincronización de Passkey entre dispositivos: el llavero iCloud/Google Password Manager ya la soportan
+- Las llaves físicas (YubiKey/Titan) resisten phishing y secuestro de SIM: ideales para perfiles muy expuestos
+- Cámaras compartidas de 1Password + acceso de emergencia de Bitwarden hacen más seguro el compartir en familia y en equipo
+:::

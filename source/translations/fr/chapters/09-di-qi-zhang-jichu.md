@@ -131,3 +131,15 @@ Vérifiez : votre smartphone prend-il en charge ces fonctionnalités
 3. Si votre smartphone est un Huawei, vérifiez s'il prend en charge la connexion d'appareils SparkLink.
 4. Apprenez à utiliser ces fonctionnalités, elles pourraient vous servir au moment critique.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Satellite : la « corde de secours » en situation d’urgence
+- Communiquer sans réseau : radio longue portée même sans couverture
+- Détection d’accident : la fusion de capteurs reconnaît les collisions graves
+- StarFlash : liaison sans fil à faible latence au potentiel énorme
+:::

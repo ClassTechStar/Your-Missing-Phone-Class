@@ -548,3 +548,28 @@ Ejercicio práctico: completa una vez toda la cadena «entre dispositivos»
 3. Activa la 2FA en tu correo o en WeChat (si lo permite), vincúlala con Aegis o Microsoft Authenticator y guarda los códigos de respaldo.
 4. Instala Sunlogin o ToDesk en tu propio ordenador, conéctate una vez con éxito desde tu móvil y luego cierra la sesión o refuerza la contraseña: familiarízate con el proceso sin dejar puertas traseras de seguridad.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Herramientas de productividad: tareas + pomodoro + calendario
+- Salud y deporte: Apple Health/Google Fit como centro de datos
+- Navegador: Edge primero, con Copilot para rendir más
+- Busca lo verdadero: confía en dominios oficiales, evita sufijos baratos como .xyz
+- Prefiere la limpieza nativa; las de terceros como Qingzhuo son solo complemento, nunca limpiarlo todo de un toque
+- Apps antienlace: Centro Nacional Antifraude + guardianes de marca + bloqueo del operador
+- Bloqueo nativo: en iOS, Silenciar desconocidos; en Android se activa en la app de teléfono de cada marca
+- Tres capas juntas: bloqueo del sistema + operador + centro antifraude; cuida la lista blanca para no bloquear a los tuyos
+- Alertas del tiempo: app del tiempo del sistema + canales oficiales; actúa según los niveles azul/amarillo/naranja/rojo
+- Alertas de desastres naturales: meteorología + protección civil; con lluvias fuertes y tifones, lejos de zonas bajas y vallas publicitarias
+- La alerta de terremoto no es predicción: segundos a decenas de segundos de antelación; en Android suele estar en los ajustes de seguridad
+- TickTick: listas + calendario + pomodoro, agenda en lenguaje natural
+- Digitalizar papel: cámara del sistema/Mic Lens/Baimiao/CamScanner; fotografía nítido y luego OCR
+- Control remoto del PC: Sunflower/ToDesk; si un desconocido te pide instalar control remoto = estafa
+- IA en la oficina: Trae y más; el trabajo pesado en el ordenador, desde el móvil lo sigues a distancia
+- Transferencia rápida en red local: LocalSend/AirDrop/Feige; portapapeles: KDE Connect/herramientas de marca
+- Códigos de un solo uso 2FA: Aegis/Microsoft Authenticator, copias en papel de los códigos de respaldo
+:::

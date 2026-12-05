@@ -69,3 +69,16 @@ Practica: haz un ciclo completo de foto + edición + organización con tu móvil
 3. Crea un álbum exclusivo para esta foto; nómbrala "Mis obras".
 4. Verifica que la copia en la nube esté activa; asegúrate de que la foto tenga una copia en la nube.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Cuatro errores comunes: lente sucia, exposición sin ajustar, abuso del flash, zoom digital mal usado
+- El modo nocturno fusiona varios fotogramas; mano firme 2-4 segundos
+- Modo pro: ISO más bajo, imagen más limpia; el obturador comanda la luz
+- Flujo de posproducción: corrige → ajustes básicos → retoque local → estiliza
+- Búsqueda inteligente + limpieza regular + álbumes manuales = el trío de gestión de fotos
+:::

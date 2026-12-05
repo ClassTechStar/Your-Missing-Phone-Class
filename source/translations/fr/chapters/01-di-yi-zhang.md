@@ -322,3 +322,17 @@ Passons à la pratique : connaître la configuration matérielle
 {class="mt-1"}
 Dans [Réglages], voyez si vous pouvez trouver le modèle de processeur, la taille spécifique de la RAM et du stockage (ROM). Ayez une idée des capacités de votre smartphone. Les utilisateurs Android peuvent télécharger « AnTuTu » ou « DevCheck » pour voir les informations matérielles détaillées.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- SoC = CPU + GPU + NPU + ISP + modem et autres modules réunis sur une seule puce
+- Les cœurs rapides et lents du CPU travaillent ensemble : performance et autonomie en équilibre
+- Écran : OLED/LCD, taux de rafraîchissement, luminosité automatique
+- Le cœur de l’image : le capteur compte plus que le nombre de mégapixels
+- Évolution des ports : Micro USB → Lightning → USB-C unifié
+- La 5G-A apporte la nouvelle capacité d’« union communication-perception »
+:::

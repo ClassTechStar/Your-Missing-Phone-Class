@@ -322,3 +322,17 @@ Praktik: Fahami Konfigurasi Perkakasan
 {class="mt-1"}
 Dalam [Tetapan], lihat sama ada boleh mencari model pemproses, saiz khusus RAM dan ROM. Ada gambaran tentang keupayaan telefon anda. Pengguna Android boleh muat turun "AnTuTu" atau "DevCheck" untuk melihat maklumat perkakasan terperinci.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- SoC = CPU + GPU + NPU + ISP + modem dan modul lain dalam satu cip
+- Teras besar dan kecil CPU bekerja bersama: keseimbangan prestasi dan bateri
+- Skrin: OLED/LCD, kadar segar semula, kecerahan automatik
+- Teras sistem imej: saiz sensor lebih penting daripada bilangan piksel
+- Evolusi port: Micro USB → Lightning → disatukan pada USB-C
+- 5G-A membawa keupayaan baharu "penyatuan komunikasi dan penderiaan"
+:::

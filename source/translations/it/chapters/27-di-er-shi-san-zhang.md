@@ -123,3 +123,16 @@ Caso 3: automazione del "flusso buongiorno"
 - <strong>Passaggi</strong>: iOS: Comandi rapidi → Automazione → innesco orario → aggiungi "Ottieni meteo" + "Imposta volume" + "Apri app"; Android: MacroDroid → trigger (orario 7:00) → azioni (volume multimediale / apri URL / TTS legge il meteo).
 - <strong>Risultato atteso</strong>: realizzabile senza installazioni, abbassa la soglia di ingresso.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Elementi dell’automazione: trigger + azione + logica condizionale facoltativa
+- Scorciatoie iOS: routine del buon mattino in un tocco, risparmio automatico, spese registrate con lo scan
+- Android: auto clicker (macro a schermo), Tasker (l’automazione più potente), MacroDroid (amico dei principianti)
+- Insidie: trigger di posizione imprecisi, iOS non esegue in automatico senza conferma manuale, Tasker richiede l’accessibilità
+- Mentalità di automazione: trasforma il lavoro ripetitivo in condizione → azione, e il telefono diventa il tuo assistente personale
+:::

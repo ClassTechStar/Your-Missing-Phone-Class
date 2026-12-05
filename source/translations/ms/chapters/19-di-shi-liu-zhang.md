@@ -116,3 +116,16 @@ Sahkan "Cari Telefon Pintar Saya" telah diaktifkan.
 4. 1. Kolaborasi dengan Komputer: Telefon Pintar dan Komputer Bukan Lagi Dua Dunia.
 5. Jujur, dulu saya paling benci apabila mengambil foto dengan telefon pintar dan mahu memindahkannya ke komputer untuk disunting, masih perlu mencari kabel data dan menunggu pemindahan. Kemudian saya dapati, sebenarnya kabel data tidak diperlukan langsung, sambungan yang baik sepuluh kali lebih pantas daripada kabel data.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Akaun ialah pendaftaran penduduk kehidupan digital anda: mengaitkan kenalan, gambar, pembelian dan Cari Telefon
+- Tiga wajib: aktifkan 2FA, tetapkan kunci pemulihan, sahkan Cari Telefon dihidupkan
+- iCloud 5GB tidak cukup: kemas atau naik ke 50GB kira-kira ¥1/bulan
+- Segerakan dua hala (padam di sini, hilang di semua tempat), sandaran potret satu hala (padam di sini, kekal di sana)
+- Pengguna Android, semak berasingan: sandaran awan jenama, sandaran Google, sandaran WeChat
+:::

@@ -70,3 +70,16 @@ Legen Sie los: Richten Sie Ihr Smartphone-Unterhaltungssystem ein
 4. Finden Sie in WeChat Read ein Buch, das Sie lesen möchten, stellen Sie den Hintergrund auf warm und den Augen schonen-Modus ein und passen Sie die Schriftgröße an.
 5. Wenn Sie spielen, aktivieren Sie den Spielmodus und prüfen Sie, welche Optimierungen möglich sind (Nicht stören, Bildrate-Priorität usw.).
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- NetEase Cloud Music ist stark bei Playlists und Community, QQ Music hat den größten Katalog, Apple Music ist schlicht und verlustfrei, Spotify empfiehlt stark
+- Xiaoyuzhou ist die erste Wahl für chinesischsprachige Podcasts; nutze Tempo und automatische Aufräumung
+- Lokale Videos: VLC (alle Formate) oder nPlayer (Gestensteuerung)
+- Markierungen in WeChat Read sind sozial + Kindle-Synchronisierung; Augenschutzmodus immer einschalten
+- Der Spielmodus sichert zuerst flüssige Frameraten; gegen Überhitzung hilft der Kühlclip
+:::

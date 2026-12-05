@@ -235,3 +235,16 @@ Periksa kesehatan baterai: Temukan dan catat kapasitas maksimum baterai Anda.
 2. Buat strategi: Batasi aplikasi yang mengonsumsi daya abnormal di latar belakang.
 3. Bab 16: Sistem akun dan layanan cloud.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Baterai litium: isi sesuai pakai, benci panas, menua
+- Di bawah 80% kesehatan baterai, waktu pakai turun terasa
+- Protokol pengisian cepat: PD/QC/VOOC/SuperCharge tidak saling dipertukarkan
+- Pengisian nirkabel Qi2 menambah penyelarasan magnet
+- Inti hemat baterai: turunkan kecerahan + tutup latar belakang + pindah ke 4G
+:::

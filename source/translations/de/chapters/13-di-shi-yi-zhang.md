@@ -69,3 +69,16 @@ Tausende Fotos in der Smartphone-Galerie, und man sucht ein bestimmtes ewig – 
 3. Erstellen Sie für dieses Foto ein eigenes Album mit dem Namen „Meine Werke".
 4. Prüfen Sie, ob das Cloud-Backup aktiviert ist, und stellen Sie sicher, dass das Foto in der Cloud gespeichert ist.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Vier häufige Fehler: schmutzige Linse, unregulierte Belichtung, Flash-Übergebrauch, falsch eingesetzter Digitalzoom
+- Der Nachtmodus fusioniert mehrere Aufnahmen; 2-4 Sekunden ruhig halten
+- Pro-Modus: niedriges ISO heißt sauberes Bild; der Verschluss steuert das Licht
+- Nachbearbeitungs-Kette: begradigen → Grundkorrekturen → lokale Feinschliffe → stilisieren
+- Intelligente Suche + regelmäßiges Aufräumen + manuelle Alben = das Foto-Management-Trio
+:::

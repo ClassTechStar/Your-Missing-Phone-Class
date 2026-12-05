@@ -116,3 +116,16 @@ If you use Android, check whether brand cloud backup, Google backup, and WeChat 
 4. Honestly, what I used to hate most was taking a photo on my phone and wanting to edit it on the computer. I had to find a data cable and wait for transfer. Later I discovered that you don't actually need a cable at all; good integration is ten times faster than a cable
 5. Apple ecosystem (AirDrop + Universal Clipboard)
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Your account is the household register of your digital life, tying together contacts, photos, purchases and Find My Phone
+- Three musts: turn on 2FA, set a recovery key, confirm Find My Phone is enabled
+- iCloud 5GB fills up fast: clean up, or upgrade to 50GB for about ¥1/month
+- Sync is two-way (delete here, gone everywhere), backup is a one-way snapshot (delete here, it stays)
+- Android users, check separately: brand cloud backup, Google backup, WeChat backup
+:::

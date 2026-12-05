@@ -193,3 +193,18 @@ Attività pratica: revisiona i permessi di 3 app
 {class="mt-1"}
 Scegli 3 app che usi spesso (ad esempio social, shopping, tool), entra nella pagina di gestione dei permessi delle app in [Impostazioni], revisiona voce per voce e disattiva i permessi sensibili non necessari o cambiali in "Consenti solo durante l'uso".
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Le app installale prima di tutto dagli store ufficiali
+- Un pacchetto APK = certificato + risorse + configurazione + binario
+- Attento alle app “pulisci-velocizza”; che le app restino in background è normale
+- La verifica della firma app impedisce manomissioni: protezione a livello di sistema
+- Modalità pura = installazioni solo dallo store ufficiale: il primo muro contro il malware
+- “Parassiti digitali” indica le versioni crackate con trojan dentro
+- Meccanismo di revisione degli store: scansione antivirus + revisione permessi + verifica degli sviluppatori
+:::

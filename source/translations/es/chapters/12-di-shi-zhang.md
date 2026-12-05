@@ -84,3 +84,16 @@ Hazlo ahora: revisa la seguridad de tus App de pago
 4. Revisa la lista de "Dispositivos conectados" y elimina los que no reconozcas.
 5. Activa tu certificado electrónico de seguro médico; la próxima vez que vayas al médico no hará falta llevar la tarjeta física.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Quien ve el código de pago cobra: jamás le mandes una captura a nadie
+- Revisión de seguridad de 5 minutos: pago biométrico + candado de seguridad + revisión de pagos sin contraseña + gestión de dispositivos
+- En metro y autobús, mejor la tarjeta de transporte virtual en la cartera del móvil: funciona incluso sin conexión
+- Certificado médico electrónico, consultas de pensión, declaración de impuestos: todo desde el móvil
+- Cuatro noes contra las estafas: nunca transfieras a una “cuenta segura”, nunca envíes el código de pago, nunca toques enlaces desconocidos, nunca des el número de la tarjeta
+:::

@@ -235,3 +235,16 @@ Verifica: fai un check-up alla tua batteria
 2. Analizza i dettagli dei consumi: guarda i grafici e l'elenco delle App nelle impostazioni della batteria, individua i "colpevoli" dei consumi.
 3. Definisci un piano: limita le App con consumi anomali in background.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Batterie al litio: ricarica quando serve, odiano il calore, invecchiano
+- Sotto l’80% di salute della batteria l’autonomia cala in modo evidente
+- Protocolli di ricarica rapida: PD/QC/VOOC/SuperCharge non sono interscambiabili
+- La ricarica wireless Qi2 introduce l’allineamento magnetico
+- Il cuore del risparmio: abbassa la luminosità + chiudi il background + passa al 4G
+:::

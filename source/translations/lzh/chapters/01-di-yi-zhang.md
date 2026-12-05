@@ -327,3 +327,17 @@ HDR（High Dynamic Range）使屏幕同時展現更亮之亮部與更暗之暗�
 {class="mt-1"}
 實操一番：了解硬件配置
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小結
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- SoC = CPU + GPU + NPU + ISP + 基帶諸模之合
+- CPU 大小核協而並作：性能續航，兩者得兼
+- 屏 OLED/LCD、刷率、HDR 之異
+- 影像之樞：感光之徑，愈於像素之數
+- 接口之進：Micro USB → Lightning → USB-C 歸一
+- 5G-A 致「通感一體」之新能
+:::

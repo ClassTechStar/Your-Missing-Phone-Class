@@ -322,3 +322,17 @@ Hands-on: Understand Hardware Configuration
 {class="mt-1"}
 In [Settings], see if you can find the processor model, RAM, and ROM (storage) sizes. Get a sense of your phone's capabilities. Android users can download "AnTuTu" or "DevCheck" to view detailed hardware information.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- SoC = CPU + GPU + NPU + ISP + modem and other modules in one chip
+- CPU big and little cores work together: balanced performance and battery life
+- Screen: OLED/LCD, refresh rate, auto brightness
+- Imaging core: sensor size matters more than pixel count
+- Port evolution: Micro USB → Lightning → unified USB-C
+- 5G-A brings the new capability of “integrated sensing and communication”
+:::

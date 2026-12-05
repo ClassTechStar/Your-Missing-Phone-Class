@@ -123,3 +123,16 @@ Contact akan menerima pemberitahuan, boleh pilih terima atau tolak.
 - <strong>Setiap telefon ada fungsi "tersembunyi" yang tidak digunakan kebanyakan orang — ia bukan Easter Egg sengaja tersembunyi oleh jurutera, tetapi ditimbus dalam lapisan tetapan dalam, atau tidak diperkenalkan dengan jelas oleh pengiklanan. Bab ini akan kumpulkan beberapa fungsi paling praktikal yang patut anda cuba.</strong> Selepas kematian pengguna asal, waris perlu hantar sijil kematian kepada Apple.
 - <strong>"Pilihan pembangun" adalah mod kawalan khas yang disediakan Android untuk jurutera, biasanya tidak ditunjukkan kepada pengguna biasa. Tetapi beberapa fungsi praktikal di dalamnya sangat berbaloi untuk dibuka.</strong> Selepas pengesahan, waris boleh guna Access Key untuk log masuk iCloud dan muat turun foto, nota, kenalan dll.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Unsur automasi: pencetus + tindakan + logik keputusan pilihan
+- Pintasan iOS: rutin pagi satu sentuhan, penjimat tenaga automatik, catatan perbelanjaan melalui imbasan
+- Android: penekan automatik (makro skrin), Tasker (automasi paling berkuasa), MacroDroid (mesra pemula)
+- Perangkap: pencetus lokasi kurang tepat, iOS tidak berjalan automatik tanpa pengesahan manual, Tasker perlukan kebenaran kebolehcapaian
+- Cara fikir automasi: ubah kerja berulang menjadi syarat → tindakan, telefon menjadi pembantu peribadi anda
+:::

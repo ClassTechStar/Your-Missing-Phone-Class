@@ -85,3 +85,17 @@ Assim como cuidar da saúde não significa esperar ficar doente para consultar u
 - <strong>Prevenção em primeiro lugar</strong>: Instale aplicativos apenas pelas lojas oficiais, remova metadados das fotos antes de enviar, não repita senhas, essas "pequenas ações" têm custo mínimo, mas bloqueiam a grande maioria dos riscos.
 - <strong>Check-up regular</strong>: Organize a pasta de downloads uma vez por mês, faça uma auditoria de permissões a cada trimestre, um backup completo a cada semestre, um ritmo fixo é cem vezes mais eficaz do que apagar incêndios de improviso.
 - <strong>Ter um plano de contingência</strong>: Ative a sincronização na nuvem, anote bem as contas e senhas, escreva uma "lista de herança digital", garanta que você e sua família possam lidar com imprevistos com tranquilidade.
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Entenda a proposta do livro: ciência digital falada com clareza e com as mãos na massa
+- Domine o sistema de símbolos: o que significam [botões], >, negrito e itálico
+- Por que a capacidade do celular “encolhe”: as principais razões
+- Crie o hábito de anotar as especificações do seu celular
+- Celular = cofre de ativos digitais; prevenir primeiro é a ideia central
+- Os dados costumam valer mais que o próprio hardware
+:::

@@ -222,3 +222,15 @@ Google は定期的に検出ルールを更新し、App メーカーも Play Int
 4. スマホが速くなったか感じてみる。
 5. 第二十章付録：Termux——Androidデバイス上のポータブルLinuxターミナル環境。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+この章のまとめ
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 開発者モード：ビルド番号を7回連続タップで有効化
+- BLロック：メーカーの保護機能、解除は慎重に
+- Rootはリスクが利益を上回る、一般ユーザーには非推奨
+- MagiskもBL解除は必要だが、Root状態を隠せる
+:::

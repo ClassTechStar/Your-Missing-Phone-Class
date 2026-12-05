@@ -222,3 +222,15 @@ Prova: attiva la modalità sviluppatore e regola la velocità delle animazioni
 4. Trova "Scala animazione finestra", "Scala animazione transizione", "Scala durata animazione" e impostali tutti a 0.5x oppure disattivali.
 5. Verifica se il telefono sembra più veloce.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Modalità sviluppatore: sette tocchi sul numero di build per attivarla
+- Blocco BL: protezione del produttore; sbloccalo con cautela
+- Root: i rischi superano i benefici; per gli utenti normali non è consigliato
+- Magisk richiede ancora il BL sbloccato, ma può nascondere lo stato di root
+:::

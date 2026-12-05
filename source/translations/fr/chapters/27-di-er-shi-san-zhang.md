@@ -123,3 +123,16 @@ Cas 3 : Automatisation du « rituel du matin »
 - <strong>Étapes</strong> : iOS : Raccourcis → Automatisation → Déclencheur temporel → Ajouter « Obtenir la météo » + « Régler le volume » + « Ouvrir l'app » ; Android : MacroDroid → Déclencheur (heure 7:00) → Actions (volume multimédia / ouvrir URL / TTS lecture météo).
 - <strong>Résultat attendu</strong> : Réalisable sans installation, abaissant le seuil de prise en main.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Éléments de l’automatisation : déclencheur + action + logique de décision facultative
+- Raccourcis iOS : routine du matin en un geste, économiseur automatique, dépenses enregistrées au scan
+- Android : cliqueurs automatiques (macros d’écran), Tasker (l’automatisation la plus puissante), MacroDroid (convivial pour débutants)
+- Pièges : déclencheurs de localisation imprécis, iOS exige une confirmation manuelle pour s’exécuter, Tasker demande l’accessibilité
+- État d’esprit automatisation : transformer la corvée répétitive en condition → action, et le téléphone devient votre assistant personnel
+:::

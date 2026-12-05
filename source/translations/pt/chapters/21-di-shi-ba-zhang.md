@@ -107,3 +107,15 @@ Exercício: faça um simulado completo de backup
 4. Faça backup do histórico do WeChat: abra o WeChat → Eu → Ajustes → Geral → Migração e Backup de Histórico de Conversas → Fazer backup no computador.
 5. Copie o arquivo vcf de contatos e a pasta de fotos exportados para um HD externo ou pen drive, completando a parte do "3-2-1": "uma cópia offline em outro lugar".
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Backup completo: local no computador (o mais confiável) + nuvem (o mais prático), proteção dupla
+- O histórico do WeChat é o caso mais especial: só o backup interno do WeChat o leva; ferramentas de migração não dão conta
+- Regra 3-2-1: 3 cópias, 2 tipos de mídia, 1 fora de casa
+- Troca de celular: mesma marca usa o app oficial de migração; entre marcas, prepare antes um relevo de dados
+:::

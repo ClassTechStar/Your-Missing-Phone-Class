@@ -96,3 +96,15 @@ kind: chapter
 3. 选一个网盘App，设置为手机照片自动备份（选「仅WiFi下备份」省流量）。
 4. 在Notion或飞书里新建一页，试着搭建一个简单的「工作日志」模板。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小结
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- WPS Office 国内体验最佳，Microsoft 365 兼容性最好
+- 笔记三阶段策略：随手记→稍后读→知识体系
+- 手机扫描：备忘录/Mic Lens/白描/全能扫描王
+- 网盘按需组合：iCloud/OneDrive/百度/阿里云盘各有适用场景
+:::

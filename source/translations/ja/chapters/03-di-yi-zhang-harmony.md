@@ -110,3 +110,15 @@ HarmonyOSシステムは絶えず更新反復されており、バージョン�
 3. 常用アプリのアイコンをいくつか上スワイプし、サービスカードが何を表示するか見てみる。
 4. 設定 &gt; プライバシーで、最近どのアプリがセンシティブな権限を使用したか確認。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+この章のまとめ
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- HarmonyOS＝分散型OS、設計段階から複数デバイスを考慮
+- HarmonyOS 4.3はAOSP互換、Androidアプリが動く
+- HarmonyOS NEXTは完全に独自、Androidアプリは非対応
+- アップグレード前に常用アプリのネイティブ版の有無を必ず確認
+:::

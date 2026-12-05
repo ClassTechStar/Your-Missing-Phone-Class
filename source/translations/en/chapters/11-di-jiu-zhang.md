@@ -75,3 +75,15 @@ Chapter 10: Mobile Payment and Life Services
 3. Whether you use Alipay or WeChat, the first time you bind a card, you need to go through these steps:
 4. Open the app, find "Me" or "Wallet". Tap "Add Bank Card".
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- WPS Office works best in China, Microsoft 365 has the best compatibility
+- Notes in three stages: jot down → read later → knowledge system
+- Phone scanning: Notes/Mic Lens/Baimiao/CamScanner
+- Cloud storage mix: iCloud/OneDrive/Baidu/Aliyun Drive each fit different needs
+:::

@@ -85,3 +85,17 @@ Comme on ne commence à soigner sa santé que lorsqu'on est malade,<strong>la ge
 - <strong>Prévention d'abord</strong>: installer des applications uniquement depuis les boutiques officielles, anonymiser les photos avant de les partager, ne pas réutiliser les mots de passe: ces « petits gestes » coûtent très peu mais bloquent la grande majorité des risques.
 - <strong>Bilans réguliers</strong>: nettoyer le dossier Téléchargements une fois par mois, auditer les permissions une fois par trimestre, sauvegarde complète une fois par semestre — un rythme fixe est cent fois plus efficace que d'éteindre un incendie à la dernière minute.
 - <strong>Garder une porte de sortie</strong>: activer la synchronisation cloud, noter soigneusement les comptes et mots de passe, rédiger une « liste d'héritage numérique », pour qu'en cas d'imprévu, vous et votre famille puissiez y faire face sereinement.
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Comprendre la position du livre : une vulgarisation tech claire et les mains dans le cambouis
+- Maîtrisez le système de symboles : ce que veulent dire [boutons], >, gras et italique
+- Pourquoi la capacité du téléphone « fond » : les principales raisons
+- Prenez l’habitude de noter les spécifications de votre propre téléphone
+- Téléphone = coffre-fort d’actifs numériques ; prévenir d’abord est l’idée centrale
+- Les données valent souvent plus cher que le matériel lui-même
+:::

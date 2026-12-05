@@ -100,3 +100,15 @@ iPhone 15 Pro 시리즈 이후에서 Apple ProRes 영상 촬영 지원(최대 4K
 </li> </ul> </div> <div class="practice-box rounded-lg p-4 mt-4"> <p class="font-semibold">직접 해보기: 당신의 카메라 능력 파악하기</p> <ol class="list-decimal pl-6 mt-1 space-y-1"> <li>스마트폰이 RAW 촬영을 지원하는지 확인(설정→카메라→형식), 켜고 한 장 촬영해 보고, 같은 장면의 JPEG과 RAW 파일 크기를 비교하세요.
 </li> <li>초광각, 주 카메라, 망원 세 가지 초점 거리로 전환하여, 같은 원경을 각각 촬영하고, 시야 차이와 화질 차이를 체험하세요.
 </li> <li>야간 모드 또는 별하늘 모드가 있는 장면을 찾아, 스마트폰을 고정한 후 야경 사진을 한 장 촬영하세요.</li> <li>파노라마 모드로 가로 촬영을 한 장 해보고, 스마트폰을 안정적으로 이동하는 데 주의하세요.</li> </ol> </div> </p></p></p>
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+이 장 요약
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 영상 3요소: 해상도, 프레임률, 비트률
+- H.265는 H.264보다 압축률이 50% 향상돼요
+- ProRes는 Apple의 전문 코덱, 파일이 매우 커요
+- HDR10/10+/Dolby Vision은 각자의 위치가 있어요
+:::

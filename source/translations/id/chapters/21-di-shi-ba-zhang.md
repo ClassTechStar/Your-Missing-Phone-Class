@@ -107,3 +107,15 @@ Periksa apakah iCloud Cloud Backup atau pencadangan cloud merek aktif, konfirmas
 4. Salin file vcf kontak dan folder foto yang diekspor ke hard disk eksternal atau USB flash drive, menyelesaikan "satu offline di tempat lain" dari prinsip "3-2-1".
 5. Bab 19: Pemecahan masalah dan penyelamatan diri.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Cadangan penuh: lokal di komputer (paling andal) + cloud (paling tenang), perlindungan ganda
+- Riwayat obrolan WeChat paling istimewa: hanya cadangan bawaan WeChat yang membawanya, alat pindah tidak sanggup
+- Aturan 3-2-1: 3 salinan, 2 jenis media, 1 di luar rumah
+- Pindah ponsel: merek sama pakai aplikasi migrasi resmi; lintas merek siapkan jembatan data lebih dulu
+:::

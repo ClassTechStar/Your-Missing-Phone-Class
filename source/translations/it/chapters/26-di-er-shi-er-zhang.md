@@ -334,3 +334,20 @@ Caso 2: flusso completo di migrazione dati al cambio telefono
 - <strong>Passaggi</strong>: ① backup su iCloud/WeChat integrato del vecchio telefono →. ② logout dell'Apple ID + disattivazione di "Trova" →. ③ sul nuovo telefono scansione con l'app "Xiaomi Switch" →. ④ selezione degli elementi da migrare →. ⑤ migrazione separata di WeChat con "Migrazione cronologia chat" →. ⑥ verifica dei dati chiave (contatti/album/WeChat) →. ⑦ cancellazione crittografata del vecchio telefono.
 - <strong>Risultato atteso</strong>: nessuna perdita di dati, il vecchio telefono può essere rivenduto in sicurezza.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Fotocamera AI: riconosce la scena → fonde più scatti → ottimizza in modo intelligente
+- Assistenti vocali: sentire → capire → eseguire, in tre passi
+- AI sul dispositivo: veloce, rispettosa della privacy, funziona offline
+- I grandi modelli AI coprono conversazione/scrittura/traduzione/immagini/studio
+- Usi tipici: traduzione dal vivo, gomma AI, ritocco AI, gestione documenti, ricerca immagini AI
+- Framework di prompt CRISPE: ruolo + richiesta + contesto + output + tono + esempi
+- Con l’AI bada alle allucinazioni e alle fughe di privacy
+- “Ruolo-Contesto-Compito-Vincoli” è un approccio ai prompt più facile da iniziare
+- Qualità di un buon prompt: concreto, con contesto, con formato, con vincoli, verificabile
+:::

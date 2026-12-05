@@ -261,3 +261,15 @@ Hands-on: get to know your camera capabilities
 3. Busca una escena con modo nocturno o modo estrella, fija el telefono y dispara una foto nocturna.
 4. Prueba a disparar un panorama horizontal de una escena amplia; mantén el telefono estable mientras lo mueves.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Los tres elementos del vídeo: resolución, fotogramas por segundo, bitrate
+- H.265 comprime un 50% más que H.264
+- ProRes es el códec profesional de Apple: archivos enormes
+- HDR10/10+/Dolby Vision: cada uno tiene su nicho
+:::

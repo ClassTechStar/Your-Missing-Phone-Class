@@ -169,3 +169,15 @@ Q2: איך מבצעים Root לאחר פתיחה?
 1. צרוב Recovery מותאם (כמו TWRP).
 2. דרך Recovery צרוב Magisk לתיקון תמונת boot והשגת Root.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+סיכום הפרק
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- ה-Bootloader הוא שוער הכניסה באתחול; אימות חתימה מונע טמפר
+- מדיניות פתיחת BL שונה בין המותגים (שיאומי מרשה/הואווי נועלת)
+- אפשרויות Root: Magisk/KernelSU/SuperSU
+- שלושה סוגי פלאש: ROM רשמי/Recovery צד שלישי/ROM צד שלישי
+:::

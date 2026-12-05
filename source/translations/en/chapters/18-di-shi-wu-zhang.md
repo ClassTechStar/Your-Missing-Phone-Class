@@ -235,3 +235,16 @@ I have a friend whose phone was stolen last year. His first thought wasn't "how 
 2. Many people think an account is just for downloading apps. In reality, a phone account is tied to much more than you imagine:
 3. Contacts
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Lithium batteries: charge as you go, avoid heat, they age
+- Below 80% battery health, runtime drops noticeably
+- Fast-charge protocols: PD/QC/VOOC/SuperCharge are not interchangeable
+- Qi2 wireless charging introduces magnetic alignment
+- Battery-saving core: lower screen brightness + close background apps + switch to 4G
+:::

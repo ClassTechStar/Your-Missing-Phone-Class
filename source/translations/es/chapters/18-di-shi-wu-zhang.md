@@ -235,3 +235,16 @@ Haz una revisión: haz un chequeo a tu batería
 2. Analiza el consumo: mira los gráficos y lista de Apps en ajustes de batería; identifica a los culpables.
 3. Establece contramedidas: limita las Apps con consumo anómalo en segúndo plano.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Baterías de litio: carga según el uso, odian el calor, envejecen
+- Por debajo del 80% de salud de batería, la autonomía cae de forma notable
+- Protocolos de carga rápida: PD/QC/VOOC/SuperCharge no son intercambiables
+- La carga inalámbrica Qi2 introduce el alineamiento magnético
+- El núcleo del ahorro: baja el brillo + cierra el segundo plano + cambia a 4G
+:::

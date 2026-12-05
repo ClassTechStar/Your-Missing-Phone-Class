@@ -222,3 +222,15 @@ Masuk ke Pengaturan &gt; Tentang Ponsel.
 4. Rasakan apakah ponsel menjadi lebih cepat.
 5. Bab 20 Lampiran: Termux, Lingkungan terminal Linux portabel pada perangkat Android.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Mode pengembang: ketuk nomor build 7 kali untuk mengaktifkan
+- Kunci BL: perlindungan pabrikan; buka dengan hati-hati
+- Root: risikonya melebihi manfaat; tidak disarankan untuk pengguna biasa
+- Magisk tetap butuh BL terbuka, tetapi bisa menyembunyikan status root
+:::

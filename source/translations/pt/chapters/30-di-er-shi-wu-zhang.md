@@ -312,3 +312,14 @@ Lista de tarefas do mês
 2. Use o modelo desta seção para redigir um "Anexo de Disposição de Ativos Digitais Pessoais" e comunique à família o local de guarda.
 3. Verifique se há mais de 2 celulares antigos ociosos em casa e agende uma reciclagem por canal oficial ou plataforma confiável.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Vender o celular antigo: primeiro backup → saia das contas → apagar criptografado → preencher e apagar de novo
+- Herança digital: Contato legado do iCloud/Conta inativa do Google
+- Reciclagem: prefira programas oficiais de trade-in; o celular velho ainda pode servir como câmera ou navegador
+:::

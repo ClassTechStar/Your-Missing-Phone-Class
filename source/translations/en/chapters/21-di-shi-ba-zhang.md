@@ -96,3 +96,15 @@ Back up WeChat chat history: Open WeChat → Me → Settings → General → Cha
 
 {class="mt-1"}
 Copy the exported contacts vcf and photo folders to an external hard drive or USB drive, completing the "one offline copy elsewhere" of the 3-2-1 rule.
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Full-device backup: computer local (most reliable) + cloud (least worry), double protection
+- WeChat chat history is the most special case: only WeChat’s own backup carries it over; migration tools cannot
+- The 3-2-1 backup rule: 3 copies, 2 kinds of media, 1 off-site
+- Phone switch: same brand uses the official migration app; across brands, prepare a data relay in advance
+:::

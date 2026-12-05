@@ -169,3 +169,15 @@ Q2 : Comment rooter après le déverrouillage ?
 1. Flasher un Recovery personnalisé (tel que TWRP).
 2. Flasher un gestionnaire de Root tel que Magisk via le Recovery pour patcher l'image boot et obtenir les permissions Root.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Le Bootloader est le gardien du démarrage ; la vérification de signature empêche la falsification
+- Les politiques de déverrouillage BL varient selon les marques (Xiaomi l’autorise/Huawei le verrouille)
+- Options de root : Magisk/KernelSU/SuperSU
+- Trois types de flashage : ROM officielle/Recovery tiers/ROM tierce
+:::

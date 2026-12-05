@@ -189,3 +189,19 @@ Pastikan fitur "Temukan Ponsel Saya" Anda sudah diaktifkan.
 2. Temukan fitur "Temukan Perangkat", coba kirim perintah "Putar Suara" atau simulasi "Kunci" ke ponsel Anda sendiri, biasakan diri dengan seluruh alur operasi.
 3. Bab 7: Analisis Lengkap Fitur Mutakhir.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Sandi layar kunci + autentikasi dua faktor adalah garis pertahanan dasar
+- Izin aplikasi: aktifkan sesuai kebutuhan, prinsip hak minimum
+- Tidak ada pembayaran atau masuk akun lewat Wi-Fi publik
+- Di era AI, melihat bukan berarti percaya: wajah dan suara gandaan, menyamar sebagai tokoh berwibawa, investasi palsu adalah trik terbanyak
+- Rencana keluar: verifikasi lewat gerakan + kata sandi bersama + konfirmasi kedua
+- Anonimkan sebelum berbagi: matikan lokasi dan info perangkat di EXIF
+- Perangkat IoT: ganti sandi bawaan
+- Jika tertipu, ingat: jangan mudah percaya, jangan membocorkan, jangan mentransfer
+:::

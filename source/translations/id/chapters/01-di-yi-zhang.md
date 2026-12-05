@@ -322,3 +322,17 @@ Praktik: Pahami konfigurasi hardware
 {class="mt-1"}
 Di [Pengaturan], lihat apakah bisa menemukan model prosesor, ukuran spesifik RAM dan ROM. Punya gambaran tentang kemampuan ponsel Anda. Pengguna Android bisa download "AnTuTu" atau "DevCheck" untuk melihat informasi hardware detail.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- SoC = CPU + GPU + NPU + ISP + modem dan modul lain dalam satu chip
+- Core besar dan kecil CPU bekerja bersama: keseimbangan performa dan baterai
+- Layar: OLED/LCD, laju pembaruan, kecerahan otomatis
+- Inti sistem citra: ukuran sensor lebih menentukan daripada jumlah piksel
+- Evolusi port: Micro USB → Lightning → terpadu di USB-C
+- 5G-A membawa kemampuan baru "penyatuan komunikasi dan sensorik"
+:::

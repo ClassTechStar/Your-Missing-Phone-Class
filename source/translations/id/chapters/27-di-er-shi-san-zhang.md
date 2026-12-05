@@ -123,3 +123,16 @@ Studi Kasus 3: Otomatisasi "Routine Selamat Pagi"
 - <strong>Langkah</strong>: iOS: Shortcuts → Automation → Time Trigger → Add "Get Weather" + "Set Volume" + "Open App"; Android: MacroDroid → Trigger (Time 7:00) → Action (Media Volume / Open URL / TTS Read Weather).
 - <strong>Hasil yang Diharapkan</strong>: Tanpa install bisa implementasi, menurunkan barrier entry.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Unsur otomatisasi: pemicu + tindakan + logika keputusan opsional
+- Pintasan iOS: rutinitas pagi satu ketukan, mode hemat otomatis, pencatatan belanja lewat pemindaian
+- Android: auto clicker (makro layar), Tasker (otomatisasi paling kuat), MacroDroid (ramah pemula)
+- Jebakan: pemicu lokasi tak presisi, iOS tidak berjalan otomatis tanpa konfirmasi manual, Tasker butuh izin aksesibilitas
+- Cara berpikir otomatisasi: ubah pekerjaan berulang menjadi kondisi → tindakan, dan ponsel menjadi asisten pribadimu
+:::

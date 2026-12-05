@@ -84,3 +84,16 @@ Buka Alipay dan WeChat, pastikan pembayaran sidik jari/wajah telah diaktifkan.
 4. Aktifkan voucher elektronik asuransi kesehatan Anda, sehingga kunjungan rumah sakit berikutnya tidak perlu bawa kartu fisik.
 5. Bab 11: Fotografi dan Manajemen Gambar.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Siapa melihat kode pembayaran dialah yang menerima uang: jangan pernah kirim tangkapan layarnya kepada siapa pun
+- Pemeriksaan keamanan 5 menit: bayar biometrik + kunci keamanan + cek pembayaran tanpa sandi + kelola perangkat
+- Di MRT dan bus, lebih baik kartu transportasi virtual di dompet ponsel: tetap jalan walau luring
+- Sertifikat elektronik asuransi kesehatan, cek pensiun, lapor pajak tahunan: semua bisa dari ponsel
+- Empat jangan melawan penipuan: jangan transfer ke "rekening aman", jangan kirim kode pembayaran, jangan sentuh tautan asing, jangan beri nomor kartu
+:::

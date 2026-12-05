@@ -334,3 +334,20 @@ Case 2: Complete Phone Replacement Data Migration
 - <strong>Steps</strong>: ① Back up on the old phone with the built-in iCloud/WeChat tools. ② Sign out of Apple ID and turn off "Find". ③ On the new phone, use the "Xiaomi Migration" app to scan the QR code. ④ Select the migration items. ⑤ Migrate WeChat separately with its built-in "Chat History Migration". ⑥ Verify the key data (contacts/photos/WeChat). ⑦ Wipe the old phone.
 - <strong>Expected Result</strong>: Zero data loss, old phone can be safely resold.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- AI camera: detect the scene → merge multiple frames → smart optimization
+- Voice assistants: hear clearly → understand → execute, three steps
+- On-device AI: fast, privacy-friendly, works offline
+- Large AI models span chat/writing/translation/image/study scenarios
+- Typical uses: live translation, AI eraser, AI photo editing, document processing, AI image search
+- CRISPE prompt framework: role + request + background + output + tone + examples
+- With AI, beware of hallucinations and privacy leaks
+- “Role-Background-Task-Constraints” is an easier prompt-writing approach
+- Traits of a good prompt: specific, with context, with format, with constraints, verifiable
+:::

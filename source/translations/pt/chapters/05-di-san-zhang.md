@@ -254,3 +254,16 @@ Mãos à obra: Configure e gerencie o hotspot
 2. Use outro dispositivo (como um computador) para buscar e conectar-se a este Wi-Fi.
 3. No telefone, veja se consegue gerenciar os dispositivos conectados ou remover dispositivos desconhecidos.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 4G/5G têm papéis diferentes; o 5G-A é a versão reforçada
+- Diferenças técnicas-chave do Wi-Fi 6/6E/7
+- Wi-Fi público exige cautela: evite digitar informações sensíveis
+- O Bluetooth 5.x segue evoluindo, o LE Audio começa a se popularizar
+- O NFC trabalha a até 10cm: a proximidade física é a própria garantia
+:::

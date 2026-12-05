@@ -108,3 +108,17 @@ Fallo ora: fai un "check-up di sicurezza" al tuo telefono
 3. <strong>Pulizia permessi</strong>: entra in Impostazioni > Privacy/Gestione permessi, esamina i permessi app per app. Segna le app con richieste non ragionevoli (ad esempio la calcolatrice che vuole i contatti) e valuta di disinstallarle o sostituirle.
 4. <strong>Verifica la sicurezza dell'account</strong>: apri la pagina di sicurezza dell'Apple ID o dell'account Google, controlla accessi da dispositivi sconosciuti, conferma che la 2FA sia attiva e verifica che i contatti di ripristino siano affidabili.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- VPN = tunnel cifrato; una VPN gratuita può essere lei a rubarti i dati
+- Difesa dal man-in-the-middle su Wi-Fi pubblici: punta su HTTPS, niente riconnessione automatica, cose delicate solo con la rete mobile
+- L’handshake HTTPS cifra in quattro scambi, ma anche i siti di phishing fanno HTTPS
+- DoH/DoT cifrano le query DNS: l’operatore non sbircia la tua navigazione
+- La modalità incognito è una gomma locale, non un mantello dell’invisibilità: ISP e siti ti vedono lo stesso
+- Checklist di sicurezza: disattiva il Wi-Fi automatico, passa a DNS cifrato, attiva il 2FA, verifica i permessi delle app, blocca il Juice Jacking
+:::

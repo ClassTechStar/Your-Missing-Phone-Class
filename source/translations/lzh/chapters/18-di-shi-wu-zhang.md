@@ -235,3 +235,16 @@ GaN充電器——出差黨之好搭檔
 2. 視健康度：覓並記下君之電池最大容量。
 3. 定對策：限後臺耗電異常之App。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小結
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 鋰池：用即充，畏熱，且老
+- 健康之數低乎八成，則續航顯短
+- 快充之約：PD/QC/VOOC/SuperCharge 互不相通
+- 無線之充，Qi2 增磁吸之位
+- 省電之要：低其屏之亮+閉後台+切 4G
+:::

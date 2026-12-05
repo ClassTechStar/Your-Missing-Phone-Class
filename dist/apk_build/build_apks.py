@@ -708,9 +708,11 @@ for lang in LANGS:
         page = (ROOT / 'v1.8' / f'{lang}.html').read_text(encoding='utf-8')
         page = page.replace('../fonts/', 'fonts/')
         z.writestr('assets/index.html', page)
-        font = ROOT / 'fonts' / 'MiSans-subset.woff2'
-        if font.is_file():
-            z.write(font, 'assets/fonts/MiSans-subset.woff2')
+        # 字体：优先该语言的 woff2 子集，并附带统一母本作为第二兜底源
+        for fname in (f'MiSans-subset-{lang}.woff2', 'MiSans-subset.woff2'):
+            font = ROOT / 'fonts' / fname
+            if font.is_file():
+                z.write(font, f'assets/fonts/{fname}')
         if ann.exists():
             z.write(ann, 'assets/announcements.json')
         z.write(WORK / 'classes.dex', 'classes.dex')

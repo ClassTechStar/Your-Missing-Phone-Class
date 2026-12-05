@@ -322,3 +322,17 @@ HDR（High Dynamic Range）让屏幕同时展现更亮的亮部和更暗的暗�
 {class="mt-1"}
 在 [设置] 里，看看能不能找到处理器型号、运行内存（RAM）和机身存储（ROM）的具体大小。对你手机的能力有个数。安卓用户可以下载「安兔兔」或「DevCheck」查看详细硬件信息。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小结
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- SoC = CPU + GPU + NPU + ISP + 基带等模块的集成
+- CPU 大小核协同工作：性能与续航兼顾
+- 屏幕 OLED/LCD、刷新率、HDR 的差异
+- 影像系统核心：传感器尺寸 > 像素数
+- 接口演进：Micro USB → Lightning → USB-C 统一
+- 5G-A 带来「通感一体」新能力
+:::

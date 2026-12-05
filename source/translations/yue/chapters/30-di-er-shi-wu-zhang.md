@@ -312,3 +312,14 @@ Google提供「不活躍賬戶管理器（Inactive Account Manager）」，能�
 2. 用本節模板起草一份《個人數字資產處置附件》，同家人溝通存放位置。
 3. 檢查屋企係咪有2部以上閒置舊手機，預約一次官方或正規平臺回收。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小結
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 賣舊手機：先備份→登出帳號→加密擦除→填充再擦除
+- 數碼遺產：iCloud 遺產聯絡人/Google 唔活躍帳戶
+- 回收優先官方以舊換新，舊機仲可以做監控/導航
+:::

@@ -169,3 +169,15 @@ Q2: หลังจากปลดล็อกแล้วจะ Root ได้�
 1. Flash Recovery ที่กำหนดเอง (เช่น TWRP)
 2. Flash Magisk หรือตัวจัดการ Root อื่นๆ ผ่าน Recovery เพื่อแก้ไข boot image จึงจะได้สิทธิ์ Root
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+สรุปประจำบท
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Bootloader คือผู้เฝ้าประตูตอนบูต การตรวจลายเซ็นกันการแก้กลับ
+- นโยบายปลด BL ต่างกันแต่ละแบรนด์ (Xiaomi เปิดให้/Huawei ล็อก)
+- ทางเลือก Root: Magisk/KernelSU/SuperSU
+- สามแบบการแฟลช: ROM ทางการ/Recovery ของบุคคลที่สาม/ROM บุคคลที่สาม
+:::

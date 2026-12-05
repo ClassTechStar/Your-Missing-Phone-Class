@@ -261,3 +261,15 @@ Prova: scopri le capacità della tua fotocamera
 3. Trova una scena con modalità notturna o stelle, fissa il telefono e scatta una foto notturna.
 4. Prova a scattare in modalità panoramica orizzontale una grande scena, facendo attenzione a muovere il telefono in modo stabile.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- I tre elementi del video: risoluzione, frame rate, bitrate
+- H.265 comprime il 50% in più rispetto a H.264
+- ProRes è il codec professionale di Apple: file enormi
+- HDR10/10+/Dolby Vision: ognuno ha la sua nicchia
+:::

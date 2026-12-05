@@ -405,3 +405,24 @@ Pilih satu password manager (rekomendasi Bitwarden atau bawaan sistem).
 4. Periksa laporan security audit, temukan kata sandi yang perlu diperbaiki.
 5. III. Bagian Lanjutan (Bab 15-20).
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Dengan pengelola sandi cukup ingat satu sandi utama
+- Bitwarden sumber terbuka dan gratis, 1Password pengalamannya terbaik
+- Sandi utama harus panjang dan kompleks, dengan 2FA aktif
+- Lakukan audit keamanan sandi secara berkala
+- Arsitektur pengetahuan-nol: bahkan penyedianya pun tak melihat sandimu; enkripsi terjadi di lokal
+- AES-256 + derivasi kunci PBKDF2/Argon2 adalah batu fondasi keamanan brankas sandi
+- Pelajaran dari kasus LastPass 2022: yang paling berbahaya adalah pengguna dengan sandi utama lemah
+- Kekuatan sandi ada pada "entropi": panjang + keacakan mengalahkan simbol rumit
+- HaveIBeenPwned memeriksa kebocoran, 1Password Watchtower memantau insiden
+- Passkey dibangun di atas FIDO2/WebAuthn: tahan phishing, tanpa sandi yang dikirim
+- Sinkronisasi Passkey lintas perangkat: iCloud Keychain/Google Password Manager sudah mendukungnya
+- Kunci fisik (YubiKey/Titan) tahan phishing dan pembajakan SIM - ideal bagi yang paling terpapar risiko
+- Lemari besi bersama 1Password + akses darurat Bitwarden membuat berbagi dalam keluarga dan tim lebih aman
+:::

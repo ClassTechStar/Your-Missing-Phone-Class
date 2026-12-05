@@ -70,3 +70,16 @@ Mãos à Obra: Monte Seu Sistema de Entretenimento Mobile
 4. No WeRead, encontre um livro que queira ler, configure fundo em tom quente e modo de proteção ocular, e ajuste a fonte para um tamanho confortável para você.
 5. Se você joga, abra o modo jogo e veja quais configurações podem ser otimizadas (não perturbe, prioridade de taxa de quadros, etc.).
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- NetEase Cloud Music é a melhor em playlists e comunidade, QQ Music tem o catálogo mais amplo, Apple Music é limpa e sem perdas, Spotify tem recomendações fortes
+- Xiaoyuzhou é a primeira escolha de podcasts em chinês; use bem velocidade e limpeza automática
+- Vídeo local: VLC (todos os formatos) ou nPlayer (controle por gestos)
+- Marcações no WeChat Read têm função social + sincronização com Kindle; o modo de proteção ocular deve ficar sempre ligado
+- O modo de jogo prioriza a fluidez dos frames; contra o superaquecimento ajuda a ventoinha de presilha
+:::

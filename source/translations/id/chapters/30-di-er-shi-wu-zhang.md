@@ -312,3 +312,14 @@ Daftar tugas bulan ini
 2. Gunakan template bagian ini untuk menyusun "Lampiran Penanganan Aset Digital Pribadi", diskusikan lokasi penyimpanan dengan keluarga.
 3. Periksa apakah ada 2 ponsel lama menganggur di rumah, jadwalkan daur ulang melalui platform resmi atau formal.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Menjual ponsel lama: cadangan dulu → keluar akun → hapus terenkripsi → isi dan hapus lagi
+- Warisan digital: Kontak Warisan iCloud/Akun Nonaktif Google
+- Daur ulang: utamakan program tukar tambah resmi; ponsel lama bisa jadi kamera atau navigator
+:::

@@ -104,3 +104,16 @@ Bersihkan port pengecasan
 4. <strong>Bab ini disediakan untuk pengguna yang ingin menerokai "fungsi tersembunyi" telefon pintar dengan lebih mendalam. Mod pembangun, kebenaran Root, kunci BL... konsep-konsep yang kedengaran sangat geek ini sebenarnya tidak jauh dari pengguna biasa.</strong>1. Mod Pembangun: Buka Kunci Tetapan Tersembunyi.
 5. Mod pembangun ialah menu tersembunyi yang terbina dalam sistem telefon pintar, terdapat banyak fungsi yang tidak diperlukan oleh pengguna biasa tetapi diperlukan oleh pembangun.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Lenguh dan panas empat langkah: ingat perubahan baru-baru ini → semak storan → semak penggunaan kuasa → semak isyarat
+- Rutin aplikasi ranap: tutup dan buka semula → kemas kini → semak kebenaran → kosongkan cache → pasang semula
+- Tidak mengecas: bersihkan port dahulu, kemudian silang tukar kabel dan pengecas untuk mengesan punca
+- Tiada rangkaian: modkapal terbang off/on → lupakan Wi-Fi dan sambung semula → mulakan semula penghala
+- Mulakan semula sejagat menyelesaikan kebanyakan masalah pelik; untuk pembaikan pilih pusat sah, sebelum serah: sandar + log keluar akaun
+:::

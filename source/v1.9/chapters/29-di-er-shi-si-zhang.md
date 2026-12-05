@@ -1047,3 +1047,14 @@ Root不是一次性工程，而是长期关系。每月花二十分钟做一轮�
 {class="mt-1"}
 折腾一圈，你真正买到的是「选择权」，知道每条路的代价之后，还能安心用回原厂状态的人，才是这条路上走得最远的人。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小结
+
+- Bootloader 是启动守门人，签名验证防篡改
+- BL 解锁各品牌政策不同（小米可/华为锁）
+- Root 方案：Magisk/Kernelsu/SuperSU
+- 刷机三类型：官方 ROM/第三方 Recovery/第三方 ROM
+:::

@@ -235,3 +235,16 @@ Vamos verificar: faça um check-up na sua bateria
 2. Analise os detalhes de consumo: veja o gráfico e a lista de apps nas configurações de bateria e identifique os vilões do consumo.
 3. Elabore um plano de ação: restrinja os apps com consumo anormal em segundo plano.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Baterias de lítio: carregue conforme o uso, odeiam calor, envelhecem
+- Abaixo de 80% de saúde da bateria, a autonomia cai de forma notável
+- Protocolos de carga rápida: PD/QC/VOOC/SuperCharge não são intercambiáveis
+- O carregamento sem fio Qi2 introduz alinhamento magnético
+- Núcleo da economia de bateria: baixe o brilho + feche o segundo plano + mude para o 4G
+:::

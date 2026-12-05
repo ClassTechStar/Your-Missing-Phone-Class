@@ -426,3 +426,24 @@ Bitwarden 的免费版支持个人密码共享（通过「发送 Send」功能�
 4. 安装浏览器插件或手机App，体验自动填充功能。
 5. 检查安全审计报告，找出需要改进的密码。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小结
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 密码管理器只需记一个主密码
+- Bitwarden 开源免费，1Password 体验好
+- 主密码要长且复杂，并开启双重认证
+- 定期做密码安全审计
+- 零知识架构：服务商也看不到你的密码，加密在本地完成
+- AES-256 + PBKDF2/Argon2 派生函数是密码库的安全基石
+- LastPass 2022 事件警示：弱主密码用户最危险
+- 密码强度看「熵」：长度+随机性 > 复杂符号
+- HaveIBeenPwned 查泄露，1Password Watchtower 监控异常
+- Passkey 基于 FIDO2/WebAuthn，抗钓鱼且无需密码传输
+- Passkey 跨设备同步：iCloud 钥匙串/Google 密码管理器已支持
+- 硬件密钥（YubiKey/Titan）抗钓鱼抗 SIM 劫持，适合高敏感人群
+- 1Password 共享保险库 + Bitwarden 紧急访问，家庭团队共享更安全
+:::

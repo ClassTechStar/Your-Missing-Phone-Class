@@ -199,3 +199,18 @@ Pratica: esegui un backup della cronologia chat di WeChat sul computer
 2. Scegli il backup sul computer: clicca «Esegui backup della cronologia chat sul computer».
 3. Seleziona sul telefono il contenuto del backup e attendi il completamento.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Registrazione chiamate: attenzione alla legalità
+- iMessage/RCS portano gli SMS tradizionali verso i rich media
+- La cronologia di WeChat richiede la sua funzione di backup integrata
+- Le app di posta gestiscono più account in modo unificato
+- Blocco delle molestie: riconoscimento di sistema + liste nere/bianche + filtri per parole chiave negli SMS
+- “Rifiuta chiamanti sconosciuti” su iOS blocca il disturbo, ma attenzione alle chiamate mancate
+- Le segnalazioni errate si contestano tramite Dianhua Bang/360/Tencent e i canali dell’operatore
+:::

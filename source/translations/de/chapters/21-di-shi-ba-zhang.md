@@ -107,3 +107,15 @@ Akkuverbrauch-Rangliste prüfen
 4. Behandlungsmethoden (von einfach bis komplex)
 5. : Smartphone neu starten (löst 60 % der Probleme) → Speicherplatz aufräumen (nutzlose Apps und Videos löschen) → wenn eine App Ärger macht, ihren Cache leeren oder neu installieren → letzte Möglichkeit: Daten sichern und auf Werkseinstellungen zurücksetzen
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Voll-Backup: lokal am PC (am verlässlichsten) + Cloud (am sorgenfreisten), doppelt abgesichert
+- Der WeChat-Chatverlauf ist der Sonderfall: nur WeChats eigenes Backup trägt ihn, Umzugstools scheitern
+- 3-2-1-Backup-Regel: 3 Kopien, 2 Medien, 1 außer Haus
+- Handywechsel: gleiche Marke nutzt die offizielle Umzugs-App; markenübergreifend vorher einen Daten-Umstieg vorbereiten
+:::

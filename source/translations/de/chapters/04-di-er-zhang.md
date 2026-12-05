@@ -278,3 +278,19 @@ Für Bilder, die <strong>langfristig aufbewahrt</strong> werden müssen (Ausweis
 - iPhone: [Fotos] → Foto auswählen → Ausblenden (nur nach Face-ID-Verifizierung sichtbar).
 - Huawei / Xiaomi: [Album] → Foto lange drücken → „In Tresor verschieben".
 - Haeufige Methoden zum Entfernen von EXIF-Metadaten (Grundoperationen, tiefergehender Schutz in Kapitel 6 „Fotos anonymisieren"):<strong>360 Safe Album</strong>,<strong>Tencent Album Manager (Privatalbum)</strong>.<strong>Android</strong> u. a. mit separatem Passwortschutz und besserer Tarnung.
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Dreistufiger Speicher: Gerät / SD-Karte / Cloud
+- Was gängige Android-Ordner bedeuten (DCIM, Download usw.)
+- Daten-Backup = Cloud-Backup + lokales Backup, doppelt abgesichert
+- Löschen ist nicht zerstören; nur „Überschreiben“ löscht wirklich
+- Schnellreferenz gängiger Dateiformate (Bild/Audio/Video/Dokument)
+- „Datum + Ereignis“ als Name ist die Grundkonvention
+- Die 72-Stunden-Autoräumung löst den Cache-Stau der Sozial-Apps
+- Doppelschutz für Fotos: Verpixeln + EXIF-Strippen
+:::

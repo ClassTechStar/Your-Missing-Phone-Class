@@ -199,3 +199,18 @@ Prática: fazer backup do histórico do WeChat para o computador
 2. Escolha backup para o computador: clique em "Fazer backup do histórico no computador".
 3. No celular, selecione o conteúdo do backup e aguarde a conclusão.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Gravação de chamadas: atenção à legalidade
+- iMessage/RCS elevam o SMS tradicional a mídia rica
+- O histórico do WeChat precisa da própria função de backup dele
+- Apps de e-mail gerenciam várias contas de forma unificada
+- Bloqueio de incômodos: reconhecimento do sistema + listas negra/branca + filtros de palavras-chave em SMS
+- “Silenciar desconhecidos” no iOS barra o incômodo, mas atenção às chamadas perdidas
+- Marcações erradas de spam podem ser contestadas via Dianhua Bang/360/Tencent e canais da operadora
+:::

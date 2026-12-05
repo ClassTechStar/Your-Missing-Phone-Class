@@ -322,3 +322,17 @@ Pratica: conosci la configurazione hardware
 {class="mt-1"}
 In [Impostazioni], vedi se riesci a trovare il modello del processore, la dimensione della RAM e dello storage (ROM). Fatti un'idea delle capacità del tuo cellulare. Gli utenti Android possono scaricare "AnTuTu" o "DevCheck" per informazioni dettagliate sull'hardware.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- SoC = CPU + GPU + NPU + ISP + modem e altri moduli in un unico chip
+- Core grandi e piccoli della CPU lavorano insieme: prestazioni e batteria in equilibrio
+- Schermo: OLED/LCD, frequenza di aggiornamento, luminosità automatica
+- Cuore dell’imaging: il sensore conta più dei megapixel
+- Evoluzione delle porte: Micro USB → Lightning → USB-C unificato
+- Il 5G-A porta la nuova capacità di “unione di comunicazione e sensori”
+:::

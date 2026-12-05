@@ -261,3 +261,15 @@ AI不只是把整張圖一刀切處理，而是先"看懂"畫面裡有什麼，�
 3. 找一個有夜景模式或星空模式的場景，固定手機後拍攝一張夜景照片。
 4. 嘗試用全景模式橫拍一張大場景，注意保持手機平穩移動。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小結
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 影片三要素：解析度、幀率、位元率
+- H.265 比 H.264 壓縮率提升 50%
+- ProRes 是 Apple 專業編碼，檔案巨大
+- HDR10/10+/Dolby Vision 各有定位
+:::

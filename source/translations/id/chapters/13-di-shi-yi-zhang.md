@@ -69,3 +69,16 @@ Aktifkan "Grid Lines" di pengaturan kamera, cari tempat dengan cahaya alami ambi
 3. Periksa apakah pencadangan cloud telah diaktifkan, pastikan foto sudah tersimpan satu salinan di cloud.
 4. Lampiran Bab 11: Pengetahuan Teknik Imaging Profesional.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Empat kesalahan umum: lensa kotor, eksposur tak diatur, kelebihan pakai flash, zoom digital salah tempat
+- Mode malam menggabungkan banyak frame; tangan stabil 2-4 detik
+- Mode pro: ISO rendah gambar bersih, shutter mengendalikan cahaya
+- Alur pascaproduksi: luruskan → penyetelan dasar → poles lokal → beri gaya
+- Pencarian pintar + pembersihan rutin + album manual = trio pengelolaan foto
+:::

@@ -322,3 +322,17 @@ Praxis: Hardware-Konfiguration kennenlernen
 {class="mt-1"}
 Schau unter [Einstellungen] nach, ob du Prozessor-Modell, Arbeitsspeicher (RAM) und internen Speicher (ROM) in der genauen Größe findest. So bekommst du ein Gefühl für die Fähigkeiten deines Smartphones. Android-Nutzer können „AnTuTu" oder „DevCheck" herunterladen, um detaillierte Hardware-Informationen einzusehen.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- SoC = CPU + GPU + NPU + ISP + Modem und weitere Module auf einem Chip
+- Große und kleine CPU-Kerne arbeiten zusammen: Leistung und Akku im Gleichgewicht
+- Display: OLED/LCD, Bildwiederholrate, automatische Helligkeit
+- Kern der Bildkette: Sensorgröße zählt mehr als die Megapixelzahl
+- Anschluss-Evolution: Micro USB → Lightning → einheitlich USB-C
+- 5G-A bringt die neue Fähigkeit der „Vereinigung von Kommunikation und Sensorik“
+:::

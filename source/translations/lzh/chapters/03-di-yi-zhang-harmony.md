@@ -110,3 +110,15 @@ kind: supplement
 3. 上滑數個常用App圖標，觀其服務卡片所顯何內容。
 4. 往設置 &gt; 隱私，查閱近時何應用曾用敏感權限。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小結
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 鴻蒙者，分布式之系統，自設計之初已慮多器
+- 鴻蒙 4.3 兼 AOSP，可行安卓之 App
+- 鴻蒙 NEXT 全然自主，不復承安卓之用
+- 升級之先，必確常用之 App 已有原生之版
+:::

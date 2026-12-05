@@ -334,3 +334,20 @@ Fallbeispiel 2: Vollstaendiger Ablauf der Datenmigration beim Geraetewechsel
 - <strong>Schritte</strong>: ① Altgeraet: iCloud-/WeChat-eigenes Backup → ② Apple ID abmelden + „Suche" deaktivieren → ③ Neues Geraet: „Xiaomi-Wechsel"-App scannen → ④ Migrationsobjekte auswaehlen → ⑤ WeChat separat mit „Chat-Verlaufs-Migration" → ⑥ Schluesseldaten pruefen (Kontakte/Album/WeChat) → ⑦ Altgeraet verschluesselt loeschen.
 - <strong>Erwartetes Ergebnis</strong>: Kein Datenverlust; Altgeraet kann sicher weiterverkauft werden.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- KI-Kamera: Szene erkennen → mehrere Aufnahmen fusionieren → intelligent optimieren
+- Sprachassistenten: hören → verstehen → ausführen, drei Schritte
+- KI auf dem Gerät: schnell, privat, funktioniert offline
+- Große KI-Modelle decken Chat/Schreiben/Übersetzen/Bilder/Lernen ab
+- Typische Anwendungen: Live-Übersetzung, KI-Radierer, KI-Bildbearbeitung, Dokumentenarbeit, KI-Bildersuche
+- CRISPE-Prompt-Framework: Rolle + Anfrage + Kontext + Ausgabe + Ton + Beispiele
+- Mit KI auf Halluzinationen und Datenschutzlecks achten
+- „Rolle-Kontext-Aufgabe-Grenzen“ ist der leichtere Einstieg ins Prompt-Schreiben
+- Merkmale eines guten Prompts: konkret, mit Kontext, mit Format, mit Grenzen, überprüfbar
+:::

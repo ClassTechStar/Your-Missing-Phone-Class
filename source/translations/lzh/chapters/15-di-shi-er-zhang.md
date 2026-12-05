@@ -70,3 +70,16 @@ kind: chapter
 4. 裝VLC播放器，試以之播一段電腦拷來之視頻文件。
 5. 若君玩遊戲，開遊戲模式視有何設置可優化（免打擾、幀率優先等）。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小結
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 網易雲以歌單之社為主，QQ 音樂之權最全，Apple Music 簡而無損，Spotify 薦算之強
+- 小宇宙者，華語播客之首選，善用倍速與自清
+- 本地之視，用 VLC（全式）或 nPlayer（以勢控之）
+- 微信讀書，劃而共之，兼 Kindle 之同步，護目之模必啟
+- 戲之模，先保幀率之暢，機燙可用散熱之夾
+:::

@@ -135,3 +135,16 @@ Studi Kasus 1: Praktik Optimasi Battery Life
 6. Saat charge lepas case untuk pendinginan.
 - <strong>Hasil yang Diharapkan</strong>: Battery life memanjang 30-50%, data battery health bisa dibaca.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Kerja lintas perangkat: AirDrop Apple/Huawei Multi-Screen Collaboration/Xiaomi Mi Share/Tautkan ke Windows
+- Transmisi ke TV: iPhone lewat Screen Mirroring, Android lewat transmisi nirkabel; bila gagal, pastikan di Wi-Fi yang sama
+- Smartwatch = penyaring notifikasi + pos kesehatan + bayar dari pergelangan; untuk orang tua bisa menyelamatkan situasi
+- Rumah pintar dipilih per ekosistem: Apple HomeKit/Xiaomi Mijia/Huawei HarmonyOS Connect
+- Keamanan keterkaitan: saat transmisi di tempat umum perhatikan privasi, dan lepas tautan perangkat lama tepat waktu
+:::

@@ -426,3 +426,24 @@ Bitwarden 가족 버전은 10달러/년에 6명 지원, 가성비 더 높지만 
 4. 브라우저 플러그인이나 스마트폰 앱 설치, 자동 완성 기능 체험.
 5. 보안 감사 보고서 점검, 개선이 필요한 비밀번호 찾기.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+이 장 요약
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 비밀번호 관리자는 마스터 비밀번호 하나만 기억하면 돼요
+- Bitwarden은 오픈소스 무료, 1Password는 사용 경험이 좋아요
+- 마스터 비밀번호는 길고 복잡하게, 2단계 인증도 켜세요
+- 비밀번호 보안 감사 주기적으로 하기
+- 제로 지식 아키텍처: 제공사도 비밀번호를 볼 수 없음, 암호화는 로컬에서 완료
+- AES-256 + PBKDF2/Argon2 키 유도 함수가 비밀번호 보관소 보안의 초석이에요
+- LastPass 2022 사건의 교훈: 약한 마스터 비밀번호 사용자가 가장 위험해요
+- 비밀번호 강도는 "엔트로피": 길이+무작위성 > 복잡한 기호
+- HaveIBeenPwned로 유출 확인, 1Password Watchtower로 이상 감시
+- Passkey는 FIDO2/WebAuthn 기반, 피싱 저항 및 비밀번호 전송이 필요 없어요
+- Passkey 기기 간 동기화: iCloud 키체인/Google 비밀번호 관리자가 지원해요
+- 하드웨어 키(YubiKey/Titan)는 피싱·SIM 하이재킹에 강해 고민감층에 적합
+- 1Password 공유 볼트 + Bitwarden 긴급 접근으로 가족 공유가 더 안전해요
+:::

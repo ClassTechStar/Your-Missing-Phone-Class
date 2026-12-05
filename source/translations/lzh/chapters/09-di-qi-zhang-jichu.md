@@ -131,3 +131,15 @@ kind: chapter
 3. 若汝手機乃華爲，觀是否支持星閃設備之連。
 4. 解此等功之用法，要時或能派上用場。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小結
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 衛星之訊：危急之「救命索」也
+- 無網之通：遠而對講，毋網亦可通
+- 車禍之偵：合諸感而辨重撞
+- 星閃：低遲之無線連，其潛至巨
+:::

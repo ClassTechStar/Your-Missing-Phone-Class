@@ -222,3 +222,15 @@ Google 每隔一段时间就会更新检测规则，App 厂商也会跟进升级
 4. 找到「窗口动画缩放」、「过渡动画缩放」、「动画程序时长缩放」，将它们都设为0.5x或关闭。
 5. 感受一下手机是否变快了。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小结
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 开发者模式：连点版本号 7 次开启
+- BL 锁：厂商安全保护，慎解锁
+- Root 风险大于收益，普通用户不建议
+- Magisk 仍需解 BL，但可隐藏 Root 状态
+:::

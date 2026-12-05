@@ -101,3 +101,15 @@ HarmonyOS 실용 팁</h4> <ul class="list-disc pl-6 mb-3 space-y-1"> <li><strong
 본문의 설명은 HarmonyOS 4.3과 6의 주요 특성을 기반으로 하며, 구체적인 기능은 스마트폰의 실제 버전을 기준으로 해야 함. 최신 기능 및 보안 패치를 받기 위해 시스템 업데이트를 유지하는 것을 권장.
 </p></div> <div class="practice-box rounded-lg p-4 mt-4"> <p class="font-semibold">지금 해보기: HarmonyOS 특징 기능 체험</p> <ol class="list-decimal pl-6 mt-1 space-y-1"> <li>제어 센터를 열고, "슈퍼 터미널"을 찾아 주변에 다른 HarmonyOS 기기가 있는지 확인.</li> <li>"슈퍼 중계소" 시도: 텍스트 한 조각을 중계소에 복사한 다음, 메모장에서 드래그하여 꺼내기.
 </li> <li>자주 사용하는 앱 아이콘을 몇 개 위로 쓸어밀어 서비스 카드에 어떤 내용이 표시되는지 확인.</li> <li>설정 > 프라이버시로 이동하여 최근 어떤 앱이 민감 권한을 사용했는지 확인.</li> </ol> </div>
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+이 장 요약
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 하모니OS = 분산형 OS, 설계부터 다기기를 고려
+- 하모니OS 4.3은 AOSP 호환, 안드로이드 앱 실행 가능
+- 하모니OS NEXT는 완전 자체 개발, 안드로이드 앱 미지원
+- 업그레이드 전에 자주 쓰는 앱의 네이티브 버전 확인 필수
+:::

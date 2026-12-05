@@ -139,3 +139,16 @@ LE Audio与Auracast——蓝牙音频的新一代标准
 - <strong>步骤</strong>：① 设置 → 电池 → 查看耗电排行；② 识别异常后台 App；③ 关闭 5G 切 4G；④ 限制后台；⑤ 开启省电模式；⑥ 充电时摘壳散热。
 - <strong>预期结果</strong>：续航延长 30-50%，电池健康度数据可读。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小结
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 跨设备协同：苹果 AirDrop/华为多屏协同/小米妙享/连接至Windows
+- 投屏到电视：iPhone 用屏幕镜像，安卓用无线投屏，失败时检查同一Wi-Fi
+- 智能手表 = 通知过滤+健康站+腕上支付，给爸妈买一个可能救急
+- 智能家居按生态选：苹果HomeKit/小米米家/华为鸿蒙智联
+- 联动安全：公共场合投屏注意隐私，旧设备及时解绑
+:::

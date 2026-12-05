@@ -104,3 +104,16 @@ Memorizza subito: queste operazioni salvavita vanno conosciute a memoria
 4. <strong>Attiva/disattiva modalità aereo</strong>: scorri verso il basso per aprire il Centro di Controllo, attiva la modalità aereo, conta 5 secondi, disattivala e verifica se la rete è tornata.
 5. Fai uno screenshot dei passaggi di queste operazioni o scrivili nelle note. Quando si verifica un problema non dovrai cercare freneticamente, ti basterà aprire le note.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Lentezza e surriscaldamento in quattro passi: ripensa ai cambi recenti → controlla lo storage → controlla i consumi → controlla il segnale
+- Routine per le app che crashano: chiudi e riapri → aggiorna → controlla i permessi → svuota la cache → reinstalla
+- Non carica: prima pulisci la porta, poi incrocia cavi e caricabatterie per isolare il colpevole
+- Rete irraggiungibile: aria on/off → dimentica il Wi-Fi e riconnettiti → riavvia il router
+- Il riavvio universale risolve la maggior parte dei problemi strani; per le riparazioni scegli centri autorizzati, prima copia i dati ed esci dagli account
+:::

@@ -548,3 +548,28 @@ Faustregeln für Fernzugriff und Kontosicherheit
 3. Für E-Mail oder WeChat 2FA aktivieren (falls unterstützt), mit Aegis oder Microsoft Authenticator verknüpfen und Ersatzcodes sichern.
 4. Sunlogin oder ToDesk am eigenen PC installieren, einmal aus dem eigenen Handy verbinden, dann abmelden oder Passwort härten – Ablauf üben, aber keine Sicherheitslücke offen lassen.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Produktivitätswerkzeuge: To-dos + Pomodoro + Kalender
+- Gesundheit und Sport: Apple Health/Google Fit als Datenzentrale
+- Browser: zuerst Edge, zusammen mit Copilot für mehr Effizienz
+- Suche nach Wahrheit: offiziellen Domains vertrauen, billige Endungen wie .xyz meiden
+- Bevorzugt die Reinigung des Systems; Drittanbieter wie Qingzhuo sind nur Ergänzung, nie alles mit einem Wisch löschen
+- Anti-Belästigungs-Apps: Nationales Anti-Betrugs-Zentrum + Marken-Wächter + Netzbetreibersperre
+- Eingebauter Schutz: auf iOS „Unbekannte stummschalten“; auf Android in der Telefon-App jeder Marke aktivieren
+- Drei Schichten gemeinsam: Systemblockierung + Netzbetreiber + Anti-Betrugs-Zentrum; an die Whitelist denken, um Fehlalarme zu vermeiden
+- Wetterwarnungen: System-Wetter-App + offizielle Wetterkanäle; nach Blau/Gelb/Orange/Rot handeln
+- Warnungen vor Naturkatastrophen: Wetter + Katastrophenschutz; bei Starkregen und Taifun meide Senken und Werbetafeln
+- Erdbeben-Frühwarnung ist keine Vorhersage: Sekunden bis Zehnersekunden Vorlauf; auf Android meist in den Sicherheitseinstellungen
+- TickTick: Listen + Kalender + Pomodoro, Aufgaben in natürlicher Sprache
+- Papier scannen: Systemkamera/Mic Lens/Baimiao/CamScanner; scharf ablichten, dann OCR
+- PC-Fernsteuerung: Sunflower/ToDesk; lässt ein Fremder dich eine Fernsteuerung installieren = Betrug
+- KI im Büro: Trae und mehr; Schwerarbeit am Rechner, vom Handy aus aus der Ferne mitverfolgen
+- Schnellübertragung im lokalen Netz: LocalSend/AirDrop/Feige; Zwischenablage: KDE Connect/Hersteller-Tools
+- 2FA-Einmalcodes: Aegis/Microsoft Authenticator, Backup-Codes doppelt auf Papier
+:::

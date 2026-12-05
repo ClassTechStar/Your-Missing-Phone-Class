@@ -353,3 +353,20 @@ Studi Kasus 2: Alur Lengkap Migrasi Data Ganti Ponsel
 7. Ponsel lama encrypted wipe.
 - <strong>Hasil yang Diharapkan</strong>: Data zero loss, ponsel lama bisa aman dijual.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Kamera AI: kenali adegan → gabung banyak frame → optimasi cerdas
+- Asisten suara: mendengar → memahami → melaksanakan, tiga langkah
+- AI di perangkat: cepat, ramah privasi, bisa luring
+- Model besar AI terbagi skenario obrolan/menulis/menerjemahkan/gambar/belajar
+- Pemakaian khas: terjemahan langsung, penghapus AI, retouching AI, pengelolaan dokumen, pencarian gambar AI
+- Kerangka prompt CRISPE: peran + permintaan + konteks + keluaran + nada + contoh
+- Dengan AI, waspadai halusinasi dan kebocoran privasi
+- "Peran-Konteks-Tugas-Batasan" adalah pintu masuk penulisan prompt yang lebih mudah
+- Ciri prompt bagus: spesifik, ada konteks, ada format, ada batasan, bisa diverifikasi
+:::

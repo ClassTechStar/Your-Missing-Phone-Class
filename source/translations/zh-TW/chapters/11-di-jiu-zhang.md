@@ -75,3 +75,15 @@ kind: chapter
 3. 選一個網盤App，設定為手機照片自動備份（選"僅WiFi下備份"省流量）。
 4. 在Notion或飛書裡新建一頁，試著搭建一個簡單的"工作日誌"模板。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小結
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- WPS Office 在國內體驗最佳，Microsoft 365 相容性最好
+- 筆記三階段策略：隨手記→稍後讀→知識體系
+- 手機掃描：備忘錄/Mic Lens/白描/全能掃描王
+- 雲端硬碟按需組合：iCloud/OneDrive/百度/阿里雲盤各有適用場景
+:::

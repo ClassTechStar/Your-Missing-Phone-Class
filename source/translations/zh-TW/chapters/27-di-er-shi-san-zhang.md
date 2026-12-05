@@ -123,3 +123,16 @@ Tasker是安卓平臺上公認最強的自動化工具，常年霸榜。說實�
 - <strong>步驟</strong>：iOS: 快捷指令→自動化→時間觸發→新增"獲取天氣"+"設定音量"+"開啟 App";Android: MacroDroid→觸發器(時間 7:00)→動作(媒體音量/開啟 URL/TTS 朗讀天氣)。
 - <strong>預期結果</strong>：免安裝即可實現，降低上手門檻。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小結
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 自動化要素：觸發條件 + 執行動作 + 可選判斷邏輯
+- iOS 捷徑：一鍵早安流程、自動省電模式、掃碼記帳
+- 安卓：自動點擊器（螢幕巨集）、Tasker（最強自動化）、MacroDroid（新手友善）
+- 踩雷：位置觸發不準、iOS 不自動執行需手動確認、Tasker 需無障礙權限
+- 自動化思維：把重複勞動變成條件→動作，手機就是你的私人助理
+:::

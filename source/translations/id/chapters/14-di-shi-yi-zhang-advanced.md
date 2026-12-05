@@ -261,3 +261,15 @@ Coba sendiri: Pahami kemampuan kamera Anda
 3. Cari skenario dengan night mode atau star mode, fix ponsel lalu ambil satu foto malam.
 4. Coba pakai mode panorama foto horizontal adegan besar, perhatikan menjaga ponsel bergerak stabil.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Tiga pilar video: resolusi, laju frame, bitrate
+- H.265 mengompresi 50% lebih baik daripada H.264
+- ProRes adalah codec profesional Apple: berkasnya raksasa
+- HDR10/10+/Dolby Vision: masing-masing punya ceruknya sendiri
+:::

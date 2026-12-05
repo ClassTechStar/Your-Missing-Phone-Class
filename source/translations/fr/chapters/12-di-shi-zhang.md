@@ -84,3 +84,16 @@ Faites-le maintenant : effectuez un bilan de sécurité de vos applications de p
 4. Consultez la liste « Appareils connectés », retirez les appareils inconnus.
 5. Activez votre certificat électronique d'assurance maladie, plus besoin de carte physique à votre prochain passage à l'hôpital.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Qui voit le code de paiement encaisse : ne lui envoyez jamais de capture d’écran
+- Bilan de sécurité en 5 minutes : paiement biométrique + verrou de sécurité + vérification des paiements sans mot de passe + gestion des appareils
+- En métro et en bus, préférez la carte de transport virtuelle du portefeuille du téléphone : elle marche même hors ligne
+- Attestation d’assurance maladie, demandes de retraite, déclaration d’impôts : tout se règle au téléphone
+- Quatre « non » face aux arnaques : jamais de virement vers un « compte sûr », jamais d’envoi du code de paiement, jamais de clic sur des liens inconnus, jamais de numéro de carte communiqué
+:::

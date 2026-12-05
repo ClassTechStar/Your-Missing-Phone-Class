@@ -250,3 +250,20 @@ Busca un rato libre y haz estas pruebas:
 3. Usa <strong>tres toques</strong> para ampliar un texto al 200 % y experimentar el día a día de una persona con discapacidad visual;
 4. Desactiva todas las funciones anteriores y reflexiona: "Si siempre necesitara estas funciones, ¿cómo querría que estuvieran diseñadas?"
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Pantalla: resolución, tasa de refresco, brillo automático
+- Sonido: volúmenes de tono/media/notificaciones gestionados por separado
+- Almacenamiento: limpia con regularidad caché y archivos innecesarios
+- Biometría: huella contra cara; el 3D gana al 2D en seguridad
+- Lectores de pantalla: VoiceOver en iOS / TalkBack en Android son los ojos de los usuarios con discapacidad visual
+- Ampliación: alto contraste, texto en negrita y filtros de color: el trío
+- Descripción de imágenes con IA: la IA lee imágenes, menús y captchas por ti
+- Los subtítulos en directo: un salvavidas para quienes no oyen y para entornos ruidosos
+- RTT/TTY: quienes no pueden hablar u oír también pueden llamar
+:::

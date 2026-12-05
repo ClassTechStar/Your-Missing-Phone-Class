@@ -278,3 +278,19 @@ long-term storage <strong>(ID cards, bank cards, household register scans, passp
 - Huawei/Xiaomi: [Album] &gt; long-press photo &gt; "Move to Safe";
 - Third-party encrypted apps:
 - 360 Safe Album <strong>,</strong> and <strong>,</strong> and <strong>, etc., with separate password protection and better concealment.</strong>
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Three-tier storage: device / SD card / cloud
+- What common Android folders mean (DCIM, Download, etc.)
+- Data backup = cloud backup + local backup, double protection
+- Deleting is not destroying; only “overwriting” truly erases
+- Quick reference to common file formats (image/audio/video/document)
+- “Date + event” naming is the baseline convention
+- 72-hour auto cleanup solves social app cache build-up
+- Double protection for photos: mosaic/masking + EXIF stripping
+:::

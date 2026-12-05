@@ -222,3 +222,15 @@ Cari "Penskalaan Animasi Tetingkap", "Penskalaan Animasi Peralihan", "Penskalaan
 4. 1. Apakah itu Termux.
 5. Termux adalah emulator terminal sumber terbuka dan aplikasi persekitaran Linux yang direka khusus untuk peranti Android, ia tidak memerlukan kebenaran root untuk menyediakan pengalaman shell Linux yang lengkap pada telefon pintar. Sebagai aplikasi ringan (pakej pemasangan hanya kira-kira 30MB), Termux menyokong ekosistem perisian yang kaya melalui sistem pengurusan pakej APT, membolehkan pengguna menjalankan Python, Node.js, Git, SSH dan alat lain pada peranti mudah alih, malah membina pelayan atau melakukan ujian penembusan.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Mod pembangun: tekan nombor binaan 7 kali untuk hidupkan
+- Kunci BL: perlindungan pengilang; buka dengan berhati-hati
+- Root: risiko melebihi manfaat; tidak disyorkan untuk pengguna biasa
+- Magisk masih perlu BL terbuka, tetapi boleh menyembunyikan status root
+:::

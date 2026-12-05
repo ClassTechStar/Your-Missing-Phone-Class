@@ -116,3 +116,16 @@ In pratica: fai un check-up completo del tuo account
 4. Conferma che "Trova il mio telefono" sia attivo.
 5. Se usi Android, controlla che backup cloud di brand, backup Google e backup di WeChat siano tutti coperti.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- L’account è la registrazione anagrafica della tua vita digitale: tiene insieme contatti, foto, acquisti e Trova il telefono
+- Tre doveri: attiva il 2FA, imposta la chiave di recupero, verifica che Trova il telefono sia attivo
+- I 5GB di iCloud non bastano: pulisci o passa a 50GB a 6 yuan al mese
+- La sincronizzazione è bidirezionale (cancelli qui, sparisce ovunque), il backup è un’istantanea a senso unico (cancelli qui, resta lì)
+- Utenti Android, controllate separatamente: backup cloud di marca, backup Google, backup WeChat
+:::

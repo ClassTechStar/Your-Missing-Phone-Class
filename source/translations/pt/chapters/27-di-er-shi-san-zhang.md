@@ -123,3 +123,16 @@ Exemplo 3: Automação "Rotina de bom dia"
 - <strong>Etapas</strong>: iOS: Atalhos → Automação → Gatilho por horário → Adicionar "Obter clima" + "Definir volume" + "Abrir app"; Android: MacroDroid → Gatilho (horário 7:00) → Ações (volume de mídia / abrir URL / TTS ler clima).
 - <strong>Resultado esperado</strong>: implementável sem instalação adicional, reduzindo a barreira de entrada.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Elementos da automação: gatilho + ação + lógica de decisão opcional
+- Atalhos do iOS: rotina de bom-dia num toque, economia automática, despesas registradas por leitura de código
+- Android: clicadores automáticos (macros de tela), Tasker (a automação mais poderosa), MacroDroid (amigável a iniciantes)
+- Armadilhas: gatilhos de localização imprecisos, iOS não roda em automático sem confirmação manual, Tasker exige permissão de acessibilidade
+- Mentalidade de automação: transforme tarefas repetitivas em condição → ação, e o celular vira seu assistente pessoal
+:::

@@ -69,3 +69,16 @@ Allenati: completa sul telefono un ciclo completo di scatto + ritocco + organizz
 3. Crea un album dedicato per questa foto, chiamalo "Le mie opere".
 4. Verifica che il backup in cloud sia attivo, assicurati che la foto sia già salvata in cloud.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Quattro errori comuni: obiettivo sporco, esposizione non regolata, abuso del flash, zoom digitale a sproposito
+- La modalità notturna fonde più scatti: mano ferma per 2-4 secondi
+- Modalità pro: ISO basso significa immagine più pulita; l’otturatore comanda la luce
+- Flusso di post-produzione: raddrizza → correzione base → rifinitura locale → stilizzazione
+- Ricerca intelligente + pulizia periodica + album manuali = il tris di gestione delle foto
+:::

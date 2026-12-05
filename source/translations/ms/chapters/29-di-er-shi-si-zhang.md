@@ -169,3 +169,15 @@ Q2: Selepas buka kunci bagaimana Root?
 1. Tetapan → Sistem → Pilihan set semula → Padam semua data (Android).
 2. Melalui Recovery flash Magisk dan pengurus Root lain untuk patch image boot, bagi mendapat kebenaran Root.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Bootloader pengawal gerbang semasa but; pengesahan tandatangan menghalang pemutohan
+- Polisi buka BL berbeza ikut jenama (Xiaomi benarkan/Huawei kunci)
+- Pilihan root: Magisk/KernelSU/SuperSU
+- Tiga jenis flash: ROM rasmi/Recovery pihak ketiga/ROM pihak ketiga
+:::

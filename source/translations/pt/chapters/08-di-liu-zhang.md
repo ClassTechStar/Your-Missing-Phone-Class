@@ -189,3 +189,19 @@ Tente ativar e simular o "Bloqueio Remoto"
 2. No navegador do computador ou em outro telefone, faça login na conta do serviço de nuvem correspondente (iCloud.com ou site do serviço de nuvem da marca).
 3. Encontre a função "Buscar Dispositivo" e tente disparar um comando de "Emitir Som" ou simular o comando "Bloquear" no seu telefone, para se familiarizar com todo o processo.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Senha de bloqueio + autenticação de dois fatores são a linha de base da defesa
+- Permissões de apps: ative conforme a necessidade, princípio do menor privilégio
+- Nenhum pagamento ou login em Wi-Fi público
+- Na era da IA, ver não é crer: rostos e vozes clonados, falsa autoridade e investimentos falsos são os golpes mais comuns
+- Roteiro de reação: verificação por ação + palavra de confirmação + segunda checagem
+- Antes de compartilhar fotos, anonimize: desative localização e dados do aparelho nos EXIF
+- Dispositivos IoT: troque a senha padrão
+- Se cair num golpe, lembre: não confie, não revele, não transfira
+:::

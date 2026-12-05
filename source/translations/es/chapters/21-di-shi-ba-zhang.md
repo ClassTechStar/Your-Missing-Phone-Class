@@ -107,3 +107,15 @@ Practica: haz una copia de seguridad completa
 4. Copia de historial de WeChat: WeChat &gt; Yo &gt; Ajustes &gt; General &gt; Migración y copia &gt; Copiar al ordenador.
 5. Copia la carpeta de fotos y el archivo de contactos .vcf exportados a un disco duro externo o memoria USB: cumples así la «copia fuera de casa» del 3-2-1.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Copia completa: local en el ordenador (la más fiable) + nube (la más cómoda), doble protección
+- El historial de WeChat es el caso más especial: solo el backup propio de WeChat lo lleva; las herramientas de migración no pueden
+- Regla 3-2-1: 3 copias, 2 tipos de soporte, 1 fuera de casa
+- Cambio de móvil: misma marca usa la app oficial de migración; entre marcas, prepara antes un relevo de datos
+:::

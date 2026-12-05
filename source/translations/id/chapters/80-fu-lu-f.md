@@ -160,3 +160,19 @@ Pengingat Terakhir
 {class="mt-1"}
 Teknologi folding screen iterate setiap tahun, appendix ini ditulis di 2026. Sebelum beli pastikan cek review terbaru dan feedback user, fokus pada: hinge life actual test, crease performance, policy reparasi inner screen tiga item ini. Sentuh langsung offline selalu lebih penting dari lihat review.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Lipat sudah matang tapi belum arus utama: perangkat "pemanis", bukan "penyelamat"
+- Lipat melintang = ponsel + tablet; lipat memanjang = muat saku + lirik layar luar
+- Cocok untuk: membaca berat/bisnis/karya saat lipat gantung/perempuan yang menjaga portabilitas
+- Enam pemeriksaan saat membeli: jenis engsel, layar dalam UTG, bekas lipatan, ukuran layar luar, bobot dan tebal, harga perbaikan purna jual
+- Trik eksklusif: multitugas layar terbagi, lipat gantung 90 derajat, lirik layar luar, mode PC
+- Inti perawatan: jangan buka-tutup di dingin ekstrem, lindungi dari kotoran, jangan tempel pelindung biasa di layar dalam, jaga engsel bebas debu
+- Ekspektasi: lipatan permanen, lebih berat dan tebal, daya tahan baterai biasa, harga jual kembali rendah, perbaikan mahal
+- Filosofi membeli: dibeli karena bentuknya khas, bukan karena "lebih canggih"
+:::

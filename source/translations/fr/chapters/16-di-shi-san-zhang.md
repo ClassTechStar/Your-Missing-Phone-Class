@@ -548,3 +548,28 @@ Exercice pratique : faire fonctionner une fois la chaîne multi-appareils
 3. Activez la 2FA sur votre e-mail ou WeChat (si disponible), liez Aegis ou Microsoft Authenticator, et conservez les codes de secours.
 4. Installez Sunlogin ou ToDesk sur votre propre ordinateur, connectez-vous une fois depuis votre téléphone, puis déconnectez-vous ou renforcez le mot de passe, maîtrisez le processus sans laisser de porte dérobée.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Outils de productivité : tâches + pomodoro + calendrier
+- Santé et sport : Apple Health/Google Fit en tour de contrôle des données
+- Navigateur : Edge d’abord, avec Copilot pour gagner en efficacité
+- Cherchez le vrai : fiez-vous aux domaines officiels, évitez les extensions bon marché comme .xyz
+- Préférez le nettoyage natif ; les tiers comme Qingzhuo ne sont qu’un appoint, jamais le grand nettoyage en un geste
+- Applis anti-harcèlement : Centre national antifraude + gardiens de marque + blocage opérateur
+- Blocage intégré : sur iOS « Ignorer les appelants inconnus » ; sur Android, à activer dans l’appli téléphone de chaque marque
+- Trois niveaux cumulés : blocage système + opérateur + centre antifraude ; attention à la liste blanche pour ne pas bloquer les vôtres
+- Alertes météo : appli météo du système + canaux officiels ; réagissez selon les niveaux bleu/jaune/orange/rouge
+- Alertes catastrophes naturelles : météo + protection civile ; en pluie torrentielle ou typhon, fuyez les zones basses et les panneaux publicitaires
+- L’alerte séisme n’est pas une prédiction : de quelques secondes à quelques dizaines de secondes ; sur Android, souvent dans les paramètres de sécurité
+- TickTick : listes + calendrier + pomodoro, agenda en langage naturel
+- Numériser le papier : appareil photo du système/Mic Lens/Baimiao/CamScanner ; visez net, puis OCR
+- Contrôle à distance du PC : Sunflower/ToDesk ; qu’un inconnu vous demande d’installer une prise en main à distance = arnaque
+- IA au bureau : Trae et autres ; le lourd sur l’ordinateur, du téléphone vous suivez à distance
+- Transfert rapide en réseau local : LocalSend/AirDrop/Feige ; presse-papiers : KDE Connect/outils de marque
+- Codes à usage unique 2FA : Aegis/Microsoft Authenticator, copies papier des codes de secours
+:::

@@ -87,3 +87,17 @@ SMS 인증 코드는 이미 최저 수준의 2FA이며, TOTP(예: Google Authent
 </li> <li><strong>Wi-Fi 감사</strong>: Wi-Fi 목록을 열어, 모르거나 자주 사용하지 않거나 이름이 이상한 핫스팟을 모두 "잊어버리세요".</li> <li><strong>권한 대청소</strong>: 설정 > 프라이버시/권한 관리로 들어가, 앱별로 권한을 검토.
 권한 요구가 불합리한 앱(예: 계산기가 주소록 요구)은 표시하고, 삭제하거나 대안을 고려.
 </li> <li><strong>계정 보안 확인</strong>: Apple ID 또는 Google 계정의 보안 페이지를 열어, 알 수 없는 기기 로그인이 있는지 확인하고, 2FA가 활성화되었는지 확인하며, 복구 연락처가 신뢰할 수 있는지 확인.</li> </ol> </div> </p></p></p></p>
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+이 장 요약
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- VPN = 암호화 터널, 무료 VPN은 오히려 데이터를 훔칠 수 있어요
+- 공용 Wi-Fi 중간자 공격 방지: HTTPS 확인, 자동 연결 끄기, 민감한 작업은 모바일 데이터로
+- HTTPS는 4번의 핸드셰이크로 암호화되지만 피싱 사이트도 HTTPS를 쓸 수 있어요
+- DoH/DoT로 DNS 조회를 암호화해 통신사의 열람을 막아요
+- 시크릿 모드 = 로컬 삭제기일 뿐, 네트워크 은신책이 아니에요, ISP와 사이트는 여전히 보여요
+- 보안 체크리스트: Wi-Fi 자동 연결 끄기, 암호화 DNS 변경, 2FA 켜기, 앱 권한 확인, Juice Jacking 금지
+:::

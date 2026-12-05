@@ -189,3 +189,19 @@ Prueba a activar y simular el "bloqueo remoto"
 2. En el navegador de una computadora o en otro teléfono, inicia sesión en la cuenta del servicio en la nube correspondiente (iCloud.com o el sitio de la nube de la marca).
 3. Busca la función "Buscar dispositivo" y lanza una orden de "Reproducir sonido" o simula un "Bloqueo" sobre tu propio teléfono para familiarizarte con todo el proceso.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Contraseña de bloqueo + autenticación en dos pasos son la línea base de defensa
+- Permisos de apps: activa según la necesidad, principio de mínimo privilegio
+- Nada de pagos ni inicios de sesión en Wi-Fi público
+- En la era de la IA, ver no es creer: caras y voces clonadas, falsa autoridad e inversiones falsas son los engaños más comunes
+- Guía de salida: verificación con un gesto + palabra de control + segunda confirmación
+- Antes de compartir fotos, anonimízalas: desactiva la ubicación y los datos del aparato en los EXIF
+- Dispositivos IoT: cambia la contraseña predeterminada
+- Si te estafan, recuerda: no confíes, no reveles, no transfieras
+:::

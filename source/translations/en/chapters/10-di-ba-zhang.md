@@ -200,3 +200,18 @@ Hands-on: Back up your WeChat chats to a computer
 2. Choose back up to computer: Click "Back up chat history to computer.".
 3. Select what to back up on your phone, then wait for the backup to finish.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Call recording: mind legal compliance
+- iMessage/RCS upgrades ordinary SMS into rich media
+- WeChat chat history needs its built-in backup feature
+- Mail apps support unified multi-account management
+- Spam blocking: system detection + black/white lists + SMS keyword filtering
+- iOS Silence Unknown Callers blocks strange spam, but watch out for missed calls
+- Wrong spam labels can be appealed via Dianhua Bang/360/Tencent and carrier channels
+:::

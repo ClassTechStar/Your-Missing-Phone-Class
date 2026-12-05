@@ -169,3 +169,15 @@ F2: Wie rootet man nach dem Entsperren?
 1. Flashen eines Custom-Recovery (wie TWRP).
 2. Ueber das Recovery einen Root-Manager wie Magisk flashen, um das Boot-Image zu patchen und Root zu erhalten.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Der Bootloader ist der Türsteher beim Start; die Signaturprüfung verhindert Manipulation
+- BL-Entsperr-Politiken unterscheiden sich je Marke (Xiaomi erlaubt/Huawei sperrt)
+- Root-Varianten: Magisk/KernelSU/SuperSU
+- Drei Flash-Arten: offizielle ROM/Recovery von Drittanbietern/ROM von Drittanbietern
+:::

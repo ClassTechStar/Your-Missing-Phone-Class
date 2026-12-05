@@ -75,3 +75,15 @@ Prova: costruisci il tuo flusso di lavoro mobile
 3. Scegli un'app di cloud, impostala per il backup automatico delle foto del telefono (scegli "Backup solo sotto Wi-Fi" per risparmiare dati).
 4. Crea una nuova pagina in Notion o Feishu e prova a impostare un semplice modello "Diario di lavoro".
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- WPS Office funziona meglio in Cina, Microsoft 365 ha la migliore compatibilità
+- Note in tre fasi: appunto → da leggere → sistema di conoscenza
+- Scansione col telefono: Note/Mic Lens/Baimiao/CamScanner
+- Cloud a misura di bisogno: iCloud/OneDrive/Baidu/Aliyun Drive, ognuno con i suoi scenari
+:::

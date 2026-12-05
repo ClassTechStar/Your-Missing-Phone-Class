@@ -548,3 +548,28 @@ Esercizio pratico: fai funzionare una volta il «multi-dispositivo»
 3. Attiva il 2FA su email o WeChat (se supportato), collegalo con Aegis o Microsoft Authenticator e salva i codici di backup.
 4. Installa Sunlogin o ToDesk sul tuo computer, connettiti una volta con il tuo telefono, poi esci o rafforza la password: impara il processo senza lasciare buchi di sicurezza.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Strumenti di produttività: to-do + pomodoro + calendario
+- Salute e sport: Apple Health/Google Fit come centro dati
+- Browser: prima Edge, con Copilot per la produttività
+- Cerca il vero: fida dei domini ufficiali, evita suffissi economici come .xyz
+- Prima la pulizia di sistema; terze parti come Qingzhuo sono solo un complemento, mai la pulizia totale con un tocco
+- App antitruffa: Centro nazionale antifrode + assistenti di marca + blocco dell’operatore
+- Blocco integrato: su iOS “Rifiuta chiamanti sconosciuti”; su Android si attiva nell’app telefono di ogni marca
+- Tre livelli insieme: blocco di sistema + operatore + centro antifrode; attenzione alla whitelist per evitare falsi positivi
+- Allerte meteo: app meteo di sistema + canali ufficiali; agisci secondo i livelli giallo/arancione/rosso/blu
+- Allerte disastri naturali: meteo + protezione civile; con piogge forti e tifoni stai lontano da zone basse e cartelloni
+- L’allarme terremoto non è una previsione: da secondi a decine di secondi prima; su Android di solito nelle impostazioni di sicurezza
+- TickTick: elenchi + calendario + pomodoro, agenda a linguaggio naturale
+- Digitalizzare carta: fotocamera di sistema/Mic Lens/Baimiao/CamScanner; scatta nitido e poi OCR
+- Controllo remoto del PC: Sunflower/ToDesk; se uno sconosciuto ti chiede di installare il controllo remoto = truffa
+- AI per l’ufficio: Trae e altri; il lavoro pesante al computer, dal telefono lo segui a distanza
+- Trasferimento rapido in LAN: LocalSend/AirDrop/Feige; appunti: KDE Connect/strumenti di marca
+- Codici usa e getta 2FA: Aegis/Microsoft Authenticator, copie cartacee dei codici di backup
+:::

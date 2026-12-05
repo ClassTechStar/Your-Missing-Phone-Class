@@ -108,3 +108,17 @@ DNS（域名系統）就像是網際網路的電話本：你輸入"baidu.com"，
 3. <strong>權限大掃除</strong>：進入設定 > 隱私/權限管理，逐個App審查權限。標記出那些權限要求不合理（比如計算器要通訊錄）的App，考慮解除安裝或用替代品。
 4. <strong>檢查帳號安全</strong>：開啟Apple ID或Google帳號的安全頁面，看看有沒有不明裝置登入，確認2FA已開啟，檢查恢復聯絡人是否可信。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小結
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- VPN = 加密隧道，免費 VPN 反而可能偷你的資料
+- 公共 Wi-Fi 防中間人攻擊：認 HTTPS、關自動連線、敏感事用行動數據
+- HTTPS 交握四次對話完成加密，但釣魚網站也能用 HTTPS
+- DoH/DoT 加密 DNS 查詢，防止電信業者偷看你的上網紀錄
+- 無痕模式 = 本機擦除器，不是網路隱身衣，ISP 和網站依然看得到你
+- 安全清單：關自動連 Wi-Fi、換加密 DNS、開 2FA、查 App 權限、防 Juice Jacking
+:::

@@ -193,3 +193,18 @@ Ein paar Minuten Einstellungen verbessern das Erlebnis enorm. Diese Einstellunge
 {class="mt-1"}
 Eins. Ton und Vibration
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Apps zuerst aus den offiziellen Stores installieren
+- Ein APK-Paket = Zertifikat + Ressourcen + Konfiguration + Binärcode
+- Vorsicht bei „Putz-Beschleuniger“-Apps; dass Apps im Hintergrund bleiben, kann legitim sein
+- App-Signaturprüfung verhindert Manipulation: Schutz auf Systemebene
+- Reiner Modus = Installationen nur aus dem offiziellen Store: die erste Mauer gegen Schadsoftware
+- „Digitale Parasiten“ meint geknackte Software mit Trojanern im Bauch
+- Prüfmechanismus der App-Stores: Virenscan + Berechtigungsprüfung + Entwicklerverifikation
+:::

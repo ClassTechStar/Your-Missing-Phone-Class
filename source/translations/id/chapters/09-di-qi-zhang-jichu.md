@@ -131,3 +131,15 @@ Cari "satelit" di pengaturan, lihat apakah ada opsi terkait komunikasi satelit.
 3. Pelajari cara penggunaan fitur-fitur ini, mungkin berguna di saat kritis.
 4. II. Bagian Perangkat Lunak (Bab 8-14).
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Satelit: "tali penyelamat" dalam keadaan darurat
+- Berkomunikasi tanpa jaringan: radio jarak jauh walau tanpa sinyal
+- Deteksi kecelakaan: fusi sensor mengenali tabrakan berat
+- StarFlash: koneksi nirkabel latensi rendah dengan potensi besar
+:::

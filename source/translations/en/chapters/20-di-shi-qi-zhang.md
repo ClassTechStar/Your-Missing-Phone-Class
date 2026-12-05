@@ -129,3 +129,16 @@ Case 1: Battery Life Optimization in Practice
 - <strong>Steps</strong>: ① Settings → Battery → check the power consumption ranking. ② Identify abnormal background apps. ③ Switch from 5G to 4G. ④ Restrict background activity. ⑤ Enable power saving mode. ⑥ Remove the case while charging for heat dissipation.
 - <strong>Expected Result</strong>: Battery life extended by 30-50%, battery health data readable.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Cross-device work: Apple AirDrop/Huawei Multi-Screen Collaboration/Xiaomi Mi Share/Link to Windows
+- Cast to TV: iPhone uses Screen Mirroring, Android uses wireless casting; if it fails, check you are on the same Wi-Fi
+- Smartwatch = notification filter + health hub + wrist payments; one for your parents may save the day
+- Choose smart home by ecosystem: Apple HomeKit/Xiaomi Mijia/Huawei HarmonyOS Connect
+- Linkage safety: mind privacy when casting in public, and unbind old devices promptly
+:::

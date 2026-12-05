@@ -108,3 +108,17 @@ ISP anda
 3. <strong>Bab 22: Cara AI Berfungsi dalam Telefon</strong> Selamat datang ke "pertunjukan sihir" paling hebat telefon, protagonisnya ialah: kecerdasan buatan. Foto cantik "sekali tangkap" yang anda gunakan setiap hari, pembantu suara yang responsif, kaedah input yang semakin memahami anda, di sebaliknya berdiri otak halimunan ini.
 4. <strong>1. Kamera AI: "Bilik Gelap Pasca-Pemprosesan" Anda Berpindah ke Telefon</strong> Fotografi pengkomputeran AI masa kini lebih ,seperti memasukkan satu pasukan editor foto profesional + jurugambar terus ke dalam butang shutter. Sebelum anda menekan butang shutter, AI sudah mula berfungsi: mengimbas suasana, mengenal pasti "ini langit biru", "ini wajah manusia", "ini pemandangan malam".
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- VPN = terowong tersulit; VPN percuma pula mungkin dialah yang mencuri data anda
+- Pertahanan daripada lelaki-pertengahan pada Wi-Fi awam: percayai HTTPS, matikan sambungan automatik, urusan sensitif guna data mudah alih
+- Jabat tangan HTTPS menyulitkan dalam empat pusingan, tetapi laman pancingan data juga boleh guna HTTPS
+- DoH/DoT menyulitkan pertanyaan DNS: pengendali tidak boleh mengintip pelayaran web anda
+- Mod inkognito = pemadam setempat, bukan jubah halimunan: penyedia dan laman tetap melihat anda
+- Senarai semak keselamatan: matikan sambungan Wi-Fi automatik, tukar ke DNS tersulit, aktifkan 2FA, semak kebenaran aplikasi, dan sekat Juice Jacking
+:::

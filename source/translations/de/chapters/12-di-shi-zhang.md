@@ -84,3 +84,16 @@ Jetzt tun: Führen Sie eine Sicherheitsüberprüfung Ihrer Zahlungs-Apps durch
 4. Sehen Sie die Liste „Anmeldegeräte" an und entfernen Sie unbekannte Geräte.
 5. Aktivieren Sie Ihre elektronische Krankenversicherung – beim nächsten Arztbesuch brauchen Sie keine physische Karte mehr.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Wer den Bezahlcode sieht, kassiert: niemals jemandem einen Screenshot davon schicken
+- 5-Minuten-Sicherheitscheck: biometrisches Bezahlen + Sicherheitsschloss + passwortlose Zahlungen prüfen + Geräteverwaltung
+- In Metro und Bus besser die virtuelle Verkehrskarte aus der Handy-Brieftasche: funktioniert auch offline
+- Elektronische Versicherungskarte, Rentenabfragen, Steuererklärung: alles vom Handy aus machbar
+- Vier Neins gegen Betrug: nie auf ein „sicheres Konto“ überweisen, nie den Bezahlcode schicken, nie unbekannte Links antippen, nie die Kartennummer preisgeben
+:::

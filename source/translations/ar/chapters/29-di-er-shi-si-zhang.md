@@ -169,3 +169,15 @@ Q2: كيف أحصل على Root بعد فتح القفل؟
 1. وميض Recovery مخصص (مثل TWRP).
 2. وميض مدير Root مثل Magisk عبر Recovery لإصلاح صورة boot، للحصول على صلاحية Root.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+خلاصة الفصل
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- الـBootloader حارس البوابة عند الإقلاع؛ والتحقق من التوقيع يمنع العبث
+- سياسات فتح BL تختلف بين الشركات (شاومي تسمح/هواوي تمنع)
+- خيارات الـRoot: Magisk/KernelSU/SuperSU
+- ثلاثة أنواع للتفليش: ROM رسمي/Recovery من طرف ثالث/ROM من طرف ثالث
+:::

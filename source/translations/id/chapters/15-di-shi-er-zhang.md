@@ -70,3 +70,16 @@ Unduh 3 album atau daftar putar favoritmu di aplikasi musik, pastikan bisa diden
 4. Jika kamu bermain game, buka mode game dan lihat pengaturan apa saja yang bisa dioptimalkan (jangan ganggu, prioritas FPS, dll.).
 5. Bab 13: Rekomendasi Aplikasi Tools.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- NetEase Cloud Music terkuat di playlist dan komunitas, QQ Music katalognya paling luas, Apple Music bersih dan tanpa penurunan kualitas, Spotify kuat dalam rekomendasi
+- Xiaoyuzhou pilihan pertama podcast berbahasa Mandarin; manfaatkan percepatan dan pembersihan otomatis
+- Video lokal: VLC (semua format) atau nPlayer (kontrol gestur)
+- Garis bawah di WeChat Read sosial + sinkron Kindle; mode pelindung mata wajib menyala
+- Mode game memprioritaskan frame rate mulus; saat panas, pendingin penjepit membantu
+:::

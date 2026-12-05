@@ -235,3 +235,16 @@ Faites un check-up : examinez votre batterie
 2. Analysez les détails de consommation : regardez les graphiques et la liste des applications dans les réglages de batterie, identifiez les coupables.
 3. Élaborez une stratégie : limitez les applications qui consomment anormalement en arrière-plan.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Batteries au lithium : rechargez au fil de l’usage, elles redoutent la chaleur et vieillissent
+- Sous 80 % de santé de batterie, l’autonomie chute nettement
+- Protocoles de charge rapide : PD/QC/VOOC/SuperCharge ne sont pas interchangeables
+- La charge sans fil Qi2 introduit l’alignement magnétique
+- Le cœur de l’économie : baisser la luminosité + fermer l’arrière-plan + passer en 4G
+:::

@@ -250,3 +250,20 @@ Trova un momento libero e fai queste prove:
 3. <strong>Tocca con tre dita</strong> per ingrandire un testo al 200% e vivere la quotidianità di un ipovedente;
 4. Disattiva tutto e pensa: "se avessi sempre bisogno di queste funzioni, come vorrei che fossero progettate"
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Schermo: risoluzione, frequenza di aggiornamento, luminosità automatica
+- Suono: volumi suoneria/media/notifiche gestiti separatamente
+- Archiviazione: pulisci di regola cache e file inutili
+- Biometria: impronta contro volto; il 3D è più sicuro del 2D
+- Lettori di schermo: VoiceOver su iOS / TalkBack su Android sono gli occhi degli utenti non vedenti
+- Ingrandimento: alto contrasto, testo in grassetto, filtri colore - il tris
+- Descrizione immagini AI: l’AI legge immagini, menù e captcha per te
+- I sottotitoli dal vivo: una salvezza per chi non sente e per gli ambienti rumorosi
+- RTT/TTY: chi non parla o non sente può comunque telefonare
+:::

@@ -235,3 +235,16 @@ Bab 16: Sistem Akaun &amp; Perkhidmatan Awan
 2. 1. Akaun telefon pintar anda, sebenarnya mengawal berapa banyak perkara?
 3. Ramai orang fikir akaun hanya digunakan untuk memuat turun App. Sebenarnya, perkara yang terikat di sebalik akaun telefon pintar jauh lebih banyak daripada yang anda bayangkan:
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Bateri litium: cas ikut guna, benci panas, menua
+- Di bawah 80% kesihatan bateri, masa guna merosot ketara
+- Protokol pengecasan pantas: PD/QC/VOOC/SuperCharge tidak boleh saling dipakai
+- Pengecasan tanpa wayar Qi2 menambah penjajaran magnet
+- Teras jimat bateri: turunkan kecerahan + tutup latar belakang + tukar ke 4G
+:::

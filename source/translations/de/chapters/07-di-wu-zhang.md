@@ -250,3 +250,20 @@ Nimm dir etwas freie Zeit für folgende Erfahrungen:
 3. nutze den <strong>dreifingerigen Doppeltipp</strong> einen Text auf 200 %, um den Alltag sehbehinderter Nutzer zu erleben;
 4. Deaktiviere alle zuvor aktivierten Funktionen und überlege: „Wie würde ich sie gestalten wollen, wenn ich sie dauerhaft bräuchte?"
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Merksatz
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Display: Auflösung, Wiederholrate, automatische Helligkeit
+- Ton: Klingel-/Media-/Benachrichtigungslautstärke getrennt regeln
+- Speicher: Cache und unnötige Dateien regelmäßig leeren
+- Biometrie: Fingerabdruck gegen Gesicht; 3D schlägt 2D bei der Sicherheit
+- Screenreader: VoiceOver auf iOS / TalkBack auf Android sind die Augen sehbehinderter Nutzer
+- Vergrößerung: hoher Kontrast, fetter Text, Farbfilter - das Trio
+- KI-Bildbeschreibung: die KI liest Bilder, Speisekarten und Captchas für dich
+- Live-Untertitel: eine Rettung für Hörgeschädigte und laute Umgebungen
+- RTT/TTY: Menschen ohne Stimme oder Gehör können trotzdem telefonieren
+:::

@@ -250,3 +250,20 @@ Find some free time and do the following experiences:
 3. Use <strong>three-finger tap</strong> to zoom in on text to 200%,experience the daily life of visually impaired users;
 4. Turn off all the above features and reflect on "if I permanently needed these features, how would I want them designed."
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Chapter summary
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Display: resolution, refresh rate, auto brightness
+- Sound: ringtone/media/notification volumes managed separately
+- Storage: regularly clean cache and unneeded files
+- Biometrics: fingerprint vs face; 3D beats 2D in security
+- Screen readers: iOS VoiceOver / Android TalkBack are the eyes of visually impaired users
+- Magnification: high contrast, bold text and color filters - the trio
+- AI image description: let AI read images, menus and captchas for you
+- Live Captions: a savior for hearing-impaired users and noisy environments
+- RTT/TTY: people who have lost their voice or hearing can still make calls
+:::

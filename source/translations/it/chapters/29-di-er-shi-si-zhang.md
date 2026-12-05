@@ -169,3 +169,15 @@ Q2: come si fa il Root dopo lo sblocco?
 1. Flashare una Recovery personalizzata (come TWRP).
 2. Tramite Recovery, flashare un gestore Root come Magisk per patchare l'immagine di boot e ottenere i permessi di Root.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Il Bootloader è il guardiano dell’avvio; la verifica della firma impedisce manomissioni
+- Le politiche di sblocco BL variano per marca (Xiaomi lo consente/Huawei lo blocca)
+- Soluzioni di root: Magisk/KernelSU/SuperSU
+- Tre tipi di flashing: ROM ufficiale/Recovery di terze parti/ROM di terze parti
+:::

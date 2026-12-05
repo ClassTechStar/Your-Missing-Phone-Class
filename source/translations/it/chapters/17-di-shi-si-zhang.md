@@ -405,3 +405,24 @@ Prova ora: inizia a usare un gestore di password
 4. Installa l'estensione del browser o l'App mobile e prova la compilazione automatica.
 5. Esamina il report di audit di sicurezza e individua le password da migliorare.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+In sintesi
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Con un password manager basta ricordare una master password
+- Bitwarden è open source e gratuito, 1Password offre la miglior esperienza
+- La master password deve essere lunga e complessa, con 2FA attiva
+- Fai regolarmente un audit di sicurezza delle password
+- Architettura a conoscenza zero: nemmeno il fornitore vede le tue password; la cifratura avviene in locale
+- AES-256 + derivazione PBKDF2/Argon2 sono la pietra angolare della sicurezza di un archivio password
+- La lezione dell’incidente LastPass 2022: i più esposti sono gli utenti con master password deboli
+- La forza della password è “l’entropia”: lunghezza + casualità valgono più dei simboli complicati
+- HaveIBeenPwned verifica le fughe di dati, 1Password Watchtower monitora gli incidenti
+- Le Passkey si fondano su FIDO2/WebAuthn: immuni al phishing, nessuna password trasmessa
+- Sincronizzazione Passkey su più dispositivi: portachiavi iCloud/Google Password Manager la supportano già
+- Le chiavi hardware (YubiKey/Titan) resistono a phishing e SIM swap: ideali per chi è più esposto
+- Cassaforti condivise 1Password + accesso di emergenza Bitwarden rendono più sicura la condivisione in famiglia e in team
+:::

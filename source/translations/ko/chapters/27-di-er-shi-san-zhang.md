@@ -120,3 +120,16 @@ Tasker가 너무 어렵게 느껴진다면, 간소화 버전 형제: <strong>Mac
 </li> <li><strong>도전 3: 차량 블루투스 연결 시 자동 네비게이션</strong>: iOS: 자동화 → 새로 만들기 → "블루투스" → 차량 블루투스 선택 → "앱 열기"에서 AutoNavi 지도 선택 + "미디어 볼륨 80%로 설정" 추가.
 안드로이드: Tasker → 프로파일 → 상태 → 블루투스 연결됨 → 차량 블루투스 선택 → 작업 "AutoNavi 열기" + "미디어 볼륨 높이기".</li> </ol> </div> <div class="info-box rounded-lg p-4 mt-4"> <p class="font-semibold">사례 3: 자동화 "아침 인사 흐름"</p> <ul class="list-disc pl-6 mt-1 space-y-1"> <li><strong>시나리오</strong>: 매일 7:00 자동으로 날씨 알림 + 무음 해제 + 뉴스 열기.
 </li> <li><strong>단계</strong>: iOS: 단축어 → 자동화 → 시간 트리거 → "날씨 가져오기" + "볼륨 설정" + "앱 열기" 추가; 안드로이드: MacroDroid → 트리거(시간 7:00) → 동작(미디어 볼륨/URL 열기/TTS 날씨 읽기).</li> <li><strong>예상 결과</strong>: 설치 없이도 구현 가능, 입문 문턱 낮춤.</li> </ul> </div>
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+이 장 요약
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 자동화 요소: 트리거 조건 + 실행 동작 + 선택적 판단 로직
+- iOS 단축어: 원탭 아침 루틴, 자동 절전 모드, QR 스캔 가계 기록
+- 안드로이드: 자동 클리커(화면 매크로), Tasker(최강 자동화), MacroDroid(초보자 친화)
+- 함정: 위치 트리거 부정확, iOS는 자동 실행이 안 돼 수동 확인 필요, Tasker는 접근성 권한 필요
+- 자동화 사고: 반복 작업을 조건→동작으로, 휴대폰이 곧 당신의 비서
+:::

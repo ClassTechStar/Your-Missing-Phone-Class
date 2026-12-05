@@ -129,3 +129,16 @@ LE Audio與Auracast——藍芽音訊的新一代標準
 - <strong>步驟</strong>：① 設定 → 電池 → 檢視耗電排行 → ② 識別異常後臺 App → ③ 關閉 5G 切 4G → ④ 限制後臺 → ⑤ 開啟省電模式 → ⑥ 充電時摘殼散熱。
 - <strong>預期結果</strong>：續航延長 30-50%，電池健康度資料可讀。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小結
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 跨裝置協同：Apple AirDrop/華為多屏協同/小米妙享/連接至 Windows
+- 投放至電視：iPhone 用螢幕鏡像，安卓用無線投放，失敗時檢查同一 Wi-Fi
+- 智慧手錶 = 通知過濾+健康站+腕上支付，給爸媽買一個可能救急
+- 智慧家庭按生態選：Apple HomeKit/小米米家/華為鴻蒙智聯
+- 聯動安全：公共場合投放注意隱私，舊裝置及時解綁
+:::

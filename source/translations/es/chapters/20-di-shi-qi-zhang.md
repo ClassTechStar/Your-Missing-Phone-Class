@@ -129,3 +129,16 @@ Caso 1: optimizacion de autonomia en la practica
 - <strong>Pasos</strong>: 1) Ajustes &gt; Bateria &gt; ranking de consumo; 2) identifica apps anomalias en segundo plano; 3) cambia de 5G a 4G; 4) restringe segundo plano; 5) activa modo de ahorro; 6) al cargar, quita la funda para disipar calor.
 - <strong>Resultado esperado</strong>: La autonomia se prolonga un 30-50%; se puede leer el estado de salud de la bateria.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+En resumen
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Colaboración entre dispositivos: AirDrop de Apple/Huawei Multi-Screen Collaboration/Xiaomi Mi Share/Conectar con Windows
+- Emitir a la TV: el iPhone usa Duplicar pantalla, Android usa emisión inalámbrica; si falla, comprueba que estás en el mismo Wi-Fi
+- Reloj inteligente = filtro de notificaciones + puesto de salud + pago desde la muñeca; uno para tus padres puede librar el día
+- Hogar inteligente: elige por ecosistema - Apple HomeKit/Xiaomi Mijia/Huawei HarmonyOS Connect
+- Seguridad de los vínculos: en público cuida la privacidad al emitir, y desvincula a tiempo los aparatos viejos
+:::

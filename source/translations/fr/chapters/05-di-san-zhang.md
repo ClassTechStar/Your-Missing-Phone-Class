@@ -254,3 +254,16 @@ Essayez : configurer et gérer le point d'accès
 2. Recherchez et connectez-vous à ce Wi-Fi depuis un autre appareil (par exemple un ordinateur).
 3. Sur le smartphone, vérifiez si vous pouvez gérer les appareils connectés ou déconnecter un appareil inconnu.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 4G/5G ont chacune leur rôle ; la 5G-A est la version renforcée
+- Différences techniques clés du Wi-Fi 6/6E/7
+- Le Wi-Fi public exige de la vigilance : n’y saisissez pas d’informations sensibles
+- Le Bluetooth 5.x progresse sans cesse, le LE Audio commence à se généraliser
+- Le NFC travaille à moins de 10cm : la proximité physique est la garantie en soi
+:::

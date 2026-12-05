@@ -199,3 +199,18 @@ Praktik: cadangkan riwayat chat WeChat ke komputer
 2. Pilih cadangkan ke komputer: klik "Cadangkan riwayat chat ke komputer".
 3. Pilih konten cadangan di ponsel, lalu tunggu hingga selesai.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Merekam panggilan: perhatikan sisi hukumnya
+- iMessage/RCS mengangkat SMS tradisional menjadi media kaya
+- Riwayat obrolan WeChat butuh fitur cadangan bawaan WeChat
+- Aplikasi surat mengelola banyak akun secara terpadu
+- Pemblokiran gangguan: pengenalan sistem + daftar hitam/putih + saring kata kunci SMS
+- "Senyap panggilan tak dikenal" di iOS menahan gangguan, tapi waspadai panggilan yang terlewat
+- Penandaan spam yang salah bisa digugat lewat Dianhua Bang/360/Tencent dan kanal operator
+:::

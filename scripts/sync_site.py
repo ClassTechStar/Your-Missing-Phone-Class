@@ -226,6 +226,9 @@ def main():
     src_font = ROOT / 'fonts' / FONT_SUBSET
     if src_font.is_file():
         shutil.copy2(src_font, font_dir / FONT_SUBSET)
+    # 按语言字体子集（OPT-1）：各语言页面只下自己那份
+    for f in sorted((ROOT / 'fonts').glob('MiSans-subset-*.woff2')):
+        shutil.copy2(f, font_dir / f.name)
     # 旧的 TTF 若曾部署过，一并清掉（7.8MB 且浏览器不会下）
     stale_ttf = font_dir / 'MiSans-Normal.ttf'
     if stale_ttf.is_file():

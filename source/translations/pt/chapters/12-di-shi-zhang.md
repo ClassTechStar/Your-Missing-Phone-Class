@@ -84,3 +84,16 @@ Faça Agora: Um Check-up de Segurança no Seu App de Pagamento
 4. Veja a lista de "Dispositivos Conectados" e remova os dispositivos desconhecidos.
 5. Ative seu Certificado Eletrônico do Plano de Saúde, da próxima vez que for ao hospital, não precisará levar o cartão físico.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Quem vê o código de pagamento recebe o dinheiro: jamais mande um print dele a alguém
+- Check-up de segurança de 5 minutos: pagamento biométrico + trava de segurança + revisão de pagamentos sem senha + gestão de dispositivos
+- No metrô e no ônibus, prefira o cartão de transporte virtual na carteira do celular: funciona até offline
+- Certificado eletrônico do plano de saúde, consulta previdenciária, imposto de renda: tudo pelo celular
+- Quatro não contra golpes: nunca transfira para “conta segura”, nunca mande o código de pagamento, nunca toque em links desconhecidos, nunca passe o número do cartão
+:::

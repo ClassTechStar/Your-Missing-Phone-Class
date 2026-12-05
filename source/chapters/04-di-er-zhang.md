@@ -288,3 +288,19 @@ kind: chapter
 - iPhone：[照片] > 选中照片 > 隐藏（仅 Face ID 验证后可查看）。
 - 华为/小米：[相册] > 长按照片 > 「移入保险柜」。
 - 第三方加密 App：<strong>360 安全相册</strong>、<strong>腾讯相册管家（隐私相册）</strong>、<strong>KeepSafe</strong> 等，单独密码保护，隐蔽性更好。
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小结
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 三层存储体系：机身 / SD 卡 / 云
+- 安卓常见文件夹的含义（DCIM、Download 等）
+- 数据备份 = 云备份 + 本地备份双保险
+- 删除不等于销毁，要"覆盖"才能真正擦除
+- 常见文件格式速查（图片/音频/视频/文档）
+- "时间+事件"命名法是基础规范
+- 72小时自动清理解决社交 App 缓存堆积
+- 图片双重保护：打码 + EXIF 剥离
+:::

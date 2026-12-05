@@ -347,3 +347,20 @@ AI adalah alat bukan autoriti, kekalkan pemikiran dan penilaian bebas.
 - <strong>Setiap telefon ada fungsi "tersembunyi" yang tidak digunakan kebanyakan orang — ia bukan Easter Egg sengaja tersembunyi oleh jurutera, tetapi ditimbus dalam lapisan tetapan dalam, atau tidak diperkenalkan dengan jelas oleh pengiklanan. Bab ini akan kumpulkan beberapa fungsi paling praktikal yang patut anda cuba.</strong>: iCloud/WeChat sandaran terbina dalam ke log keluar Apple ID + tutup "Cari" ,ke telefon baru guna App "Xiaomi Phone Clone" imbas kod ke pilih item ,pemindahan ke WeChat berasingan guna "pemindahan rekod sembang" terbina dalam ,ke sahkan data penting (kenalan/album/WeChat) ke telefon lama padam tersulit.
 - <strong>"Pilihan pembangun" adalah mod kawalan khas yang disediakan Android untuk jurutera, biasanya tidak ditunjukkan kepada pengguna biasa. Tetapi beberapa fungsi praktikal di dalamnya sangat berbaloi untuk dibuka.</strong> Sistem jana "Access Key" (kunci akses), kombinasi kod, perlu simpan dengan selamat.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Kamera AI: kenal pasti adegan → gabungkan banyak bingkai → optimum secara bijak
+- Pembantu suara: dengar → faham → laksana, tiga langkah
+- AI pada peranti: pantas, mesra privasi, berfungsi luar talian
+- Model besar AI meliputi senario sembang/penulisan/terjemahan/imej/pembelajaran
+- Kegunaan lazim: terjemahan langsung, pemadam AI, suntingan imej AI, pengurusan dokumen, carian imej AI
+- Kerangka arahan CRISPE: peranan + permintaan + konteks + output + nada + contoh
+- Dengan AI, berhati-hati dengan halusinasi dan kebocoran privasi
+- "Peranan-Konteks-Tugas-Batasan" ialah pintu masuk penulisan arahan yang lebih mudah
+- Ciri arahan yang baik: khusus, ada konteks, ada format, ada batasan, boleh disahkan
+:::

@@ -254,3 +254,16 @@ NFC基於RFID技術演變而嚟，支援三種工作模式：
 2. 用另一台設備（比如電腦）搜尋並連接呢個Wi-Fi。
 3. 喺手機端睇下，可唔可以管理已連接嘅設備，或踢走唔識嘅設備。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小結
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 4G/5G 各有定位，5G-A 係增強版
+- Wi-Fi 6/6E/7 嘅關鍵技術差異
+- 公共 Wi-Fi 必須警惕，避免輸入敏感資訊
+- 藍牙 5.x 持續升級，LE Audio 已經開始普及
+- NFC 工作距離 10cm 以內，本質係物理安全保障
+:::

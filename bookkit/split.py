@@ -466,10 +466,12 @@ def split(root: Path, lang: str = 'zh-CN', book_path: Path = None,
     fonts_out = page_dir / 'fonts'
     # 正文字体只分发 woff2 子集：19 种语言各复制一份 7.8MB TTF 会把站点撑到
     # 150MB，而 CSS 双源声明下浏览器永远优先 woff2；TTF 母本只在仓库里留档。
-    src = root / 'fonts' / 'MiSans-subset.woff2'
-    if src.is_file():
-        fonts_out.mkdir(exist_ok=True)
-        shutil.copy2(src, fonts_out / src.name)
+    # 按语言分发 woff2 子集（OPT-1）；统一母本作为 @font-face 的第二兜底源
+    fonts_out.mkdir(exist_ok=True)
+    for fname in (f'MiSans-subset-{lang}.woff2', 'MiSans-subset.woff2'):
+        src = root / 'fonts' / fname
+        if src.is_file():
+            shutil.copy2(src, fonts_out / src.name)
     # 图标已全部改为文字，不再需要分发图标字体
     for name, body in assets.items():
         for a, b in PATH_FIXES:      # 外置 JS 里的相对路径同样要降级

@@ -548,3 +548,28 @@ Prática: teste a ponte "entre dispositivos" uma vez
 3. Ative 2FA no e-mail ou WeChat (se disponível), vincule com Aegis ou Microsoft Authenticator e guarde os códigos de backup.
 4. Instale o Sunlogin ou ToDesk no seu computador, conecte uma vez pelo seu celular e depois saia ou reforce a senha, aprenda o fluxo sem deixar brechas.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Ferramentas de produtividade: tarefas + pomodoro + calendário
+- Saúde e esporte: Apple Health/Google Fit como centro de dados
+- Navegador: Edge primeiro, com Copilot para turbinar a produtividade
+- Busque o verdadeiro: confie em domínios oficiais, evite sufixos baratos como .xyz
+- Prefira a limpeza nativa; terceiros como Qingzhuo são só complemento - nunca limpar tudo com um toque
+- Apps antienrolação: Centro Nacional Antifraude + guardiões das marcas + bloqueio da operadora
+- Bloqueio nativo: no iOS, Silenciar desconhecidos; no Android, ative no app de telefone de cada marca
+- Três camadas somadas: bloqueio do sistema + operadora + centro antifraude; cuide da lista branca para não bloquear os seus
+- Alertas do tempo: app de tempo do sistema + canais oficiais; aja conforme os níveis azul/amarelo/laranja/vermelho
+- Alertas de desastres naturais: meteorologia + defesa civil; em chuvas fortes e tufões fique longe de áreas baixas e outdoors
+- Alerta de terremoto não é previsão: segundos a dezenas de segundos de antecedência; no Android costuma ficar nas configurações de segurança
+- TickTick: listas + calendário + pomodoro, agenda em linguagem natural
+- Digitalizar papel: câmera do sistema/Mic Lens/Baimiao/CamScanner; fotografe nítido e depois OCR
+- Controle remoto do PC: Sunflower/ToDesk; se um desconhecido pedir para instalar controle remoto = golpe
+- IA no escritório: Trae e outros; o trabalho pesado no computador, pelo celular você acompanha de longe
+- Transferência rápida em rede local: LocalSend/AirDrop/Feige; área de transferência: KDE Connect/ferramentas da marca
+- Códigos descartáveis de 2FA: Aegis/Microsoft Authenticator, cópias em papel dos códigos de reserva
+:::

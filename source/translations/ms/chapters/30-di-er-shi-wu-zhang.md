@@ -312,3 +312,14 @@ Pilih destinasi seterusnya: kitar semula rasmi, platform formal, atau hadiahkan.
 2. Android: Tetapan → Privasi → Pengurus kebenaran → Semak setiap kebenaran.
 3. 2. Prinsip kebenaran minimum.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Jual telefon lama: sandar dahulu → log keluar → padam tersulit → isi dan padam semula
+- Warisan digital: Kenalan Warisan iCloud/Akaun Tidak Aktif Google
+- Kitar semula: utamakan program pertukaran rasmi; telefon lama masih boleh jadi kamera atau navigasi
+:::

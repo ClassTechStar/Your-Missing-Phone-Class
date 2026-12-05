@@ -278,3 +278,19 @@ Pour les images sensibles à <strong>conserver à long terme</strong>(carte d'id
 - iPhone : [Photos] &gt; sélectionnez la photo &gt; Masquer (visible uniquement après authentification Face ID) ;
 - Huawei/Xiaomi : [Album] &gt; appui long sur la photo &gt; « Déplacer vers le coffre-fort » ;
 - Apps de chiffrement tierces :<strong>360 Album sécurisée</strong>, le <strong>Gestionnaire d'album Tencent (album privé)</strong>, le <strong>KeepSafe</strong> , etc., protection par mot de passe distinct, discrétion accrue
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Stockage à trois étages : appareil / carte SD / cloud
+- Ce que signifient les dossiers Android courants (DCIM, Download, etc.)
+- Sauvegarde des données = copie cloud + copie locale, double protection
+- Supprimer n’est pas détruire ; seul « l’écrasement » efface vraiment
+- Aide-mémoire des formats de fichiers courants (image/audio/vidéo/document)
+- Nommer « date + événement » est la convention de base
+- Le nettoyage automatique à 72 heures règle l’engorgement du cache des applis sociales
+- Double protection des photos : masquage + retrait des EXIF
+:::

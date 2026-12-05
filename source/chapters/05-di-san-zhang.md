@@ -264,3 +264,16 @@ NFC基于RFID技术演变而来，支持三种工作模式：
 2. 用另一台设备（比如电脑）搜索并连接这个Wi-Fi。
 3. 在手机端看看，能不能管理已连接的设备，或踢掉不认识的设备。
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+本章小结
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- 4G/5G 各有定位，5G-A 是增强版
+- Wi-Fi 6/6E/7 的关键技术差异
+- 公共 Wi-Fi 必须警惕，避免输入敏感信息
+- 蓝牙 5.x 持续升级，LE Audio 已开始普及
+- NFC 工作距离 10cm 以内，本质物理安全保障
+:::

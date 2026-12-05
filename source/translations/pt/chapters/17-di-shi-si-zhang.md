@@ -405,3 +405,24 @@ Experimente agora: comece a usar o gerenciador de senhas
 4. Instale a extensão do navegador ou o aplicativo móvel e experimente o preenchimento automático.
 5. Verifique o relatório de auditoria de segurança e encontre as senhas que precisam ser melhoradas.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Resumo do capítulo
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Com um gerenciador de senhas, basta lembrar uma senha-mestre
+- Bitwarden é de código aberto e gratuito, 1Password tem a melhor experiência
+- A senha-mestre deve ser longa e complexa, com 2FA ativado
+- Faça auditoria de segurança das senhas com regularidade
+- Arquitetura de conhecimento zero: nem o fornecedor vê suas senhas; a criptografia acontece localmente
+- AES-256 + derivação PBKDF2/Argon2 são a pedra fundamental da segurança de um cofre de senhas
+- A lição do caso LastPass 2022: os mais expostos foram usuários com senha-mestre fraca
+- A força da senha é a “entropia”: comprimento + aleatoriedade vencem símbolos complicados
+- HaveIBeenPwned verifica vazamentos, 1Password Watchtower monitora incidentes
+- Passkeys se baseiam em FIDO2/WebAuthn: imunes a phishing, nenhuma senha transmitida
+- Sincronização de Passkey entre dispositivos: chaveiro iCloud/Google Password Manager já suportam
+- Chaves físicas (YubiKey/Titan) resistem a phishing e sequestro de SIM - ideais para quem tem mais exposição
+- Cofres compartilhados do 1Password + acesso de emergência do Bitwarden deixam o compartilhamento em família e em equipe mais seguro
+:::

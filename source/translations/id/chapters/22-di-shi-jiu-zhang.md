@@ -104,3 +104,16 @@ Force restart
 4. <strong>: Tarik ke bawah Pusat Kontrol, aktifkan mode pesawat, hitung 5 detik dalam hati, matikan, lihat apakah jaringan pulih.</strong> Screenshot langkah-langkah operasi ini simpan, atau tulis di catatan. Saat menghadapi masalah tidak perlu panik mencari, langsung buka catatan saja
 5. Bab 20: Mode pengembang dan izin lanjutan
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Lambat dan panas empat langkah: ingat apa yang berubah → cek penyimpanan → cek pemakaian daya → cek sinyal
+- Rutinitas aplikasi crash: tutup dan buka lagi → perbarui → cek izin → bersihkan cache → pasang ulang
+- Tidak terisi: bersihkan port dulu, lalu tukar silang kabel dan adaptor untuk menemukan pelakunya
+- Tidak ada jaringan: mode pesawat off/on → lupakan Wi-Fi dan sambung ulang → mulai ulang router
+- Restart universal menyelesaikan sebagian besar masalah aneh; untuk perbaikan pilih layanan resmi, sebelum diserahkan: cadangan + keluar dari akun
+:::

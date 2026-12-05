@@ -69,3 +69,16 @@ Semak sama ada sandaran awan diaktifkan, pastikan gambar sudah disimpan satu sal
 3. 1. Resolusi, kadar bingkai &amp; kadar bit: Tiga elemen kualiti video
 4. Resolusi (Resolution):
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+Ringkasan bab
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Empat kesilapan biasa: kanta kotor, dedahan tidak dilaras, lampu kilat berlebihan, zum digital salah guna
+- Mod malam menggabungkan banyak bingkai; tangan stabil 2-4 saat
+- Mod pro: ISO rendah imej bersih, shutter mengawal cahaya
+- Rantaian pascapengeluaran: betulkan → pelarasan asas → kemasan tempatan → gayakan
+- Carian pintar + pembersihan berkala + album manual = trio pengurusan gambar
+:::

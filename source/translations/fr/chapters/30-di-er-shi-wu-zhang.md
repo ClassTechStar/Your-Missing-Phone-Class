@@ -312,3 +312,14 @@ Liste des tâches du mois
 2. Rédigez une « Annexe de disposition des actifs numériques personnels » à l'aide du modèle de cette section, et communiquez l'emplacement de stockage à votre famille.
 3. Vérifiez s'il y a 2 smartphones ou plus inutilisés à la maison, et planifiez une collecte par le fabricant ou une plateforme agréée.
 :::
+
+
+::: div .chapter-summary
+{class="font-semibold mb-1"}
+À retenir
+
+{class="list-disc pl-5 text-sm space-y-0.5"}
+- Vendre son ancien téléphone : d’abord sauvegarde → déconnexion → effacement chiffré → remplir et effacer à nouveau
+- Héritage numérique : Contact hérité iCloud/Compte inactif Google
+- Recyclage : d’abord les reprises officielles ; le vieux téléphone peut encore servir de caméra ou de GPS
+:::
