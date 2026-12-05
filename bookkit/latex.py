@@ -572,11 +572,11 @@ def _flatten(items):
 def chapter_blocks(cnode, ctx):
     """单个 content-section → LaTeX 行列表（首标题作为章/节命令）。"""
     kind = ctx['kind']
-    ctx['top'] = r'\booksection' if kind == 'supplement' else r'\bookchapter'
+    ctx['top'] = r'\booksection' if kind == 'supplement' else r'\bookchapterone'
     out = []
     for c in cnode.children:
         out.extend(blocks(c, ctx))
-    ctx['top'] = r'\bookchapter'
+    ctx['top'] = r'\bookchapterone'
     return '\n\n'.join(_flatten(out))
 
 
@@ -589,6 +589,10 @@ def build(root: Path, out_dir: Path = None, lang: str = 'zh-CN',
     out = Path(out_dir) if out_dir else (root / 'latex')
     (out / 'chapters').mkdir(parents=True, exist_ok=True)
     (out / 'figures').mkdir(parents=True, exist_ok=True)
+    # 共享版式序言：保持单一源稿，编译目录里放一份副本供 \input
+    preamble_src = root / 'latex' / '_preamble.tex'
+    (out / '_preamble.tex').write_text(preamble_src.read_text(encoding='utf-8'),
+                                       encoding='utf-8', newline='\n')
 
     html_path = root / version / f'{lang}.html'
     raw = html_path.read_text(encoding='utf-8')
@@ -638,100 +642,49 @@ def build(root: Path, out_dir: Path = None, lang: str = 'zh-CN',
     if lang in ('ar', 'he'):
         # RTL 语言不走 ctex/xeCJK：CJK 字符钩子会与 bidi 的括号重排冲突
         lines.append(r'\usepackage{fontspec}')
+        lines.append(r'\usepackage{polyglossia}')
+        main_lang = {'ar': 'arabic', 'he': 'hebrew'}[lang]
+        lines.append(r'\setmainlanguage{' + main_lang + '}')
+        lines.append(r'\setotherlanguage{english}')
     else:
         lines.append(r'\usepackage[UTF8, fontset=windows]{ctex}')
-    lines.append(r'\usepackage{geometry}')
-    lines.append(r'\geometry{a4paper,left=2.6cm,right=2.6cm,top=2.6cm,bottom=2.4cm}')
-    lines.append(r'\usepackage{xcolor}')
-    lines.append(r'\usepackage{graphicx}')
-    lines.append(r'\usepackage{booktabs}')
-    lines.append(r'\usepackage{tabularx}')
-    lines.append(r'\usepackage{enumitem}')
-    lines.append(r'\usepackage{listings}')
-    lines.append(r'\usepackage{tcolorbox}')
-    lines.append(r'\tcbuselibrary{skins,breakable}')
-    lines.append(r'\usepackage{fancyhdr}')
-    lines.append(r'\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black]{hyperref}')
-    lines.append(r'\usepackage{titlesec}')
-    # 语言与断词：RTL（ar/he）与长复合词语言（de/ru/el）用 polyglossia，
-    # 由 bidi 接管段落方向并载入 hyph-utf8 断词模式；其余语言沿用 babel。
-    if lang in ('ar', 'he', 'de', 'ru', 'el'):
-        main_lang = {'ar': 'arabic', 'he': 'hebrew', 'de': 'german',
-                     'ru': 'russian', 'el': 'greek'}[lang]
-        lines.append(r'\usepackage{polyglossia}')
-        lines.append(r'\setmainlanguage{' + main_lang + r'}')
-        lines.append(r'\setotherlanguage{english}')
-        # bidi 的 \@tabular 补丁会引用新版 array 才有的命令；旧 array 下补一个空实现
-        lines.append(r'\providecommand\UseMathForPositioningText{}')
-        # 阿拉伯/希伯来/泰文需要自带字形的正文西文字体（Windows 常见字体兜底）
-        script_font = {'ar': 'Arial', 'he': 'Arial'}.get(lang)
-        if script_font:
-            lang_cmd = 'arabic' if lang == 'ar' else 'hebrew'
-            lines.append(r'\IfFontExistsTF{' + script_font + r'}'
-                         r'{\setmainfont{' + script_font + r'}'
-                         '\\newfontfamily\\' + lang_cmd + 'fonttt{' + script_font + '}'
-                         '\\newfontfamily\\' + lang_cmd + 'fontsf{' + script_font + '}}{}')
-    else:
-        babel = LANG_BABEL.get(lang)
-        if babel:
-            lines.append(r'\usepackage[' + babel + r']{babel}')
+        # 语言与断词：长复合词语言（de/ru/el）用 polyglossia 载入 hyph-utf8，
+        # 其余语言沿用 babel。
+        if lang in ('de', 'ru', 'el'):
+            main_lang = {'de': 'german', 'ru': 'russian', 'el': 'greek'}[lang]
+            lines.append(r'\usepackage{polyglossia}')
+            lines.append(r'\setmainlanguage{' + main_lang + '}')
+            lines.append(r'\setotherlanguage{english}')
+        else:
+            babel = LANG_BABEL.get(lang)
+            if babel:
+                lines.append(r'\usepackage[' + babel + r']{babel}')
+    # 共享版式序言：与 手机课-LaTeX-PDF/typeset.py 使用同一份 latex/_preamble.tex
+    # 本章导读标签由各管线本地化；bookkit 的导读正文自带说明，故留空。
+    lines.append(r'\newcommand{\chapterintrolabel}{}')
+    # 提示框图标：bookkit 的字体栈（SimSun/SimHei/Arial）不含 ◆★ 等符号，
+    # 用 ASCII 兜底，避免 PDF 日志刷屏缺字。
+    lines.append(r'\newcommand{\tcbiconinfo}{i}')
+    lines.append(r'\newcommand{\tcbiconwarn}{!}')
+    lines.append(r'\newcommand{\tcbiconprac}{>}')
+    lines.append(r'\newcommand{\tcbiconsum}{*}')
+    lines.append(r'\input{_preamble.tex}')
+    # 字体（bookkit 走系统 ctex 字体栈；typeset 走 MiSans 静态实例）
+    if lang not in ('ar', 'he'):
+        lines.append(r'\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}')
+        lines.append(r'\setCJKsansfont{SimHei}')
+        lines.append(r'\setCJKmonofont{SimSun}')
+    if lang in ('ar', 'he'):
+        lang_cmd = 'arabic' if lang == 'ar' else 'hebrew'
+        lines.append(r'\IfFontExistsTF{Arial}'
+                     r'{\setmainfont{Arial}'
+                     '\\newfontfamily\\' + lang_cmd + 'fonttt{Arial}'
+                     '\\newfontfamily\\' + lang_cmd + 'fontsf{Arial}}{}')
     if lang == 'th':
         lines.append(r'\IfFontExistsTF{Leelawadee UI}'
                      r'{\setmainfont{Leelawadee UI}}{}')
         lines.append(r'\XeTeXlinebreaklocale "th"')
         lines.append(r'\XeTeXlinebreakskip=0pt plus 0.5pt')
-    lines.append('')
-    # 非中文语言的断行韧性：允许行距放宽换取消溢出（de/ru 长复合词等）
-    lines.append(r'\setlength{\emergencystretch}{3em}')
-    lines.append(r'\tolerance=2000')
-    lines.append('')
-    # 版式
-    if lang not in ('ar', 'he'):
-        lines.append(r'\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}')
-        lines.append(r'\setCJKsansfont{SimHei}')
-        lines.append(r'\setCJKmonofont{SimSun}')
-    lines.append(r'\setlength{\parindent}{2em}')
-    lines.append(r'\setlength{\parskip}{3pt}')
-    lines.append(r'\renewcommand{\baselinestretch}{1.25}')
-    lines.append(r'\pagestyle{fancy}')
-    lines.append(r'\fancyhf{}')
-    lines.append(r'\fancyhead[LE,RO]{\small\thepage}')
-    lines.append(r'\fancyhead[RE]{\small\nouppercase{\leftmark}}')
-    lines.append(r'\fancyhead[LO]{\small\nouppercase{\rightmark}}')
-    lines.append(r'\setlength{\headheight}{14pt}')
-    lines.append('')
-    # 代码块样式
-    lines.append(r'\definecolor{codebg}{gray}{0.96}')
-    lines.append(r'\lstset{')
-    lines.append(r'  basicstyle=\ttfamily\small,')
-    lines.append(r'  backgroundcolor=\color{codebg},')
-    lines.append(r'  frame=single,framerule=0.3pt,rulecolor=\color{gray!60},')
-    lines.append(r'  breaklines=true,breakatwhitespace=false,')
-    lines.append(r'  columns=fullflexible,keepspaces=true,')
-    lines.append(r'  xleftmargin=6pt,xrightmargin=6pt,')
-    lines.append(r'  aboveskip=6pt,belowskip=6pt,')
-    lines.append(r'  showstringspaces=false,tabsize=2,')
-    lines.append(r'  extendedchars=true,')
-    lines.append(r'}')
-    lines.append('')
-    # 提示框
-    for env, back, frame in (('tcbinfo', 'blue!5', 'blue!40'),
-                             ('tcbwarn', 'orange!6', 'orange!55'),
-                             ('tcbpractice', 'green!5', 'green!45'),
-                             ('tcbsummary', 'gray!6', 'gray!45')):
-        lines.append(r'\newtcolorbox{' + env + r'}[1]{breakable,enhanced,')
-        lines.append(r'  colback=' + back + r',colframe=' + frame + r',')
-        lines.append(r'  boxrule=0.4pt,left=6pt,right=6pt,top=4pt,bottom=4pt,')
-        lines.append(r'  fonttitle=\bfseries,arc=2pt,title={#1}}')
-    lines.append('')
-    lines.append(r'\newcommand{\chapterintro}[1]{\textit{#1}\par\bigskip}')
-    lines.append(r'\newcommand{\bookchapter}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{}}')
-    lines.append(r'\newcommand{\booksection}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}\markright{#1}}')
-    lines.append(r'\newcommand{\booksubsection}[1]{\subsection*{#1}}')
-    lines.append(r'\lstdefinelanguage{Kotlin}{keywords={fun,val,var,class,object,interface,when,if,else,return,for,while,do,try,catch,finally,import,package,is,in,null,true,false,this,super,override,suspend,data,sealed,companion,lazy,by},sensitive=true,comment=[l]{//},morecomment=[s]{/*}{*/},morestring=[b]",morestring=[b]\'}')
-    lines.append(r'\lstdefinelanguage{Swift}{keywords={func,let,var,class,struct,enum,protocol,extension,import,if,else,return,for,in,while,guard,switch,case,default,try,catch,throw,throws,self,init,deinit,override,public,private,internal,static,mutating,async,await,nil,true,false,some,any},sensitive=true,comment=[l]{//},morecomment=[s]{/*}{*/},morestring=[b]"}')
-    lines.append(r'\lstdefinelanguage{JavaScript}{keywords={function,const,let,var,if,else,return,for,while,class,import,export,from,async,await,new,try,catch,typeof,null,true,false,this,undefined},sensitive=true,comment=[l]{//},morecomment=[s]{/*}{*/},morestring=[b]",morestring=[b]\',morestring=[b]`}')
-    lines.append(r'\lstdefinelanguage{TypeScript}{keywords={function,const,let,var,if,else,return,for,while,class,interface,type,import,export,from,async,await,new,try,catch,typeof,null,true,false,this,undefined,enum,implements,extends},sensitive=true,comment=[l]{//},morecomment=[s]{/*}{*/},morestring=[b]",morestring=[b]\',morestring=[b]`}')
     lines.append('')
     title = book.get('title', '你缺失的那门手机课')
     # 书名优先取 manifest 的各语言书名（如 ja「スマホ攻略 V1.8」）
@@ -787,9 +740,7 @@ def build(root: Path, out_dir: Path = None, lang: str = 'zh-CN',
                      or (parts.get(pid, {}).get('nav', pid)))
             if pid == 'fu-lu':
                 lines.append(r'\appendix')
-            lines.append(r'\part*{' + esc(label) + '}')
-            if pid != 'fu-lu':
-                lines.append(r'\addcontentsline{toc}{part}{' + esc(label) + '}')
+            lines.append(r'\bookpart{' + esc(label) + '}')
         lines.append(r'\input{' + rel.replace('\\', '/') + '}')
 
     lines.append(r'\end{document}')

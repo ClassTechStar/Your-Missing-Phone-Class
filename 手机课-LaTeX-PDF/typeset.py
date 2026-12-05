@@ -558,183 +558,34 @@ def preamble(lang: str, meta: dict) -> list:
     add = P.append
 
     add(r'\documentclass[11pt,a4paper,openany]{book}')
+    # 文本层：让 PDF 里的每个字符都带 ActualText，pypdf/pdftotext 复制不再粘连
+    add(r'\XeTeXgenerateactualtext=1')
+    # typeset 全语言统一走 ctex（fontset=none）以便 font_block 使用 xeCJK 字体接口；
+    # RTL（ar/he）与长复合词语言（de/ru/el）再用 polyglossia 接管方向与断词。
     add(r'\usepackage[UTF8,fontset=none]{ctex}')
-    add(r'\usepackage{geometry}')
-    add(r'\geometry{a4paper,left=2.55cm,right=2.55cm,top=2.55cm,bottom=2.45cm}')
-    add(r'\usepackage[table]{xcolor}')
-    add(r'\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}')
-    add(r'\usepackage{xltabular}')
-    add(r'\usepackage{enumitem}\usepackage{listings}')
-    add(r'\usepackage{tcolorbox}')
-    add(r'\tcbuselibrary{skins,breakable,listings}')
-    add(r'\usepackage{fancyhdr}\usepackage{titlesec}\usepackage{titletoc}')
-    add(r'\usepackage{needspace}\usepackage{fontspec}')
-    add(r'\usepackage{tikz}')
-    add(r'\usetikzlibrary{shapes.geometric,shadows}')
     if lang in ('ar', 'he'):
         add(r'\usepackage{polyglossia}')
         add(r'\setmainlanguage{' + ('arabic' if lang == 'ar' else 'hebrew') + '}')
         add(r'\setotherlanguage{english}')
-    # 德/俄/希三种语言有大量长复合词（Wiederherstellungsschlüssel、
-    # производительности…），不开连字符断词就会整行溢出页边。
-    # polyglossia 载入 hyph-de-1996 / hyph-ru / hyph-el-monoton 模式。
     elif lang in HYPHEN_LANGS:
         add(r'\usepackage{polyglossia}')
         add(r'\setmainlanguage{' + HYPHEN_LANGS[lang] + '}')
         add(r'\setotherlanguage{english}')
 
-    # ---- 配色（取自参考书采样值）----
-    add(r'\definecolor{teal}{HTML}{11C6B5}')
-    add(r'\definecolor{deepblue}{HTML}{1876C9}')
-    add(r'\definecolor{mint}{HTML}{6BECCD}')
-    add(r'\definecolor{slate}{HTML}{4A5568}')
-    add(r'\definecolor{infobg}{HTML}{EAF6FE}')
-    add(r'\definecolor{warnbg}{HTML}{FFF3E2}')
-    add(r'\definecolor{pracbg}{HTML}{E7FAF5}')
-    add(r'\definecolor{sumbg}{HTML}{F4F6F9}')
-    add(r'\definecolor{codebg}{HTML}{F4F5F7}')
-    add(r'\definecolor{codehead}{HTML}{2D3748}')
-    add(r'\definecolor{tabheadbg}{HTML}{DCEDFB}')
-    add(r'\definecolor{lightrule}{HTML}{D8DEE6}')
+    # 共享版式序言：包、配色、版式、章节 opener、提示框、代码块与目录样式
+    add(r'\newcommand{\chapterintrolabel}{' + u['intro_label'] + '}')
+    add(r'\newcommand{\tcbiconinfo}{' + icon['info'] + '}')
+    add(r'\newcommand{\tcbiconwarn}{' + icon['warn'] + '}')
+    add(r'\newcommand{\tcbiconprac}{' + icon['prac'] + '}')
+    add(r'\newcommand{\tcbiconsum}{' + icon['sum'] + '}')
+    add(r'\input{_preamble.tex}')
 
     P.extend(font_block(lang))
-    add(r'\usepackage[colorlinks=true,linkcolor=black,urlcolor=deepblue]{hyperref}')
 
     # 泰文没有词间空格：开启 XeTeX 的泰文断行，否则整段无法折行、溢出页边
     if lang == 'th':
         add(r'\XeTeXlinebreaklocale "th"')
         add(r'\XeTeXlinebreakskip=0pt plus 0.5pt')
-
-    # ---- 版式 ----
-    add(r'\setlength{\parindent}{2em}' if lang in CJK_LANGS else r'\setlength{\parindent}{1.2em}')
-    add(r'\setlength{\parskip}{2.5pt}')
-    add(r'\linespread{1.18}')
-    add(r'\emergencystretch=3em')
-    add(r'\tolerance=2000')
-    # 书籍常规排版约束：不留孤行（页首/页尾至少两行），提示框跨页时也不会甩出一行
-    add(r'\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000')
-    add(r'\pagestyle{fancy}\fancyhf{}')
-    add(r'\renewcommand{\headrulewidth}{0pt}')
-    add(r'\fancyhead[L]{\small\color{slate}\nouppercase{\rightmark}}')
-    add(r'\fancyhead[R]{\small\color{slate}\nouppercase{\leftmark}}')
-    add(r'\fancyfoot[R]{\small\color{slate}\thepage}')
-    add(r'\setlength{\headheight}{14.5pt}')
-    add(r'\fancypagestyle{chapteropen}{\fancyhf{}\fancyfoot[R]{\small\color{slate}\thepage}'
-        r'\renewcommand{\headrulewidth}{0pt}}')
-
-    # ---- 标题层级（书内标题自带中文序号 → 全部无编号）----
-    add(r'\titleformat{name=\section,numberless}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}')
-    add(r'\titlespacing*{name=\section,numberless}{0pt}{14pt plus 2pt minus 2pt}{6pt}')
-    add(r'\titleformat{name=\subsection,numberless}{\needspace{3\baselineskip}\bfseries\normalsize}{}{0pt}{}')
-    add(r'\titlespacing*{name=\subsection,numberless}{0pt}{11pt plus 2pt minus 2pt}{4pt}')
-
-    # ---- 章节 opener ----
-    add(r'\newcommand{\bookchapter}[3]{%')
-    add(r'  \clearpage\phantomsection')
-    add(r'  \addcontentsline{toc}{chapter}{#3}%')
-    add(r'  \markboth{#3}{}%')
-    add(r'  \thispagestyle{chapteropen}%')
-    add(r'  \vspace*{4pt}%')
-    add(r'  \ifx\relax#1\relax\else')
-    add(r'    {\color{teal}\sffamily\bfseries\small #1\par}%')
-    add(r'    \vspace{4pt}%')
-    add(r'  \fi')
-    add(r'  {\raggedright\Huge\bfseries #2\par}%')
-    add(r'  \vspace{9pt}%')
-    add(r'  {\color{teal}\noindent\rule{\linewidth}{2.2pt}\par}%')
-    add(r'  \vspace{13pt}%')
-    add(r'}')
-    add(r'\newcommand{\booksection}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}\markright{#1}}')
-    add(r'\newcommand{\booksubsection}[1]{\subsection*{#1}}')
-    add(r'\newcommand{\chapterintro}[1]{%')
-    add(r'  \begin{tcolorbox}[breakable,enhanced,colback=sumbg,colframe=teal,boxrule=0pt,')
-    add(r'    leftrule=2.5pt,arc=1.5pt,left=10pt,right=10pt,top=7pt,bottom=7pt]')
-    add(r'  {\color{teal}\sffamily\bfseries\small ' + u['intro_label'] + r'\par}\smallskip')
-    add(r'  {\small #1}')
-    add(r'  \end{tcolorbox}')
-    add(r'  \vspace{5pt}%')
-    add(r'}')
-
-    # ---- 篇 opener ----
-    add(r'\newcommand{\bookpart}[1]{%')
-    add(r'  \clearpage\phantomsection')
-    add(r'  \addcontentsline{toc}{part}{#1}%')
-    add(r'  \markboth{#1}{}%')
-    add(r'  \thispagestyle{chapteropen}%')
-    add(r'  \vspace*{0.14\textheight}%')
-    add(r'  {\color{teal}\noindent\rule{\linewidth}{2.2pt}\par}%')
-    add(r'  \vspace{18pt}%')
-    add(r'  {\raggedright\Huge\bfseries #1\par}%')
-    add(r'  \vspace{20pt}%')
-    add(r'}')
-    add(r'\newenvironment{partintro}{%')
-    add(r'  \begin{tcolorbox}[breakable,enhanced,colback=infobg,colframe=deepblue,boxrule=0pt,')
-    add(r'    leftrule=3pt,arc=1.5pt,left=12pt,right=12pt,top=9pt,bottom=9pt]\small}')
-    add(r'  {\end{tcolorbox}\par\vfill}')
-
-    # ---- 四色提示框 ----
-    for env, back, frame, col, ic in (
-            ('tcbinfo', 'infobg', 'deepblue!35', 'deepblue', icon['info']),
-            ('tcbwarn', 'warnbg', 'orange!65', 'orange!85!red', icon['warn']),
-            ('tcbpractice', 'pracbg', 'teal!55', 'teal!80!black', icon['prac']),
-            ('tcbsummary', 'sumbg', 'slate!40', 'slate', icon['sum'])):
-        add(r'\newtcolorbox{' + env + r'}[1]{breakable,enhanced,colback=' + back + ',')
-        add(r'  colframe=' + frame + r',boxrule=0pt,leftrule=3pt,arc=1.5pt,')
-        add(r'  left=10pt,right=10pt,top=7pt,bottom=7pt,')
-        add(r'  fonttitle=\bfseries\sffamily,')
-        add(r'  title={\textcolor{' + col + '}{' + ic + r'}\hspace{0.35em}#1},coltitle=' + col + '}')
-
-    # ---- 代码块 ----
-    add(r'\lstdefinestyle{bookcode}{basicstyle=\ttfamily\small,breaklines=true,')
-    add(r'  breakatwhitespace=false,columns=fullflexible,keepspaces=true,')
-    add(r'  showstringspaces=false,tabsize=2,extendedchars=true,')
-    add(r'  keywordstyle=\color{deepblue}\bfseries,commentstyle=\color{slate}\itshape,')
-    add(r'  stringstyle=\color{teal!75!black}}')
-    for name, kw in (
-            ('Kotlin', 'fun,val,var,class,object,interface,when,if,else,return,for,while,'
-                       'import,package,is,in,null,true,false,this,override,suspend,data,'
-                       'private,composable'),
-            ('Swift', 'func,let,var,class,struct,enum,protocol,import,if,else,return,for,in,'
-                      'while,guard,switch,case,default,try,catch,self,init,nil,true,false,'
-                      'some,any'),
-            ('JavaScript', 'function,const,let,var,if,else,return,for,while,class,import,'
-                           'export,from,async,await,new,try,catch,null,true,false,this'),
-            ('TypeScript', 'function,const,let,var,if,else,return,for,while,class,import,'
-                           'export,from,async,await,new,try,catch,null,true,false,this,'
-                           'interface,type,enum,implements,extends,public,private,readonly,as')):
-        add(r'\lstdefinelanguage{' + name + r'}{keywords={' + kw + r'},sensitive=true,')
-        add(r'  comment=[l]{//},morecomment=[s]{/*}{*/},morestring=[b]"}')
-
-    # ---- 流程图小方块 ----
-    for name, back, frame in (('chipi', 'infobg', 'deepblue!55'), ('chipg', 'pracbg', 'teal!70'),
-                              ('chipr', 'warnbg', 'red!55'), ('chipa', 'warnbg', 'orange!65'),
-                              ('chips', 'sumbg', 'slate!45')):
-        add('\\newtcbox{\\' + name + '}{on line,colback=' + back + ',colframe=' + frame + ',')
-        add(r'  boxrule=0.6pt,arc=2.5pt,left=5pt,right=5pt,top=2.5pt,bottom=2.5pt,')
-        add(r'  fontupper=\small}')
-
-    # ---- 表格 ----
-    add(r'\renewcommand{\arraystretch}{1.25}')
-    add(r'\setlength{\tabcolsep}{5pt}')
-
-    # ---- 目录 ----
-    add(r'\makeatletter')
-    add(r'\renewcommand*\l@part[2]{%')
-    add(r'  \par\vspace{14pt}%')
-    add(r'  \noindent\colorbox{deepblue}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%')
-    add(r'    \color{white}\sffamily\bfseries\large\strut #1\strut}}\par')
-    add(r'  \nobreak\vskip 2pt')
-    add(r'  \nobreak\hbox to\linewidth{\hfill #2}\par')
-    add(r'  \vspace{3pt}}')
-    add(r'\makeatother')
-    add(r'\titlecontents{chapter}[0pt]{\addvspace{5pt}\bfseries}{}{}'
-        r'{\titlerule*[0.6pt]{.}\thecontentspage}{}')
-    add(r'\titlecontents{section}[1.7em]{\addvspace{1pt}\small\color{slate}}{}{}'
-        r'{\titlerule*[0.6pt]{.}\thecontentspage}{}')
-
-    add(r'\setlist{nosep,leftmargin=1.7em}')
-    add(r'\setlist[itemize,1]{label=\textcolor{teal}{\textbullet}}')
-    add(r'\setlist[enumerate,1]{label=\textcolor{deepblue}{\arabic*.}}')
     return P
 
 
@@ -1002,7 +853,7 @@ def _raw_text(node) -> str:
     return ''.join(out)
 
 
-def _mono_paragraph(node):
+def _mono_paragraph(node, ctx=None):
     """<p class="font-mono">：按 <br> 拆行的等宽块（按原文，不做 LaTeX 转义）。"""
     lines, buf = [], []
     for c in node.children:
@@ -1186,6 +1037,10 @@ def build_file(html_path: Path, work_dir: Path) -> dict:
 
     work_dir.mkdir(parents=True, exist_ok=True)
     (work_dir / 'figures_v2').mkdir(exist_ok=True)
+    # 共享版式序言：与 bookkit latex 使用同一份 latex/_preamble.tex
+    (work_dir / '_preamble.tex').write_text(
+        (REPO / 'latex' / '_preamble.tex').read_text(encoding='utf-8'),
+        encoding='utf-8', newline='\n')
 
     # 部分语言文件存在提前闭合，区块会落到 <main> 之外 → 统一按全树扫描
     scope = tree

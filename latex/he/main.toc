@@ -1,486 +1,488 @@
 \xpg@aux {}{hebrew}
-\contentsline {part}{א. יסודות (פרקים 0-7)}{2}{part*.2}%
-\contentsline {chapter}{פרק 0: שלושה דברים לפני שמתחילים}{2}{chapter*.3}%
+\contentsline {part}{א. יסודות (פרקים 0-7)}{1}{section*.2}%
+\contentsline {chapter}{פרק 0: שלושה דברים לפני שמתחילים}{2}{section*.3}%
 \contentsline {section}{א. מה הספר הזה יכול לעזור לך? (ומה לא)}{2}{section*.4}%
 \contentsline {section}{ב. הסבר על “הצופן” שלנו}{2}{section*.4}%
 \contentsline {section}{ג. אנדרואיד ו-iOS, נדבר על שניהם}{2}{section*.4}%
-\contentsline {section}{ד. קיבולת הטלפון: למה קנית 128G אך השטח הפנוי פחות מ-110G?}{3}{section*.4}%
+\contentsline {section}{ד. קיבולת הטלפון: למה קנית 128G אך השטח הפנוי פחות מ-110G?}{2}{section*.4}%
 \contentsline {section}{ה. הטלפון שלך הוא “מאגר נכסים דיגיטליים”}{3}{Item.3}%
-\contentsline {chapter}{פרק 1: בואו נכיר את המכשיר הזה}{5}{chapter*.5}%
+\contentsline {chapter}{פרק 1: בואו נכיר את המכשיר הזה}{5}{section*.5}%
 \contentsline {section}{א. “חמשת האיברים הפנימיים” של חומרת הטלפון: ניתוח מעמיק}{5}{section*.6}%
-\contentsline {section}{ב. מערכות הפעלה: Android לעומת iOS לעומת HarmonyOS}{12}{Item.11}%
-\contentsline {section}{ג. ניתוח מלא של ממשקי הטלפון}{13}{Item.11}%
-\contentsline {section}{ד. מערך מוצרי הטלפון וכללי שמות}{14}{Item.11}%
-\contentsline {section}{מודם ואנטנה: הגיבורים שמאחורי הקלעים של תקשורת סלולרית}{15}{Item.11}%
-\contentsline {section}{הטלפון שלך - כמה תפקידים הוא בעצם ממלא?}{16}{Item.11}%
-\contentsline {section}{נספח: ניתוח הרחבת זיכרון בטלפוני Android}{17}{Item.21}%
-\contentsline {section}{נספח לפרק 1: נושא מערכת ההפעלה HarmonyOS}{20}{Item.25}%
-\contentsline {chapter}{פרק 2: מה עושים כשלא מוצאים קובץ בטלפון؟}{24}{chapter*.7}%
-\contentsline {section}{מערכת אחסון תלת-שכבתית: המחסן הדיגיטלי שלך}{24}{section*.8}%
-\contentsline {section}{הכרות עם “מנהל הקבצים”}{24}{Item.33}%
-\contentsline {section}{מבנה מערכת הקבצים: הבנה מעמיקה}{25}{Item.33}%
-\contentsline {section}{גיבוי ושחזור נתונים: בצע ביטוח לנתונים שלך}{25}{Item.33}%
-\contentsline {section}{אבטחת קבצים: הגן על הפרטיות שלך}{26}{Item.36}%
-\contentsline {section}{אין מספיק מקום? הגיע הזמן לניקיון יסודי}{26}{Item.36}%
-\contentsline {section}{מדריך מלא לפורמטי קבצים נפוצים}{26}{Item.36}%
-\contentsline {chapter}{פרק 3：הרשת לא עובדת, אל תאתחל מחדש כל כך מהר}{31}{chapter*.9}%
-\contentsline {section}{א. רשת סלולרית (4G/5G) ותעבורת נתונים}{32}{Item.44}%
-\contentsline {section}{ב. Wi-Fi：חיבור, שיתוף ואבטחה}{33}{Item.44}%
-\contentsline {section}{ג. Bluetooth：השחקן הרב-תכליתי של תקשורת אלחוטית לטווח קצר}{34}{Item.44}%
-\contentsline {section}{ד. שלט אינפרא-אדום：הטלפון הופך לשלט אוניברסלי}{35}{Item.44}%
-\contentsline {section}{NFC：הקסם של נגיעה-ונגיעה}{36}{Item.44}%
-\contentsline {section}{נקודה חמה אישית：הפוך את הטלפון לנתב Wi-Fi}{37}{Item.44}%
-\contentsline {chapter}{פרק 4: לפני ההתקנה, תסתכלו על האפליקציה שלוש פעמים}{38}{chapter*.10}%
-\contentsline {section}{החנות הרשמית: “סופר האפליקציות” הבטוח ביותר}{38}{section*.11}%
-\contentsline {section}{מצב טהור/מצב הגנה: הפעלת “חומת ההגנה” של הטלפון}{38}{section*.11}%
-\contentsline {section}{מקורות צד שלישי ו“טפילים אלקטרוניים”: סיכון גבוה ביותר!}{39}{section*.11}%
-\contentsline {section}{התקנה, עדכון והסרה}{40}{Item.50}%
-\contentsline {section}{ניהול הרשאות: אתה “הבוס” של האפליקציות}{40}{Item.50}%
-\contentsline {section}{מבנה קובץ APK של Android}{41}{Item.53}%
-\contentsline {chapter}{פרק 5: התאימו את הטלפון לעצמכם}{44}{chapter*.12}%
-\contentsline {section}{צליל ורטט1. צליל ורטט}{44}{section*.13}%
-\contentsline {section}{תצוגה ובהירות2. תצוגה ובהירות}{44}{section*.13}%
-\contentsline {section}{טפטים, ערכות נושא ומסך הבית3. טפטים, ערכות נושא ומסך הבית}{44}{section*.13}%
-\contentsline {section}{הגדרות יעילות: הפוך את הטלפון ל“מוח החיצוני” שלך4. הגדרות יעילות: הפוך את הטלפון ל“מוח החיצוני” שלך}{45}{section*.13}%
-\contentsline {section}{נגישות ופונקציות עזר: כוחה של טכנולוגיה למען הטוב5. נגישות ופונקציות עזר: כוחה של טכנולוגיה למען הטוב}{46}{section*.13}%
-\contentsline {chapter}{פרק 6: הטלפון אבד, הסיסמה נשכחה, מה עכשיו؟}{52}{chapter*.14}%
-\contentsline {section}{נעילת מסך: קו ההגנה הפיזי הראשון}{52}{section*.15}%
-\contentsline {section}{“מצא את הטלפון שלי”: כלי אולטימטיבי נגד גניבה}{52}{Item.78}%
-\contentsline {section}{עדכוני מערכת: התקן תיקונים, סתום פרצות}{53}{Item.78}%
-\contentsline {section}{זיהוי ומניעת הונאות טלפוניות}{53}{Item.78}%
-\contentsline {section}{הגנת פרטיות: הנתונים שלך הם הרכוש שלך}{55}{Item.79}%
-\contentsline {chapter}{פרק 7: סקירה מקיפה של פונקציות מתקדמות}{57}{chapter*.16}%
-\contentsline {section}{תקשורת לוויינית: קריאה לעזרה גם בלי קליטה}{57}{section*.17}%
-\contentsline {section}{תקשורת ללא רשת: דרך חדשה לתקשורת מטווח קצר}{58}{Item.84}%
-\contentsline {section}{זיהוי תאונות דרכים: מציל חיים ברגע הקריטי}{58}{Item.84}%
-\contentsline {section}{טכנולוגיית SparkLink: הדור הבא של קישוריות אלחוטית}{59}{Item.87}%
-\contentsline {part}{ב. חלק התוכנה (פרקים 8-14)}{62}{part*.18}%
-\contentsline {chapter}{פרק 8: תקשורת — הודעות, שיחות ורשתות חברתיות}{62}{chapter*.19}%
-\contentsline {section}{תכונות מתקדמות של אפליקציית הטלפון}{62}{section*.20}%
-\contentsline {section}{הודעות SMS ו-iMessage/RCS}{64}{section*.20}%
-\contentsline {section}{ג. WeChat/QQ: ניהול אפליקציות הרשתות החברתיות הגדולות ביותר}{65}{section*.20}%
-\contentsline {section}{השוואת שיחות וידאו}{67}{Item.95}%
-\contentsline {section}{דוא“ל: הגדרה ושימוש בטלפון}{68}{Item.95}%
-\contentsline {chapter}{פרק 9: עבודה ולמידה ניידת}{70}{chapter*.21}%
-\contentsline {section}{WPS Office}{70}{section*.22}%
-\contentsline {section}{רישום אקראי – המובנה מספיק}{70}{section*.22}%
-\contentsline {section}{משתמשי iPhone}{71}{section*.22}%
-\contentsline {section}{מערך אפל iCloud}{72}{section*.22}%
-\contentsline {chapter}{פרק 10: תשלומים ניידים ושירותי חיים}{74}{chapter*.23}%
-\contentsline {section}{איך בדיוק לקשר כרטיס בנק?}{74}{section*.24}%
-\contentsline {section}{קוד תשלום: “מי שרואה – גובה כסף”}{74}{Item.117}%
-\contentsline {section}{הגדרות אבטחה אלה – 5 דקות שיחסכו לך הרבה דאגות}{75}{Item.117}%
-\contentsline {section}{אוטובוס ורכבת תחתית: הטלפון הוא כרטיס הנסיעה}{75}{Item.117}%
-\contentsline {section}{תשלומי חשבונות, משלוחי אוכל, הזמנת מוניות}{75}{Item.117}%
-\contentsline {section}{ביטוח רפואי, ביטוח לאומי ושירותים ממשלתיים בטלפון}{76}{Item.117}%
-\contentsline {chapter}{פרק 11: תמונה טובה חשובה יותר מהרבה תמונות}{78}{chapter*.25}%
-\contentsline {section}{העדשה מלוכלכת}{78}{section*.26}%
-\contentsline {section}{כלל השלישים + קווי רשת}{78}{section*.26}%
-\contentsline {section}{Snapseed}{79}{section*.26}%
-\contentsline {section}{נצל היטב את החיפוש}{80}{section*.26}%
-\contentsline {section}{נספח פרק 11: ידע טכני מקצועי בצילום ווידאו}{81}{Item.126}%
-\contentsline {chapter}{פרק 12: בידור אודיו-ויזואלי וקריאה}{90}{chapter*.27}%
-\contentsline {section}{NetEase Cloud Music}{90}{section*.28}%
-\contentsline {section}{אפליקציית XiaoYu}{91}{section*.28}%
-\contentsline {section}{נגן VLC}{91}{section*.28}%
-\contentsline {section}{WeChat Reading}{92}{section*.28}%
-\contentsline {section}{מצב משחק/מרחב משחק}{92}{section*.28}%
-\contentsline {chapter}{פרק 13: אילו אפליקציות שוות את ההתקנה, ואילו לא؟}{94}{chapter*.29}%
-\contentsline {section}{כלי פרודוקטיביות: ניהול הזמן והקשב שלך}{94}{section*.30}%
-\contentsline {section}{בריאות וכושר}{96}{section*.30}%
-\contentsline {section}{נסיעות ותנועה}{98}{section*.30}%
-\contentsline {section}{מבוא לכלי אוטומציה}{99}{section*.30}%
-\contentsline {section}{דפדפנים ומנועי חיפוש: שער המידע שלך}{100}{section*.30}%
-\contentsline {section}{כלי מערכת שימושיים: ניקוי, חסימת שיחות זבל ואבטחה}{102}{Item.147}%
-\contentsline {section}{התראות מזג אוויר, אסונות טבע ורעידות אדמה}{105}{Item.151}%
-\contentsline {chapter}{פרק 14: נושא מנהל סיסמאות}{113}{chapter*.31}%
-\contentsline {section}{למה אתה צריך מנהל סיסמאות？}{113}{section*.32}%
-\contentsline {section}{איך מנהל סיסמאות עובד}{113}{section*.32}%
-\contentsline {section}{ג. מבוא לעקרונות הצפנה}{113}{Item.164}%
-\contentsline {section}{ד. המלצות על מנהלי סיסמאות מובילים}{115}{Item.168}%
-\contentsline {section}{ה. הערכת חוזק סיסמה בפועל}{115}{Item.168}%
-\contentsline {section}{ו. Passkey: העתיד של התחברות ללא סיסמה}{116}{Item.174}%
-\contentsline {section}{ז. מפתחות אבטחה חומרתיים}{119}{Item.191}%
-\contentsline {section}{ח. שיתוף סיסמאות למשפחה/צוות}{120}{Item.197}%
-\contentsline {section}{ט. שיטות עבודה מומלצות למנהל סיסמאות}{122}{Item.209}%
-\contentsline {part}{ג. חלק מתקדם (פרקים 15-20)}{125}{part*.33}%
-\contentsline {chapter}{פרק 15: טענים פעמיים ביום, הסוללה או הרגלי השימוש؟}{125}{chapter*.34}%
-\contentsline {section}{אחת, מה הסיפור של הסוללה? מחזורים ובריאות הסוללה}{125}{section*.35}%
-\contentsline {section}{שתיים, מיסטיקת טעינה? טעינה מהירה, טעינה אלחוטית וחוק הזהב}{125}{section*.35}%
-\contentsline {section}{עקרונות בסיסיים של טעינה מהירה}{126}{section*.35}%
-\contentsline {section}{ד. טכנולוגיית סוללה חדשה: סוללת אנודת סיליקון-פחמן}{129}{Item.218}%
-\contentsline {section}{ה. אלו הן טיפים החיסכון בסוללה האמיתיים}{129}{Item.218}%
-\contentsline {chapter}{פרק 16: עוברים לטלפון חדש, אילו חשבונות נופלים ואילו נשארים؟}{131}{chapter*.36}%
-\contentsline {section}{אנשי קשר}{131}{section*.37}%
-\contentsline {section}{סנכרון}{133}{Item.224}%
-\contentsline {section}{חשבון מותג}{133}{Item.224}%
-\contentsline {chapter}{פרק 17: קישוריות הטלפון עם מכשירים אחרים}{135}{chapter*.38}%
-\contentsline {section}{אקוסיסטם Apple (AirDrop + לוח גזירה אוניברסלי)}{135}{section*.39}%
-\contentsline {section}{iPhone טלוויזיה}{135}{section*.39}%
-\contentsline {section}{מסנן התראות}{136}{section*.39}%
-\contentsline {section}{אספר לך על כמה שימושים מעשיים שלי, ותבין כמה זה פרקטי:}{136}{section*.39}%
-\contentsline {section}{חיבור פשוט}{137}{section*.39}%
-\contentsline {section}{איך מתחבר}{138}{section*.39}%
-\contentsline {chapter}{פרק 18: גיבוי עכשיו, לא ביום שבו תצטרכו אותו}{140}{chapter*.40}%
-\contentsline {section}{נשמרים מקומית בטלפון, אובדן אמיתי}{140}{section*.41}%
-\contentsline {section}{תמונות וסרטונים (הנכס הדיגיטלי היקר ביותר)}{141}{section*.41}%
-\contentsline {section}{שדרוג באותו מותג (הכי פשוט)}{142}{section*.41}%
-\contentsline {section}{3}{142}{section*.41}%
-\contentsline {chapter}{פרק 19: כשהטלפון מקבל תקלה, אל תמהרו לתקן}{144}{chapter*.42}%
-\contentsline {section}{קודם אבחן, אל תמהר לתקן:}{144}{section*.43}%
-\contentsline {section}{קודם סגור ופתח מחדש}{144}{Item.243}%
-\contentsline {section}{קודם בדוק את פתח הטעינה}{145}{Item.248}%
-\contentsline {section}{מתג מצב טיסה}{145}{Item.248}%
-\contentsline {section}{תטען חצי שעה ואז נסה}{146}{Item.252}%
-\contentsline {section}{מצא רשמי אמיתי, לא “נראה כמו רשמי”}{147}{Item.252}%
-\contentsline {section}{פרק 20: מצב מפתח והרשאות מתקדמות}{148}{Item.257}%
-\contentsline {section}{נספח לפרק 20:Termux — סביבת טרמינל לינוקס ניידת על מכשירי Android}{154}{Item.270}%
-\contentsline {part}{ד. חלק מתקדם מעבר (פרקים 21-26)}{159}{part*.44}%
-\contentsline {chapter}{פרק 21: באמת כדאי להתחבר ל-Wi-Fi ציבורי؟}{159}{chapter*.45}%
-\contentsline {section}{אחד, VPN: “גלימת ההיעלמות” של הרשת}{159}{section*.46}%
-\contentsline {section}{שלוש, כיצד HTTPS מגן עליך? — לחיצת יד SSL/TLS}{160}{section*.46}%
-\contentsline {section}{ארבע, אבטחת DNS: האם “ספר הטלפונים של הרשת” שלך מאובטח?}{161}{Item.283}%
-\contentsline {section}{חמישה, האם “גלישה במצב חסוי” באמת מסתירה אותך?}{161}{Item.283}%
-\contentsline {section}{שישה, פרטיות בדפדפן: אל תיתן לדפדפן למכור אותך}{162}{Item.283}%
-\contentsline {section}{שבעה, רשימת אבטחה מעשית: התחל להגן על עצמך עכשיו}{162}{Item.283}%
-\contentsline {chapter}{פרק 22: מה באמת עושה ה-AI בטלפון שלכם؟}{164}{chapter*.47}%
-\contentsline {section}{אחד, מצלמת AI: “חדר החושך לאחר עיבוד” עבר לטלפון}{164}{section*.48}%
-\contentsline {section}{שניים, עוזר קולי: כיצד “המזכיר הקולי” שלך מבין אותך?}{164}{section*.48}%
-\contentsline {section}{שלוש, AI במכשיר לעומת AI בענן}{164}{Item.296}%
-\contentsline {section}{ארבע, מודלי AI גדולים וטלפון: העוזר החכם האישי שלך}{164}{Item.296}%
-\contentsline {section}{כמה תרחישי שימוש טיפוסיים ותרגול מעשי}{166}{Item.296}%
-\contentsline {section}{מגבלותיו ואתגרי ה-AI: שמרו על שיקול דעת צלול}{171}{Item.314}%
-\contentsline {chapter}{פרק 23: תנו לטלפון לבצע משימות רציפות במקומכם}{174}{chapter*.49}%
-\contentsline {section}{מהי בעצם אוטומציה?}{174}{section*.50}%
-\contentsline {section}{“קיצורי דרך” ב-iOS – כלי האוטומציה המושלם למשתמשי אפל}{175}{Item.320}%
-\contentsline {section}{אוטומציה באנדרואיד – Tasker והחברים שלו}{175}{Item.320}%
-\contentsline {section}{יישומים יומיומיים של חשיבה אוטומטית}{177}{Item.320}%
-\contentsline {section}{מדריך להימנעות ממכשולים: בעיות נפוצות באוטומציה}{177}{Item.320}%
-\contentsline {chapter}{נספח לפרק 23: מדריך למתחילים ל-GitHub – מאחסון קוד לפלטפורמת שיתוף פעולה}{180}{chapter*.51}%
-\contentsline {section}{מה זה GitHub בעצם?}{180}{section*.52}%
-\contentsline {section}{ההבדל בין Git ל-GitHub (מושג מפתח!)}{180}{section*.52}%
-\contentsline {section}{מושגי ליבה ופונקציות של GitHub}{181}{section*.52}%
-\contentsline {section}{הרשמה והתחלה: צור את המאגר הראשון שלך בחמש דקות}{182}{section*.52}%
-\contentsline {section}{זרימת עבודה בסיסית: ממקומי לענן}{183}{Item.335}%
-\contentsline {section}{זרימת עבודה לשיתוף פעולה צוותי: איך Pull Request עובד}{184}{Item.340}%
-\contentsline {section}{תרחישי שימוש טיפוסיים של GitHub}{184}{Item.346}%
-\contentsline {section}{כמה עצות למתחילים}{185}{Item.346}%
-\contentsline {section}{סיכום: למה כל אחד צריך להכיר את GitHub}{186}{Item.347}%
-\contentsline {chapter}{פרק 24: ניתוח מעמיק של הרשאות Root ונעילת BL}{187}{chapter*.53}%
-\contentsline {section}{הבנה מעמיקה של Bootloader}{187}{section*.54}%
-\contentsline {section}{תהליך מפורט לפתיחת נעילת BL (דוגמת Xiaomi)}{188}{Item.355}%
-\contentsline {section}{שלוש. אפשרויות Root שונות}{188}{Item.359}%
-\contentsline {section}{ארבע. מבוא להתקנת ROM}{188}{Item.359}%
-\contentsline {section}{ה. Samsung Knox: המחיר הבלתי-הפיך של פתיחת BL}{189}{Item.359}%
-\contentsline {section}{ו. שאלות נפוצות (Q\& A)}{190}{Item.359}%
-\contentsline {chapter}{פרק 25: לפני מכירת הטלפון הישן, תעשו את הדברים האלה}{191}{chapter*.55}%
-\contentsline {section}{“ניקיון יסודי” עצמי}{191}{section*.56}%
-\contentsline {chapter}{פרק 26: הטכנולוגיה החדשה יכולה לחכות}{198}{chapter*.57}%
-\contentsline {section}{א', AI Phone: שיווק או מהפכה?}{198}{section*.58}%
-\contentsline {section}{ב', אסטרטגיית AI: מי רציני?}{198}{section*.58}%
-\contentsline {section}{ג', לוויין: מדגל לבינוני}{199}{section*.58}%
-\contentsline {section}{ד', מסך מתקפל: מוכן?}{199}{section*.58}%
-\contentsline {section}{ה', 6G ו-Wi-Fi 7}{199}{section*.58}%
-\contentsline {section}{ו', סיליקון-פחמן: פריצת סוללה}{199}{section*.58}%
-\contentsline {section}{ז', סיכום}{200}{section*.58}%
-\contentsline {part}{ה. חלק מעשי (פרקים 27-32)}{202}{part*.59}%
-\contentsline {chapter}{פרק 27: מגדירים להורים את הטלפון}{202}{chapter*.60}%
-\contentsline {section}{0, גישה: לא “קשיש לא מסוגל”, “טלפון לא מותאם”}{202}{section*.61}%
-\contentsline {section}{א', “מצב פשוט”}{202}{section*.61}%
-\contentsline {section}{ב', אם לא פותחים מצב פשוט, ניתן להגדיל ידנית - 5 שלבים}{203}{section*.61}%
-\contentsline {section}{ג', הונאות - קרא עם קשישים}{204}{Item.394}%
-\contentsline {section}{ד', סיוע מרחוק}{204}{Item.397}%
-\contentsline {section}{ה', WeChat לקשישים}{205}{Item.397}%
-\contentsline {section}{ו', מכשיר אבד - תוכנית חירום}{205}{Item.397}%
-\contentsline {section}{ז', אזניות ומכשירי שמיעה}{205}{Item.400}%
-\contentsline {section}{ח', בריאות}{206}{Item.400}%
-\contentsline {chapter}{פרק 28: לפני הקנייה, חשבו על שלושה דברים}{207}{chapter*.62}%
-\contentsline {section}{0, 3 צעדים: צורךתקציבדגם}{207}{section*.63}%
-\contentsline {section}{א', 5 פרמטרים}{207}{Item.403}%
-\contentsline {section}{ב', לפי תקציב (2026)}{208}{Item.403}%
-\contentsline {section}{ג', לפי תרחיש}{209}{Item.403}%
-\contentsline {section}{ד', חמש מלכודות - בדוק לפני קנייה}{209}{Item.403}%
-\contentsline {section}{ה', מתי הכי משתלם לקנות?}{210}{Item.408}%
-\contentsline {section}{ו', איך לבחור ערוץ - איפה קונים?}{210}{Item.408}%
-\contentsline {chapter}{פרק 29: באמת יודעים כמה זמן מסך אתם צורכים؟}{212}{chapter*.64}%
-\contentsline {section}{א', בדוק את “זמן המסך” - המספרים מעוררים}{212}{section*.65}%
-\contentsline {section}{ב', הגדר “מגבלת שימוש” - התקן מגביל מהירות}{212}{section*.65}%
-\contentsline {section}{ג', “מצב נא לא להפריע” - לא סגירת התראות אלא סגירת חרדה}{212}{Item.416}%
-\contentsline {section}{ד', הגנת עיניים בהרגל - כלל 20-20-20}{213}{Item.416}%
-\contentsline {section}{ה', מדריך הצלת צוואר ל“מסתכלים כלפי מטה”}{213}{Item.416}%
-\contentsline {section}{ו', שינה וטלפון - הרגל שחובה לשנות בחדר השינה}{213}{Item.416}%
-\contentsline {section}{ז', חרדת מידע - למד “עיוורון מבוקר”}{214}{Item.416}%
-\contentsline {chapter}{פרק 30: הקרנה, מצגות וחיבור לרכב}{215}{chapter*.66}%
-\contentsline {section}{א', שלוש מערכות הקרנה אלחוטית - אל תתבלבל}{215}{section*.67}%
-\contentsline {section}{ב', הקרנה בכבל - יציב יותר, בלי השהיה}{215}{section*.67}%
-\contentsline {section}{ג', טלפון למחשב - מצב שולחן עבודה}{216}{section*.67}%
-\contentsline {section}{ד', חיבור לרכב - הדרך הנכונה}{216}{section*.67}%
-\contentsline {section}{ה', הקרנה בישיבות - בלי בלגן}{216}{section*.67}%
-\contentsline {chapter}{פרק 31: צילום סרטונים קצרים ויצירת תוכן למתחילים}{218}{chapter*.68}%
-\contentsline {section}{א', לפני צילום: למי?}{218}{section*.69}%
-\contentsline {section}{ב', 5 דברים לפני צילום}{218}{Item.431}%
-\contentsline {section}{ג', 5 תנועות מצלמה}{218}{Item.436}%
-\contentsline {section}{ד', עריכה - JianYing מספיק}{219}{Item.436}%
-\contentsline {section}{ה', עטיפה - 70\% מחליטים לפי עטיפה}{219}{Item.442}%
-\contentsline {section}{ו', 3 עקרונות תוכן}{219}{Item.442}%
-\contentsline {chapter}{פרק 32: במקרה חירום, שלושים שניות להגביל את הנזק}{221}{chapter*.70}%
-\contentsline {section}{תרחיש 1: הטלפון אבד/נגנב — 30 דקות הזהב}{222}{Item.457}%
-\contentsline {part}{ו. תחזית וקישוריות רכב (פרקים 33-34)}{229}{part*.71}%
-\contentsline {chapter}{פרק 33: איך ייראה הטלפון בעוד עשר שנים؟}{229}{chapter*.72}%
-\contentsline {section}{א', AR/VR: “שולחן שני”}{229}{section*.73}%
-\contentsline {section}{ב', BCI}{229}{section*.73}%
-\contentsline {section}{ג', “היעלמות”}{229}{section*.73}%
-\contentsline {section}{ד', אתיקה}{230}{section*.73}%
-\contentsline {section}{ה', פילוסופיה}{230}{section*.73}%
-\contentsline {chapter}{פרק 34: הטלפון והרכב, מחברים בלי להתאמץ}{232}{chapter*.74}%
-\contentsline {section}{א', 3 נתיבים}{232}{section*.75}%
-\contentsline {section}{ב', השוואה}{232}{section*.75}%
-\contentsline {section}{ג', HarmonyOS}{232}{section*.75}%
-\contentsline {section}{ד', חדשני רכב}{233}{section*.75}%
-\contentsline {section}{ה', טלפון כרכב}{233}{section*.75}%
-\contentsline {section}{ו', טיפים}{233}{section*.75}%
-\contentsline {part}{ילדים וטלפון (פרקים 35-36)}{236}{part*.76}%
-\contentsline {chapter}{פרק 35: נותנים לילד טלפון, וקובעים את הכללים}{236}{chapter*.77}%
-\contentsline {section}{א', מתי?}{236}{section*.78}%
-\contentsline {section}{ב', בקרת הורים}{236}{section*.78}%
-\contentsline {section}{ג', Teen Mode}{237}{section*.78}%
-\contentsline {section}{ד', אוריינות}{238}{section*.78}%
-\contentsline {section}{ה', בריאות}{238}{section*.78}%
-\contentsline {section}{ו', ירושה}{238}{section*.78}%
-\contentsline {chapter}{פרק 36: כל המכשירים בבית, ומחברים ביניהם}{240}{chapter*.79}%
-\contentsline {section}{פרוטוקולי בית חכם: הבחירה חשובה}{240}{section*.80}%
-\contentsline {section}{השוואת שלושת האקוסיסטמים}{241}{section*.80}%
-\contentsline {section}{הטלפון כמרכז בית}{241}{section*.80}%
-\contentsline {section}{ערכת כניסה מומלצת}{242}{section*.80}%
-\contentsline {section}{הערות אבטחה}{242}{section*.80}%
-\contentsline {part}{ז. תכנות עם AI בפועל (פרקים 37-47)}{245}{part*.81}%
-\contentsline {chapter}{פרק 37: מהפכת הפרדיגמה — מ“לכתוב קוד” ל“לפקד על AI בכתיבת קוד”}{245}{chapter*.82}%
-\contentsline {section}{א. הולדת ה-Vibe Coding: תנועה שנולדה ממשפט אחד}{245}{section*.83}%
-\contentsline {section}{ב. המצב ב-2026: עידן ה-Agentic Engineering}{246}{section*.83}%
-\contentsline {section}{ג. שינוי התפיסה המרכזי: מ-Coder ל-Conductor}{247}{Item.523}%
-\contentsline {section}{ד. מדוע המתודולוגיה חשובה יותר מהכלים}{247}{Item.523}%
-\contentsline {chapter}{פרק 38: חמשת עקרונות החשיבה של תכנות בעזרת AI}{249}{chapter*.84}%
-\contentsline {section}{ב. עקרון שני: Simplicity First (פשטות לפני הכול)}{250}{Item.526}%
-\contentsline {section}{ג. עקרון שלישי: Surgical Changes (תיקון מדויק)}{251}{Item.526}%
-\contentsline {section}{ד. עקרון רביעי: Goal-Driven Execution (ביצוע מונחה מטרה)}{251}{lstnumber.-2.2}%
-\contentsline {section}{ה. עקרון חמישי: Iterate and Verify (אימות איטרטיבי)}{252}{lstnumber.-2.2}%
-\contentsline {section}{ו. Harness Engineering: Agent = Model + Harness}{253}{lstnumber.-2.2}%
-\contentsline {chapter}{פרק 39: כשה-AI לא מבין, אולי פשוט לא הסברתם נכון}{255}{chapter*.85}%
-\contentsline {section}{א. קובץ זיכרון הפרויקט: “הזיכרון ארוך הטווח” של ה-AI}{255}{section*.86}%
-\contentsline {section}{ב. פיתוח מונחה מפרט (SDD)}{256}{lstnumber.-3.24}%
-\contentsline {section}{ג. ניהול חלון ההקשר}{257}{Item.531}%
-\contentsline {section}{ד. נקודות מפתח בתרגול של הנדסת הקשר}{258}{Item.531}%
-\contentsline {chapter}{פרק 40: נוסחים את הדרישות לפני שמתחילים}{260}{chapter*.87}%
-\contentsline {section}{א. מרעיון מעורפל לדרישה מובנית}{260}{section*.88}%
-\contentsline {section}{ב. אמנות פירוק הדרישות בשכבות}{261}{section*.88}%
-\contentsline {section}{ג. תבנית כתיבת PRD ותרגול}{261}{Item.540}%
-\contentsline {section}{ד. תרגול מלא: הדרך השלמה מרעיון לתוכנית}{262}{lstnumber.-4.29}%
-\contentsline {chapter}{פרק 41: התמונה המלאה של כלי התכנות בעזרת AI ב-2026}{264}{chapter*.89}%
-\contentsline {section}{א. שלוש אסכולות ומסגרת בחירה}{264}{section*.90}%
-\contentsline {section}{ב. אסכולת ה-AI המובנה ב-IDE}{265}{section*.90}%
-\contentsline {section}{ג. אסכולת ה-Agent לטרמינל}{265}{section*.90}%
-\contentsline {section}{ד. אסכולת ה-Builder בענן}{266}{section*.90}%
-\contentsline {section}{ה. הכלים משתנים, המתודולוגיה נשארת}{266}{section*.90}%
-\contentsline {chapter}{פרק 42: התמונה המלאה של המודלים הגדולים ועבודה מעשית עם API}{268}{chapter*.91}%
-\contentsline {section}{א. המודלים הגדולים המרכזיים בעולם: מפת שלוש הענקים}{268}{section*.92}%
-\contentsline {section}{ב. המודלים הגדולים המרכזיים בסין: פריחה מגוונת}{270}{section*.92}%
-\contentsline {section}{ג. מסגרת החלטות לבחירת מודל}{273}{section*.92}%
-\contentsline {section}{ד. מבוא לקריאות API: חיבור למודל גדול מאפס}{274}{section*.92}%
-\contentsline {section}{ה. מדריך לרכישת Token Plan}{277}{lstnumber.-8.14}%
-\contentsline {section}{ו. התנסות מעשית: חיבור ה-API של מודל גדול בפרויקט}{281}{Item.549}%
-\contentsline {chapter}{פרק 43: מדברים עם AI ככה שהוא באמת מבין}{284}{chapter*.93}%
-\contentsline {section}{א. אסטרטגיית שכבות של Prompt}{284}{section*.94}%
-\contentsline {section}{ב. שיחת דיבוג: איך לתאר שגיאה כדי שה-AI יאתר אותה מהר}{285}{section*.94}%
-\contentsline {section}{ד. ניהול הקשר בשיחות מרובות סבבים}{286}{lstnumber.-11.2}%
-\contentsline {chapter}{פרק 44: התנסות מ-0 ל-1 — תהליך מלא של פרויקט מקצה לקצה}{288}{chapter*.95}%
-\contentsline {section}{א. פרויקט 1: אתר כלים אישי מינימלי (רמת מתחילים)}{288}{section*.96}%
-\contentsline {section}{ב. פרויקט 2: מערכת ניהול הוצאות במחזור מלא (רמת מתקדמים)}{289}{lstnumber.-12.14}%
-\contentsline {section}{ג. פרויקט 3: אפליקציה מועצמת AI (רמה גבוהה)}{291}{lstnumber.-14.19}%
-\contentsline {section}{ד. צ'ק-ליסט אוניברסלי לתהליך המעשי}{291}{lstnumber.-14.19}%
-\contentsline {chapter}{פרק 45: ה-AI כתב, וזו רק ההתחלה}{293}{chapter*.97}%
-\contentsline {section}{א. תכנות מונחה-בדיקות: תנו ל-AI לכתוב את הבדיקות}{293}{section*.98}%
-\contentsline {section}{ב. טכניקות לסקירת קוד}{294}{lstnumber.-15.15}%
-\contentsline {section}{ג. בקרת גרסאות: התפקיד של Git בתכנות עם AI}{294}{lstnumber.-15.15}%
-\contentsline {section}{ד. מלכודות נפוצות וכיצד להימנע מהן}{295}{Item.557}%
-\contentsline {chapter}{פרק 46: דרך ההתקדמות — ממשתמש לארכיטקט}{297}{chapter*.99}%
-\contentsline {section}{א. פרוטוקול MCP והרחבת כלים}{297}{section*.100}%
-\contentsline {section}{ב. תהליכי עבודה מותאמים אישית ו-Skills}{297}{section*.100}%
-\contentsline {section}{ג. דפוסי שיתוף פעולה בין ריבוי Agent-ים}{298}{section*.100}%
-\contentsline {section}{ד. מסלול למידה מתמשך}{298}{section*.100}%
-\contentsline {chapter}{פרק 47: מדריך עיון מהיר ומשאבים}{300}{chapter*.101}%
-\contentsline {section}{א. כרטיסי עיון מהיר של מודלים מחשבתיים}{300}{section*.102}%
-\contentsline {section}{ב. עץ החלטות לבחירת כלים}{300}{section*.102}%
-\contentsline {section}{ג. שאלות נפוצות (FAQ)}{301}{section*.102}%
-\contentsline {section}{ד. משאבי למידה מומלצים}{301}{section*.102}%
-\contentsline {section}{ה. דברי סיום: הכלים ביד, המתודולוגיה בלב}{302}{section*.102}%
-\contentsline {section}{רשימת מקורות}{303}{section*.102}%
-\contentsline {part}{ח. פיתוח אנדרואיד בפועל (פרקים 48-58)}{305}{part*.103}%
-\contentsline {chapter}{פרק 48: איך אנדרואיד הגיע להיות כזה؟}{305}{chapter*.104}%
-\contentsline {section}{א. לידתו של אנדרואיד: מ“רובוט קטן” ל“מערכת הגדולה בעולם”}{305}{section*.105}%
-\contentsline {section}{ב. באיזו שפה כותבים: Java או Kotlin?}{306}{section*.105}%
-\contentsline {section}{ג. איך נולדת אפליקציה?}{307}{lstnumber.-17.6}%
-\contentsline {section}{ה. אנדרואיד מול iOS: “שיעור הבחירה” הראשון של המפתח}{308}{lstnumber.-17.6}%
-\contentsline {chapter}{פרק 49: הקמת סביבת הפיתוח — Android Studio והפרויקט הראשון}{310}{chapter*.106}%
-\contentsline {section}{א. התקנת Android Studio}{310}{section*.107}%
-\contentsline {section}{ב. יצירת הפרויקט הראשון שלכם}{310}{Item.569}%
-\contentsline {section}{ג. להריץ: אמולטור ומכשיר אמיתי}{311}{Item.569}%
-\contentsline {section}{ד. פירוק מבנה הפרויקט: מה תפקידו של כל קובץ}{312}{Item.573}%
-\contentsline {section}{ה. טעימה ראשונה: להחליף את ה-“Hello” בשם שלכם}{312}{Item.573}%
-\contentsline {chapter}{פרק 50: Kotlin במהירות — השפה הראשונה של פיתוח אנדרואיד}{315}{chapter*.108}%
-\contentsline {section}{א. משתנים וטיפוסים: לתת שם לנתונים}{315}{section*.109}%
-\contentsline {section}{ב. פונקציות: לארוז לוגיקה כ“כפתור”}{316}{lstnumber.-19.8}%
-\contentsline {section}{ג. תנאים ולולאות: לתת לתוכנית “לחשוב”}{316}{lstnumber.-20.10}%
-\contentsline {section}{ד. בטיחות ריק: “קמיע ההישרדות” של Kotlin}{317}{lstnumber.-21.21}%
-\contentsline {section}{ה. מחלקות ואובייקטים: התבניות לייצור “חלקים”}{317}{lstnumber.-22.10}%
-\contentsline {section}{ו. lambda ופונקציות מסדר גבוה: “סוכר תחבירי” של Kotlin}{318}{lstnumber.-23.13}%
-\contentsline {section}{ז. כרטיס עיון מהיר לתחביר, למתחילים מאפס}{318}{lstnumber.-24.11}%
-\contentsline {chapter}{פרק 51: פיתוח ממשק — מבוא ל-Jetpack Compose}{320}{chapter*.110}%
-\contentsline {section}{א. הרעיון של Compose: הממשק הוא פונקציה}{320}{section*.111}%
-\contentsline {section}{ב. רכיבי יסוד: טקסט, כפתור, שדה קלט ותמונה}{321}{lstnumber.-25.16}%
-\contentsline {section}{ג. שלישיית הפריסה: Column, Row, Box}{321}{lstnumber.-26.15}%
-\contentsline {section}{ד. מצב: לתת לממשק “חיים”}{322}{lstnumber.-28.9}%
-\contentsline {section}{ה' ערכת עיצוב ומצב כהה: הגדרה אחת שחלה על הכול}{323}{lstnumber.-29.12}%
-\contentsline {section}{ו' תצוגה מקדימה, אנימציה ועריכה חיה: ה“צ'יטים” של Compose}{323}{Item.580}%
-\contentsline {chapter}{פרק 52: ארבעת הרכיבים ומחזור החיים של Activity}{325}{chapter*.112}%
-\contentsline {section}{א' ארבעת הרכיבים: עמודי התווך של אנדרואיד}{325}{section*.113}%
-\contentsline {section}{ג' Intent: “כרטיס הנסיעה” לתנועה בתוך האפליקציה ומחוצה לה}{326}{section*.113}%
-\contentsline {section}{ד' מספר מסכים וניווט}{327}{lstnumber.-31.8}%
-\contentsline {section}{ה' בדרך אגב: מהו Fragment (ולמה הספר הזה לא מלמד אותו)}{327}{lstnumber.-32.13}%
-\contentsline {chapter}{פרק 53: אחסון נתונים ובקשות רשת}{329}{chapter*.114}%
-\contentsline {section}{א' איך בוחרים שיטת אחסון: קודם כול תסתכלו על הטבלה}{329}{section*.115}%
-\contentsline {section}{ב' DataStore: שמירת הגדרות קטנות}{329}{section*.115}%
-\contentsline {section}{ג' Room: לתת לנתונים “בית אמיתי”}{330}{lstnumber.-33.12}%
-\contentsline {section}{ד' Retrofit: לדבר עם השרת}{331}{lstnumber.-34.31}%
-\contentsline {section}{ה' פענוח JSON: “תרגום” נתוני הרשת}{331}{lstnumber.-35.15}%
-\contentsline {section}{ו' קורוטינות: “השפה המשותפת” של המקביליות באנדרואיד}{332}{lstnumber.-36.10}%
-\contentsline {chapter}{פרק 54: פרויקט 1 – ספר החשבונות שלי (גרסה מקומית)}{334}{chapter*.116}%
-\contentsline {section}{א' חשיבה על דרישות: קודם כול חמש שאלות}{334}{section*.117}%
-\contentsline {section}{ב' שכבת הנתונים: לתת ל“רשומות” בית}{335}{Item.585}%
-\contentsline {section}{ג' MVVM: “פירוד” בין המסך ללוגיקה}{335}{lstnumber.-39.17}%
-\contentsline {section}{ד' המסכים: מסך רשימה + מסך הזנה}{336}{lstnumber.-40.18}%
-\contentsline {section}{ה' עריכה ומחיקה: לאפשר לנתונים “להיכנס וגם לצאת”}{337}{lstnumber.-41.31}%
-\contentsline {section}{ו' קבלת הפרויקט: בדיקה בשלוש שכבות + שני אתגרים למתקדמים}{338}{lstnumber.-42.9}%
-\contentsline {chapter}{פרק 55: פרויקט 2 – אפליקציית חיפוש מזג אוויר (גרסת רשת)}{339}{chapter*.118}%
-\contentsline {section}{א' הגשת בקשה ל-API חינמי למזג אוויר}{339}{section*.119}%
-\contentsline {section}{ב' שכבת הרשת: Retrofit + פענוח JSON}{339}{Item.590}%
-\contentsline {section}{ג' שלושה מצבי מסך: טוען / הצלחה / כישלון}{340}{lstnumber.-43.18}%
-\contentsline {section}{ד' קוד מסך בפועל: לצייר את מזג האוויר}{341}{lstnumber.-44.24}%
-\contentsline {section}{ה' פרטי מסך ואינטראקציה}{341}{lstnumber.-45.25}%
-\contentsline {chapter}{פרק 56: האפליקציה מוכנה, מעלים אותה ל-Google Play}{343}{chapter*.120}%
-\contentsline {section}{א' שלושת כלי הניפוי: Logcat, נקודות עצירה ובודק ה-UI}{343}{section*.121}%
-\contentsline {section}{ב' בדיקות: ביטוח לקוד}{344}{section*.121}%
-\contentsline {section}{ג' חתימה ואריזה: לתת לאפליקציה “חותמת”}{344}{lstnumber.-46.19}%
-\contentsline {section}{ד' התהליך המלא של עלייה ל-Google Play}{345}{Item.598}%
-\contentsline {section}{ה' איך מכינים את חומרי החנות: הרושם הראשון שווה הורדות}{345}{Item.598}%
-\contentsline {section}{ו' רשימה קצרה לאופטימיזציית ביצועים ודיווח קריסות}{346}{Item.598}%
-\contentsline {chapter}{פרק 57: הדרך למתקדמים – הרשאות, התראות וארכיטקטורה מודרנית}{348}{chapter*.122}%
-\contentsline {section}{א' הרשאות בזמן ריצה: קודם דופקים, אחר כך נכנסים}{348}{section*.123}%
-\contentsline {section}{ב' התראות: לומר דברים שימושיים בזמן הנכון}{349}{lstnumber.-47.16}%
-\contentsline {section}{ג' ארכיטקטורה מתקדמת: הזרקת תלויות ומודולריות}{349}{lstnumber.-48.21}%
-\contentsline {section}{ד' החידוש של 2026: פיתוח אנדרואיד בסיוע AI}{350}{lstnumber.-48.21}%
-\contentsline {section}{ה' אופטימיזציית ביצועים וכלי ניפוי ב-Compose}{350}{lstnumber.-48.21}%
-\contentsline {chapter}{פרק 58: מדריך עיון מהיר ומקורות}{352}{chapter*.124}%
-\contentsline {section}{א' כרטיס עיון לקוד נפוץ}{352}{section*.125}%
-\contentsline {section}{ב' שאלות נפוצות (FAQ)}{352}{section*.125}%
-\contentsline {section}{ג' מקורות לימוד מומלצים}{354}{section*.125}%
-\contentsline {section}{ד' עיון מהיר: פקודות Gradle נפוצות}{354}{section*.125}%
-\contentsline {section}{סיכום: מהאפליקציה הראשונה ועד האפליקציה מספר N}{355}{section*.125}%
-\contentsline {section}{מקורות}{355}{section*.125}%
-\contentsline {part}{ט. פיתוח iOS בפועל (פרקים 59-69)}{357}{part*.126}%
-\contentsline {chapter}{פרק 59: היכרות עם iOS — האקוסיסטם של אפל ואקוסיסטם הפיתוח}{357}{chapter*.127}%
-\contentsline {section}{ההיסטוריה של iOS: מכשיר אחד ששינה תעשייה שלמה}{357}{section*.128}%
-\contentsline {section}{הגן המוקף חומה: “החוקים” ו“ההטבות” של האקוסיסטם של אפל}{358}{section*.128}%
-\contentsline {section}{באיזו שפה כותבים: Objective-C או Swift?}{358}{section*.128}%
-\contentsline {section}{איך אפליקציה נולדת?}{359}{lstnumber.-50.1}%
-\contentsline {section}{תמונת המצב המלאה של טכנולוגיות iOS: “רשימת הנשק” שלכם}{359}{lstnumber.-50.1}%
-\contentsline {chapter}{פרק 60: הקמת סביבת הפיתוח — Xcode והפרויקט הראשון}{361}{chapter*.129}%
-\contentsline {section}{מכינים מק}{361}{section*.130}%
-\contentsline {section}{מתקינים את Xcode}{361}{section*.130}%
-\contentsline {section}{יוצרים את הפרויקט הראשון שלכם}{362}{Item.621}%
-\contentsline {section}{פירוק מבנה הפרויקט: מה תפקידו של כל קובץ}{362}{Item.621}%
-\contentsline {section}{ניסיון ראשון + עזרה ראשונה לשגיאות נפוצות}{364}{Item.627}%
-\contentsline {chapter}{פרק 61: Swift למתחילים — השפה הראשונה לפיתוח באפל}{366}{chapter*.131}%
-\contentsline {section}{משתנים וטיפוסים: קוראים לנתונים בשם}{366}{section*.132}%
-\contentsline {section}{פונקציות וסגרים: אורזים לוגיקה ב“כפתורים”}{367}{lstnumber.-52.15}%
-\contentsline {section}{מבנים ופרוטוקולים: שיטת “הלגו” של Swift}{368}{lstnumber.-53.13}%
-\contentsline {section}{כרטיס תחביר מהיר בשביל מי שמתחיל מאפס}{369}{lstnumber.-54.16}%
-\contentsline {chapter}{פרק 62: פיתוח ממשק — מבוא ל-SwiftUI}{370}{chapter*.133}%
-\contentsline {section}{תפיסת העולם של SwiftUI: הצהרתי, לא פקודתי}{370}{section*.134}%
-\contentsline {section}{תצוגות בסיס: טקסט, כפתור, שדה קלט ותמונה}{371}{lstnumber.-55.15}%
-\contentsline {section}{שלישיית הפריסה: VStack, HStack, ZStack}{371}{lstnumber.-55.15}%
-\contentsline {section}{מצב וקישור: נותנים לממשק “חיים”}{372}{lstnumber.-56.14}%
-\contentsline {section}{תצוגה מקדימה, ערכות עיצוב ואנימציה: “הצ׳יטים” של SwiftUI}{372}{lstnumber.-58.9}%
-\contentsline {section}{מדריך מהיר למשנים נפוצים: עמוד אחד ביד — והממשק נפתר}{373}{lstnumber.-59.16}%
-\contentsline {chapter}{פרק 63: תצוגות, מצב וניווט}{375}{chapter*.135}%
-\contentsline {section}{“התמונה המלאה” של זרימת הנתונים בניהול מצב}{375}{section*.136}%
-\contentsline {section}{NavigationStack: ה“מחסנית” של מעברי מסך}{376}{lstnumber.-60.19}%
-\contentsline {section}{חלוניות קופצות ותגיות תחתונות: sheet ו-TabView}{377}{lstnumber.-61.24}%
-\contentsline {section}{List: הרשימה “הלאומית” של iOS}{377}{lstnumber.-62.24}%
-\contentsline {section}{מחזור החיים של האפליקציה: חזית ורקע}{378}{lstnumber.-63.14}%
-\contentsline {chapter}{פרק 64: אחסון נתונים ובקשות רשת}{380}{chapter*.137}%
-\contentsline {section}{איך בוחרים פתרון אחסון: קודם כל הטבלה}{380}{section*.138}%
-\contentsline {section}{UserDefaults: שומרים כמה הגדרות קטנות}{380}{section*.138}%
-\contentsline {section}{SwiftData: נותנים לנתונים “בית אמיתי”}{381}{lstnumber.-65.10}%
-\contentsline {section}{Codable: “מתרגם” את ה-JSON}{382}{lstnumber.-66.46}%
-\contentsline {section}{URLSession + async/await: מדברים עם השרת}{383}{lstnumber.-67.14}%
-\contentsline {chapter}{פרק 65: פרויקט 1 — ספר החשבונות שלי (גרסה מקומית)}{385}{chapter*.139}%
-\contentsline {section}{חשיבה על דרישות: קודם שואלים חמש שאלות}{385}{section*.140}%
-\contentsline {section}{שכבת הנתונים: נותנים ל“רישומים” בית}{386}{Item.638}%
-\contentsline {section}{MVVM: מפרידים בין הממשק ללוגיקה}{386}{lstnumber.-70.18}%
-\contentsline {section}{הממשק: מסך רשימה + חלון הזנה}{387}{lstnumber.-71.30}%
-\contentsline {section}{עריכה, מחיקה וסיכום}{388}{lstnumber.-72.31}%
-\contentsline {section}{קבלה: שלוש שכבות בדיקה + שני אתגרים למתקדמים}{389}{lstnumber.-73.13}%
-\contentsline {chapter}{פרק 66: פרויקט 2 — אפליקציית חיפוש מזג אוויר (גרסת רשת)}{390}{chapter*.141}%
-\contentsline {section}{מבקשים API חינמי למזג אוויר}{390}{section*.142}%
-\contentsline {section}{שכבת הרשת: URLSession + Codable}{390}{Item.643}%
-\contentsline {section}{שלושה מצבי ממשק: טוען / הצלחה / כישלון}{391}{lstnumber.-74.24}%
-\contentsline {section}{קוד ממשק מעשי: מציירים את מזג האוויר}{392}{lstnumber.-75.28}%
-\contentsline {section}{פרטי אינטראקציה וערים מועדפות}{392}{lstnumber.-76.20}%
-\contentsline {chapter}{פרק 67: ליטוש והוצאה לאור — בדיקות, ניפוי באגים ועלייה ל-App Store}{395}{chapter*.143}%
-\contentsline {section}{שלושת כלי הניפוי: print, נקודות עצירה ותצוגות מקדימות}{395}{section*.144}%
-\contentsline {section}{בדיקות: ביטוח לקוד}{395}{section*.144}%
-\contentsline {section}{חתימה ואריזה: נותנים לאפליקציה “חותמת”}{396}{lstnumber.-77.20}%
-\contentsline {section}{תהליך העלאה מלא ל-App Store}{397}{lstnumber.-77.20}%
-\contentsline {section}{חומרי חנות: הרושם הראשוני הוא ההורדות}{397}{lstnumber.-77.20}%
-\contentsline {section}{רשימה קצרה: דיווח קריסות ואופטימיזציית ביצועים}{398}{lstnumber.-77.20}%
-\contentsline {chapter}{פרק 68: הדרך למתקדמים — הרשאות, התראות וארכיטקטורה מודרנית}{400}{chapter*.145}%
-\contentsline {section}{הרשאות: קודם דופקים על הדלת, אחר כך נכנסים}{400}{section*.146}%
-\contentsline {section}{התראות: אומרים דברים שימושיים בזמן הנכון}{401}{lstnumber.-78.21}%
-\contentsline {section}{ארכיטקטורה מתקדמת: MVVM לעומק ויכולת בדיקה}{402}{lstnumber.-79.26}%
-\contentsline {section}{החידוש של 2026: פיתוח iOS בסיוע AI}{402}{lstnumber.-79.26}%
-\contentsline {section}{יסודות ההרצה המקבילית ב-Swift: @MainActor ו-Task}{403}{lstnumber.-79.26}%
-\contentsline {chapter}{פרק 69: מדריך עיון מהיר ומקורות}{405}{chapter*.147}%
-\contentsline {section}{כרטיסי עיון מהיר לקוד נפוץ}{405}{section*.148}%
-\contentsline {section}{שאלות נפוצות (FAQ)}{405}{section*.148}%
-\contentsline {section}{קיצורי מקלדת נפוצים ב-Xcode}{406}{section*.148}%
-\contentsline {section}{מקורות למידה מומלצים}{407}{section*.148}%
-\contentsline {section}{סיכום: מהאפליקציה הראשונה ועד האפליקציה מספר N}{407}{section*.148}%
-\contentsline {section}{רשימת מקורות}{408}{section*.148}%
-\contentsline {chapter}{נספח א': תהליך “ברמת מטפלת” לפתיחת קופסת טלפון חדש}{410}{appendix*.150}%
-\contentsline {section}{“טרילוגיית” בדיקת המכשיר עם הפתיחה:}{410}{section*.151}%
-\contentsline {section}{“תזכורות חשובות” להפעלה והגדרה ראשונית:}{410}{section*.151}%
-\contentsline {section}{התקנת אפליקציות “בטיחות תחילה”:}{410}{section*.151}%
-\contentsline {chapter}{נספח B: נתקעתם בתרגיל؟}{411}{appendix*.152}%
-\contentsline {chapter}{נספח ג': טבלת השוואת “סלנג” מונחים מינימליסטית}{413}{appendix*.153}%
-\contentsline {chapter}{נספח ד': איפה למצוא משאבים אמינים?}{415}{appendix*.154}%
-\contentsline {section}{תמיכה רשמית היא הבחירה הראשונה:}{415}{section*.155}%
-\contentsline {section}{אתרים ויוצרי תוכן שימושיים:}{415}{section*.155}%
-\contentsline {section}{רשימת תיוג אבטחה במשפט אחד:}{415}{section*.155}%
-\contentsline {section}{קישורים מועילים · עוד שני «קורסים שחסרים»：}{415}{Item.677}%
-\contentsline {chapter}{נספח E: תודות והבהרות}{417}{appendix*.156}%
-\contentsline {section}{עדכוני גרסה 1.6}{417}{section*.157}%
-\contentsline {section}{עדכוני גרסה 1.7}{418}{section*.157}%
-\contentsline {section}{עדכוני גרסה 1.8}{419}{section*.157}%
-\contentsline {section}{השלמות תוכן: תוכנה שימושית וחסימת ספאם והטרדות}{420}{section*.157}%
-\contentsline {section}{השלמות תוכן: שיתוף פעולה בין מכשירים וכלי פרודוקטיביות}{420}{section*.157}%
-\contentsline {chapter}{נספח F: נושא רכישה ושימוש במסך מתקפל}{422}{appendix*.158}%
-\contentsline {section}{לאיזה שלב הגיעו הטלפונים המתקפלים?}{422}{section*.159}%
-\contentsline {section}{למי מתאים לקנות טלפון מתקפל?}{422}{Item.678}%
-\contentsline {section}{נקודות מפתח לבחירה: 6 מדדים שצריך לבדוק}{423}{Item.682}%
-\contentsline {section}{טיפים ייחודיים לשימוש בטלפון מתקפל}{424}{Item.687}%
-\contentsline {section}{נקודות תחזוקה: איך לגרום לטלפון המתקפל להחזיק יותר זמן}{425}{Item.687}%
-\contentsline {section}{ה“מהמורות” של טלפונים מתקפלים וציפיות ריאליות}{425}{Item.687}%
-\contentsline {section}{ז', מותגים (2026)}{426}{Item.688}%
-\contentsline {chapter}{דברי סיכום: להבין את הטלפון, זה כל מה שצריך}{428}{appendix*.160}%
-\contentsline {chapter}{נספח G: מדד עיון מהיר לספר כולו}{429}{appendix*.161}%
-\contentsline {chapter}{נספח H: מפת הדרכים של הגרסאות}{433}{appendix*.162}%
+\contentsline {section}{ב. מערכות הפעלה: Android לעומת iOS לעומת HarmonyOS}{11}{Item.11}%
+\contentsline {section}{ג. ניתוח מלא של ממשקי הטלפון}{11}{Item.11}%
+\contentsline {section}{ד. מערך מוצרי הטלפון וכללי שמות}{12}{Item.11}%
+\contentsline {section}{מודם ואנטנה: הגיבורים שמאחורי הקלעים של תקשורת סלולרית}{13}{Item.11}%
+\contentsline {section}{הטלפון שלך - כמה תפקידים הוא בעצם ממלא?}{14}{Item.11}%
+\contentsline {section}{נספח: ניתוח הרחבת זיכרון בטלפוני Android}{15}{Item.21}%
+\contentsline {section}{נספח לפרק 1: נושא מערכת ההפעלה HarmonyOS}{17}{Item.25}%
+\contentsline {chapter}{פרק 2: מה עושים כשלא מוצאים קובץ בטלפון؟}{21}{section*.7}%
+\contentsline {section}{מערכת אחסון תלת-שכבתית: המחסן הדיגיטלי שלך}{21}{section*.8}%
+\contentsline {section}{הכרות עם “מנהל הקבצים”}{21}{Item.33}%
+\contentsline {section}{מבנה מערכת הקבצים: הבנה מעמיקה}{21}{Item.33}%
+\contentsline {section}{גיבוי ושחזור נתונים: בצע ביטוח לנתונים שלך}{22}{Item.33}%
+\contentsline {section}{אבטחת קבצים: הגן על הפרטיות שלך}{22}{Item.36}%
+\contentsline {section}{אין מספיק מקום? הגיע הזמן לניקיון יסודי}{22}{Item.36}%
+\contentsline {section}{מדריך מלא לפורמטי קבצים נפוצים}{23}{Item.36}%
+\contentsline {chapter}{פרק 3：הרשת לא עובדת, אל תאתחל מחדש כל כך מהר}{27}{section*.9}%
+\contentsline {section}{א. רשת סלולרית (4G/5G) ותעבורת נתונים}{28}{Item.44}%
+\contentsline {section}{ב. Wi-Fi：חיבור, שיתוף ואבטחה}{29}{Item.44}%
+\contentsline {section}{ג. Bluetooth：השחקן הרב-תכליתי של תקשורת אלחוטית לטווח קצר}{30}{Item.44}%
+\contentsline {section}{ד. שלט אינפרא-אדום：הטלפון הופך לשלט אוניברסלי}{31}{Item.44}%
+\contentsline {section}{NFC：הקסם של נגיעה-ונגיעה}{31}{Item.44}%
+\contentsline {section}{נקודה חמה אישית：הפוך את הטלפון לנתב Wi-Fi}{32}{Item.44}%
+\contentsline {chapter}{פרק 4: לפני ההתקנה, תסתכלו על האפליקציה שלוש פעמים}{33}{section*.10}%
+\contentsline {section}{החנות הרשמית: “סופר האפליקציות” הבטוח ביותר}{33}{section*.11}%
+\contentsline {section}{מצב טהור/מצב הגנה: הפעלת “חומת ההגנה” של הטלפון}{33}{section*.11}%
+\contentsline {section}{מקורות צד שלישי ו“טפילים אלקטרוניים”: סיכון גבוה ביותר!}{34}{section*.11}%
+\contentsline {section}{התקנה, עדכון והסרה}{35}{Item.50}%
+\contentsline {section}{ניהול הרשאות: אתה “הבוס” של האפליקציות}{35}{Item.50}%
+\contentsline {section}{מבנה קובץ APK של Android}{35}{Item.53}%
+\contentsline {chapter}{פרק 5: התאימו את הטלפון לעצמכם}{38}{section*.12}%
+\contentsline {section}{צליל ורטט1. צליל ורטט}{38}{section*.13}%
+\contentsline {section}{תצוגה ובהירות2. תצוגה ובהירות}{38}{section*.13}%
+\contentsline {section}{טפטים, ערכות נושא ומסך הבית3. טפטים, ערכות נושא ומסך הבית}{38}{section*.13}%
+\contentsline {section}{הגדרות יעילות: הפוך את הטלפון ל“מוח החיצוני” שלך4. הגדרות יעילות: הפוך את הטלפון ל“מוח החיצוני” שלך}{38}{section*.13}%
+\contentsline {section}{נגישות ופונקציות עזר: כוחה של טכנולוגיה למען הטוב5. נגישות ופונקציות עזר: כוחה של טכנולוגיה למען הטוב}{40}{section*.13}%
+\contentsline {chapter}{פרק 6: הטלפון אבד, הסיסמה נשכחה, מה עכשיו؟}{45}{section*.14}%
+\contentsline {section}{נעילת מסך: קו ההגנה הפיזי הראשון}{45}{section*.15}%
+\contentsline {section}{“מצא את הטלפון שלי”: כלי אולטימטיבי נגד גניבה}{45}{Item.78}%
+\contentsline {section}{עדכוני מערכת: התקן תיקונים, סתום פרצות}{46}{Item.78}%
+\contentsline {section}{זיהוי ומניעת הונאות טלפוניות}{46}{Item.78}%
+\contentsline {section}{הגנת פרטיות: הנתונים שלך הם הרכוש שלך}{48}{Item.79}%
+\contentsline {chapter}{פרק 7: סקירה מקיפה של פונקציות מתקדמות}{49}{section*.16}%
+\contentsline {section}{תקשורת לוויינית: קריאה לעזרה גם בלי קליטה}{49}{section*.17}%
+\contentsline {section}{תקשורת ללא רשת: דרך חדשה לתקשורת מטווח קצר}{50}{Item.84}%
+\contentsline {section}{זיהוי תאונות דרכים: מציל חיים ברגע הקריטי}{50}{Item.84}%
+\contentsline {section}{טכנולוגיית SparkLink: הדור הבא של קישוריות אלחוטית}{51}{Item.87}%
+\contentsline {part}{ב. חלק התוכנה (פרקים 8-14)}{53}{section*.18}%
+\contentsline {chapter}{פרק 8: תקשורת — הודעות, שיחות ורשתות חברתיות}{54}{section*.19}%
+\contentsline {section}{תכונות מתקדמות של אפליקציית הטלפון}{54}{section*.20}%
+\contentsline {section}{הודעות SMS ו-iMessage/RCS}{56}{section*.20}%
+\contentsline {section}{ג. WeChat/QQ: ניהול אפליקציות הרשתות החברתיות הגדולות ביותר}{57}{section*.20}%
+\contentsline {section}{השוואת שיחות וידאו}{58}{Item.95}%
+\contentsline {section}{דוא“ל: הגדרה ושימוש בטלפון}{59}{Item.95}%
+\contentsline {chapter}{פרק 9: עבודה ולמידה ניידת}{61}{section*.21}%
+\contentsline {section}{WPS Office}{61}{section*.22}%
+\contentsline {section}{רישום אקראי – המובנה מספיק}{61}{section*.22}%
+\contentsline {section}{משתמשי iPhone}{62}{section*.22}%
+\contentsline {section}{מערך אפל iCloud}{63}{section*.22}%
+\contentsline {chapter}{פרק 10: תשלומים ניידים ושירותי חיים}{65}{section*.23}%
+\contentsline {section}{איך בדיוק לקשר כרטיס בנק?}{65}{section*.24}%
+\contentsline {section}{קוד תשלום: “מי שרואה – גובה כסף”}{65}{Item.117}%
+\contentsline {section}{הגדרות אבטחה אלה – 5 דקות שיחסכו לך הרבה דאגות}{65}{Item.117}%
+\contentsline {section}{אוטובוס ורכבת תחתית: הטלפון הוא כרטיס הנסיעה}{66}{Item.117}%
+\contentsline {section}{תשלומי חשבונות, משלוחי אוכל, הזמנת מוניות}{66}{Item.117}%
+\contentsline {section}{ביטוח רפואי, ביטוח לאומי ושירותים ממשלתיים בטלפון}{66}{Item.117}%
+\contentsline {chapter}{פרק 11: תמונה טובה חשובה יותר מהרבה תמונות}{68}{section*.25}%
+\contentsline {section}{העדשה מלוכלכת}{68}{section*.26}%
+\contentsline {section}{כלל השלישים + קווי רשת}{68}{section*.26}%
+\contentsline {section}{Snapseed}{69}{section*.26}%
+\contentsline {section}{נצל היטב את החיפוש}{70}{section*.26}%
+\contentsline {section}{נספח פרק 11: ידע טכני מקצועי בצילום ווידאו}{71}{Item.126}%
+\contentsline {chapter}{פרק 12: בידור אודיו-ויזואלי וקריאה}{78}{section*.27}%
+\contentsline {section}{NetEase Cloud Music}{78}{section*.28}%
+\contentsline {section}{אפליקציית XiaoYu}{78}{section*.28}%
+\contentsline {section}{נגן VLC}{79}{section*.28}%
+\contentsline {section}{WeChat Reading}{79}{section*.28}%
+\contentsline {section}{מצב משחק/מרחב משחק}{80}{section*.28}%
+\contentsline {chapter}{פרק 13: אילו אפליקציות שוות את ההתקנה, ואילו לא؟}{82}{section*.29}%
+\contentsline {section}{כלי פרודוקטיביות: ניהול הזמן והקשב שלך}{82}{section*.30}%
+\contentsline {section}{בריאות וכושר}{84}{section*.30}%
+\contentsline {section}{נסיעות ותנועה}{85}{section*.30}%
+\contentsline {section}{מבוא לכלי אוטומציה}{86}{section*.30}%
+\contentsline {section}{דפדפנים ומנועי חיפוש: שער המידע שלך}{86}{section*.30}%
+\contentsline {section}{כלי מערכת שימושיים: ניקוי, חסימת שיחות זבל ואבטחה}{89}{Item.147}%
+\contentsline {section}{התראות מזג אוויר, אסונות טבע ורעידות אדמה}{91}{Item.151}%
+\contentsline {chapter}{פרק 14: נושא מנהל סיסמאות}{97}{section*.31}%
+\contentsline {section}{למה אתה צריך מנהל סיסמאות？}{97}{section*.32}%
+\contentsline {section}{איך מנהל סיסמאות עובד}{97}{section*.32}%
+\contentsline {section}{ג. מבוא לעקרונות הצפנה}{97}{Item.164}%
+\contentsline {section}{ד. המלצות על מנהלי סיסמאות מובילים}{98}{Item.168}%
+\contentsline {section}{ה. הערכת חוזק סיסמה בפועל}{99}{Item.168}%
+\contentsline {section}{ו. Passkey: העתיד של התחברות ללא סיסמה}{100}{Item.174}%
+\contentsline {section}{ז. מפתחות אבטחה חומרתיים}{101}{Item.191}%
+\contentsline {section}{ח. שיתוף סיסמאות למשפחה/צוות}{102}{Item.197}%
+\contentsline {section}{ט. שיטות עבודה מומלצות למנהל סיסמאות}{104}{Item.209}%
+\contentsline {part}{ג. חלק מתקדם (פרקים 15-20)}{105}{section*.33}%
+\contentsline {chapter}{פרק 15: טענים פעמיים ביום, הסוללה או הרגלי השימוש؟}{106}{section*.34}%
+\contentsline {section}{אחת, מה הסיפור של הסוללה? מחזורים ובריאות הסוללה}{106}{section*.35}%
+\contentsline {section}{שתיים, מיסטיקת טעינה? טעינה מהירה, טעינה אלחוטית וחוק הזהב}{106}{section*.35}%
+\contentsline {section}{עקרונות בסיסיים של טעינה מהירה}{107}{section*.35}%
+\contentsline {section}{ד. טכנולוגיית סוללה חדשה: סוללת אנודת סיליקון-פחמן}{109}{Item.218}%
+\contentsline {section}{ה. אלו הן טיפים החיסכון בסוללה האמיתיים}{109}{Item.218}%
+\contentsline {chapter}{פרק 16: עוברים לטלפון חדש, אילו חשבונות נופלים ואילו נשארים؟}{111}{section*.36}%
+\contentsline {section}{אנשי קשר}{111}{section*.37}%
+\contentsline {section}{סנכרון}{112}{Item.224}%
+\contentsline {section}{חשבון מותג}{113}{Item.224}%
+\contentsline {chapter}{פרק 17: קישוריות הטלפון עם מכשירים אחרים}{114}{section*.38}%
+\contentsline {section}{אקוסיסטם Apple (AirDrop + לוח גזירה אוניברסלי)}{114}{section*.39}%
+\contentsline {section}{iPhone טלוויזיה}{114}{section*.39}%
+\contentsline {section}{מסנן התראות}{115}{section*.39}%
+\contentsline {section}{אספר לך על כמה שימושים מעשיים שלי, ותבין כמה זה פרקטי:}{115}{section*.39}%
+\contentsline {section}{חיבור פשוט}{115}{section*.39}%
+\contentsline {section}{איך מתחבר}{116}{section*.39}%
+\contentsline {chapter}{פרק 18: גיבוי עכשיו, לא ביום שבו תצטרכו אותו}{118}{section*.40}%
+\contentsline {section}{נשמרים מקומית בטלפון, אובדן אמיתי}{118}{section*.41}%
+\contentsline {section}{תמונות וסרטונים (הנכס הדיגיטלי היקר ביותר)}{119}{section*.41}%
+\contentsline {section}{שדרוג באותו מותג (הכי פשוט)}{119}{section*.41}%
+\contentsline {section}{3}{120}{section*.41}%
+\contentsline {chapter}{פרק 19: כשהטלפון מקבל תקלה, אל תמהרו לתקן}{122}{section*.42}%
+\contentsline {section}{קודם אבחן, אל תמהר לתקן:}{122}{section*.43}%
+\contentsline {section}{קודם סגור ופתח מחדש}{122}{Item.243}%
+\contentsline {section}{קודם בדוק את פתח הטעינה}{123}{Item.248}%
+\contentsline {section}{מתג מצב טיסה}{123}{Item.248}%
+\contentsline {section}{תטען חצי שעה ואז נסה}{124}{Item.252}%
+\contentsline {section}{מצא רשמי אמיתי, לא “נראה כמו רשמי”}{124}{Item.252}%
+\contentsline {section}{פרק 20: מצב מפתח והרשאות מתקדמות}{125}{Item.257}%
+\contentsline {section}{נספח לפרק 20:Termux — סביבת טרמינל לינוקס ניידת על מכשירי Android}{131}{Item.270}%
+\contentsline {part}{ד. חלק מתקדם מעבר (פרקים 21-26)}{134}{section*.44}%
+\contentsline {chapter}{פרק 21: באמת כדאי להתחבר ל-Wi-Fi ציבורי؟}{135}{section*.45}%
+\contentsline {section}{אחד, VPN: “גלימת ההיעלמות” של הרשת}{135}{section*.46}%
+\contentsline {section}{שלוש, כיצד HTTPS מגן עליך? — לחיצת יד SSL/TLS}{136}{section*.46}%
+\contentsline {section}{ארבע, אבטחת DNS: האם “ספר הטלפונים של הרשת” שלך מאובטח?}{137}{Item.283}%
+\contentsline {section}{חמישה, האם “גלישה במצב חסוי” באמת מסתירה אותך?}{137}{Item.283}%
+\contentsline {section}{שישה, פרטיות בדפדפן: אל תיתן לדפדפן למכור אותך}{138}{Item.283}%
+\contentsline {section}{שבעה, רשימת אבטחה מעשית: התחל להגן על עצמך עכשיו}{138}{Item.283}%
+\contentsline {chapter}{פרק 22: מה באמת עושה ה-AI בטלפון שלכם؟}{140}{section*.47}%
+\contentsline {section}{אחד, מצלמת AI: “חדר החושך לאחר עיבוד” עבר לטלפון}{140}{section*.48}%
+\contentsline {section}{שניים, עוזר קולי: כיצד “המזכיר הקולי” שלך מבין אותך?}{140}{section*.48}%
+\contentsline {section}{שלוש, AI במכשיר לעומת AI בענן}{140}{Item.296}%
+\contentsline {section}{ארבע, מודלי AI גדולים וטלפון: העוזר החכם האישי שלך}{140}{Item.296}%
+\contentsline {section}{כמה תרחישי שימוש טיפוסיים ותרגול מעשי}{141}{Item.296}%
+\contentsline {section}{מגבלותיו ואתגרי ה-AI: שמרו על שיקול דעת צלול}{146}{Item.314}%
+\contentsline {chapter}{פרק 23: תנו לטלפון לבצע משימות רציפות במקומכם}{148}{section*.49}%
+\contentsline {section}{מהי בעצם אוטומציה?}{148}{section*.50}%
+\contentsline {section}{“קיצורי דרך” ב-iOS – כלי האוטומציה המושלם למשתמשי אפל}{149}{Item.320}%
+\contentsline {section}{אוטומציה באנדרואיד – Tasker והחברים שלו}{149}{Item.320}%
+\contentsline {section}{יישומים יומיומיים של חשיבה אוטומטית}{150}{Item.320}%
+\contentsline {section}{מדריך להימנעות ממכשולים: בעיות נפוצות באוטומציה}{151}{Item.320}%
+\contentsline {chapter}{נספח לפרק 23: מדריך למתחילים ל-GitHub – מאחסון קוד לפלטפורמת שיתוף פעולה}{153}{section*.51}%
+\contentsline {section}{מה זה GitHub בעצם?}{153}{section*.52}%
+\contentsline {section}{ההבדל בין Git ל-GitHub (מושג מפתח!)}{154}{section*.52}%
+\contentsline {section}{מושגי ליבה ופונקציות של GitHub}{154}{section*.52}%
+\contentsline {section}{הרשמה והתחלה: צור את המאגר הראשון שלך בחמש דקות}{155}{section*.52}%
+\contentsline {section}{זרימת עבודה בסיסית: ממקומי לענן}{156}{Item.335}%
+\contentsline {section}{זרימת עבודה לשיתוף פעולה צוותי: איך Pull Request עובד}{156}{Item.340}%
+\contentsline {section}{תרחישי שימוש טיפוסיים של GitHub}{156}{Item.346}%
+\contentsline {section}{כמה עצות למתחילים}{157}{Item.346}%
+\contentsline {section}{סיכום: למה כל אחד צריך להכיר את GitHub}{158}{Item.347}%
+\contentsline {chapter}{פרק 24: ניתוח מעמיק של הרשאות Root ונעילת BL}{159}{section*.53}%
+\contentsline {section}{הבנה מעמיקה של Bootloader}{159}{section*.54}%
+\contentsline {section}{תהליך מפורט לפתיחת נעילת BL (דוגמת Xiaomi)}{160}{Item.355}%
+\contentsline {section}{שלוש. אפשרויות Root שונות}{160}{Item.359}%
+\contentsline {section}{ארבע. מבוא להתקנת ROM}{160}{Item.359}%
+\contentsline {section}{ה. Samsung Knox: המחיר הבלתי-הפיך של פתיחת BL}{160}{Item.359}%
+\contentsline {section}{ו. שאלות נפוצות (Q\& A)}{161}{Item.359}%
+\contentsline {chapter}{פרק 25: לפני מכירת הטלפון הישן, תעשו את הדברים האלה}{163}{section*.55}%
+\contentsline {section}{“ניקיון יסודי” עצמי}{163}{section*.56}%
+\contentsline {chapter}{פרק 26: הטכנולוגיה החדשה יכולה לחכות}{169}{section*.57}%
+\contentsline {section}{א', AI Phone: שיווק או מהפכה?}{169}{section*.58}%
+\contentsline {section}{ב', אסטרטגיית AI: מי רציני?}{169}{section*.58}%
+\contentsline {section}{ג', לוויין: מדגל לבינוני}{169}{section*.58}%
+\contentsline {section}{ד', מסך מתקפל: מוכן?}{170}{section*.58}%
+\contentsline {section}{ה', 6G ו-Wi-Fi 7}{170}{section*.58}%
+\contentsline {section}{ו', סיליקון-פחמן: פריצת סוללה}{170}{section*.58}%
+\contentsline {section}{ז', סיכום}{170}{section*.58}%
+\contentsline {part}{ה. חלק מעשי (פרקים 27-32)}{172}{section*.59}%
+\contentsline {chapter}{פרק 27: מגדירים להורים את הטלפון}{173}{section*.60}%
+\contentsline {section}{0, גישה: לא “קשיש לא מסוגל”, “טלפון לא מותאם”}{173}{section*.61}%
+\contentsline {section}{א', “מצב פשוט”}{173}{section*.61}%
+\contentsline {section}{ב', אם לא פותחים מצב פשוט, ניתן להגדיל ידנית - 5 שלבים}{174}{section*.61}%
+\contentsline {section}{ג', הונאות - קרא עם קשישים}{174}{Item.394}%
+\contentsline {section}{ד', סיוע מרחוק}{175}{Item.397}%
+\contentsline {section}{ה', WeChat לקשישים}{175}{Item.397}%
+\contentsline {section}{ו', מכשיר אבד - תוכנית חירום}{175}{Item.397}%
+\contentsline {section}{ז', אזניות ומכשירי שמיעה}{175}{Item.400}%
+\contentsline {section}{ח', בריאות}{176}{Item.400}%
+\contentsline {chapter}{פרק 28: לפני הקנייה, חשבו על שלושה דברים}{177}{section*.62}%
+\contentsline {section}{0, 3 צעדים: צורךתקציבדגם}{177}{section*.63}%
+\contentsline {section}{א', 5 פרמטרים}{177}{Item.403}%
+\contentsline {section}{ב', לפי תקציב (2026)}{178}{Item.403}%
+\contentsline {section}{ג', לפי תרחיש}{179}{Item.403}%
+\contentsline {section}{ד', חמש מלכודות - בדוק לפני קנייה}{179}{Item.403}%
+\contentsline {section}{ה', מתי הכי משתלם לקנות?}{179}{Item.408}%
+\contentsline {section}{ו', איך לבחור ערוץ - איפה קונים?}{180}{Item.408}%
+\contentsline {chapter}{פרק 29: באמת יודעים כמה זמן מסך אתם צורכים؟}{181}{section*.64}%
+\contentsline {section}{א', בדוק את “זמן המסך” - המספרים מעוררים}{181}{section*.65}%
+\contentsline {section}{ב', הגדר “מגבלת שימוש” - התקן מגביל מהירות}{181}{section*.65}%
+\contentsline {section}{ג', “מצב נא לא להפריע” - לא סגירת התראות אלא סגירת חרדה}{181}{Item.416}%
+\contentsline {section}{ד', הגנת עיניים בהרגל - כלל 20-20-20}{181}{Item.416}%
+\contentsline {section}{ה', מדריך הצלת צוואר ל“מסתכלים כלפי מטה”}{182}{Item.416}%
+\contentsline {section}{ו', שינה וטלפון - הרגל שחובה לשנות בחדר השינה}{182}{Item.416}%
+\contentsline {section}{ז', חרדת מידע - למד “עיוורון מבוקר”}{182}{Item.416}%
+\contentsline {chapter}{פרק 30: הקרנה, מצגות וחיבור לרכב}{184}{section*.66}%
+\contentsline {section}{א', שלוש מערכות הקרנה אלחוטית - אל תתבלבל}{184}{section*.67}%
+\contentsline {section}{ב', הקרנה בכבל - יציב יותר, בלי השהיה}{184}{section*.67}%
+\contentsline {section}{ג', טלפון למחשב - מצב שולחן עבודה}{184}{section*.67}%
+\contentsline {section}{ד', חיבור לרכב - הדרך הנכונה}{185}{section*.67}%
+\contentsline {section}{ה', הקרנה בישיבות - בלי בלגן}{185}{section*.67}%
+\contentsline {chapter}{פרק 31: צילום סרטונים קצרים ויצירת תוכן למתחילים}{186}{section*.68}%
+\contentsline {section}{א', לפני צילום: למי?}{186}{section*.69}%
+\contentsline {section}{ב', 5 דברים לפני צילום}{186}{Item.431}%
+\contentsline {section}{ג', 5 תנועות מצלמה}{186}{Item.436}%
+\contentsline {section}{ד', עריכה - JianYing מספיק}{186}{Item.436}%
+\contentsline {section}{ה', עטיפה - 70\% מחליטים לפי עטיפה}{187}{Item.442}%
+\contentsline {section}{ו', 3 עקרונות תוכן}{187}{Item.442}%
+\contentsline {chapter}{פרק 32: במקרה חירום, שלושים שניות להגביל את הנזק}{188}{section*.70}%
+\contentsline {section}{תרחיש 1: הטלפון אבד/נגנב — 30 דקות הזהב}{189}{Item.457}%
+\contentsline {part}{ו. תחזית וקישוריות רכב (פרקים 33-34)}{193}{section*.71}%
+\contentsline {chapter}{פרק 33: איך ייראה הטלפון בעוד עשר שנים؟}{194}{section*.72}%
+\contentsline {section}{א', AR/VR: “שולחן שני”}{194}{section*.73}%
+\contentsline {section}{ב', BCI}{194}{section*.73}%
+\contentsline {section}{ג', “היעלמות”}{194}{section*.73}%
+\contentsline {section}{ד', אתיקה}{194}{section*.73}%
+\contentsline {section}{ה', פילוסופיה}{194}{section*.73}%
+\contentsline {chapter}{פרק 34: הטלפון והרכב, מחברים בלי להתאמץ}{196}{section*.74}%
+\contentsline {section}{א', 3 נתיבים}{196}{section*.75}%
+\contentsline {section}{ב', השוואה}{196}{section*.75}%
+\contentsline {section}{ג', HarmonyOS}{196}{section*.75}%
+\contentsline {section}{ד', חדשני רכב}{196}{section*.75}%
+\contentsline {section}{ה', טלפון כרכב}{197}{section*.75}%
+\contentsline {section}{ו', טיפים}{197}{section*.75}%
+\contentsline {part}{ילדים וטלפון (פרקים 35-36)}{198}{section*.76}%
+\contentsline {chapter}{פרק 35: נותנים לילד טלפון, וקובעים את הכללים}{199}{section*.77}%
+\contentsline {section}{א', מתי?}{199}{section*.78}%
+\contentsline {section}{ב', בקרת הורים}{199}{section*.78}%
+\contentsline {section}{ג', Teen Mode}{200}{section*.78}%
+\contentsline {section}{ד', אוריינות}{200}{section*.78}%
+\contentsline {section}{ה', בריאות}{200}{section*.78}%
+\contentsline {section}{ו', ירושה}{201}{section*.78}%
+\contentsline {chapter}{פרק 36: כל המכשירים בבית, ומחברים ביניהם}{202}{section*.79}%
+\contentsline {section}{פרוטוקולי בית חכם: הבחירה חשובה}{202}{section*.80}%
+\contentsline {section}{השוואת שלושת האקוסיסטמים}{203}{section*.80}%
+\contentsline {section}{הטלפון כמרכז בית}{203}{section*.80}%
+\contentsline {section}{ערכת כניסה מומלצת}{204}{section*.80}%
+\contentsline {section}{הערות אבטחה}{204}{section*.80}%
+\contentsline {part}{ז. תכנות עם AI בפועל (פרקים 37-47)}{205}{section*.81}%
+\contentsline {chapter}{פרק 37: מהפכת הפרדיגמה — מ“לכתוב קוד” ל“לפקד על AI בכתיבת קוד”}{206}{section*.82}%
+\contentsline {section}{א. הולדת ה-Vibe Coding: תנועה שנולדה ממשפט אחד}{206}{section*.83}%
+\contentsline {section}{ב. המצב ב-2026: עידן ה-Agentic Engineering}{206}{section*.83}%
+\contentsline {section}{ג. שינוי התפיסה המרכזי: מ-Coder ל-Conductor}{208}{Item.523}%
+\contentsline {section}{ד. מדוע המתודולוגיה חשובה יותר מהכלים}{208}{Item.523}%
+\contentsline {chapter}{פרק 38: חמשת עקרונות החשיבה של תכנות בעזרת AI}{210}{section*.84}%
+\contentsline {section}{ב. עקרון שני: Simplicity First (פשטות לפני הכול)}{211}{Item.526}%
+\contentsline {section}{ג. עקרון שלישי: Surgical Changes (תיקון מדויק)}{212}{Item.526}%
+\contentsline {section}{ד. עקרון רביעי: Goal-Driven Execution (ביצוע מונחה מטרה)}{212}{lstnumber.-2.2}%
+\contentsline {section}{ה. עקרון חמישי: Iterate and Verify (אימות איטרטיבי)}{213}{lstnumber.-2.2}%
+\contentsline {section}{ו. Harness Engineering: Agent = Model + Harness}{214}{lstnumber.-2.2}%
+\contentsline {chapter}{פרק 39: כשה-AI לא מבין, אולי פשוט לא הסברתם נכון}{216}{section*.85}%
+\contentsline {section}{א. קובץ זיכרון הפרויקט: “הזיכרון ארוך הטווח” של ה-AI}{216}{section*.86}%
+\contentsline {section}{ב. פיתוח מונחה מפרט (SDD)}{217}{lstnumber.-3.24}%
+\contentsline {section}{ג. ניהול חלון ההקשר}{218}{Item.531}%
+\contentsline {section}{ד. נקודות מפתח בתרגול של הנדסת הקשר}{218}{Item.531}%
+\contentsline {chapter}{פרק 40: נוסחים את הדרישות לפני שמתחילים}{220}{section*.87}%
+\contentsline {section}{א. מרעיון מעורפל לדרישה מובנית}{220}{section*.88}%
+\contentsline {section}{ב. אמנות פירוק הדרישות בשכבות}{221}{section*.88}%
+\contentsline {section}{ג. תבנית כתיבת PRD ותרגול}{221}{Item.540}%
+\contentsline {section}{ד. תרגול מלא: הדרך השלמה מרעיון לתוכנית}{222}{lstnumber.-4.29}%
+\contentsline {chapter}{פרק 41: התמונה המלאה של כלי התכנות בעזרת AI ב-2026}{224}{section*.89}%
+\contentsline {section}{א. שלוש אסכולות ומסגרת בחירה}{224}{section*.90}%
+\contentsline {section}{ב. אסכולת ה-AI המובנה ב-IDE}{225}{section*.90}%
+\contentsline {section}{ג. אסכולת ה-Agent לטרמינל}{225}{section*.90}%
+\contentsline {section}{ד. אסכולת ה-Builder בענן}{226}{section*.90}%
+\contentsline {section}{ה. הכלים משתנים, המתודולוגיה נשארת}{226}{section*.90}%
+\contentsline {chapter}{פרק 42: התמונה המלאה של המודלים הגדולים ועבודה מעשית עם API}{228}{section*.91}%
+\contentsline {section}{א. המודלים הגדולים המרכזיים בעולם: מפת שלוש הענקים}{228}{section*.92}%
+\contentsline {section}{ב. המודלים הגדולים המרכזיים בסין: פריחה מגוונת}{230}{section*.92}%
+\contentsline {section}{ג. מסגרת החלטות לבחירת מודל}{233}{section*.92}%
+\contentsline {section}{ד. מבוא לקריאות API: חיבור למודל גדול מאפס}{234}{section*.92}%
+\contentsline {section}{ה. מדריך לרכישת Token Plan}{237}{lstnumber.-8.14}%
+\contentsline {section}{ו. התנסות מעשית: חיבור ה-API של מודל גדול בפרויקט}{240}{Item.549}%
+\contentsline {chapter}{פרק 43: מדברים עם AI ככה שהוא באמת מבין}{243}{section*.93}%
+\contentsline {section}{א. אסטרטגיית שכבות של Prompt}{243}{section*.94}%
+\contentsline {section}{ב. שיחת דיבוג: איך לתאר שגיאה כדי שה-AI יאתר אותה מהר}{244}{section*.94}%
+\contentsline {section}{ד. ניהול הקשר בשיחות מרובות סבבים}{245}{lstnumber.-11.2}%
+\contentsline {chapter}{פרק 44: התנסות מ-0 ל-1 — תהליך מלא של פרויקט מקצה לקצה}{247}{section*.95}%
+\contentsline {section}{א. פרויקט 1: אתר כלים אישי מינימלי (רמת מתחילים)}{247}{section*.96}%
+\contentsline {section}{ב. פרויקט 2: מערכת ניהול הוצאות במחזור מלא (רמת מתקדמים)}{248}{lstnumber.-12.14}%
+\contentsline {section}{ג. פרויקט 3: אפליקציה מועצמת AI (רמה גבוהה)}{249}{lstnumber.-14.19}%
+\contentsline {section}{ד. צ'ק-ליסט אוניברסלי לתהליך המעשי}{250}{lstnumber.-14.19}%
+\contentsline {chapter}{פרק 45: ה-AI כתב, וזו רק ההתחלה}{252}{section*.97}%
+\contentsline {section}{א. תכנות מונחה-בדיקות: תנו ל-AI לכתוב את הבדיקות}{252}{section*.98}%
+\contentsline {section}{ב. טכניקות לסקירת קוד}{253}{lstnumber.-15.15}%
+\contentsline {section}{ג. בקרת גרסאות: התפקיד של Git בתכנות עם AI}{253}{lstnumber.-15.15}%
+\contentsline {section}{ד. מלכודות נפוצות וכיצד להימנע מהן}{254}{Item.557}%
+\contentsline {chapter}{פרק 46: דרך ההתקדמות — ממשתמש לארכיטקט}{256}{section*.99}%
+\contentsline {section}{א. פרוטוקול MCP והרחבת כלים}{256}{section*.100}%
+\contentsline {section}{ב. תהליכי עבודה מותאמים אישית ו-Skills}{256}{section*.100}%
+\contentsline {section}{ג. דפוסי שיתוף פעולה בין ריבוי Agent-ים}{256}{section*.100}%
+\contentsline {section}{ד. מסלול למידה מתמשך}{257}{section*.100}%
+\contentsline {chapter}{פרק 47: מדריך עיון מהיר ומשאבים}{259}{section*.101}%
+\contentsline {section}{א. כרטיסי עיון מהיר של מודלים מחשבתיים}{259}{section*.102}%
+\contentsline {section}{ב. עץ החלטות לבחירת כלים}{259}{section*.102}%
+\contentsline {section}{ג. שאלות נפוצות (FAQ)}{260}{section*.102}%
+\contentsline {section}{ד. משאבי למידה מומלצים}{261}{section*.102}%
+\contentsline {section}{ה. דברי סיום: הכלים ביד, המתודולוגיה בלב}{261}{section*.102}%
+\contentsline {section}{רשימת מקורות}{262}{section*.102}%
+\contentsline {part}{ח. פיתוח אנדרואיד בפועל (פרקים 48-58)}{263}{section*.103}%
+\contentsline {chapter}{פרק 48: איך אנדרואיד הגיע להיות כזה؟}{264}{section*.104}%
+\contentsline {section}{א. לידתו של אנדרואיד: מ“רובוט קטן” ל“מערכת הגדולה בעולם”}{264}{section*.105}%
+\contentsline {section}{ב. באיזו שפה כותבים: Java או Kotlin?}{265}{section*.105}%
+\contentsline {section}{ג. איך נולדת אפליקציה?}{266}{lstnumber.-17.6}%
+\contentsline {section}{ה. אנדרואיד מול iOS: “שיעור הבחירה” הראשון של המפתח}{267}{lstnumber.-17.6}%
+\contentsline {chapter}{פרק 49: הקמת סביבת הפיתוח — Android Studio והפרויקט הראשון}{269}{section*.106}%
+\contentsline {section}{א. התקנת Android Studio}{269}{section*.107}%
+\contentsline {section}{ב. יצירת הפרויקט הראשון שלכם}{270}{Item.569}%
+\contentsline {section}{ג. להריץ: אמולטור ומכשיר אמיתי}{270}{Item.569}%
+\contentsline {section}{ד. פירוק מבנה הפרויקט: מה תפקידו של כל קובץ}{271}{Item.573}%
+\contentsline {section}{ה. טעימה ראשונה: להחליף את ה-“Hello” בשם שלכם}{271}{Item.573}%
+\contentsline {chapter}{פרק 50: Kotlin במהירות — השפה הראשונה של פיתוח אנדרואיד}{274}{section*.108}%
+\contentsline {section}{א. משתנים וטיפוסים: לתת שם לנתונים}{274}{section*.109}%
+\contentsline {section}{ב. פונקציות: לארוז לוגיקה כ“כפתור”}{275}{lstnumber.-19.8}%
+\contentsline {section}{ג. תנאים ולולאות: לתת לתוכנית “לחשוב”}{275}{lstnumber.-20.10}%
+\contentsline {section}{ד. בטיחות ריק: “קמיע ההישרדות” של Kotlin}{276}{lstnumber.-21.21}%
+\contentsline {section}{ה. מחלקות ואובייקטים: התבניות לייצור “חלקים”}{276}{lstnumber.-22.10}%
+\contentsline {section}{ו. lambda ופונקציות מסדר גבוה: “סוכר תחבירי” של Kotlin}{277}{lstnumber.-23.13}%
+\contentsline {section}{ז. כרטיס עיון מהיר לתחביר, למתחילים מאפס}{277}{lstnumber.-24.11}%
+\contentsline {chapter}{פרק 51: פיתוח ממשק — מבוא ל-Jetpack Compose}{279}{section*.110}%
+\contentsline {section}{א. הרעיון של Compose: הממשק הוא פונקציה}{279}{section*.111}%
+\contentsline {section}{ב. רכיבי יסוד: טקסט, כפתור, שדה קלט ותמונה}{280}{lstnumber.-25.16}%
+\contentsline {section}{ג. שלישיית הפריסה: Column, Row, Box}{280}{lstnumber.-26.15}%
+\contentsline {section}{ד. מצב: לתת לממשק “חיים”}{281}{lstnumber.-28.9}%
+\contentsline {section}{ה' ערכת עיצוב ומצב כהה: הגדרה אחת שחלה על הכול}{282}{lstnumber.-29.12}%
+\contentsline {section}{ו' תצוגה מקדימה, אנימציה ועריכה חיה: ה“צ'יטים” של Compose}{282}{Item.580}%
+\contentsline {chapter}{פרק 52: ארבעת הרכיבים ומחזור החיים של Activity}{284}{section*.112}%
+\contentsline {section}{א' ארבעת הרכיבים: עמודי התווך של אנדרואיד}{284}{section*.113}%
+\contentsline {section}{ג' Intent: “כרטיס הנסיעה” לתנועה בתוך האפליקציה ומחוצה לה}{285}{section*.113}%
+\contentsline {section}{ד' מספר מסכים וניווט}{286}{lstnumber.-31.8}%
+\contentsline {section}{ה' בדרך אגב: מהו Fragment (ולמה הספר הזה לא מלמד אותו)}{286}{lstnumber.-32.13}%
+\contentsline {chapter}{פרק 53: אחסון נתונים ובקשות רשת}{288}{section*.114}%
+\contentsline {section}{א' איך בוחרים שיטת אחסון: קודם כול תסתכלו על הטבלה}{288}{section*.115}%
+\contentsline {section}{ב' DataStore: שמירת הגדרות קטנות}{288}{section*.115}%
+\contentsline {section}{ג' Room: לתת לנתונים “בית אמיתי”}{289}{lstnumber.-33.12}%
+\contentsline {section}{ד' Retrofit: לדבר עם השרת}{290}{lstnumber.-34.31}%
+\contentsline {section}{ה' פענוח JSON: “תרגום” נתוני הרשת}{290}{lstnumber.-35.15}%
+\contentsline {section}{ו' קורוטינות: “השפה המשותפת” של המקביליות באנדרואיד}{291}{lstnumber.-36.10}%
+\contentsline {chapter}{פרק 54: פרויקט 1 – ספר החשבונות שלי (גרסה מקומית)}{292}{section*.116}%
+\contentsline {section}{א' חשיבה על דרישות: קודם כול חמש שאלות}{292}{section*.117}%
+\contentsline {section}{ב' שכבת הנתונים: לתת ל“רשומות” בית}{293}{Item.585}%
+\contentsline {section}{ג' MVVM: “פירוד” בין המסך ללוגיקה}{294}{lstnumber.-39.17}%
+\contentsline {section}{ד' המסכים: מסך רשימה + מסך הזנה}{294}{lstnumber.-40.18}%
+\contentsline {section}{ה' עריכה ומחיקה: לאפשר לנתונים “להיכנס וגם לצאת”}{295}{lstnumber.-41.31}%
+\contentsline {section}{ו' קבלת הפרויקט: בדיקה בשלוש שכבות + שני אתגרים למתקדמים}{296}{lstnumber.-42.9}%
+\contentsline {chapter}{פרק 55: פרויקט 2 – אפליקציית חיפוש מזג אוויר (גרסת רשת)}{297}{section*.118}%
+\contentsline {section}{א' הגשת בקשה ל-API חינמי למזג אוויר}{297}{section*.119}%
+\contentsline {section}{ב' שכבת הרשת: Retrofit + פענוח JSON}{297}{Item.590}%
+\contentsline {section}{ג' שלושה מצבי מסך: טוען / הצלחה / כישלון}{298}{lstnumber.-43.18}%
+\contentsline {section}{ד' קוד מסך בפועל: לצייר את מזג האוויר}{299}{lstnumber.-44.24}%
+\contentsline {section}{ה' פרטי מסך ואינטראקציה}{299}{lstnumber.-45.25}%
+\contentsline {chapter}{פרק 56: האפליקציה מוכנה, מעלים אותה ל-Google Play}{301}{section*.120}%
+\contentsline {section}{א' שלושת כלי הניפוי: Logcat, נקודות עצירה ובודק ה-UI}{301}{section*.121}%
+\contentsline {section}{ב' בדיקות: ביטוח לקוד}{302}{section*.121}%
+\contentsline {section}{ג' חתימה ואריזה: לתת לאפליקציה “חותמת”}{302}{lstnumber.-46.19}%
+\contentsline {section}{ד' התהליך המלא של עלייה ל-Google Play}{303}{Item.598}%
+\contentsline {section}{ה' איך מכינים את חומרי החנות: הרושם הראשון שווה הורדות}{303}{Item.598}%
+\contentsline {section}{ו' רשימה קצרה לאופטימיזציית ביצועים ודיווח קריסות}{304}{Item.598}%
+\contentsline {chapter}{פרק 57: הדרך למתקדמים – הרשאות, התראות וארכיטקטורה מודרנית}{305}{section*.122}%
+\contentsline {section}{א' הרשאות בזמן ריצה: קודם דופקים, אחר כך נכנסים}{305}{section*.123}%
+\contentsline {section}{ב' התראות: לומר דברים שימושיים בזמן הנכון}{306}{lstnumber.-47.16}%
+\contentsline {section}{ג' ארכיטקטורה מתקדמת: הזרקת תלויות ומודולריות}{306}{lstnumber.-48.21}%
+\contentsline {section}{ד' החידוש של 2026: פיתוח אנדרואיד בסיוע AI}{307}{lstnumber.-48.21}%
+\contentsline {section}{ה' אופטימיזציית ביצועים וכלי ניפוי ב-Compose}{307}{lstnumber.-48.21}%
+\contentsline {chapter}{פרק 58: מדריך עיון מהיר ומקורות}{309}{section*.124}%
+\contentsline {section}{א' כרטיס עיון לקוד נפוץ}{309}{section*.125}%
+\contentsline {section}{ב' שאלות נפוצות (FAQ)}{309}{section*.125}%
+\contentsline {section}{ג' מקורות לימוד מומלצים}{310}{section*.125}%
+\contentsline {section}{ד' עיון מהיר: פקודות Gradle נפוצות}{311}{section*.125}%
+\contentsline {section}{סיכום: מהאפליקציה הראשונה ועד האפליקציה מספר N}{311}{section*.125}%
+\contentsline {section}{מקורות}{311}{section*.125}%
+\contentsline {part}{ט. פיתוח iOS בפועל (פרקים 59-69)}{313}{section*.126}%
+\contentsline {chapter}{פרק 59: היכרות עם iOS — האקוסיסטם של אפל ואקוסיסטם הפיתוח}{314}{section*.127}%
+\contentsline {section}{ההיסטוריה של iOS: מכשיר אחד ששינה תעשייה שלמה}{314}{section*.128}%
+\contentsline {section}{הגן המוקף חומה: “החוקים” ו“ההטבות” של האקוסיסטם של אפל}{315}{section*.128}%
+\contentsline {section}{באיזו שפה כותבים: Objective-C או Swift?}{315}{section*.128}%
+\contentsline {section}{איך אפליקציה נולדת?}{315}{lstnumber.-50.1}%
+\contentsline {section}{תמונת המצב המלאה של טכנולוגיות iOS: “רשימת הנשק” שלכם}{316}{lstnumber.-50.1}%
+\contentsline {chapter}{פרק 60: הקמת סביבת הפיתוח — Xcode והפרויקט הראשון}{318}{section*.129}%
+\contentsline {section}{מכינים מק}{318}{section*.130}%
+\contentsline {section}{מתקינים את Xcode}{318}{section*.130}%
+\contentsline {section}{יוצרים את הפרויקט הראשון שלכם}{319}{Item.621}%
+\contentsline {section}{פירוק מבנה הפרויקט: מה תפקידו של כל קובץ}{319}{Item.621}%
+\contentsline {section}{ניסיון ראשון + עזרה ראשונה לשגיאות נפוצות}{320}{Item.627}%
+\contentsline {chapter}{פרק 61: Swift למתחילים — השפה הראשונה לפיתוח באפל}{322}{section*.131}%
+\contentsline {section}{משתנים וטיפוסים: קוראים לנתונים בשם}{322}{section*.132}%
+\contentsline {section}{פונקציות וסגרים: אורזים לוגיקה ב“כפתורים”}{323}{lstnumber.-52.15}%
+\contentsline {section}{מבנים ופרוטוקולים: שיטת “הלגו” של Swift}{324}{lstnumber.-53.13}%
+\contentsline {section}{כרטיס תחביר מהיר בשביל מי שמתחיל מאפס}{324}{lstnumber.-54.16}%
+\contentsline {chapter}{פרק 62: פיתוח ממשק — מבוא ל-SwiftUI}{326}{section*.133}%
+\contentsline {section}{תפיסת העולם של SwiftUI: הצהרתי, לא פקודתי}{326}{section*.134}%
+\contentsline {section}{תצוגות בסיס: טקסט, כפתור, שדה קלט ותמונה}{326}{lstnumber.-55.15}%
+\contentsline {section}{שלישיית הפריסה: VStack, HStack, ZStack}{327}{lstnumber.-55.15}%
+\contentsline {section}{מצב וקישור: נותנים לממשק “חיים”}{327}{lstnumber.-56.14}%
+\contentsline {section}{תצוגה מקדימה, ערכות עיצוב ואנימציה: “הצ׳יטים” של SwiftUI}{328}{lstnumber.-58.9}%
+\contentsline {section}{מדריך מהיר למשנים נפוצים: עמוד אחד ביד — והממשק נפתר}{329}{lstnumber.-59.16}%
+\contentsline {chapter}{פרק 63: תצוגות, מצב וניווט}{331}{section*.135}%
+\contentsline {section}{“התמונה המלאה” של זרימת הנתונים בניהול מצב}{331}{section*.136}%
+\contentsline {section}{NavigationStack: ה“מחסנית” של מעברי מסך}{332}{lstnumber.-60.19}%
+\contentsline {section}{חלוניות קופצות ותגיות תחתונות: sheet ו-TabView}{332}{lstnumber.-61.24}%
+\contentsline {section}{List: הרשימה “הלאומית” של iOS}{334}{lstnumber.-62.24}%
+\contentsline {section}{מחזור החיים של האפליקציה: חזית ורקע}{334}{lstnumber.-63.14}%
+\contentsline {chapter}{פרק 64: אחסון נתונים ובקשות רשת}{336}{section*.137}%
+\contentsline {section}{איך בוחרים פתרון אחסון: קודם כל הטבלה}{336}{section*.138}%
+\contentsline {section}{UserDefaults: שומרים כמה הגדרות קטנות}{336}{section*.138}%
+\contentsline {section}{SwiftData: נותנים לנתונים “בית אמיתי”}{337}{lstnumber.-65.10}%
+\contentsline {section}{Codable: “מתרגם” את ה-JSON}{338}{lstnumber.-66.46}%
+\contentsline {section}{URLSession + async/await: מדברים עם השרת}{338}{lstnumber.-67.14}%
+\contentsline {chapter}{פרק 65: פרויקט 1 — ספר החשבונות שלי (גרסה מקומית)}{341}{section*.139}%
+\contentsline {section}{חשיבה על דרישות: קודם שואלים חמש שאלות}{341}{section*.140}%
+\contentsline {section}{שכבת הנתונים: נותנים ל“רישומים” בית}{341}{Item.638}%
+\contentsline {section}{MVVM: מפרידים בין הממשק ללוגיקה}{342}{lstnumber.-70.18}%
+\contentsline {section}{הממשק: מסך רשימה + חלון הזנה}{343}{lstnumber.-71.30}%
+\contentsline {section}{עריכה, מחיקה וסיכום}{344}{lstnumber.-72.31}%
+\contentsline {section}{קבלה: שלוש שכבות בדיקה + שני אתגרים למתקדמים}{345}{lstnumber.-73.13}%
+\contentsline {chapter}{פרק 66: פרויקט 2 — אפליקציית חיפוש מזג אוויר (גרסת רשת)}{346}{section*.141}%
+\contentsline {section}{מבקשים API חינמי למזג אוויר}{346}{section*.142}%
+\contentsline {section}{שכבת הרשת: URLSession + Codable}{346}{Item.643}%
+\contentsline {section}{שלושה מצבי ממשק: טוען / הצלחה / כישלון}{347}{lstnumber.-74.24}%
+\contentsline {section}{קוד ממשק מעשי: מציירים את מזג האוויר}{348}{lstnumber.-75.28}%
+\contentsline {section}{פרטי אינטראקציה וערים מועדפות}{348}{lstnumber.-76.20}%
+\contentsline {chapter}{פרק 67: ליטוש והוצאה לאור — בדיקות, ניפוי באגים ועלייה ל-App Store}{350}{section*.143}%
+\contentsline {section}{שלושת כלי הניפוי: print, נקודות עצירה ותצוגות מקדימות}{350}{section*.144}%
+\contentsline {section}{בדיקות: ביטוח לקוד}{351}{section*.144}%
+\contentsline {section}{חתימה ואריזה: נותנים לאפליקציה “חותמת”}{351}{lstnumber.-77.20}%
+\contentsline {section}{תהליך העלאה מלא ל-App Store}{352}{lstnumber.-77.20}%
+\contentsline {section}{חומרי חנות: הרושם הראשוני הוא ההורדות}{352}{lstnumber.-77.20}%
+\contentsline {section}{רשימה קצרה: דיווח קריסות ואופטימיזציית ביצועים}{353}{lstnumber.-77.20}%
+\contentsline {chapter}{פרק 68: הדרך למתקדמים — הרשאות, התראות וארכיטקטורה מודרנית}{354}{section*.145}%
+\contentsline {section}{הרשאות: קודם דופקים על הדלת, אחר כך נכנסים}{354}{section*.146}%
+\contentsline {section}{התראות: אומרים דברים שימושיים בזמן הנכון}{355}{lstnumber.-78.21}%
+\contentsline {section}{ארכיטקטורה מתקדמת: MVVM לעומק ויכולת בדיקה}{356}{lstnumber.-79.26}%
+\contentsline {section}{החידוש של 2026: פיתוח iOS בסיוע AI}{356}{lstnumber.-79.26}%
+\contentsline {section}{יסודות ההרצה המקבילית ב-Swift: @MainActor ו-Task}{357}{lstnumber.-79.26}%
+\contentsline {chapter}{פרק 69: מדריך עיון מהיר ומקורות}{359}{section*.147}%
+\contentsline {section}{כרטיסי עיון מהיר לקוד נפוץ}{359}{section*.148}%
+\contentsline {section}{שאלות נפוצות (FAQ)}{360}{section*.148}%
+\contentsline {section}{קיצורי מקלדת נפוצים ב-Xcode}{360}{section*.148}%
+\contentsline {section}{מקורות למידה מומלצים}{361}{section*.148}%
+\contentsline {section}{סיכום: מהאפליקציה הראשונה ועד האפליקציה מספר N}{361}{section*.148}%
+\contentsline {section}{רשימת מקורות}{362}{section*.148}%
+\contentsline {part}{י. נספחים}{363}{section*.149}%
+\contentsline {chapter}{נספח א': תהליך “ברמת מטפלת” לפתיחת קופסת טלפון חדש}{364}{section*.150}%
+\contentsline {section}{“טרילוגיית” בדיקת המכשיר עם הפתיחה:}{364}{section*.151}%
+\contentsline {section}{“תזכורות חשובות” להפעלה והגדרה ראשונית:}{364}{section*.151}%
+\contentsline {section}{התקנת אפליקציות “בטיחות תחילה”:}{364}{section*.151}%
+\contentsline {chapter}{נספח B: נתקעתם בתרגיל؟}{365}{section*.152}%
+\contentsline {chapter}{נספח ג': טבלת השוואת “סלנג” מונחים מינימליסטית}{366}{section*.153}%
+\contentsline {chapter}{נספח ד': איפה למצוא משאבים אמינים?}{368}{section*.154}%
+\contentsline {section}{תמיכה רשמית היא הבחירה הראשונה:}{368}{section*.155}%
+\contentsline {section}{אתרים ויוצרי תוכן שימושיים:}{368}{section*.155}%
+\contentsline {section}{רשימת תיוג אבטחה במשפט אחד:}{368}{section*.155}%
+\contentsline {section}{קישורים מועילים · עוד שני «קורסים שחסרים»：}{368}{Item.677}%
+\contentsline {chapter}{נספח E: תודות והבהרות}{369}{section*.156}%
+\contentsline {section}{עדכוני גרסה 1.6}{369}{section*.157}%
+\contentsline {section}{עדכוני גרסה 1.7}{370}{section*.157}%
+\contentsline {section}{עדכוני גרסה 1.8}{371}{section*.157}%
+\contentsline {section}{השלמות תוכן: תוכנה שימושית וחסימת ספאם והטרדות}{371}{section*.157}%
+\contentsline {section}{השלמות תוכן: שיתוף פעולה בין מכשירים וכלי פרודוקטיביות}{372}{section*.157}%
+\contentsline {chapter}{נספח F: נושא רכישה ושימוש במסך מתקפל}{373}{section*.158}%
+\contentsline {section}{לאיזה שלב הגיעו הטלפונים המתקפלים?}{373}{section*.159}%
+\contentsline {section}{למי מתאים לקנות טלפון מתקפל?}{373}{Item.678}%
+\contentsline {section}{נקודות מפתח לבחירה: 6 מדדים שצריך לבדוק}{374}{Item.682}%
+\contentsline {section}{טיפים ייחודיים לשימוש בטלפון מתקפל}{374}{Item.687}%
+\contentsline {section}{נקודות תחזוקה: איך לגרום לטלפון המתקפל להחזיק יותר זמן}{375}{Item.687}%
+\contentsline {section}{ה“מהמורות” של טלפונים מתקפלים וציפיות ריאליות}{376}{Item.687}%
+\contentsline {section}{ז', מותגים (2026)}{376}{Item.688}%
+\contentsline {chapter}{דברי סיכום: להבין את הטלפון, זה כל מה שצריך}{378}{section*.160}%
+\contentsline {chapter}{נספח G: מדד עיון מהיר לספר כולו}{379}{section*.161}%
+\contentsline {chapter}{נספח H: מפת הדרכים של הגרסאות}{382}{section*.162}%
+\contentsfinish 

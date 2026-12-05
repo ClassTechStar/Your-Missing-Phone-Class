@@ -15,6 +15,9 @@ Thumbs.db
 .idea/
 .vscode/
 
+# 共享序言由 bookkit latex / typeset 复制到各编译目录，源头是 latex/_preamble.tex
+latex/*/_preamble.tex
+
 # LaTeX 构建中间产物（main.tex 与 chapters/ 是源稿，需入库）
 latex/*.aux
 latex/*.log

@@ -1,0 +1,200 @@
+% 共享版式序言：bookkit latex 与 手机课-LaTeX-PDF/typeset.py 共用。
+%
+% 调用约定（各管线在 \documentclass、语言与字体设置之后 \input 本文件）：
+%   \chapterintrolabel        本地化的「本章导读」标签；管线应在 \input 前定义
+%   \bookchapter{眉标}{标题}{目录项}   三参数章节 opener（typeset 管线）
+%   \bookchapterone{标题}     单参数便捷入口（bookkit 管线，等价于空眉标）
+%
+% 字体与断词不在此处：ctex/fontspec 的装载方式、MiSans/SimSun 的选择、
+% polyglossia/babel 的语言开关都由各管线按运行环境决定。
+
+\usepackage{geometry}
+\geometry{a4paper,left=2.55cm,right=2.55cm,top=2.55cm,bottom=2.45cm}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}\usepackage{booktabs}\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{enumitem}\usepackage{listings}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,listings}
+\usepackage{fancyhdr}\usepackage{titlesec}\usepackage{titletoc}
+\usepackage{needspace}\usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,shadows}
+
+% polyglossia 的 bidi 补丁会引用新版 array 才有的命令；旧 array 下补空实现
+\providecommand\UseMathForPositioningText{}
+
+% ---- 配色（取自参考书采样值）----
+\definecolor{teal}{HTML}{11C6B5}
+\definecolor{deepblue}{HTML}{1876C9}
+\definecolor{mint}{HTML}{6BECCD}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{infobg}{HTML}{EAF6FE}
+\definecolor{warnbg}{HTML}{FFF3E2}
+\definecolor{pracbg}{HTML}{E7FAF5}
+\definecolor{sumbg}{HTML}{F4F6F9}
+\definecolor{codebg}{HTML}{F4F5F7}
+\definecolor{codehead}{HTML}{2D3748}
+\definecolor{tabheadbg}{HTML}{DCEDFB}
+\definecolor{lightrule}{HTML}{D8DEE6}
+
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=deepblue]{hyperref}
+
+% ---- 版式 ----
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2.5pt}
+\linespread{1.18}
+\emergencystretch=3em
+\tolerance=2000
+% 书籍常规排版约束：不留孤行（页首/页尾至少两行），提示框跨页时也不会甩出一行
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\color{slate}\nouppercase{\rightmark}}
+\fancyhead[R]{\small\color{slate}\nouppercase{\leftmark}}
+\fancyfoot[R]{\small\color{slate}\thepage}
+\setlength{\headheight}{14.5pt}
+\fancypagestyle{chapteropen}{\fancyhf{}\fancyfoot[R]{\small\color{slate}\thepage}%
+\renewcommand{\headrulewidth}{0pt}}
+
+% ---- 标题层级（书内标题自带序号 → 全部无编号）----
+\titleformat{name=\section,numberless}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}
+\titlespacing*{name=\section,numberless}{0pt}{14pt plus 2pt minus 2pt}{6pt}
+\titleformat{name=\subsection,numberless}{\needspace{3\baselineskip}\bfseries\normalsize}{}{0pt}{}
+\titlespacing*{name=\subsection,numberless}{0pt}{11pt plus 2pt minus 2pt}{4pt}
+
+% ---- 章节 opener ----
+\providecommand{\chapterintrolabel}{本章导读}
+\newcommand{\bookchapter}[3]{%
+  \clearpage\phantomsection
+  \addcontentsline{toc}{chapter}{#3}%
+  \markboth{#3}{}%
+  \thispagestyle{chapteropen}%
+  \vspace*{4pt}%
+  \ifx\relax#1\relax\else
+    {\color{teal}\sffamily\bfseries\small #1\par}%
+    \vspace{4pt}%
+  \fi
+  {\raggedright\Huge\bfseries #2\par}%
+  \vspace{9pt}%
+  {\color{teal}\noindent\rule{\linewidth}{2.2pt}\par}%
+  \vspace{13pt}%
+}
+\newcommand{\bookchapterone}[1]{\bookchapter{\relax}{#1}{#1}}
+\newcommand{\booksection}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}\markright{#1}}
+\newcommand{\booksubsection}[1]{\subsection*{#1}}
+\newcommand{\chapterintro}[1]{%
+  \begin{tcolorbox}[breakable,enhanced,colback=sumbg,colframe=teal,boxrule=0pt,
+    leftrule=2.5pt,arc=1.5pt,left=10pt,right=10pt,top=7pt,bottom=7pt]
+  {\color{teal}\sffamily\bfseries\small \chapterintrolabel\par}\smallskip
+  {\small #1}
+  \end{tcolorbox}
+  \vspace{5pt}%
+}
+
+% ---- 篇 opener ----
+\newcommand{\bookpart}[1]{%
+  \clearpage\phantomsection
+  \addcontentsline{toc}{part}{#1}%
+  \markboth{#1}{}%
+  \thispagestyle{chapteropen}%
+  \vspace*{0.14\textheight}%
+  {\color{teal}\noindent\rule{\linewidth}{2.2pt}\par}%
+  \vspace{18pt}%
+  {\raggedright\Huge\bfseries #1\par}%
+  \vspace{20pt}%
+}
+\newenvironment{partintro}{%
+  \begin{tcolorbox}[breakable,enhanced,colback=infobg,colframe=deepblue,boxrule=0pt,
+    leftrule=3pt,arc=1.5pt,left=12pt,right=12pt,top=9pt,bottom=9pt]\small}
+  {\end{tcolorbox}\par\vfill}
+
+% ---- 四色提示框 ----
+% 图标由管线按字体栈覆盖：MiSans 组含 ◆ ! > ★，其他字体栈用 ▲ ● ※
+\providecommand{\tcbiconinfo}{◆}
+\providecommand{\tcbiconwarn}{!}
+\providecommand{\tcbiconprac}{>}
+\providecommand{\tcbiconsum}{★}
+\newtcolorbox{tcbinfo}[1]{breakable,enhanced,colback=infobg,
+  colframe=deepblue!35,boxrule=0pt,leftrule=3pt,arc=1.5pt,
+  left=10pt,right=10pt,top=7pt,bottom=7pt,
+  fonttitle=\bfseries\sffamily,
+  title={\textcolor{deepblue}{\tcbiconinfo}\hspace{0.35em}#1},coltitle=deepblue}
+\newtcolorbox{tcbwarn}[1]{breakable,enhanced,colback=warnbg,
+  colframe=orange!65,boxrule=0pt,leftrule=3pt,arc=1.5pt,
+  left=10pt,right=10pt,top=7pt,bottom=7pt,
+  fonttitle=\bfseries\sffamily,
+  title={\textcolor{orange!85!red}{\tcbiconwarn}\hspace{0.35em}#1},coltitle=orange!85!red}
+\newtcolorbox{tcbpractice}[1]{breakable,enhanced,colback=pracbg,
+  colframe=teal!55,boxrule=0pt,leftrule=3pt,arc=1.5pt,
+  left=10pt,right=10pt,top=7pt,bottom=7pt,
+  fonttitle=\bfseries\sffamily,
+  title={\textcolor{teal!80!black}{\tcbiconprac}\hspace{0.35em}#1},coltitle=teal!80!black}
+\newtcolorbox{tcbsummary}[1]{breakable,enhanced,colback=sumbg,
+  colframe=slate!40,boxrule=0pt,leftrule=3pt,arc=1.5pt,
+  left=10pt,right=10pt,top=7pt,bottom=7pt,
+  fonttitle=\bfseries\sffamily,
+  title={\textcolor{slate}{\tcbiconsum}\hspace{0.35em}#1},coltitle=slate}
+
+% ---- 代码块 ----
+\lstdefinestyle{bookcode}{basicstyle=\ttfamily\small,breaklines=true,
+  breakatwhitespace=false,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,tabsize=2,extendedchars=true,
+  keywordstyle=\color{deepblue}\bfseries,commentstyle=\color{slate}\itshape,
+  stringstyle=\color{teal!75!black}}
+% bookkit 管线沿用带底纹与边框的整块代码样式
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codebg},
+  frame=single,framerule=0.3pt,rulecolor=\color{gray!60},
+  breaklines=true,breakatwhitespace=false,
+  columns=fullflexible,keepspaces=true,
+  xleftmargin=6pt,xrightmargin=6pt,
+  aboveskip=6pt,belowskip=6pt,
+  showstringspaces=false,tabsize=2,
+  extendedchars=true,
+}
+\lstdefinelanguage{Kotlin}{keywords={fun,val,var,class,object,interface,when,if,else,return,for,while,import,package,is,in,null,true,false,this,override,suspend,data,private,composable},sensitive=true,comment=[l]{//},morecomment=[s]{/*}{*/},morestring=[b]"}
+\lstdefinelanguage{Swift}{keywords={func,let,var,class,struct,enum,protocol,import,if,else,return,for,in,while,guard,switch,case,default,try,catch,self,init,nil,true,false,some,any},sensitive=true,comment=[l]{//},morecomment=[s]{/*}{*/},morestring=[b]"}
+\lstdefinelanguage{JavaScript}{keywords={function,const,let,var,if,else,return,for,while,class,import,export,from,async,await,new,try,catch,null,true,false,this},sensitive=true,comment=[l]{//},morecomment=[s]{/*}{*/},morestring=[b]"}
+\lstdefinelanguage{TypeScript}{keywords={function,const,let,var,if,else,return,for,while,class,import,export,from,async,await,new,try,catch,null,true,false,this,interface,type,enum,implements,extends,public,private,readonly,as},sensitive=true,comment=[l]{//},morecomment=[s]{/*}{*/},morestring=[b]"}
+
+% ---- 流程图小方块 ----
+\newtcbox{\chipi}{on line,colback=infobg,colframe=deepblue!55,
+  boxrule=0.6pt,arc=2.5pt,left=5pt,right=5pt,top=2.5pt,bottom=2.5pt,
+  fontupper=\small}
+\newtcbox{\chipg}{on line,colback=pracbg,colframe=teal!70,
+  boxrule=0.6pt,arc=2.5pt,left=5pt,right=5pt,top=2.5pt,bottom=2.5pt,
+  fontupper=\small}
+\newtcbox{\chipr}{on line,colback=warnbg,colframe=red!55,
+  boxrule=0.6pt,arc=2.5pt,left=5pt,right=5pt,top=2.5pt,bottom=2.5pt,
+  fontupper=\small}
+\newtcbox{\chipa}{on line,colback=warnbg,colframe=orange!65,
+  boxrule=0.6pt,arc=2.5pt,left=5pt,right=5pt,top=2.5pt,bottom=2.5pt,
+  fontupper=\small}
+\newtcbox{\chips}{on line,colback=sumbg,colframe=slate!45,
+  boxrule=0.6pt,arc=2.5pt,left=5pt,right=5pt,top=2.5pt,bottom=2.5pt,
+  fontupper=\small}
+
+% ---- 表格 ----
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{5pt}
+
+% ---- 目录 ----
+\makeatletter
+\renewcommand*\l@part[2]{%
+  \par\vspace{14pt}%
+  \noindent\colorbox{deepblue}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \color{white}\sffamily\bfseries\large\strut #1\strut}}\par
+  \nobreak\vskip 2pt
+  \nobreak\hbox to\linewidth{\hfill #2}\par
+  \vspace{3pt}}
+\makeatother
+\titlecontents{chapter}[0pt]{\addvspace{5pt}\bfseries}{}{}%
+{\titlerule*[0.6pt]{.}\thecontentspage}{}
+\titlecontents{section}[1.7em]{\addvspace{1pt}\small\color{slate}}{}{}%
+{\titlerule*[0.6pt]{.}\thecontentspage}{}
+
+\setlist{nosep,leftmargin=1.7em}
+\setlist[itemize,1]{label=\textcolor{teal}{\textbullet}}
+\setlist[enumerate,1]{label=\textcolor{deepblue}{\arabic*.}}

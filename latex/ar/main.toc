@@ -1,453 +1,455 @@
 \xpg@aux {}{arabic}
-\contentsline {part}{أولًا: قسم الأساسيات (الفصول 0-7)}{\pLRE {٢}}{part*.2}%
-\contentsline {chapter}{الفصل 0: ثلاث حقائق نقولها قبل أن نبدأ}{\pLRE {٢}}{chapter*.3}%
+\contentsline {part}{أولًا: قسم الأساسيات (الفصول 0-7)}{\pLRE {١}}{section*.2}%
+\contentsline {chapter}{الفصل 0: ثلاث حقائق نقولها قبل أن نبدأ}{\pLRE {٢}}{section*.3}%
 \contentsline {section}{أولاً: ماذا يمكن أن يساعدك هذا الكتاب؟ (وما لا يستطيع فعله)}{\pLRE {٢}}{section*.4}%
 \contentsline {section}{ثانياً: شرح “الرموز” لدينا}{\pLRE {٢}}{section*.4}%
 \contentsline {section}{ثالثاً: Android و iOS، نتحدث عن كليهما}{\pLRE {٢}}{section*.4}%
 \contentsline {section}{خامساً: هاتفك “مخزن للأصول الرقمية”}{\pLRE {٣}}{Item.3}%
-\contentsline {chapter}{الفصل 1: تعال نتعرّف على هذا الجهاز}{\pLRE {٥}}{chapter*.5}%
+\contentsline {chapter}{الفصل 1: تعال نتعرّف على هذا الجهاز}{\pLRE {٥}}{section*.5}%
 \contentsline {section}{أولاً: “الأعضاء الداخلية” لعتاد الهاتف: تحليل معمّق}{\pLRE {٥}}{section*.6}%
-\contentsline {section}{ثانياً: نظام التشغيل: Android مقابل iOS مقابل HarmonyOS}{\pLRE {١٢}}{Item.11}%
-\contentsline {section}{ثالثاً: تحليل شامل لمنافذ الهاتف}{\pLRE {١٢}}{Item.11}%
-\contentsline {section}{رابعاً: نظام منتجات الهاتف وقواعد التسمية}{\pLRE {١٣}}{Item.11}%
-\contentsline {section}{سادساً: هاتفك، كم دوراً يلعب في الواقع؟}{\pLRE {١٥}}{Item.11}%
-\contentsline {section}{ملحق: تحليل توسيع ذاكرة هواتف Android}{\pLRE {١٦}}{Item.21}%
-\contentsline {section}{ملحق الفصل 1: موضوع نظام تشغيل HarmonyOS}{\pLRE {١٩}}{Item.25}%
-\contentsline {chapter}{الفصل 2: لا تجد ما تحتاجه على هاتفك، ماذا تفعل؟}{\pLRE {٢٣}}{chapter*.7}%
-\contentsline {section}{أولاً: نظام التخزين ثلاثي الطبقات: مستودعك الرقمي}{\pLRE {٢٣}}{section*.8}%
-\contentsline {section}{ثانياً: تعرّف على “مدير الملفات”}{\pLRE {٢٣}}{Item.32}%
-\contentsline {section}{ثالثاً: بنية نظام الملفات: فهم أعمق}{\pLRE {٢٤}}{Item.32}%
-\contentsline {section}{رابعاً: النسخ الاحتياطي للبيانات واستعادتها: تأمين بياناتك}{\pLRE {٢٤}}{Item.32}%
-\contentsline {section}{خامساً: أمان الملفات: حماية خصوصيتك}{\pLRE {٢٥}}{Item.35}%
-\contentsline {section}{سادساً: المساحة لا تكفي؟ قم بتنظيف كبير}{\pLRE {٢٥}}{Item.35}%
-\contentsline {section}{سابعاً: تحليل شامل لتنسيقات الملفات الشائعة}{\pLRE {٢٥}}{Item.35}%
-\contentsline {section}{ثامناً: إدارة الصور ونظام الملفات: اجعل الأصول منظمة}{\pLRE {٢٧}}{Item.35}%
-\contentsline {chapter}{الفصل 3: الشبكة لا تعمل، لا تستعجل إعادة التشغيل}{\pLRE {٣٠}}{chapter*.9}%
-\contentsline {section}{أولاً: شبكة الهاتف المحمول (4G/5G) والبيانات}{\pLRE {٣١}}{section*.10}%
-\contentsline {section}{ثانياً: Wi-Fi: الاتصال والمشاركة والأمان}{\pLRE {٣٢}}{section*.10}%
-\contentsline {section}{ثالثاً: بلوتوث: اللاعب الشامل للاتصال اللاسلكي قصير المدى}{\pLRE {٣٣}}{section*.10}%
-\contentsline {section}{خامساً: NFC: سحر اللمس}{\pLRE {٣٤}}{section*.10}%
-\contentsline {section}{سادساً: نقطة الاتصال الشخصية: تحويل الهاتف إلى موجّه Wi-Fi}{\pLRE {٣٥}}{section*.10}%
-\contentsline {chapter}{الفصل 4: قبل تثبيت أي تطبيق، انظر إليه ثلاث مرات}{\pLRE {٣٧}}{chapter*.11}%
-\contentsline {section}{أولاً: المتاجر الرسمية: “سوبر ماركت التطبيقات” الأكثر أماناً}{\pLRE {٣٧}}{section*.12}%
-\contentsline {section}{ثانياً: الوضع النقي/وضع الحماية: تفعيل “جدار الحماية” بهاتفك}{\pLRE {٣٧}}{section*.12}%
-\contentsline {section}{رابعاً: التثبيت والتحديث وإلغاء التثبيت}{\pLRE {٣٩}}{Item.47}%
-\contentsline {section}{خامساً: إدارة الأذونات: أنت“المدير” للتطبيق}{\pLRE {٣٩}}{Item.47}%
-\contentsline {section}{سادساً: مكونات حزمة تثبيت البرنامج}{\pLRE {٤٠}}{Item.50}%
-\contentsline {chapter}{الفصل 5: اضبط هاتفك بالطريقة التي تريحك}{\pLRE {٤٣}}{chapter*.13}%
-\contentsline {section}{أولاً: الصوت والاهتزاز}{\pLRE {٤٣}}{section*.14}%
-\contentsline {section}{ثانياً: العرض والسطوع}{\pLRE {٤٣}}{section*.14}%
-\contentsline {section}{ثالثاً: الخلفيات والسمات وسطح المكتب}{\pLRE {٤٣}}{section*.14}%
-\contentsline {section}{رابعاً: إعدادات الكفاءة: اجعل هاتفك“دماغاً مساعداً” لك}{\pLRE {٤٤}}{section*.14}%
-\contentsline {chapter}{الفصل 6: ضاع الهاتف ونسيت كلمة المرور، خُذ هذه الخطوات}{\pLRE {٥٠}}{chapter*.15}%
-\contentsline {section}{أولاً: قفل الشاشة: الخط الدفاعي الفيزيائي الأول}{\pLRE {٥٠}}{section*.16}%
-\contentsline {section}{ثانياً:“العثور على هاتفي”: الأداة النهائية لمكافحة السرقة}{\pLRE {٥٠}}{Item.82}%
-\contentsline {section}{ثالثاً: تحديث النظام: ترقيع الثغرات وسد العيوب}{\pLRE {٥١}}{Item.82}%
-\contentsline {section}{رابعاً: التعرف على الاحتيالعبر الاتصالات ومنعه}{\pLRE {٥١}}{Item.82}%
-\contentsline {section}{سادساً: حماية الخصوصية: بياناتك هي ممتلكاتك}{\pLRE {٥٣}}{Item.82}%
-\contentsline {section}{سابعاً: قائمة“الإسعافات الأولية”بعد الفقد/السرقة}{\pLRE {٥٤}}{Item.82}%
-\contentsline {section}{ثامناً: أمان بطاقة SIM وeSIM}{\pLRE {٥٤}}{Item.88}%
-\contentsline {chapter}{الفصل 7: تحليل شامل للوظائف المتقدمة}{\pLRE {٥٦}}{chapter*.17}%
-\contentsline {section}{أولاً: اتصال الأقمار الصناعية: الاستغاثة حتى دون إشارة}{\pLRE {٥٦}}{section*.18}%
-\contentsline {section}{ثانياً: الاتصال دون شبكة: طريقة جديدة للاتصال قصير المدى}{\pLRE {٥٧}}{Item.95}%
-\contentsline {section}{ثالثاً: كشف الحوادث: إنقاذ الأرواح في اللحظات الحرجة}{\pLRE {٥٧}}{Item.95}%
-\contentsline {section}{رابعاً: تقنية SparkLink: الاتصال اللاسلكي للجيل القادم}{\pLRE {٥٨}}{Item.98}%
-\contentsline {part}{ثانياً: قسم البرمجيات (الفصول 8-14)}{\pLRE {٦١}}{part*.19}%
-\contentsline {chapter}{الفصل 8: الاتصالات: الرسائل النصية والمكالمات والتواصل الاجتماعي}{\pLRE {٦١}}{chapter*.20}%
-\contentsline {section}{أولاً: الميزات المتقدمة لتطبيق الهاتف}{\pLRE {٦١}}{section*.21}%
-\contentsline {section}{ثانيًا: الرسائل النصية وiMessage/RCS}{\pLRE {٦٣}}{section*.21}%
-\contentsline {section}{ثالثًا: WeChat/QQ: إدارة تطبيقات التواصل الاجتماعي الشاملة}{\pLRE {٦٤}}{section*.21}%
-\contentsline {section}{رابعًا: مقارنة مكالمات الفيديو}{\pLRE {٦٦}}{Item.106}%
-\contentsline {section}{خامسًا: البريد الإلكتروني: الإعداد والاستخدام على الهاتف}{\pLRE {٦٧}}{Item.106}%
-\contentsline {chapter}{الفصل 9: العمل والتعلم عبر الهاتف المحمول}{\pLRE {٦٩}}{chapter*.22}%
-\contentsline {section}{أولاً: معالجة المستندات: التحرير والإبداع في راحة اليد}{\pLRE {٦٩}}{section*.23}%
-\contentsline {section}{خامساً: سيناريو عمل حقيقي عبر الهاتف المحمول}{\pLRE {٧١}}{section*.23}%
-\contentsline {chapter}{الفصل 10: الدفع عبر الهاتف المحمول والخدمات الحياتية}{\pLRE {٧٣}}{chapter*.24}%
-\contentsline {section}{أولاً: كيف تربط البطاقة البنكية فعلياً؟}{\pLRE {٧٣}}{section*.25}%
-\contentsline {section}{ثانياً: رمز الدفع هو “من يراه يستلم المال”}{\pLRE {٧٣}}{Item.128}%
-\contentsline {section}{رابعاً: الحافلات والمترو: الهاتف هو بطاقة المواصلات}{\pLRE {٧٤}}{Item.128}%
-\contentsline {section}{خامساً: فواتير الخدمات، توصيل الطعام، وطلب السيارات}{\pLRE {٧٤}}{Item.128}%
-\contentsline {chapter}{الفصل 11: الصورة الجيدة أهم من كثرة الصور}{\pLRE {٧٧}}{chapter*.26}%
-\contentsline {section}{أولاً: هل وقعت في هذه الأخطاء أيضاً؟}{\pLRE {٧٧}}{section*.27}%
-\contentsline {section}{ثانياً: حيل صغيرة لرفع نسبة الصور الجيدة فوراً}{\pLRE {٧٧}}{section*.27}%
-\contentsline {section}{ثالثاً: وضع البورتريه والوضع الاحترافي}{\pLRE {٧٨}}{section*.27}%
-\contentsline {section}{رابعاً: تحرير الصور: لا تبالغ، المعتدل هو الأفضل}{\pLRE {٧٨}}{section*.27}%
-\contentsline {section}{خامساً: ماذا تفعل بكثرة الصور؟ استراتيجيات التنظيم}{\pLRE {٧٩}}{section*.27}%
-\contentsline {section}{سادساً: لقطات الشاشة وتسجيل الشاشة}{\pLRE {٧٩}}{section*.27}%
-\contentsline {section}{ملحق الفصل 11: المعارف التقنية للتصوير الاحترافي}{\pLRE {٨٠}}{Item.137}%
-\contentsline {chapter}{الفصل 12: الترفيه الصوتي والمرئي والقراءة}{\pLRE {٨٩}}{chapter*.28}%
-\contentsline {section}{ثانياً: البودكاست: “رفيق الأذن” في طريق العمل}{\pLRE {٨٩}}{section*.29}%
-\contentsline {section}{ثالثاً: مشاهدة الفيديو: من المشغّل إلى البث، الطريقة الصحيحة}{\pLRE {٩٠}}{section*.29}%
-\contentsline {section}{خامساً: ألعاب الهاتف: استمتع دون إيذاء الهاتف}{\pLRE {٩١}}{section*.29}%
-\contentsline {chapter}{الفصل 13: أي التطبيقات تستحق التثبيت، وأيها يجب أن تتجنبه؟}{\pLRE {٩٣}}{chapter*.30}%
-\contentsline {section}{أولاً: أدوات الإنتاجية: إدارة وقتك وانتباهك}{\pLRE {٩٣}}{section*.31}%
-\contentsline {section}{ثانيًا: الصحة والرياضة}{\pLRE {٩٥}}{section*.31}%
-\contentsline {section}{ثالثًا: السفر والتنقل}{\pLRE {٩٧}}{section*.31}%
-\contentsline {section}{رابعًا: مدخل لأدوات الأتمتة}{\pLRE {٩٨}}{section*.31}%
-\contentsline {section}{خامسًا: المتصفحات ومحركات البحث: بوابتك إلى المعلومات}{\pLRE {٩٨}}{section*.31}%
-\contentsline {section}{سادسًا: أدوات النظام المفيدة: التنظيف ومنع الإزعاج والحماية}{\pLRE {١٠١}}{Item.157}%
-\contentsline {section}{سابعًا: تحذيرات الطقس والكوارث الطبيعية والزلازل}{\pLRE {١٠٣}}{Item.161}%
-\contentsline {chapter}{الفصل 14: موضوع خاص عن مديري كلمات المرور}{\pLRE {١١١}}{chapter*.32}%
-\contentsline {section}{أولاً: لماذا تحتاج إلى مدير كلمات المرور؟}{\pLRE {١١١}}{section*.33}%
-\contentsline {section}{ثانياً: مبدأ عمل مدير كلمات المرور}{\pLRE {١١١}}{section*.33}%
-\contentsline {section}{ثالثاً: مقدمة عن مبادئ التشفير}{\pLRE {١١١}}{Item.173}%
-\contentsline {section}{رابعاً: توصيات مديري كلمات المرور الرئيسيين}{\pLRE {١١٣}}{Item.177}%
-\contentsline {section}{خامساً: التقييم الحقيقي لقوة كلمة المرور}{\pLRE {١١٣}}{Item.177}%
-\contentsline {section}{سادساً: Passkey: مستقبل تسجيل الدخول بدون كلمة مرور}{\pLRE {١١٥}}{Item.183}%
-\contentsline {section}{سبعة: مفاتيح الأمان المادية}{\pLRE {١١٧}}{Item.200}%
-\contentsline {section}{ثمانية: مشاركة كلمات المرور للأسرة/الفريق}{\pLRE {١١٨}}{Item.206}%
-\contentsline {section}{تسعة: أفضل ممارسات استخدام مدير كلمات المرور}{\pLRE {١٢١}}{Item.218}%
-\contentsline {part}{ثالثاً: القسم المتقدم (الفصول 15-20)}{\pLRE {١٢٤}}{part*.34}%
-\contentsline {chapter}{الفصل 15: مرّتا شحن في اليوم، البطارية أم عاداتك؟}{\pLRE {١٢٤}}{chapter*.35}%
-\contentsline {section}{أولاً: كيف تعمل البطارية؟ دورات الشحن ومستوى الصحة}{\pLRE {١٢٤}}{section*.36}%
-\contentsline {section}{خمسة: هذه هي نصائح توفير الطاقة الحقيقية}{\pLRE {١٢٩}}{Item.227}%
-\contentsline {chapter}{الفصل 16: تبديل الهاتف، هذه الحسابات تُفقد وهذه لا تُفقد}{\pLRE {١٣٠}}{chapter*.37}%
-\contentsline {section}{أولاً: حساب هاتفك، ماذا يدير فعلاً؟}{\pLRE {١٣٠}}{section*.38}%
-\contentsline {section}{ثانياً: ثلاثة أمور يجب فعلها، الآن فوراً}{\pLRE {١٣٠}}{section*.38}%
-\contentsline {section}{ثالثاً: iCloud: “الهواء” لمستخدمي Apple}{\pLRE {١٣١}}{Item.233}%
-\contentsline {section}{رابعاً: المزامنة والنسخ الاحتياطي، لا تخلط بينهما}{\pLRE {١٣٢}}{Item.233}%
-\contentsline {section}{خامساً: مصفوفة حسابات مستخدم أندرويد}{\pLRE {١٣٢}}{Item.233}%
-\contentsline {section}{سادساً: المشاركة العائلية: ليستفيد أفراد العائلة أيضاً}{\pLRE {١٣٣}}{Item.233}%
-\contentsline {chapter}{الفصل 17: ربط الهاتف بالأجهزة الأخرى}{\pLRE {١٣٤}}{chapter*.39}%
-\contentsline {section}{ثانياً: العرض على التلفاز: ليشاهد الجميع معاً}{\pLRE {١٣٤}}{section*.40}%
-\contentsline {section}{ثالثاً: مع الساعات الذكية/الأساور: مدير صحة على معصمك}{\pLRE {١٣٥}}{section*.40}%
-\contentsline {section}{رابعاً: مع المنزل الذكي: الهاتف هو “المفتاح الرئيسي” للمنزل}{\pLRE {١٣٥}}{section*.40}%
-\contentsline {section}{خامساً: سماعات ومكبرات صوت Bluetooth: حرية اللاسلك}{\pLRE {١٣٦}}{section*.40}%
-\contentsline {section}{سادساً: مع نظام السيارة: شريك آمن أثناء القيادة}{\pLRE {١٣٧}}{section*.40}%
-\contentsline {section}{سابعاً: الأمان والخصوصية في الربط}{\pLRE {١٣٧}}{section*.40}%
-\contentsline {chapter}{الفصل 18: خُذ نسخة احتياطية، لا في اليوم الذي تحتاجها}{\pLRE {١٣٩}}{chapter*.41}%
-\contentsline {section}{أولاً: اعرف أولاً: ما الذي إذا فُقد من هاتفك لا يعود}{\pLRE {١٣٩}}{section*.42}%
-\contentsline {section}{رابعاً: دليل تغيير الهاتف: من الهاتف القديم إلى الجديد}{\pLRE {١٤١}}{section*.42}%
-\contentsline {chapter}{الفصل 19: الهاتف تعطّل، لا تتسرع في إصلاحه}{\pLRE {١٤٣}}{chapter*.43}%
-\contentsline {section}{أولاً: بطء الهاتف وارتفاع حرارته — أكثر الأسئلة شيوعاً}{\pLRE {١٤٣}}{section*.44}%
-\contentsline {section}{ثالثاً: عدم الشحن أو الشحن البطيء — قد لا يكون ذنب البطارية}{\pLRE {١٤٤}}{Item.257}%
-\contentsline {section}{رابعاً: عدم الاتصال بالشبكة، انقطاع Wi-Fi المتكرر}{\pLRE {١٤٤}}{Item.257}%
-\contentsline {section}{خامساً: مشاكل الشاشة: لمس غير حساس، وميض، آثار باقية}{\pLRE {١٤٥}}{Item.261}%
-\contentsline {section}{سادساً: عدم الإقلاع، التعثّر عند شاشة الشعار — لا تذعر}{\pLRE {١٤٥}}{Item.261}%
-\contentsline {section}{سابعاً: مشاكل الصوت: السماعة لا تعمل، صوت المكالمة منخفض}{\pLRE {١٤٥}}{Item.261}%
-\contentsline {section}{ثامناً: الصيانة الرسمية، تجنّب هذه الفخاخ}{\pLRE {١٤٦}}{Item.261}%
-\contentsline {section}{الفصل 20: وضع المطور والصلاحيات المتقدمة}{\pLRE {١٤٧}}{Item.266}%
-\contentsline {section}{ملحق الفصل 20:Termux — بيئة طرف Linux محمولة على أجهزة Android}{\pLRE {١٥٤}}{Item.279}%
-\contentsline {part}{رابعاً: قسم ما بعد الأساسيات (الفصول 21-26)}{\pLRE {١٥٩}}{part*.45}%
-\contentsline {chapter}{الفصل 21: هل تتصل فعلاً بـ Wi-Fi العام؟}{\pLRE {١٥٩}}{chapter*.46}%
-\contentsline {section}{أولًا: VPN — “عباءة الإخفاء” داخل الشبكة}{\pLRE {١٥٩}}{section*.47}%
-\contentsline {section}{ثانيًا: “الفخ الحلو” لشبكات Wi-Fi العامة — أخطر مما تتخيل}{\pLRE {١٦٠}}{section*.47}%
-\contentsline {section}{ثالثًا: كيف يحميك HTTPS؟ — مصافحة SSL/TLS}{\pLRE {١٦٠}}{section*.47}%
-\contentsline {section}{رابعًا: أمان DNS — هل “دليل هاتف الشبكة” الخاص بك آمن؟}{\pLRE {١٦١}}{Item.291}%
-\contentsline {section}{خامسًا: هل “التصفح المتخفي” يمنحك إخفاءً حقيقيًا؟}{\pLRE {١٦١}}{Item.291}%
-\contentsline {section}{سادسًا: خصوصية المتصفح — لا تدع المتصفح يبيعك}{\pLRE {١٦٢}}{Item.291}%
-\contentsline {section}{سابعًا: قائمة أمان عملية — ابدأ بحماية نفسك من الآن}{\pLRE {١٦٢}}{Item.291}%
-\contentsline {chapter}{الفصل 22: ما الذي يفعله الذكاء الاصطناعي في هاتفك فعلاً؟}{\pLRE {١٦٤}}{chapter*.48}%
-\contentsline {section}{ثانيًا: المساعد الصوتي — كيف يفهمك “سكرتير الصوت” الخاص بك؟}{\pLRE {١٦٤}}{section*.49}%
-\contentsline {section}{خامسًا: بعض سيناريوهات التطبيق النموذجية والتطبيق العملي}{\pLRE {١٦٦}}{Item.304}%
-\contentsline {chapter}{الفصل 23: خلّ الهاتف ينفّذ المهام المتتالية عنك}{\pLRE {١٧٣}}{chapter*.50}%
-\contentsline {section}{أولًا: ما هي الأتمتة بالضبط؟}{\pLRE {١٧٣}}{section*.51}%
-\contentsline {section}{ثالثًا: أتمتة Android — Tasker وأصدقاؤه}{\pLRE {١٧٤}}{Item.327}%
-\contentsline {section}{رابعًا: التطبيقات اليومية للتفكير الآلي}{\pLRE {١٧٥}}{Item.327}%
-\contentsline {section}{خامسًا: دليل تجنب الأخطاء — المشكلات الشائعة في الأتمتة}{\pLRE {١٧٦}}{Item.327}%
-\contentsline {chapter}{ملحق الفصل 23: دليل البدء في GitHub — من استضافة الأكواد إلى منصة التعاون}{\pLRE {١٧٨}}{chapter*.52}%
-\contentsline {section}{أولًا: ما هو GitHub بالضبط؟}{\pLRE {١٧٨}}{section*.53}%
-\contentsline {section}{ثانيًا: الفرق بين Git و GitHub (مفاهيم أساسية!)}{\pLRE {١٧٨}}{section*.53}%
-\contentsline {section}{ثالثًا: المفاهيم والوظائف الأساسية في GitHub}{\pLRE {١٧٩}}{section*.53}%
-\contentsline {section}{رابعًا: التسجيل والبدء — أنشئ أول مستودع لك في خمس دقائق}{\pLRE {١٨٠}}{section*.53}%
-\contentsline {section}{خامسًا: سير العمل الأساسي — من المحلي إلى السحابة}{\pLRE {١٨١}}{Item.340}%
-\contentsline {section}{سادسًا: سير عمل تعاون الفريق — كيف يعمل Pull Request}{\pLRE {١٨١}}{Item.345}%
-\contentsline {section}{سابعًا: سيناريوهات التطبيق النموذجية لـ GitHub}{\pLRE {١٨٢}}{Item.351}%
-\contentsline {section}{ثامنًا: نصائح للمبتدئين}{\pLRE {١٨٣}}{Item.351}%
-\contentsline {section}{تاسعًا: الخلاصة — لماذا يجب على الجميع فهم GitHub}{\pLRE {١٨٤}}{Item.351}%
-\contentsline {chapter}{الفصل 24: تحليل عميق لصلاحيات Root وقفل BL}{\pLRE {١٨٥}}{chapter*.54}%
-\contentsline {section}{أولًا: فهم متعمق لـ Bootloader}{\pLRE {١٨٥}}{section*.55}%
-\contentsline {section}{ثانيًا: العملية التفصيلية لفك قفل BL (باستخدام شاومي كمثال)}{\pLRE {١٨٦}}{Item.359}%
-\contentsline {section}{ثالثًا: حلول Root المتعددة}{\pLRE {١٨٧}}{Item.363}%
-\contentsline {section}{رابعًا: مدخل إلى فلاش النظام}{\pLRE {١٨٧}}{Item.363}%
-\contentsline {section}{خمسة: Samsung Knox: الثمن غير القابل للعكس لفتح BL}{\pLRE {١٨٧}}{Item.363}%
-\contentsline {section}{ستة: أسئلة شائعة (Q\& A)}{\pLRE {١٨٨}}{Item.363}%
-\contentsline {chapter}{الفصل 25: قبل أن تبيع هاتفك القديم، افعل هذه الأشياء}{\pLRE {١٨٩}}{chapter*.56}%
-\contentsline {section}{ثانيًا: التراث الرقمي — أين تضع روحك الاجتماعية؟}{\pLRE {١٩٠}}{Item.368}%
-\contentsline {section}{ثالثًا: الرحلة الأخيرة الصديقة للبيئة}{\pLRE {١٩٤}}{Item.379}%
-\contentsline {chapter}{الفصل 26: التقنيات الجديدة، انتظر}{\pLRE {١٩٧}}{chapter*.57}%
-\contentsline {section}{واحد: هاتف AI: حيلة تسويق أم تغيير حقيقي؟}{\pLRE {١٩٧}}{section*.58}%
-\contentsline {section}{خمسة: 6G وWi-Fi 7: سرعة وحدود الجيل القادم من الاتصال}{\pLRE {١٩٩}}{section*.58}%
-\contentsline {section}{سبعة: نظرة سريعة على الفصل: جملة واحدة لتذكر هذه الحدود}{\pLRE {٢٠٠}}{section*.58}%
-\contentsline {part}{خامساً: القسم العملي (الفصول 27-32)}{\pLRE {٢٠٢}}{part*.59}%
-\contentsline {chapter}{الفصل 27: اضبط هاتف والديك}{\pLRE {٢٠٢}}{chapter*.60}%
-\contentsline {section}{واحد: الخطوة الأولى: تفعيل “الوضع البسيط” — الهاتف يصبح أنظف}{\pLRE {٢٠٢}}{section*.61}%
-\contentsline {section}{ثلاثة: مكافحة الاحتيال — هذا القسم اقرأه مع كبار السن}{\pLRE {٢٠٤}}{Item.398}%
-\contentsline {section}{خمسة: “تعديل WeChat لكبار السن” — قل هذه الجمل للوالدين}{\pLRE {٢٠٥}}{Item.401}%
-\contentsline {section}{ستة: ماذا لو ضاع الهاتف؟ اصنع “خطة طوارئ” لكبار السن}{\pLRE {٢٠٦}}{Item.401}%
-\contentsline {section}{ثمانية: الوظائف الصحية — الهاتف ليس مجرد أداة اتصال}{\pLRE {٢٠٦}}{Item.404}%
-\contentsline {chapter}{الفصل 28: قبل أن تشتري الهاتف، احسم هذه الثلاثة}{\pLRE {٢٠٨}}{chapter*.62}%
-\contentsline {section}{صفر: طريقة ثلاث خطوات: الاحتياج الميزانية الموديل}{\pLRE {٢٠٨}}{section*.63}%
-\contentsline {section}{اثنان: توصيات حسب الميزانية (بناءً على سوق منتصف 2026)}{\pLRE {٢٠٩}}{Item.407}%
-\contentsline {section}{ثلاثة: اختيار الهاتف حسب السيناريو — ما احتياجك؟}{\pLRE {٢١١}}{Item.407}%
-\contentsline {section}{أربعة: خمسة فخاخ شائعة — راجعها قبل الشراء}{\pLRE {٢١١}}{Item.407}%
-\contentsline {section}{خمسة: متى يكون الشراء أكثر جدوى؟}{\pLRE {٢١٢}}{Item.412}%
-\contentsline {section}{ستة: اختيار القناة — أين تشتري بثقة؟}{\pLRE {٢١٢}}{Item.412}%
-\contentsline {chapter}{الفصل 29: هل تعرف حقاً كم ساعة تقضي على هاتفك؟}{\pLRE {٢١٤}}{chapter*.64}%
-\contentsline {section}{واحد: انظر “وقت الشاشة” أولاً — الأرقام توقظ}{\pLRE {٢١٤}}{section*.65}%
-\contentsline {section}{اثنان: ضع “حداً يومياً” للتطبيقات — ضع مقيّد سرعة لنفسك}{\pLRE {٢١٤}}{section*.65}%
-\contentsline {section}{أربعة: حماية العين بالعادة لا بالتطبيق — قاعدة 20-20-20}{\pLRE {٢١٥}}{Item.420}%
-\contentsline {section}{خمسة: دليل إنقاذ الرقبة “للمنخفضين”}{\pLRE {٢١٥}}{Item.420}%
-\contentsline {section}{ستة: النوم والهاتف — العادة التي يجب تغييرها في غرفة النوم}{\pLRE {٢١٦}}{Item.420}%
-\contentsline {section}{سبعة: قلق المعلومات — تعلم “العمى الاختياري”}{\pLRE {٢١٦}}{Item.420}%
-\contentsline {chapter}{الفصل 30: عرض الشاشة والعروض التقديمية والاتصال بالسيارة}{\pLRE {٢١٨}}{chapter*.66}%
-\contentsline {section}{واحد: ثلاثة معسكرات للبث اللاسلكي — لا تخلط بينها}{\pLRE {٢١٨}}{section*.67}%
-\contentsline {section}{اثنان: البث السلكي — أكثر استقراراً وصفر تأخير}{\pLRE {٢١٩}}{section*.67}%
-\contentsline {section}{ثلاثة: الهاتف يتحول لحاسوب — وضع سطح المكتب}{\pLRE {٢١٩}}{section*.67}%
-\contentsline {section}{خمسة: بث غرفة الاجتماعات عملياً — بلا ارتباك}{\pLRE {٢٢٠}}{section*.67}%
-\contentsline {chapter}{الفصل 31: مقدمة في تصوير الفيديوهات القصيرة وإنشاء المحتوى}{\pLRE {٢٢١}}{chapter*.68}%
-\contentsline {section}{واحد: فكر قبل التصوير: لمن تصور؟}{\pLRE {٢٢١}}{section*.69}%
-\contentsline {section}{اثنان: إعدادات التصوير الأساسية — 5 أمور قبل البدء}{\pLRE {٢٢١}}{Item.435}%
-\contentsline {section}{ثلاثة: خمس حركات كاميرا — اجعل الصورة “تتحرك”}{\pLRE {٢٢٢}}{Item.440}%
-\contentsline {section}{أربعة: مونتاج للمبتدئين — JianYing يكفي}{\pLRE {٢٢٢}}{Item.440}%
-\contentsline {section}{خمسة: أهمية الغلاف — 70\% يحكمون بالغلاف}{\pLRE {٢٢٢}}{Item.446}%
-\contentsline {section}{ستة: ثلاث قواعد لإنشاء المحتوى}{\pLRE {٢٢٣}}{Item.446}%
-\contentsline {chapter}{الفصل 32: من المُلح، ثلاثون ثانية لإيقاف النزيف}{\pLRE {٢٢٤}}{chapter*.70}%
-\contentsline {section}{السيناريو 1: فقدان الهاتف/سرقته — الـ 30 دقيقة الذهبية}{\pLRE {٢٢٥}}{Item.461}%
-\contentsline {section}{السيناريو 2: التعرض للاحتيال — الفترة الذهبية 72 ساعة}{\pLRE {٢٢٦}}{Item.470}%
-\contentsline {section}{السيناريو 3: إصابة الهاتف بفيروس/حصان طروادة — ماذا تفعل؟}{\pLRE {٢٢٦}}{Item.476}%
-\contentsline {section}{السيناريو 4: سرقة الحساب — استعد السيطرة بسرعة}{\pLRE {٢٢٧}}{Item.476}%
-\contentsline {section}{السيناريو 5: استلام رسالة ابتزاز — لا تخف ولا تدفع}{\pLRE {٢٢٧}}{Item.482}%
-\contentsline {section}{السيناريو 7: هجوم SIM swap (خطف SIM) — «سرقة» رقمك}{\pLRE {٢٢٨}}{Item.487}%
-\contentsline {part}{سادسًا: قسم النظرة المستقبلية واتصال السيارة (الفصول 33-34)}{\pLRE {٢٣٢}}{part*.71}%
-\contentsline {chapter}{الفصل 33: كيف سيبدو الهاتف بعد عشر سنوات؟}{\pLRE {٢٣٢}}{chapter*.72}%
-\contentsline {section}{اثنان: واجهة الدماغ والحاسوب: الفكر كوسيلة تفاعل}{\pLRE {٢٣٢}}{section*.73}%
-\contentsline {section}{ثلاثة: “اختفاء” الهاتف وأساس الهوية الجديد}{\pLRE {٢٣٣}}{section*.73}%
-\contentsline {section}{أربعة: تأملات أخلاقية: هل نحن سادة الهاتف؟}{\pLRE {٢٣٣}}{section*.73}%
-\contentsline {section}{خمسة: ابقَ متصلاً وابقَ مستقلاً — فلسفة حياتك الرقمية}{\pLRE {٢٣٣}}{section*.73}%
-\contentsline {chapter}{الفصل 34: الهاتف والسيارة، اربط بينهما بلا تعقيد}{\pLRE {٢٣٥}}{chapter*.74}%
-\contentsline {section}{واحد: ثلاثة مسارات لاتصال السيارة}{\pLRE {٢٣٥}}{section*.75}%
-\contentsline {section}{اثنان: مقارنة CarPlay / Android Auto / HiCar}{\pLRE {٢٣٥}}{section*.75}%
-\contentsline {section}{رابعاً: أنظمة سيارات الشركات الناشئة}{\pLRE {٢٣٦}}{section*.75}%
-\contentsline {section}{خامساً: الهاتف كنظام سيارة — هل يصلح؟}{\pLRE {٢٣٧}}{section*.75}%
-\contentsline {section}{سادساً: نصائح عملية}{\pLRE {٢٣٧}}{section*.75}%
-\contentsline {part}{الأطفال والهاتف: موضوع خاص (الفصول 35-36)}{\pLRE {٢٤٠}}{part*.76}%
-\contentsline {chapter}{الفصل 35: تعطِ طفلك هاتفاً، ثم اتفقوا على القواعد}{\pLRE {٢٤٠}}{chapter*.77}%
-\contentsline {section}{أولاً: متى نعطي الطفل هاتفاً؟}{\pLRE {٢٤٠}}{section*.78}%
-\contentsline {section}{ثانياً: دليل شامل لنظام رقابة الوالدين}{\pLRE {٢٤١}}{section*.78}%
-\contentsline {section}{ثالثاً: وضع الشباب}{\pLRE {٢٤٢}}{section*.78}%
-\contentsline {section}{رابعاً: تعليم آداب الإنترنت}{\pLRE {٢٤٢}}{section*.78}%
-\contentsline {section}{خامساً: عادات الاستخدام الصحي}{\pLRE {٢٤٣}}{section*.78}%
-\contentsline {section}{سادساً: التراث الرقمي والأطفال}{\pLRE {٢٤٣}}{section*.78}%
-\contentsline {chapter}{الفصل 36: الأجهزة الكثيرة في البيت، اربطها بهاتفك}{\pLRE {٢٤٥}}{chapter*.79}%
-\contentsline {section}{أولاً: بروتوكولات المنزل الذكي: الاختيار مهم}{\pLRE {٢٤٥}}{section*.80}%
-\contentsline {section}{ثانيًا: مقارنة المنظومات الثلاث الكبرى}{\pLRE {٢٤٦}}{section*.80}%
-\contentsline {section}{ثالثًا: الهاتف كمركز للمنزل}{\pLRE {٢٤٦}}{section*.80}%
-\contentsline {section}{رابعًا: أطقم البداية الموصى بها}{\pLRE {٢٤٧}}{section*.80}%
-\contentsline {section}{خامسًا: ملاحظات الأمان}{\pLRE {٢٤٧}}{section*.80}%
-\contentsline {part}{سابعًا: قسم البرمجة بالذكاء الاصطناعي عمليًا (الفصول 37-47)}{\pLRE {٢٥٠}}{part*.81}%
-\contentsline {chapter}{الفصل 37: ثورة النموذج — من «كتابة الكود» إلى «قيادة الذكاء الاصطناعي لكتابة الكود»}{\pLRE {٢٥٠}}{chapter*.82}%
-\contentsline {section}{أولاً: ولادة Vibe Coding: حركة بدأت بجملة واحدة}{\pLRE {٢٥٠}}{section*.83}%
-\contentsline {section}{ثانيًا: واقع 2026: عصر Agentic Engineering}{\pLRE {٢٥٠}}{section*.83}%
-\contentsline {section}{ثالثًا: التحول المعرفي الجوهري: من Coder إلى Conductor}{\pLRE {٢٥١}}{Item.532}%
-\contentsline {section}{رابعًا: لماذا المنهجية أهم من الأدوات}{\pLRE {٢٥٢}}{Item.532}%
-\contentsline {chapter}{الفصل 38: المبادئ الفكرية الخمسة لبرمجة الذكاء الاصطناعي}{\pLRE {٢٥٤}}{chapter*.84}%
-\contentsline {section}{أولاً، المبدأ الأول: Think Before Coding (فكر قبل الترميز)}{\pLRE {٢٥٤}}{section*.85}%
-\contentsline {section}{ثانيًا، المبدأ الثاني: Simplicity First (البساطة أولًا)}{\pLRE {٢٥٥}}{Item.535}%
-\contentsline {section}{ثالثًا، المبدأ الثالث: Surgical Changes (التعديل الجراحي)}{\pLRE {٢٥٦}}{Item.535}%
-\contentsline {section}{خامسًا، المبدأ الخامس: Iterate and Verify (التكرار والتحقق)}{\pLRE {٢٥٧}}{lstnumber.-2.٢}%
-\contentsline {section}{سادسًا، Harness Engineering: الوكيل = النموذج + الهيكل}{\pLRE {٢٥٧}}{lstnumber.-2.٢}%
-\contentsline {chapter}{الفصل 39: الذكاء الاصطناعي لم يفهم، غالباً لأنك لم تشرح}{٢٥٩}{chapter*.86}%
-\contentsline {section}{ثانيًا: التطوير المدفوع بالمواصفات (SDD)}{\pLRE {٢٦٠}}{lstnumber.-3.٢٤}%
-\contentsline {section}{ثالثًا: إدارة نافذة السياق}{\pLRE {٢٦١}}{Item.540}%
-\contentsline {section}{رابعًا: نقاط عملية في هندسة السياق}{\pLRE {٢٦١}}{Item.540}%
-\contentsline {chapter}{الفصل 40: وضّح المتطلبات أولاً، ثم شرع في التنفيذ}{\pLRE {٢٦٣}}{chapter*.87}%
-\contentsline {section}{أولًا: من الفكرة الغامضة إلى المتطلبات المنظمة}{\pLRE {٢٦٣}}{section*.88}%
-\contentsline {section}{ثانيًا: فن تقسيم المتطلبات إلى طبقات}{٢٦٤}{section*.88}%
-\contentsline {section}{ثالثًا: قالب كتابة وثيقة المتطلبات (PRD) والتطبيق العملي}{٢٦٤}{Item.549}%
-\contentsline {section}{رابعًا: تطبيق عملي: محاكاة كاملة من الفكرة إلى الخطة}{\pLRE {٢٦٥}}{lstnumber.-4.٢٩}%
-\contentsline {chapter}{الفصل 41: المشهد الكامل لأدوات البرمجة بالذكاء الاصطناعي في 2026}{\pLRE {٢٦٧}}{chapter*.89}%
-\contentsline {section}{أولًا: المدارس الثلاث الكبرى وإطار الاختيار}{\pLRE {٢٦٧}}{section*.90}%
-\contentsline {section}{ثانيًا: مدرسة الذكاء الاصطناعي المدمج في IDE}{\pLRE {٢٦٨}}{section*.90}%
-\contentsline {section}{ثالثًا: مدرسة وكيل الطرفية}{\pLRE {٢٦٨}}{section*.90}%
-\contentsline {section}{رابعًا: مدرسة الباني السحابي}{\pLRE {٢٦٩}}{section*.90}%
-\contentsline {section}{خامسًا: الأدوات تتغير والمنهجية تبقى}{\pLRE {٢٦٩}}{section*.90}%
-\contentsline {chapter}{الفصل 42: مشهد النماذج اللغوية الكبيرة والتطبيق العملي لواجهات API}{\pLRE {٢٧١}}{chapter*.91}%
-\contentsline {section}{ثالثًا: إطار اتخاذ قرار اختيار النموذج}{\pLRE {٢٧٦}}{section*.92}%
-\contentsline {section}{خامسًا: دليل شراء باقات التوكنات (Token Plan)}{\pLRE {٢٨٠}}{lstnumber.-8.١٤}%
-\contentsline {section}{سادساً: تطبيق عملي — دمج واجهة النموذج الكبير API في مشروعك}{٢٨٣}{Item.558}%
-\contentsline {chapter}{الفصل 43: تحدّث مع الذكاء الاصطناعي حتى يفهمك}{\pLRE {٢٨٦}}{chapter*.93}%
-\contentsline {section}{أولاً: استراتيجية طبقات الموجه (Prompt)}{\pLRE {٢٨٦}}{section*.94}%
-\contentsline {section}{رابعاً: إدارة السياق في الحوارات متعددة الجولات}{\pLRE {٢٨٨}}{lstnumber.-11.٢}%
-\contentsline {chapter}{الفصل 44: تطبيق عملي من 0 إلى 1 — الدورة الكاملة للمشروع من البداية إلى النهاية}{٢٩٠}{chapter*.95}%
-\contentsline {section}{رابعاً: قائمة سير العمل العملي العامة}{\pLRE {٢٩٣}}{lstnumber.-14.١٩}%
-\contentsline {chapter}{الفصل 45: كتب الذكاء الاصطناعي، لكن لم ينتهِ}{\pLRE {٢٩٥}}{chapter*.96}%
-\contentsline {section}{ثانياً: مهارات مراجعة الكود}{\pLRE {٢٩٦}}{lstnumber.-15.١٥}%
-\contentsline {section}{رابعاً: الفخاخ الشائعة ودليل تجنبها}{\pLRE {٢٩٧}}{Item.566}%
-\contentsline {chapter}{الفصل 46: طريق التقدم — من مستخدم إلى مهندس بنية}{\pLRE {٢٩٩}}{chapter*.97}%
-\contentsline {section}{أولاً: بروتوكول MCP وتوسيع الأدوات}{\pLRE {٢٩٩}}{section*.98}%
-\contentsline {section}{ثانياً: سير العمل المخصص ومهارات Skills}{\pLRE {٢٩٩}}{section*.98}%
-\contentsline {section}{ثالثاً: نمط التعاون متعدد الوكلاء}{\pLRE {٣٠٠}}{section*.98}%
-\contentsline {section}{رابعاً: مسار التعلم المستمر}{\pLRE {٣٠٠}}{section*.98}%
-\contentsline {chapter}{الفصل 47: دليل المراجعة السريعة والموارد}{\pLRE {٣٠٢}}{chapter*.99}%
-\contentsline {section}{أولاً: بطاقات المراجعة السريعة لنماذج التفكير}{\pLRE {٣٠٢}}{section*.100}%
-\contentsline {section}{ثانياً: شجرة قرار اختيار الأدوات}{\pLRE {٣٠٢}}{section*.100}%
-\contentsline {section}{ثالثاً: الأسئلة الشائعة FAQ}{\pLRE {٣٠٣}}{section*.100}%
-\contentsline {section}{رابعاً: مصادر التعلم الموصى بها}{\pLRE {٣٠٣}}{section*.100}%
-\contentsline {section}{خامساً: خاتمة — الأداة بين يديك والمنهجية في قلبك}{\pLRE {٣٠٤}}{section*.100}%
-\contentsline {section}{المراجع}{\pLRE {٣٠٤}}{section*.100}%
-\contentsline {part}{ثامنًا: قسم تطوير أندرويد عمليًا (الفصول 48-58)}{\pLRE {٣٠٧}}{part*.101}%
-\contentsline {chapter}{الفصل 48: كيف تطوّر أندرويد حتى صار هكذا؟}{\pLRE {٣٠٧}}{chapter*.102}%
-\contentsline {section}{ثانياً: بأي لغة نكتب — Java أم Kotlin؟}{\pLRE {٣٠٨}}{section*.103}%
-\contentsline {section}{ثالثاً: كيف يولد التطبيق (App)؟}{\pLRE {٣٠٩}}{lstnumber.-17.٦}%
-\contentsline {section}{رابعاً: المشهد الكامل لحزمة تقنيات أندرويد — “قائمة أسلحتك”}{\pLRE {٣٠٩}}{lstnumber.-17.٦}%
-\contentsline {section}{خامساً: أندرويد مقابل iOS — أول درس “اختيار المعسكر” للمطور}{\pLRE {٣١٠}}{lstnumber.-17.٦}%
-\contentsline {chapter}{الفصل 49: تجهيز بيئة التطوير — Android Studio وأول مشروع}{\pLRE {٣١٢}}{chapter*.104}%
-\contentsline {section}{أولًا: تثبيت Android Studio}{\pLRE {٣١٢}}{section*.105}%
-\contentsline {section}{ثانيًا: إنشاء أول مشروع لك}{\pLRE {٣١٢}}{Item.578}%
-\contentsline {section}{ثالثًا: لنشغّله: المحاكي والجهاز الحقيقي}{\pLRE {٣١٣}}{Item.578}%
-\contentsline {section}{رابعًا: تفكيك بنية المشروع: ما وظيفة كل ملف}{٣١٤}{Item.582}%
-\contentsline {section}{خامسًا: تجربة أولى: استبدل “Hello” باسمك}{٣١٤}{Item.582}%
-\contentsline {chapter}{الفصل 50: انطلاقة سريعة مع Kotlin — اللغة الأولى لتطوير Android}{\pLRE {٣١٧}}{chapter*.106}%
-\contentsline {section}{أولًا: المتغيرات والأنواع: إعطاء البيانات أسماء}{\pLRE {٣١٧}}{section*.107}%
-\contentsline {section}{ثانيًا: الدوال: تجميع المنطق في “أزرار”}{٣١٨}{lstnumber.-19.٨}%
-\contentsline {section}{ثالثًا: الشروط والحلقات: نجعل البرنامج “يفكر”}{٣١٨}{lstnumber.-20.١٠}%
-\contentsline {section}{رابعًا: أمان الفراغ: “تميمة الحماية” في Kotlin}{٣١٩}{lstnumber.-21.٢١}%
-\contentsline {section}{خامسًا: الأصناف والكائنات: قوالب صناعة “القطع”}{٣١٩}{lstnumber.-22.١٠}%
-\contentsline {section}{سادسًا: اللامدا والدوال العليا: “سكر Kotlin النحوي”}{\pLRE {٣٢٠}}{lstnumber.-23.١٣}%
-\contentsline {section}{سابعًا: بطاقة مراجعة نحوية للمبتدئين من الصفر}{\pLRE {٣٢٠}}{lstnumber.-24.١١}%
-\contentsline {chapter}{الفصل 51: تطوير الواجهات — مدخل إلى Jetpack Compose}{\pLRE {٣٢٢}}{chapter*.108}%
-\contentsline {section}{أولًا: فكرة Compose: الواجهة دالة}{\pLRE {٣٢٢}}{section*.109}%
-\contentsline {section}{ثانيًا: المكونات الأساسية: نص، زر، حقل إدخال، صورة}{٣٢٣}{lstnumber.-25.١٦}%
-\contentsline {section}{ثالثًا: ثلاثية التخطيط: Column و Row و Box}{٣٢٣}{lstnumber.-26.١٥}%
-\contentsline {section}{رابعًا: الحالة: نجعل الواجهة “حية”}{\pLRE {٣٢٤}}{lstnumber.-28.٩}%
-\contentsline {section}{خامسًا: المظهر والوضع الداكن: إعداد واحد يسري على الكل}{٣٢٥}{lstnumber.-29.١٢}%
-\contentsline {chapter}{الفصل 52: المكونات الأربعة ودورة حياة Activity}{\pLRE {٣٢٧}}{chapter*.110}%
-\contentsline {section}{أولًا: المكونات الأربعة: “الأعمدة الأساسية” في Android}{\pLRE {٣٢٧}}{section*.111}%
-\contentsline {section}{ثانيًا: دورة حياة Activity: أول “خريطة كنز” في تطوير Android}{\pLRE {٣٢٧}}{section*.111}%
-\contentsline {section}{ثالثًا: Intent: “تذكرة السفر” داخل التطبيق وخارجه}{٣٢٨}{section*.111}%
-\contentsline {section}{رابعًا: الصفحات المتعددة والتنقل}{\pLRE {٣٢٩}}{lstnumber.-31.٨}%
-\contentsline {section}{خامسًا: تعارف عرضي: ما هو Fragment (ولماذا لم يشرحه الكتاب)}{\pLRE {٣٢٩}}{lstnumber.-32.١٣}%
-\contentsline {chapter}{الفصل 53: تخزين البيانات وطلبات الشبكة}{٣٣١}{chapter*.112}%
-\contentsline {section}{أولًا: كيف تختار حل التخزين: انظر هذا الجدول أولًا}{٣٣١}{section*.113}%
-\contentsline {section}{ثانيًا: DataStore: لتخزين الإعدادات الصغيرة}{٣٣١}{section*.113}%
-\contentsline {section}{ثالثًا: Room: بيت “حقيقي” للبيانات}{٣٣٢}{lstnumber.-33.١٢}%
-\contentsline {section}{رابعًا: Retrofit: الحديث مع الخادم}{٣٣٣}{lstnumber.-34.٣١}%
-\contentsline {section}{خامسًا: تحليل JSON: “ترجمة” بيانات الشبكة}{٣٣٣}{lstnumber.-35.١٥}%
-\contentsline {section}{سادسًا: الكوروتينات: “اللغة المشتركة” للتوازي في Android}{\pLRE {٣٣٤}}{lstnumber.-36.١٠}%
-\contentsline {chapter}{الفصل 54: المشروع الأول — دفتر حساباتي (النسخة المحلية)}{٣٣٦}{chapter*.114}%
-\contentsline {section}{أولًا: التفكير في المتطلبات: اسأل خمسة أسئلة أولًا}{٣٣٦}{section*.115}%
-\contentsline {section}{ثانيًا: طبقة البيانات: بيت لـ“العملية المالية”}{\pLRE {٣٣٧}}{Item.594}%
-\contentsline {section}{ثالثًا: MVVM: “فصل” الواجهة عن المنطق}{\pLRE {٣٣٧}}{lstnumber.-39.١٧}%
-\contentsline {section}{رابعًا: الواجهة: صفحة القائمة + صفحة الإدخال}{٣٣٨}{lstnumber.-40.١٨}%
-\contentsline {section}{خامسًا: التعديل والحذف: بيانات “تدخل وتخرج”}{\pLRE {٣٣٩}}{lstnumber.-41.٣١}%
-\contentsline {section}{سادسًا: القبول: فحص ثلاثي الطبقات + تحديان متقدميان}{\pLRE {٣٤٠}}{lstnumber.-42.٩}%
-\contentsline {chapter}{الفصل 55: المشروع الثاني — تطبيق الطقس (النسخة الشبكية)}{٣٤١}{chapter*.116}%
-\contentsline {section}{أولًا: طلب API طقس مجاني}{٣٤١}{section*.117}%
-\contentsline {section}{ثانيًا: طبقة الشبكة: Retrofit + تحليل JSON}{٣٤١}{Item.599}%
-\contentsline {section}{ثالثًا: حالات الواجهة الثلاث: جارٍ التحميل / نجاح / فشل}{٣٤٢}{lstnumber.-43.١٨}%
-\contentsline {section}{رابعًا: كود الواجهة عمليًا: لرسم الطقس}{\pLRE {٣٤٣}}{lstnumber.-44.٢٤}%
-\contentsline {section}{خامسًا: تفاصيل الواجهة والتفاعل}{\pLRE {٣٤٣}}{lstnumber.-45.٢٥}%
-\contentsline {chapter}{الفصل 56: تطبيقك جاهز، انشره على Google Play}{\pLRE {٣٤٥}}{chapter*.118}%
-\contentsline {section}{ثانياً: الاختبارات — تأمين على الكود}{\pLRE {٣٤٥}}{section*.119}%
-\contentsline {section}{ثالثاً: التوقيع والتجزئة — وضع «الختم» على التطبيق}{\pLRE {٣٤٦}}{lstnumber.-46.١٩}%
-\contentsline {section}{رابعاً: خطوات النشر على Google Play كاملة}{\pLRE {٣٤٧}}{Item.607}%
-\contentsline {section}{خامساً: إعداد مواد المتجر — الانطباع الأول هو تحميلاتك}{\pLRE {٣٤٧}}{Item.607}%
-\contentsline {section}{سادسًا: قائمة مختصرة لتحسين الأداء والإبلاغ عن الانهيارات}{\pLRE {٣٤٨}}{Item.607}%
-\contentsline {chapter}{الفصل 57: طريق التقدم — الأذونات والإشعارات والبنية الحديثة}{\pLRE {٣٥٠}}{chapter*.120}%
-\contentsline {section}{أولاً: الأذونات أثناء التشغيل — اطرق الباب قبل الدخول}{\pLRE {٣٥٠}}{section*.121}%
-\contentsline {section}{ثانياً: الإشعارات — قل الكلمة المفيدة في الوقت المناسب}{\pLRE {٣٥١}}{lstnumber.-47.١٦}%
-\contentsline {section}{ثالثاً: تقدّم في البنية — حقن التبعيات والتجزئة إلى وحدات}{\pLRE {٣٥١}}{lstnumber.-48.٢١}%
-\contentsline {section}{خامساً: تحسين أداء Compose وأدوات تصحيحه}{\pLRE {٣٥٢}}{lstnumber.-48.٢١}%
-\contentsline {chapter}{الفصل 58: دليل المراجعة السريعة والمصادر}{\pLRE {٣٥٤}}{chapter*.122}%
-\contentsline {section}{أولاً: بطاقة المراجعة السريعة للكود الشائع}{\pLRE {٣٥٤}}{section*.123}%
-\contentsline {section}{ثانياً: الأسئلة الشائعة}{\pLRE {٣٥٤}}{section*.123}%
-\contentsline {section}{ثالثاً: مصادر تعلم موصى بها}{\pLRE {٣٥٥}}{section*.123}%
-\contentsline {section}{رابعاً: مراجعة سريعة لأوامر Gradle الشائعة}{\pLRE {٣٥٦}}{section*.123}%
-\contentsline {section}{خامساً: خاتمة — من أول تطبيق إلى التطبيق رقم N}{\pLRE {٣٥٦}}{section*.123}%
-\contentsline {section}{المراجع}{\pLRE {٣٥٦}}{section*.123}%
-\contentsline {part}{تاسعًا: قسم تطوير iOS عمليًا (الفصول 59-69)}{\pLRE {٣٥٩}}{part*.124}%
-\contentsline {chapter}{الفصل 59: التعرف على iOS — بيئة Apple وبيئة التطوير}{\pLRE {٣٥٩}}{chapter*.125}%
-\contentsline {section}{أولاً: نشأة iOS — هاتف واحد يغيّر صناعة كاملة}{\pLRE {٣٥٩}}{section*.126}%
-\contentsline {section}{ثانياً: الحديقة المسوّرة — «قواعد» بيئة Apple و«أرباحها»}{\pLRE {٣٦٠}}{section*.126}%
-\contentsline {section}{ثالثاً: بأي لغة نكتب — Objective-C أم Swift؟}{\pLRE {٣٦٠}}{section*.126}%
-\contentsline {section}{رابعاً: كيف يولد التطبيق؟}{\pLRE {٣٦٠}}{lstnumber.-50.١}%
-\contentsline {section}{خامساً: منظومة تقنيات iOS الكاملة — «قائمة أسلحتك»}{\pLRE {٣٦١}}{lstnumber.-50.١}%
-\contentsline {chapter}{الفصل 60: تجهيز بيئة التطوير — Xcode وأول مشروع}{\pLRE {٣٦٣}}{chapter*.127}%
-\contentsline {section}{أولاً: تجهيز جهاز Mac}{\pLRE {٣٦٣}}{section*.128}%
-\contentsline {section}{ثانياً: تثبيت Xcode}{\pLRE {٣٦٣}}{section*.128}%
-\contentsline {section}{ثالثاً: إنشاء أول مشروع لك}{\pLRE {٣٦٤}}{Item.624}%
-\contentsline {section}{رابعاً: تشريح بنية المشروع — ما وظيفة كل ملف}{\pLRE {٣٦٤}}{Item.624}%
-\contentsline {section}{خامساً: حيل إتقان Xcode — خمس «إضافات اختصارات» للمبتدئ}{\pLRE {٣٦٥}}{Item.624}%
-\contentsline {section}{سابعاً: أول تجربة + إسعاف الأخطاء الشائعة}{\pLRE {٣٦٦}}{Item.628}%
-\contentsline {chapter}{الفصل 61: انطلاقة سريعة مع Swift — اللغة الأولى لتطوير Apple}{\pLRE {٣٦٨}}{chapter*.129}%
-\contentsline {section}{أولاً: المتغيرات والأنواع — تسمية البيانات}{\pLRE {٣٦٨}}{section*.130}%
-\contentsline {section}{ثالثاً: الدوال والإغلاقات — تغليف المنطق في «أزرار»}{٣٦٩}{lstnumber.-52.١٥}%
-\contentsline {section}{رابعاً: البنى والبروتوكولات — نظام «الليغو» في Swift}{\pLRE {٣٧٠}}{lstnumber.-53.١٣}%
-\contentsline {section}{خامسًا: بطاقة مراجعة سريعة لقواعد اللغة للمبتدئين تمامًا}{\pLRE {٣٧٠}}{lstnumber.-54.١٦}%
-\contentsline {chapter}{الفصل 62: تطوير الواجهات — مدخل إلى SwiftUI}{\pLRE {٣٧٢}}{chapter*.131}%
-\contentsline {section}{أولًا: فكرة SwiftUI — تقريري لا أمري}{\pLRE {٣٧٢}}{section*.132}%
-\contentsline {section}{ثانيًا: العروض الأساسية — نص وزر وحقل إدخال وصورة}{٣٧٣}{lstnumber.-55.١٥}%
-\contentsline {section}{ثالثًا: ثالوث التخطيط — VStack وHStack وZStack}{٣٧٣}{lstnumber.-55.١٥}%
-\contentsline {section}{رابعًا: الحالة والربط — كيف تنبض الواجهة بالحياة}{٣٧٤}{lstnumber.-56.١٤}%
-\contentsline {section}{خامسًا: المعاينة والسمات والحركة — «قوى SwiftUI الخارقة»}{٣٧٤}{lstnumber.-58.٩}%
-\contentsline {chapter}{الفصل 63: العروض والحالة والتنقل}{٣٧٧}{chapter*.133}%
-\contentsline {section}{أولًا: «المشهد الكامل» لتدفق البيانات في إدارة الحالة}{٣٧٧}{section*.134}%
-\contentsline {section}{ثانيًا: NavigationStack — «المكدس» الذي ينقل بين الصفحات}{٣٧٨}{lstnumber.-60.١٩}%
-\contentsline {section}{رابعًا: List — «قائمة الجميع» في iOS}{٣٧٩}{lstnumber.-62.٢٤}%
-\contentsline {section}{خامسًا: دورة حياة التطبيق — المقدمة والخلفية}{\pLRE {٣٨٠}}{lstnumber.-63.١٤}%
-\contentsline {chapter}{الفصل 64: تخزين البيانات وطلبات الشبكة}{٣٨٢}{chapter*.135}%
-\contentsline {section}{أولًا: كيف تختار حل التخزين — انظر إلى هذا الجدول أولًا}{٣٨٢}{section*.136}%
-\contentsline {section}{ثانيًا: UserDefaults — لتخزين الإعدادات الصغيرة}{٣٨٢}{section*.136}%
-\contentsline {section}{ثالثًا: SwiftData — بيت «حقيقي» للبيانات}{٣٨٣}{lstnumber.-65.١٠}%
-\contentsline {section}{رابعًا: Codable — «مترجم» JSON}{٣٨٤}{lstnumber.-66.٤٦}%
-\contentsline {section}{خامسًا: URLSession مع async/await — الحوار مع الخادم}{\pLRE {٣٨٥}}{lstnumber.-67.١٤}%
-\contentsline {chapter}{الفصل 65: المشروع الأول — دفتر حساباتي (نسخة محلية)}{٣٨٧}{chapter*.137}%
-\contentsline {section}{أولًا: التفكير في المتطلبات — اسأل خمسة أسئلة أولًا}{٣٨٧}{section*.138}%
-\contentsline {section}{ثانيًا: طبقة البيانات — بيت لـ«الحساب»}{٣٨٨}{Item.637}%
-\contentsline {section}{ثالثًا: MVVM — «فصل الواجهة عن المنطق»}{٣٨٨}{lstnumber.-70.١٨}%
-\contentsline {section}{رابعًا: الواجهة — صفحة القائمة ونافذة الإدخال}{٣٨٩}{lstnumber.-71.٣٠}%
-\contentsline {section}{خامسًا: التحرير والحذف والملخص}{٣٩٠}{lstnumber.-72.٣١}%
-\contentsline {section}{سادسًا: القبول — فحص بثلاث طبقات وتحديان متقدمان}{\pLRE {٣٩١}}{lstnumber.-73.١٣}%
-\contentsline {chapter}{الفصل 66: المشروع الثاني — تطبيق الاستعلام عن الطقس (نسخة شبكية)}{٣٩٢}{chapter*.139}%
-\contentsline {section}{أولًا: طلب واجهة طقس مجانية (API)}{٣٩٢}{section*.140}%
-\contentsline {section}{ثانيًا: طبقة الشبكة — URLSession مع Codable}{٣٩٢}{Item.642}%
-\contentsline {section}{ثالثًا: حالات الواجهة الثلاث — جار التحميل / النجاح / الفشل}{٣٩٣}{lstnumber.-74.٢٤}%
-\contentsline {section}{رابعًا: كود الواجهة عمليًا — نرسم الطقس}{\pLRE {٣٩٤}}{lstnumber.-75.٢٨}%
-\contentsline {section}{خامسًا: تفاصيل التفاعل والمدن المفضلة}{\pLRE {٣٩٤}}{lstnumber.-76.٢٠}%
-\contentsline {chapter}{الفصل 67: الصقل والنشر — الاختبار والتنقيح والنشر على App Store}{\pLRE {٣٩٧}}{chapter*.141}%
-\contentsline {section}{أولًا: أدوات التنقيح الثلاث — print ونقاط التوقف والمعاينة}{\pLRE {٣٩٧}}{section*.142}%
-\contentsline {section}{ثانيًا: الاختبار — تأمين على الكود}{\pLRE {٣٩٨}}{section*.142}%
-\contentsline {section}{ثالثًا: التوقيع والتغليف — ختم على التطبيق}{\pLRE {٣٩٨}}{lstnumber.-77.٢٠}%
-\contentsline {section}{رابعًا: الدورة الكاملة للنشر على App Store}{\pLRE {٣٩٩}}{lstnumber.-77.٢٠}%
-\contentsline {section}{سادسًا: قائمة مختصرة للإبلاغ عن الانهيارات وتحسين الأداء}{\pLRE {٤٠٠}}{lstnumber.-77.٢٠}%
-\contentsline {chapter}{الفصل 68: طريق التقدم — الأذونات والإشعارات والمعماريات الحديثة}{\pLRE {٤٠١}}{chapter*.143}%
-\contentsline {section}{أولًا: الأذونات — اطرق الباب أولًا ثم ادخل}{\pLRE {٤٠١}}{section*.144}%
-\contentsline {section}{ثانيًا: الإشعارات — قل كلامًا نافعًا في الوقت الصحيح}{\pLRE {٤٠٢}}{lstnumber.-78.٢١}%
-\contentsline {section}{ثالثًا: ترقية المعمارية — تعميق MVVM وقابلية الاختبار}{\pLRE {٤٠٣}}{lstnumber.-79.٢٦}%
-\contentsline {section}{خامسًا: أساسيات التزامن في Swift — @MainActor وTask}{\pLRE {٤٠٤}}{lstnumber.-79.٢٦}%
-\contentsline {chapter}{الفصل 69: دليل المراجعة السريعة والمصادر}{\pLRE {٤٠٦}}{chapter*.145}%
-\contentsline {section}{أولًا: بطاقة المراجعة السريعة للكود الشائع}{\pLRE {٤٠٦}}{section*.146}%
-\contentsline {section}{ثانيًا: الأسئلة الشائعة FAQ}{\pLRE {٤٠٦}}{section*.146}%
-\contentsline {section}{ثالثًا: مرجع سريع لاختصارات Xcode الأكثر استخدامًا}{\pLRE {٤٠٧}}{section*.146}%
-\contentsline {section}{رابعًا: مصادر التعلم الموصى بها}{\pLRE {٤٠٨}}{section*.146}%
-\contentsline {section}{خامسًا: الخاتمة — من أول تطبيق إلى التطبيق رقم N}{\pLRE {٤٠٨}}{section*.146}%
-\contentsline {section}{المراجع}{\pLRE {٤٠٨}}{section*.146}%
-\contentsline {chapter}{الملحق A: عملية فتح صندوق الهاتف الجديد “خطوة بخطوة”}{\pLRE {٤١١}}{appendix*.148}%
-\contentsline {section}{فحص الصندوق “الثلاثي”:}{\pLRE {٤١١}}{section*.149}%
-\contentsline {section}{التنشيط والإعدادات الأولية “تذكير مهم”:}{\pLRE {٤١١}}{section*.149}%
-\contentsline {section}{تثبيت التطبيقات “الأمان أولاً”:}{\pLRE {٤١١}}{section*.149}%
-\contentsline {chapter}{الملحق B: علقت في التمرين؟}{\pLRE {٤١٢}}{appendix*.150}%
-\contentsline {chapter}{الملحق C: جدول مصطلحات تقنية “مبسطة”}{\pLRE {٤١٤}}{appendix*.151}%
-\contentsline {chapter}{الملحق D: أين أجد مصادر موثوقة؟}{\pLRE {٤١٦}}{appendix*.152}%
-\contentsline {section}{الدعم الرسمي هو الخيار الأول:}{\pLRE {٤١٦}}{section*.153}%
-\contentsline {section}{مواقع مفيدة ومنشورون:}{\pLRE {٤١٦}}{section*.153}%
-\contentsline {section}{قائمة فحص أمني بجملة واحدة:}{\pLRE {٤١٦}}{section*.153}%
-\contentsline {section}{روابط مفيدة · دورسان آخران «ناقصان»：}{\pLRE {٤١٧}}{Item.669}%
-\contentsline {chapter}{الملحق E: شكر وتوضيحات}{\pLRE {٤١٨}}{appendix*.154}%
-\contentsline {section}{أبرز مستجدات الإصدار 1.6}{\pLRE {٤١٨}}{section*.155}%
-\contentsline {section}{أبرز مستجدات الإصدار 1.7}{\pLRE {٤١٨}}{section*.155}%
-\contentsline {section}{أبرز مستجدات الإصدار 1.8}{\pLRE {٤٢٠}}{section*.155}%
-\contentsline {section}{إضافات المحتوى: البرمجيات العملية وحجب المزعجات}{\pLRE {٤٢٠}}{section*.155}%
-\contentsline {section}{إضافات المحتوى: التعاون عبر الأجهزة وأدوات الإنتاجية}{\pLRE {٤٢١}}{section*.155}%
-\contentsline {chapter}{الملحق و: موضوع شراء واستخدام الهواتف القابلة للطي}{\pLRE {٤٢٢}}{appendix*.156}%
-\contentsline {section}{أولاً: إلى أي مدى تطورت الشاشات القابلة للطي حاليًا؟}{\pLRE {٤٢٢}}{section*.157}%
-\contentsline {section}{ثانيًا: من هم المناسبون لشراء شاشة قابلة للطي؟}{\pLRE {٤٢٢}}{section*.157}%
-\contentsline {section}{ثالثًا: نقاط الشراء: انظر لهذه 6 مؤشرات}{\pLRE {٤٢٣}}{Item.673}%
-\contentsline {section}{رابعًا: نصائح استخدام خاصة بالشاشات القابلة للطي}{\pLRE {٤٢٤}}{Item.679}%
-\contentsline {section}{خامساً: نقاط الصيانة: اجعل الشاشة القابلة للطي تعيش أطول}{\pLRE {٤٢٥}}{Item.679}%
-\contentsline {section}{سادساً: “المخاطر” والتوقعات النفسية للشاشات القابلة للطي}{\pLRE {٤٢٥}}{Item.679}%
-\contentsline {section}{سابعاً: كيف تختار العلامات (2026)}{\pLRE {٤٢٦}}{Item.679}%
-\contentsline {chapter}{خاتمة: افهم هاتفك، هذا كل ما في الأمر}{\pLRE {٤٢٨}}{appendix*.158}%
-\contentsline {chapter}{الملحق G: الفهرس المرجعي السريع لكامل الكتاب}{\pLRE {٤٢٩}}{appendix*.159}%
-\contentsline {chapter}{الملحق H: خارطة طريق الإصدارات}{\pLRE {٤٣٣}}{appendix*.160}%
+\contentsline {section}{ثانياً: نظام التشغيل: Android مقابل iOS مقابل HarmonyOS}{\pLRE {١٠}}{Item.11}%
+\contentsline {section}{ثالثاً: تحليل شامل لمنافذ الهاتف}{\pLRE {١٠}}{Item.11}%
+\contentsline {section}{رابعاً: نظام منتجات الهاتف وقواعد التسمية}{\pLRE {١١}}{Item.11}%
+\contentsline {section}{سادساً: هاتفك، كم دوراً يلعب في الواقع؟}{\pLRE {١٣}}{Item.11}%
+\contentsline {section}{ملحق: تحليل توسيع ذاكرة هواتف Android}{\pLRE {١٤}}{Item.21}%
+\contentsline {section}{ملحق الفصل 1: موضوع نظام تشغيل HarmonyOS}{\pLRE {١٦}}{Item.25}%
+\contentsline {chapter}{الفصل 2: لا تجد ما تحتاجه على هاتفك، ماذا تفعل؟}{\pLRE {٢٠}}{section*.7}%
+\contentsline {section}{أولاً: نظام التخزين ثلاثي الطبقات: مستودعك الرقمي}{\pLRE {٢٠}}{section*.8}%
+\contentsline {section}{ثانياً: تعرّف على “مدير الملفات”}{\pLRE {٢٠}}{Item.32}%
+\contentsline {section}{ثالثاً: بنية نظام الملفات: فهم أعمق}{\pLRE {٢٠}}{Item.32}%
+\contentsline {section}{رابعاً: النسخ الاحتياطي للبيانات واستعادتها: تأمين بياناتك}{\pLRE {٢١}}{Item.32}%
+\contentsline {section}{خامساً: أمان الملفات: حماية خصوصيتك}{\pLRE {٢١}}{Item.35}%
+\contentsline {section}{سادساً: المساحة لا تكفي؟ قم بتنظيف كبير}{\pLRE {٢١}}{Item.35}%
+\contentsline {section}{سابعاً: تحليل شامل لتنسيقات الملفات الشائعة}{\pLRE {٢٢}}{Item.35}%
+\contentsline {section}{ثامناً: إدارة الصور ونظام الملفات: اجعل الأصول منظمة}{\pLRE {٢٤}}{Item.35}%
+\contentsline {chapter}{الفصل 3: الشبكة لا تعمل، لا تستعجل إعادة التشغيل}{\pLRE {٢٦}}{section*.9}%
+\contentsline {section}{أولاً: شبكة الهاتف المحمول (4G/5G) والبيانات}{\pLRE {٢٧}}{section*.10}%
+\contentsline {section}{ثانياً: Wi-Fi: الاتصال والمشاركة والأمان}{\pLRE {٢٧}}{section*.10}%
+\contentsline {section}{ثالثاً: بلوتوث: اللاعب الشامل للاتصال اللاسلكي قصير المدى}{\pLRE {٢٩}}{section*.10}%
+\contentsline {section}{خامساً: NFC: سحر اللمس}{\pLRE {٣٠}}{section*.10}%
+\contentsline {section}{سادساً: نقطة الاتصال الشخصية: تحويل الهاتف إلى موجّه Wi-Fi}{\pLRE {٣٠}}{section*.10}%
+\contentsline {chapter}{الفصل 4: قبل تثبيت أي تطبيق، انظر إليه ثلاث مرات}{\pLRE {٣٢}}{section*.11}%
+\contentsline {section}{أولاً: المتاجر الرسمية: “سوبر ماركت التطبيقات” الأكثر أماناً}{\pLRE {٣٢}}{section*.12}%
+\contentsline {section}{ثانياً: الوضع النقي/وضع الحماية: تفعيل “جدار الحماية” بهاتفك}{\pLRE {٣٢}}{section*.12}%
+\contentsline {section}{رابعاً: التثبيت والتحديث وإلغاء التثبيت}{\pLRE {٣٣}}{Item.47}%
+\contentsline {section}{خامساً: إدارة الأذونات: أنت“المدير” للتطبيق}{\pLRE {٣٤}}{Item.47}%
+\contentsline {section}{سادساً: مكونات حزمة تثبيت البرنامج}{\pLRE {٣٤}}{Item.50}%
+\contentsline {chapter}{الفصل 5: اضبط هاتفك بالطريقة التي تريحك}{\pLRE {٣٧}}{section*.13}%
+\contentsline {section}{أولاً: الصوت والاهتزاز}{\pLRE {٣٧}}{section*.14}%
+\contentsline {section}{ثانياً: العرض والسطوع}{\pLRE {٣٧}}{section*.14}%
+\contentsline {section}{ثالثاً: الخلفيات والسمات وسطح المكتب}{\pLRE {٣٧}}{section*.14}%
+\contentsline {section}{رابعاً: إعدادات الكفاءة: اجعل هاتفك“دماغاً مساعداً” لك}{\pLRE {٣٧}}{section*.14}%
+\contentsline {chapter}{الفصل 6: ضاع الهاتف ونسيت كلمة المرور، خُذ هذه الخطوات}{\pLRE {٤٣}}{section*.15}%
+\contentsline {section}{أولاً: قفل الشاشة: الخط الدفاعي الفيزيائي الأول}{\pLRE {٤٣}}{section*.16}%
+\contentsline {section}{ثانياً:“العثور على هاتفي”: الأداة النهائية لمكافحة السرقة}{\pLRE {٤٣}}{Item.82}%
+\contentsline {section}{ثالثاً: تحديث النظام: ترقيع الثغرات وسد العيوب}{\pLRE {٤٣}}{Item.82}%
+\contentsline {section}{رابعاً: التعرف على الاحتيالعبر الاتصالات ومنعه}{\pLRE {٤٤}}{Item.82}%
+\contentsline {section}{سادساً: حماية الخصوصية: بياناتك هي ممتلكاتك}{\pLRE {٤٦}}{Item.82}%
+\contentsline {section}{سابعاً: قائمة“الإسعافات الأولية”بعد الفقد/السرقة}{\pLRE {٤٦}}{Item.82}%
+\contentsline {section}{ثامناً: أمان بطاقة SIM وeSIM}{\pLRE {٤٦}}{Item.88}%
+\contentsline {chapter}{الفصل 7: تحليل شامل للوظائف المتقدمة}{\pLRE {٤٨}}{section*.17}%
+\contentsline {section}{أولاً: اتصال الأقمار الصناعية: الاستغاثة حتى دون إشارة}{\pLRE {٤٨}}{section*.18}%
+\contentsline {section}{ثانياً: الاتصال دون شبكة: طريقة جديدة للاتصال قصير المدى}{\pLRE {٤٩}}{Item.95}%
+\contentsline {section}{ثالثاً: كشف الحوادث: إنقاذ الأرواح في اللحظات الحرجة}{\pLRE {٤٩}}{Item.95}%
+\contentsline {section}{رابعاً: تقنية SparkLink: الاتصال اللاسلكي للجيل القادم}{\pLRE {٥٠}}{Item.98}%
+\contentsline {part}{ثانياً: قسم البرمجيات (الفصول 8-14)}{\pLRE {٥٢}}{section*.19}%
+\contentsline {chapter}{الفصل 8: الاتصالات: الرسائل النصية والمكالمات والتواصل الاجتماعي}{\pLRE {٥٣}}{section*.20}%
+\contentsline {section}{أولاً: الميزات المتقدمة لتطبيق الهاتف}{\pLRE {٥٣}}{section*.21}%
+\contentsline {section}{ثانيًا: الرسائل النصية وiMessage/RCS}{\pLRE {٥٥}}{section*.21}%
+\contentsline {section}{ثالثًا: WeChat/QQ: إدارة تطبيقات التواصل الاجتماعي الشاملة}{\pLRE {٥٦}}{section*.21}%
+\contentsline {section}{رابعًا: مقارنة مكالمات الفيديو}{\pLRE {٥٧}}{Item.106}%
+\contentsline {section}{خامسًا: البريد الإلكتروني: الإعداد والاستخدام على الهاتف}{\pLRE {٥٨}}{Item.106}%
+\contentsline {chapter}{الفصل 9: العمل والتعلم عبر الهاتف المحمول}{\pLRE {٦٠}}{section*.22}%
+\contentsline {section}{أولاً: معالجة المستندات: التحرير والإبداع في راحة اليد}{\pLRE {٦٠}}{section*.23}%
+\contentsline {section}{خامساً: سيناريو عمل حقيقي عبر الهاتف المحمول}{\pLRE {٦٢}}{section*.23}%
+\contentsline {chapter}{الفصل 10: الدفع عبر الهاتف المحمول والخدمات الحياتية}{\pLRE {٦٣}}{section*.24}%
+\contentsline {section}{أولاً: كيف تربط البطاقة البنكية فعلياً؟}{\pLRE {٦٣}}{section*.25}%
+\contentsline {section}{ثانياً: رمز الدفع هو “من يراه يستلم المال”}{\pLRE {٦٣}}{Item.128}%
+\contentsline {section}{رابعاً: الحافلات والمترو: الهاتف هو بطاقة المواصلات}{\pLRE {٦٤}}{Item.128}%
+\contentsline {section}{خامساً: فواتير الخدمات، توصيل الطعام، وطلب السيارات}{\pLRE {٦٤}}{Item.128}%
+\contentsline {chapter}{الفصل 11: الصورة الجيدة أهم من كثرة الصور}{\pLRE {٦٦}}{section*.26}%
+\contentsline {section}{أولاً: هل وقعت في هذه الأخطاء أيضاً؟}{\pLRE {٦٦}}{section*.27}%
+\contentsline {section}{ثانياً: حيل صغيرة لرفع نسبة الصور الجيدة فوراً}{\pLRE {٦٧}}{section*.27}%
+\contentsline {section}{ثالثاً: وضع البورتريه والوضع الاحترافي}{\pLRE {٦٧}}{section*.27}%
+\contentsline {section}{رابعاً: تحرير الصور: لا تبالغ، المعتدل هو الأفضل}{\pLRE {٦٧}}{section*.27}%
+\contentsline {section}{خامساً: ماذا تفعل بكثرة الصور؟ استراتيجيات التنظيم}{\pLRE {٦٨}}{section*.27}%
+\contentsline {section}{سادساً: لقطات الشاشة وتسجيل الشاشة}{\pLRE {٦٨}}{section*.27}%
+\contentsline {section}{ملحق الفصل 11: المعارف التقنية للتصوير الاحترافي}{\pLRE {٦٩}}{Item.137}%
+\contentsline {chapter}{الفصل 12: الترفيه الصوتي والمرئي والقراءة}{\pLRE {٧٦}}{section*.28}%
+\contentsline {section}{ثانياً: البودكاست: “رفيق الأذن” في طريق العمل}{\pLRE {٧٦}}{section*.29}%
+\contentsline {section}{ثالثاً: مشاهدة الفيديو: من المشغّل إلى البث، الطريقة الصحيحة}{\pLRE {٧٧}}{section*.29}%
+\contentsline {section}{خامساً: ألعاب الهاتف: استمتع دون إيذاء الهاتف}{\pLRE {٧٨}}{section*.29}%
+\contentsline {chapter}{الفصل 13: أي التطبيقات تستحق التثبيت، وأيها يجب أن تتجنبه؟}{\pLRE {٧٩}}{section*.30}%
+\contentsline {section}{أولاً: أدوات الإنتاجية: إدارة وقتك وانتباهك}{\pLRE {٧٩}}{section*.31}%
+\contentsline {section}{ثانيًا: الصحة والرياضة}{\pLRE {٨١}}{section*.31}%
+\contentsline {section}{ثالثًا: السفر والتنقل}{\pLRE {٨٢}}{section*.31}%
+\contentsline {section}{رابعًا: مدخل لأدوات الأتمتة}{\pLRE {٨٣}}{section*.31}%
+\contentsline {section}{خامسًا: المتصفحات ومحركات البحث: بوابتك إلى المعلومات}{\pLRE {٨٣}}{section*.31}%
+\contentsline {section}{سادسًا: أدوات النظام المفيدة: التنظيف ومنع الإزعاج والحماية}{\pLRE {٨٥}}{Item.157}%
+\contentsline {section}{سابعًا: تحذيرات الطقس والكوارث الطبيعية والزلازل}{\pLRE {٨٧}}{Item.161}%
+\contentsline {chapter}{الفصل 14: موضوع خاص عن مديري كلمات المرور}{\pLRE {٩٤}}{section*.32}%
+\contentsline {section}{أولاً: لماذا تحتاج إلى مدير كلمات المرور؟}{\pLRE {٩٤}}{section*.33}%
+\contentsline {section}{ثانياً: مبدأ عمل مدير كلمات المرور}{\pLRE {٩٤}}{section*.33}%
+\contentsline {section}{ثالثاً: مقدمة عن مبادئ التشفير}{\pLRE {٩٤}}{Item.173}%
+\contentsline {section}{رابعاً: توصيات مديري كلمات المرور الرئيسيين}{\pLRE {٩٥}}{Item.177}%
+\contentsline {section}{خامساً: التقييم الحقيقي لقوة كلمة المرور}{\pLRE {٩٦}}{Item.177}%
+\contentsline {section}{سادساً: Passkey: مستقبل تسجيل الدخول بدون كلمة مرور}{\pLRE {٩٧}}{Item.183}%
+\contentsline {section}{سبعة: مفاتيح الأمان المادية}{\pLRE {٩٩}}{Item.200}%
+\contentsline {section}{ثمانية: مشاركة كلمات المرور للأسرة/الفريق}{\pLRE {١٠٠}}{Item.206}%
+\contentsline {section}{تسعة: أفضل ممارسات استخدام مدير كلمات المرور}{\pLRE {١٠٢}}{Item.218}%
+\contentsline {part}{ثالثاً: القسم المتقدم (الفصول 15-20)}{\pLRE {١٠٣}}{section*.34}%
+\contentsline {chapter}{الفصل 15: مرّتا شحن في اليوم، البطارية أم عاداتك؟}{\pLRE {١٠٤}}{section*.35}%
+\contentsline {section}{أولاً: كيف تعمل البطارية؟ دورات الشحن ومستوى الصحة}{\pLRE {١٠٤}}{section*.36}%
+\contentsline {section}{خمسة: هذه هي نصائح توفير الطاقة الحقيقية}{\pLRE {١٠٨}}{Item.227}%
+\contentsline {chapter}{الفصل 16: تبديل الهاتف، هذه الحسابات تُفقد وهذه لا تُفقد}{\pLRE {١٠٩}}{section*.37}%
+\contentsline {section}{أولاً: حساب هاتفك، ماذا يدير فعلاً؟}{\pLRE {١٠٩}}{section*.38}%
+\contentsline {section}{ثانياً: ثلاثة أمور يجب فعلها، الآن فوراً}{\pLRE {١٠٩}}{section*.38}%
+\contentsline {section}{ثالثاً: iCloud: “الهواء” لمستخدمي Apple}{\pLRE {١١٠}}{Item.233}%
+\contentsline {section}{رابعاً: المزامنة والنسخ الاحتياطي، لا تخلط بينهما}{\pLRE {١١١}}{Item.233}%
+\contentsline {section}{خامساً: مصفوفة حسابات مستخدم أندرويد}{\pLRE {١١١}}{Item.233}%
+\contentsline {section}{سادساً: المشاركة العائلية: ليستفيد أفراد العائلة أيضاً}{\pLRE {١١١}}{Item.233}%
+\contentsline {chapter}{الفصل 17: ربط الهاتف بالأجهزة الأخرى}{\pLRE {١١٣}}{section*.39}%
+\contentsline {section}{ثانياً: العرض على التلفاز: ليشاهد الجميع معاً}{\pLRE {١١٣}}{section*.40}%
+\contentsline {section}{ثالثاً: مع الساعات الذكية/الأساور: مدير صحة على معصمك}{\pLRE {١١٤}}{section*.40}%
+\contentsline {section}{رابعاً: مع المنزل الذكي: الهاتف هو “المفتاح الرئيسي” للمنزل}{\pLRE {١١٤}}{section*.40}%
+\contentsline {section}{خامساً: سماعات ومكبرات صوت Bluetooth: حرية اللاسلك}{\pLRE {١١٤}}{section*.40}%
+\contentsline {section}{سادساً: مع نظام السيارة: شريك آمن أثناء القيادة}{\pLRE {١١٥}}{section*.40}%
+\contentsline {section}{سابعاً: الأمان والخصوصية في الربط}{\pLRE {١١٥}}{section*.40}%
+\contentsline {chapter}{الفصل 18: خُذ نسخة احتياطية، لا في اليوم الذي تحتاجها}{\pLRE {١١٧}}{section*.41}%
+\contentsline {section}{أولاً: اعرف أولاً: ما الذي إذا فُقد من هاتفك لا يعود}{\pLRE {١١٧}}{section*.42}%
+\contentsline {section}{رابعاً: دليل تغيير الهاتف: من الهاتف القديم إلى الجديد}{\pLRE {١١٨}}{section*.42}%
+\contentsline {chapter}{الفصل 19: الهاتف تعطّل، لا تتسرع في إصلاحه}{\pLRE {١٢١}}{section*.43}%
+\contentsline {section}{أولاً: بطء الهاتف وارتفاع حرارته — أكثر الأسئلة شيوعاً}{\pLRE {١٢١}}{section*.44}%
+\contentsline {section}{ثالثاً: عدم الشحن أو الشحن البطيء — قد لا يكون ذنب البطارية}{\pLRE {١٢٢}}{Item.257}%
+\contentsline {section}{رابعاً: عدم الاتصال بالشبكة، انقطاع Wi-Fi المتكرر}{\pLRE {١٢٢}}{Item.257}%
+\contentsline {section}{خامساً: مشاكل الشاشة: لمس غير حساس، وميض، آثار باقية}{\pLRE {١٢٢}}{Item.261}%
+\contentsline {section}{سادساً: عدم الإقلاع، التعثّر عند شاشة الشعار — لا تذعر}{\pLRE {١٢٣}}{Item.261}%
+\contentsline {section}{سابعاً: مشاكل الصوت: السماعة لا تعمل، صوت المكالمة منخفض}{\pLRE {١٢٣}}{Item.261}%
+\contentsline {section}{ثامناً: الصيانة الرسمية، تجنّب هذه الفخاخ}{\pLRE {١٢٣}}{Item.261}%
+\contentsline {section}{الفصل 20: وضع المطور والصلاحيات المتقدمة}{\pLRE {١٢٤}}{Item.266}%
+\contentsline {section}{ملحق الفصل 20:Termux — بيئة طرف Linux محمولة على أجهزة Android}{\pLRE {١٣٠}}{Item.279}%
+\contentsline {part}{رابعاً: قسم ما بعد الأساسيات (الفصول 21-26)}{\pLRE {١٣٤}}{section*.45}%
+\contentsline {chapter}{الفصل 21: هل تتصل فعلاً بـ Wi-Fi العام؟}{\pLRE {١٣٥}}{section*.46}%
+\contentsline {section}{أولًا: VPN — “عباءة الإخفاء” داخل الشبكة}{\pLRE {١٣٥}}{section*.47}%
+\contentsline {section}{ثانيًا: “الفخ الحلو” لشبكات Wi-Fi العامة — أخطر مما تتخيل}{\pLRE {١٣٥}}{section*.47}%
+\contentsline {section}{ثالثًا: كيف يحميك HTTPS؟ — مصافحة SSL/TLS}{\pLRE {١٣٦}}{section*.47}%
+\contentsline {section}{رابعًا: أمان DNS — هل “دليل هاتف الشبكة” الخاص بك آمن؟}{\pLRE {١٣٧}}{Item.291}%
+\contentsline {section}{خامسًا: هل “التصفح المتخفي” يمنحك إخفاءً حقيقيًا؟}{\pLRE {١٣٧}}{Item.291}%
+\contentsline {section}{سادسًا: خصوصية المتصفح — لا تدع المتصفح يبيعك}{\pLRE {١٣٨}}{Item.291}%
+\contentsline {section}{سابعًا: قائمة أمان عملية — ابدأ بحماية نفسك من الآن}{\pLRE {١٣٨}}{Item.291}%
+\contentsline {chapter}{الفصل 22: ما الذي يفعله الذكاء الاصطناعي في هاتفك فعلاً؟}{\pLRE {١٤٠}}{section*.48}%
+\contentsline {section}{ثانيًا: المساعد الصوتي — كيف يفهمك “سكرتير الصوت” الخاص بك؟}{\pLRE {١٤٠}}{section*.49}%
+\contentsline {section}{خامسًا: بعض سيناريوهات التطبيق النموذجية والتطبيق العملي}{\pLRE {١٤١}}{Item.304}%
+\contentsline {chapter}{الفصل 23: خلّ الهاتف ينفّذ المهام المتتالية عنك}{\pLRE {١٤٨}}{section*.50}%
+\contentsline {section}{أولًا: ما هي الأتمتة بالضبط؟}{\pLRE {١٤٨}}{section*.51}%
+\contentsline {section}{ثالثًا: أتمتة Android — Tasker وأصدقاؤه}{\pLRE {١٤٩}}{Item.327}%
+\contentsline {section}{رابعًا: التطبيقات اليومية للتفكير الآلي}{\pLRE {١٥٠}}{Item.327}%
+\contentsline {section}{خامسًا: دليل تجنب الأخطاء — المشكلات الشائعة في الأتمتة}{\pLRE {١٥٠}}{Item.327}%
+\contentsline {chapter}{ملحق الفصل 23: دليل البدء في GitHub — من استضافة الأكواد إلى منصة التعاون}{\pLRE {١٥٢}}{section*.52}%
+\contentsline {section}{أولًا: ما هو GitHub بالضبط؟}{\pLRE {١٥٢}}{section*.53}%
+\contentsline {section}{ثانيًا: الفرق بين Git و GitHub (مفاهيم أساسية!)}{\pLRE {١٥٢}}{section*.53}%
+\contentsline {section}{ثالثًا: المفاهيم والوظائف الأساسية في GitHub}{\pLRE {١٥٣}}{section*.53}%
+\contentsline {section}{رابعًا: التسجيل والبدء — أنشئ أول مستودع لك في خمس دقائق}{\pLRE {١٥٤}}{section*.53}%
+\contentsline {section}{خامسًا: سير العمل الأساسي — من المحلي إلى السحابة}{\pLRE {١٥٤}}{Item.340}%
+\contentsline {section}{سادسًا: سير عمل تعاون الفريق — كيف يعمل Pull Request}{\pLRE {١٥٥}}{Item.345}%
+\contentsline {section}{سابعًا: سيناريوهات التطبيق النموذجية لـ GitHub}{\pLRE {١٥٥}}{Item.351}%
+\contentsline {section}{ثامنًا: نصائح للمبتدئين}{\pLRE {١٥٦}}{Item.351}%
+\contentsline {section}{تاسعًا: الخلاصة — لماذا يجب على الجميع فهم GitHub}{\pLRE {١٥٧}}{Item.351}%
+\contentsline {chapter}{الفصل 24: تحليل عميق لصلاحيات Root وقفل BL}{\pLRE {١٥٨}}{section*.54}%
+\contentsline {section}{أولًا: فهم متعمق لـ Bootloader}{\pLRE {١٥٨}}{section*.55}%
+\contentsline {section}{ثانيًا: العملية التفصيلية لفك قفل BL (باستخدام شاومي كمثال)}{\pLRE {١٥٩}}{Item.359}%
+\contentsline {section}{ثالثًا: حلول Root المتعددة}{\pLRE {١٦٠}}{Item.363}%
+\contentsline {section}{رابعًا: مدخل إلى فلاش النظام}{\pLRE {١٦٠}}{Item.363}%
+\contentsline {section}{خمسة: Samsung Knox: الثمن غير القابل للعكس لفتح BL}{\pLRE {١٦٠}}{Item.363}%
+\contentsline {section}{ستة: أسئلة شائعة (Q\& A)}{\pLRE {١٦١}}{Item.363}%
+\contentsline {chapter}{الفصل 25: قبل أن تبيع هاتفك القديم، افعل هذه الأشياء}{\pLRE {١٦٢}}{section*.56}%
+\contentsline {section}{ثانيًا: التراث الرقمي — أين تضع روحك الاجتماعية؟}{\pLRE {١٦٣}}{Item.368}%
+\contentsline {section}{ثالثًا: الرحلة الأخيرة الصديقة للبيئة}{\pLRE {١٦٧}}{Item.379}%
+\contentsline {chapter}{الفصل 26: التقنيات الجديدة، انتظر}{\pLRE {١٦٩}}{section*.57}%
+\contentsline {section}{واحد: هاتف AI: حيلة تسويق أم تغيير حقيقي؟}{\pLRE {١٦٩}}{section*.58}%
+\contentsline {section}{خمسة: 6G وWi-Fi 7: سرعة وحدود الجيل القادم من الاتصال}{\pLRE {١٧٠}}{section*.58}%
+\contentsline {section}{سبعة: نظرة سريعة على الفصل: جملة واحدة لتذكر هذه الحدود}{\pLRE {١٧١}}{section*.58}%
+\contentsline {part}{خامساً: القسم العملي (الفصول 27-32)}{\pLRE {١٧٣}}{section*.59}%
+\contentsline {chapter}{الفصل 27: اضبط هاتف والديك}{\pLRE {١٧٤}}{section*.60}%
+\contentsline {section}{واحد: الخطوة الأولى: تفعيل “الوضع البسيط” — الهاتف يصبح أنظف}{\pLRE {١٧٤}}{section*.61}%
+\contentsline {section}{ثلاثة: مكافحة الاحتيال — هذا القسم اقرأه مع كبار السن}{\pLRE {١٧٥}}{Item.398}%
+\contentsline {section}{خمسة: “تعديل WeChat لكبار السن” — قل هذه الجمل للوالدين}{\pLRE {١٧٧}}{Item.401}%
+\contentsline {section}{ستة: ماذا لو ضاع الهاتف؟ اصنع “خطة طوارئ” لكبار السن}{\pLRE {١٧٧}}{Item.401}%
+\contentsline {section}{ثمانية: الوظائف الصحية — الهاتف ليس مجرد أداة اتصال}{\pLRE {١٧٨}}{Item.404}%
+\contentsline {chapter}{الفصل 28: قبل أن تشتري الهاتف، احسم هذه الثلاثة}{\pLRE {١٧٩}}{section*.62}%
+\contentsline {section}{صفر: طريقة ثلاث خطوات: الاحتياج الميزانية الموديل}{\pLRE {١٧٩}}{section*.63}%
+\contentsline {section}{اثنان: توصيات حسب الميزانية (بناءً على سوق منتصف 2026)}{\pLRE {١٨٠}}{Item.407}%
+\contentsline {section}{ثلاثة: اختيار الهاتف حسب السيناريو — ما احتياجك؟}{\pLRE {١٨٢}}{Item.407}%
+\contentsline {section}{أربعة: خمسة فخاخ شائعة — راجعها قبل الشراء}{\pLRE {١٨٢}}{Item.407}%
+\contentsline {section}{خمسة: متى يكون الشراء أكثر جدوى؟}{\pLRE {١٨٣}}{Item.412}%
+\contentsline {section}{ستة: اختيار القناة — أين تشتري بثقة؟}{\pLRE {١٨٣}}{Item.412}%
+\contentsline {chapter}{الفصل 29: هل تعرف حقاً كم ساعة تقضي على هاتفك؟}{\pLRE {١٨٤}}{section*.64}%
+\contentsline {section}{واحد: انظر “وقت الشاشة” أولاً — الأرقام توقظ}{\pLRE {١٨٤}}{section*.65}%
+\contentsline {section}{اثنان: ضع “حداً يومياً” للتطبيقات — ضع مقيّد سرعة لنفسك}{\pLRE {١٨٤}}{section*.65}%
+\contentsline {section}{أربعة: حماية العين بالعادة لا بالتطبيق — قاعدة 20-20-20}{\pLRE {١٨٥}}{Item.420}%
+\contentsline {section}{خمسة: دليل إنقاذ الرقبة “للمنخفضين”}{\pLRE {١٨٥}}{Item.420}%
+\contentsline {section}{ستة: النوم والهاتف — العادة التي يجب تغييرها في غرفة النوم}{\pLRE {١٨٥}}{Item.420}%
+\contentsline {section}{سبعة: قلق المعلومات — تعلم “العمى الاختياري”}{\pLRE {١٨٦}}{Item.420}%
+\contentsline {chapter}{الفصل 30: عرض الشاشة والعروض التقديمية والاتصال بالسيارة}{\pLRE {١٨٧}}{section*.66}%
+\contentsline {section}{واحد: ثلاثة معسكرات للبث اللاسلكي — لا تخلط بينها}{\pLRE {١٨٧}}{section*.67}%
+\contentsline {section}{اثنان: البث السلكي — أكثر استقراراً وصفر تأخير}{\pLRE {١٨٧}}{section*.67}%
+\contentsline {section}{ثلاثة: الهاتف يتحول لحاسوب — وضع سطح المكتب}{\pLRE {١٨٨}}{section*.67}%
+\contentsline {section}{خمسة: بث غرفة الاجتماعات عملياً — بلا ارتباك}{\pLRE {١٨٨}}{section*.67}%
+\contentsline {chapter}{الفصل 31: مقدمة في تصوير الفيديوهات القصيرة وإنشاء المحتوى}{\pLRE {١٩٠}}{section*.68}%
+\contentsline {section}{واحد: فكر قبل التصوير: لمن تصور؟}{\pLRE {١٩٠}}{section*.69}%
+\contentsline {section}{اثنان: إعدادات التصوير الأساسية — 5 أمور قبل البدء}{\pLRE {١٩٠}}{Item.435}%
+\contentsline {section}{ثلاثة: خمس حركات كاميرا — اجعل الصورة “تتحرك”}{\pLRE {١٩٠}}{Item.440}%
+\contentsline {section}{أربعة: مونتاج للمبتدئين — JianYing يكفي}{\pLRE {١٩١}}{Item.440}%
+\contentsline {section}{خمسة: أهمية الغلاف — 70\% يحكمون بالغلاف}{\pLRE {١٩١}}{Item.446}%
+\contentsline {section}{ستة: ثلاث قواعد لإنشاء المحتوى}{\pLRE {١٩١}}{Item.446}%
+\contentsline {chapter}{الفصل 32: من المُلح، ثلاثون ثانية لإيقاف النزيف}{\pLRE {١٩٣}}{section*.70}%
+\contentsline {section}{السيناريو 1: فقدان الهاتف/سرقته — الـ 30 دقيقة الذهبية}{\pLRE {١٩٤}}{Item.461}%
+\contentsline {section}{السيناريو 2: التعرض للاحتيال — الفترة الذهبية 72 ساعة}{\pLRE {١٩٤}}{Item.470}%
+\contentsline {section}{السيناريو 3: إصابة الهاتف بفيروس/حصان طروادة — ماذا تفعل؟}{\pLRE {١٩٥}}{Item.476}%
+\contentsline {section}{السيناريو 4: سرقة الحساب — استعد السيطرة بسرعة}{\pLRE {١٩٥}}{Item.476}%
+\contentsline {section}{السيناريو 5: استلام رسالة ابتزاز — لا تخف ولا تدفع}{\pLRE {١٩٥}}{Item.482}%
+\contentsline {section}{السيناريو 7: هجوم SIM swap (خطف SIM) — «سرقة» رقمك}{\pLRE {١٩٦}}{Item.487}%
+\contentsline {part}{سادسًا: قسم النظرة المستقبلية واتصال السيارة (الفصول 33-34)}{\pLRE {١٩٩}}{section*.71}%
+\contentsline {chapter}{الفصل 33: كيف سيبدو الهاتف بعد عشر سنوات؟}{\pLRE {٢٠٠}}{section*.72}%
+\contentsline {section}{اثنان: واجهة الدماغ والحاسوب: الفكر كوسيلة تفاعل}{\pLRE {٢٠٠}}{section*.73}%
+\contentsline {section}{ثلاثة: “اختفاء” الهاتف وأساس الهوية الجديد}{\pLRE {٢٠٠}}{section*.73}%
+\contentsline {section}{أربعة: تأملات أخلاقية: هل نحن سادة الهاتف؟}{\pLRE {٢٠١}}{section*.73}%
+\contentsline {section}{خمسة: ابقَ متصلاً وابقَ مستقلاً — فلسفة حياتك الرقمية}{\pLRE {٢٠١}}{section*.73}%
+\contentsline {chapter}{الفصل 34: الهاتف والسيارة، اربط بينهما بلا تعقيد}{\pLRE {٢٠٢}}{section*.74}%
+\contentsline {section}{واحد: ثلاثة مسارات لاتصال السيارة}{\pLRE {٢٠٢}}{section*.75}%
+\contentsline {section}{اثنان: مقارنة CarPlay / Android Auto / HiCar}{\pLRE {٢٠٢}}{section*.75}%
+\contentsline {section}{رابعاً: أنظمة سيارات الشركات الناشئة}{\pLRE {٢٠٣}}{section*.75}%
+\contentsline {section}{خامساً: الهاتف كنظام سيارة — هل يصلح؟}{\pLRE {٢٠٣}}{section*.75}%
+\contentsline {section}{سادساً: نصائح عملية}{\pLRE {٢٠٤}}{section*.75}%
+\contentsline {part}{الأطفال والهاتف: موضوع خاص (الفصول 35-36)}{\pLRE {٢٠٥}}{section*.76}%
+\contentsline {chapter}{الفصل 35: تعطِ طفلك هاتفاً، ثم اتفقوا على القواعد}{\pLRE {٢٠٦}}{section*.77}%
+\contentsline {section}{أولاً: متى نعطي الطفل هاتفاً؟}{\pLRE {٢٠٦}}{section*.78}%
+\contentsline {section}{ثانياً: دليل شامل لنظام رقابة الوالدين}{\pLRE {٢٠٦}}{section*.78}%
+\contentsline {section}{ثالثاً: وضع الشباب}{\pLRE {٢٠٧}}{section*.78}%
+\contentsline {section}{رابعاً: تعليم آداب الإنترنت}{\pLRE {٢٠٨}}{section*.78}%
+\contentsline {section}{خامساً: عادات الاستخدام الصحي}{\pLRE {٢٠٨}}{section*.78}%
+\contentsline {section}{سادساً: التراث الرقمي والأطفال}{\pLRE {٢٠٩}}{section*.78}%
+\contentsline {chapter}{الفصل 36: الأجهزة الكثيرة في البيت، اربطها بهاتفك}{\pLRE {٢١٠}}{section*.79}%
+\contentsline {section}{أولاً: بروتوكولات المنزل الذكي: الاختيار مهم}{\pLRE {٢١٠}}{section*.80}%
+\contentsline {section}{ثانيًا: مقارنة المنظومات الثلاث الكبرى}{\pLRE {٢١١}}{section*.80}%
+\contentsline {section}{ثالثًا: الهاتف كمركز للمنزل}{\pLRE {٢١١}}{section*.80}%
+\contentsline {section}{رابعًا: أطقم البداية الموصى بها}{\pLRE {٢١٢}}{section*.80}%
+\contentsline {section}{خامسًا: ملاحظات الأمان}{\pLRE {٢١٢}}{section*.80}%
+\contentsline {part}{سابعًا: قسم البرمجة بالذكاء الاصطناعي عمليًا (الفصول 37-47)}{\pLRE {٢١٤}}{section*.81}%
+\contentsline {chapter}{الفصل 37: ثورة النموذج — من «كتابة الكود» إلى «قيادة الذكاء الاصطناعي لكتابة الكود»}{\pLRE {٢١٥}}{section*.82}%
+\contentsline {section}{أولاً: ولادة Vibe Coding: حركة بدأت بجملة واحدة}{\pLRE {٢١٥}}{section*.83}%
+\contentsline {section}{ثانيًا: واقع 2026: عصر Agentic Engineering}{\pLRE {٢١٥}}{section*.83}%
+\contentsline {section}{ثالثًا: التحول المعرفي الجوهري: من Coder إلى Conductor}{\pLRE {٢١٧}}{Item.532}%
+\contentsline {section}{رابعًا: لماذا المنهجية أهم من الأدوات}{\pLRE {٢١٧}}{Item.532}%
+\contentsline {chapter}{الفصل 38: المبادئ الفكرية الخمسة لبرمجة الذكاء الاصطناعي}{\pLRE {٢١٩}}{section*.84}%
+\contentsline {section}{أولاً، المبدأ الأول: Think Before Coding (فكر قبل الترميز)}{\pLRE {٢١٩}}{section*.85}%
+\contentsline {section}{ثانيًا، المبدأ الثاني: Simplicity First (البساطة أولًا)}{٢٢٠}{Item.535}%
+\contentsline {section}{ثالثًا، المبدأ الثالث: Surgical Changes (التعديل الجراحي)}{٢٢٠}{Item.535}%
+\contentsline {section}{خامسًا، المبدأ الخامس: Iterate and Verify (التكرار والتحقق)}{\pLRE {٢٢١}}{lstnumber.-2.٢}%
+\contentsline {section}{سادسًا، Harness Engineering: الوكيل = النموذج + الهيكل}{\pLRE {٢٢٢}}{lstnumber.-2.٢}%
+\contentsline {chapter}{الفصل 39: الذكاء الاصطناعي لم يفهم، غالباً لأنك لم تشرح}{٢٢٤}{section*.86}%
+\contentsline {section}{ثانيًا: التطوير المدفوع بالمواصفات (SDD)}{\pLRE {٢٢٥}}{lstnumber.-3.٢٤}%
+\contentsline {section}{ثالثًا: إدارة نافذة السياق}{\pLRE {٢٢٦}}{Item.540}%
+\contentsline {section}{رابعًا: نقاط عملية في هندسة السياق}{\pLRE {٢٢٦}}{Item.540}%
+\contentsline {chapter}{الفصل 40: وضّح المتطلبات أولاً، ثم شرع في التنفيذ}{\pLRE {٢٢٨}}{section*.87}%
+\contentsline {section}{أولًا: من الفكرة الغامضة إلى المتطلبات المنظمة}{\pLRE {٢٢٨}}{section*.88}%
+\contentsline {section}{ثانيًا: فن تقسيم المتطلبات إلى طبقات}{٢٢٩}{section*.88}%
+\contentsline {section}{ثالثًا: قالب كتابة وثيقة المتطلبات (PRD) والتطبيق العملي}{٢٢٩}{Item.549}%
+\contentsline {section}{رابعًا: تطبيق عملي: محاكاة كاملة من الفكرة إلى الخطة}{\pLRE {٢٣٠}}{lstnumber.-4.٢٩}%
+\contentsline {chapter}{الفصل 41: المشهد الكامل لأدوات البرمجة بالذكاء الاصطناعي في 2026}{\pLRE {٢٣٢}}{section*.89}%
+\contentsline {section}{أولًا: المدارس الثلاث الكبرى وإطار الاختيار}{\pLRE {٢٣٢}}{section*.90}%
+\contentsline {section}{ثانيًا: مدرسة الذكاء الاصطناعي المدمج في IDE}{\pLRE {٢٣٣}}{section*.90}%
+\contentsline {section}{ثالثًا: مدرسة وكيل الطرفية}{\pLRE {٢٣٣}}{section*.90}%
+\contentsline {section}{رابعًا: مدرسة الباني السحابي}{\pLRE {٢٣٤}}{section*.90}%
+\contentsline {section}{خامسًا: الأدوات تتغير والمنهجية تبقى}{\pLRE {٢٣٤}}{section*.90}%
+\contentsline {chapter}{الفصل 42: مشهد النماذج اللغوية الكبيرة والتطبيق العملي لواجهات API}{\pLRE {٢٣٦}}{section*.91}%
+\contentsline {section}{ثالثًا: إطار اتخاذ قرار اختيار النموذج}{\pLRE {٢٤١}}{section*.92}%
+\contentsline {section}{خامسًا: دليل شراء باقات التوكنات (Token Plan)}{\pLRE {٢٤٤}}{lstnumber.-8.١٤}%
+\contentsline {section}{سادساً: تطبيق عملي — دمج واجهة النموذج الكبير API في مشروعك}{٢٤٨}{Item.558}%
+\contentsline {chapter}{الفصل 43: تحدّث مع الذكاء الاصطناعي حتى يفهمك}{\pLRE {٢٥١}}{section*.93}%
+\contentsline {section}{أولاً: استراتيجية طبقات الموجه (Prompt)}{\pLRE {٢٥١}}{section*.94}%
+\contentsline {section}{رابعاً: إدارة السياق في الحوارات متعددة الجولات}{\pLRE {٢٥٣}}{lstnumber.-11.٢}%
+\contentsline {chapter}{الفصل 44: تطبيق عملي من 0 إلى 1 — الدورة الكاملة للمشروع من البداية إلى النهاية}{\pLRE {٢٥٤}}{section*.95}%
+\contentsline {section}{رابعاً: قائمة سير العمل العملي العامة}{\pLRE {٢٥٧}}{lstnumber.-14.١٩}%
+\contentsline {chapter}{الفصل 45: كتب الذكاء الاصطناعي، لكن لم ينتهِ}{\pLRE {٢٥٩}}{section*.96}%
+\contentsline {section}{ثانياً: مهارات مراجعة الكود}{\pLRE {٢٦٠}}{lstnumber.-15.١٥}%
+\contentsline {section}{رابعاً: الفخاخ الشائعة ودليل تجنبها}{\pLRE {٢٦١}}{Item.566}%
+\contentsline {chapter}{الفصل 46: طريق التقدم — من مستخدم إلى مهندس بنية}{\pLRE {٢٦٣}}{section*.97}%
+\contentsline {section}{أولاً: بروتوكول MCP وتوسيع الأدوات}{\pLRE {٢٦٣}}{section*.98}%
+\contentsline {section}{ثانياً: سير العمل المخصص ومهارات Skills}{\pLRE {٢٦٣}}{section*.98}%
+\contentsline {section}{ثالثاً: نمط التعاون متعدد الوكلاء}{\pLRE {٢٦٣}}{section*.98}%
+\contentsline {section}{رابعاً: مسار التعلم المستمر}{\pLRE {٢٦٤}}{section*.98}%
+\contentsline {chapter}{الفصل 47: دليل المراجعة السريعة والموارد}{\pLRE {٢٦٥}}{section*.99}%
+\contentsline {section}{أولاً: بطاقات المراجعة السريعة لنماذج التفكير}{\pLRE {٢٦٥}}{section*.100}%
+\contentsline {section}{ثانياً: شجرة قرار اختيار الأدوات}{\pLRE {٢٦٥}}{section*.100}%
+\contentsline {section}{ثالثاً: الأسئلة الشائعة FAQ}{\pLRE {٢٦٦}}{section*.100}%
+\contentsline {section}{رابعاً: مصادر التعلم الموصى بها}{\pLRE {٢٦٧}}{section*.100}%
+\contentsline {section}{خامساً: خاتمة — الأداة بين يديك والمنهجية في قلبك}{\pLRE {٢٦٧}}{section*.100}%
+\contentsline {section}{المراجع}{\pLRE {٢٦٨}}{section*.100}%
+\contentsline {part}{ثامنًا: قسم تطوير أندرويد عمليًا (الفصول 48-58)}{\pLRE {٢٦٩}}{section*.101}%
+\contentsline {chapter}{الفصل 48: كيف تطوّر أندرويد حتى صار هكذا؟}{\pLRE {٢٧٠}}{section*.102}%
+\contentsline {section}{ثانياً: بأي لغة نكتب — Java أم Kotlin؟}{\pLRE {٢٧١}}{section*.103}%
+\contentsline {section}{ثالثاً: كيف يولد التطبيق (App)؟}{\pLRE {٢٧٢}}{lstnumber.-17.٦}%
+\contentsline {section}{رابعاً: المشهد الكامل لحزمة تقنيات أندرويد — “قائمة أسلحتك”}{\pLRE {٢٧٣}}{lstnumber.-17.٦}%
+\contentsline {section}{خامساً: أندرويد مقابل iOS — أول درس “اختيار المعسكر” للمطور}{\pLRE {٢٧٣}}{lstnumber.-17.٦}%
+\contentsline {chapter}{الفصل 49: تجهيز بيئة التطوير — Android Studio وأول مشروع}{\pLRE {٢٧٥}}{section*.104}%
+\contentsline {section}{أولًا: تثبيت Android Studio}{\pLRE {٢٧٥}}{section*.105}%
+\contentsline {section}{ثانيًا: إنشاء أول مشروع لك}{\pLRE {٢٧٥}}{Item.578}%
+\contentsline {section}{ثالثًا: لنشغّله: المحاكي والجهاز الحقيقي}{\pLRE {٢٧٦}}{Item.578}%
+\contentsline {section}{رابعًا: تفكيك بنية المشروع: ما وظيفة كل ملف}{\pLRE {٢٧٧}}{Item.582}%
+\contentsline {section}{خامسًا: تجربة أولى: استبدل “Hello” باسمك}{\pLRE {٢٧٧}}{Item.582}%
+\contentsline {chapter}{الفصل 50: انطلاقة سريعة مع Kotlin — اللغة الأولى لتطوير Android}{\pLRE {٢٧٩}}{section*.106}%
+\contentsline {section}{أولًا: المتغيرات والأنواع: إعطاء البيانات أسماء}{\pLRE {٢٧٩}}{section*.107}%
+\contentsline {section}{ثانيًا: الدوال: تجميع المنطق في “أزرار”}{\pLRE {٢٨٠}}{lstnumber.-19.٨}%
+\contentsline {section}{ثالثًا: الشروط والحلقات: نجعل البرنامج “يفكر”}{\pLRE {٢٨٠}}{lstnumber.-20.١٠}%
+\contentsline {section}{رابعًا: أمان الفراغ: “تميمة الحماية” في Kotlin}{\pLRE {٢٨١}}{lstnumber.-21.٢١}%
+\contentsline {section}{خامسًا: الأصناف والكائنات: قوالب صناعة “القطع”}{\pLRE {٢٨١}}{lstnumber.-22.١٠}%
+\contentsline {section}{سادسًا: اللامدا والدوال العليا: “سكر Kotlin النحوي”}{\pLRE {٢٨٢}}{lstnumber.-23.١٣}%
+\contentsline {section}{سابعًا: بطاقة مراجعة نحوية للمبتدئين من الصفر}{\pLRE {٢٨٢}}{lstnumber.-24.١١}%
+\contentsline {chapter}{الفصل 51: تطوير الواجهات — مدخل إلى Jetpack Compose}{\pLRE {٢٨٤}}{section*.108}%
+\contentsline {section}{أولًا: فكرة Compose: الواجهة دالة}{\pLRE {٢٨٤}}{section*.109}%
+\contentsline {section}{ثانيًا: المكونات الأساسية: نص، زر، حقل إدخال، صورة}{٢٨٥}{lstnumber.-25.١٦}%
+\contentsline {section}{ثالثًا: ثلاثية التخطيط: Column و Row و Box}{٢٨٥}{lstnumber.-26.١٥}%
+\contentsline {section}{رابعًا: الحالة: نجعل الواجهة “حية”}{\pLRE {٢٨٦}}{lstnumber.-28.٩}%
+\contentsline {section}{خامسًا: المظهر والوضع الداكن: إعداد واحد يسري على الكل}{\pLRE {٢٨٧}}{lstnumber.-29.١٢}%
+\contentsline {chapter}{الفصل 52: المكونات الأربعة ودورة حياة Activity}{\pLRE {٢٨٩}}{section*.110}%
+\contentsline {section}{أولًا: المكونات الأربعة: “الأعمدة الأساسية” في Android}{\pLRE {٢٨٩}}{section*.111}%
+\contentsline {section}{ثانيًا: دورة حياة Activity: أول “خريطة كنز” في تطوير Android}{\pLRE {٢٨٩}}{section*.111}%
+\contentsline {section}{ثالثًا: Intent: “تذكرة السفر” داخل التطبيق وخارجه}{٢٩٠}{section*.111}%
+\contentsline {section}{رابعًا: الصفحات المتعددة والتنقل}{٢٩٠}{lstnumber.-31.٨}%
+\contentsline {section}{خامسًا: تعارف عرضي: ما هو Fragment (ولماذا لم يشرحه الكتاب)}{\pLRE {٢٩١}}{lstnumber.-32.١٣}%
+\contentsline {chapter}{الفصل 53: تخزين البيانات وطلبات الشبكة}{\pLRE {٢٩٢}}{section*.112}%
+\contentsline {section}{أولًا: كيف تختار حل التخزين: انظر هذا الجدول أولًا}{\pLRE {٢٩٢}}{section*.113}%
+\contentsline {section}{ثانيًا: DataStore: لتخزين الإعدادات الصغيرة}{\pLRE {٢٩٢}}{section*.113}%
+\contentsline {section}{ثالثًا: Room: بيت “حقيقي” للبيانات}{٢٩٣}{lstnumber.-33.١٢}%
+\contentsline {section}{رابعًا: Retrofit: الحديث مع الخادم}{٢٩٣}{lstnumber.-34.٣١}%
+\contentsline {section}{خامسًا: تحليل JSON: “ترجمة” بيانات الشبكة}{\pLRE {٢٩٤}}{lstnumber.-35.١٥}%
+\contentsline {section}{سادسًا: الكوروتينات: “اللغة المشتركة” للتوازي في Android}{\pLRE {٢٩٥}}{lstnumber.-36.١٠}%
+\contentsline {chapter}{الفصل 54: المشروع الأول — دفتر حساباتي (النسخة المحلية)}{٢٩٦}{section*.114}%
+\contentsline {section}{أولًا: التفكير في المتطلبات: اسأل خمسة أسئلة أولًا}{٢٩٦}{section*.115}%
+\contentsline {section}{ثانيًا: طبقة البيانات: بيت لـ“العملية المالية”}{٢٩٦}{Item.594}%
+\contentsline {section}{ثالثًا: MVVM: “فصل” الواجهة عن المنطق}{٢٩٧}{lstnumber.-39.١٧}%
+\contentsline {section}{رابعًا: الواجهة: صفحة القائمة + صفحة الإدخال}{٢٩٨}{lstnumber.-40.١٨}%
+\contentsline {section}{خامسًا: التعديل والحذف: بيانات “تدخل وتخرج”}{\pLRE {٢٩٩}}{lstnumber.-41.٣١}%
+\contentsline {section}{سادسًا: القبول: فحص ثلاثي الطبقات + تحديان متقدميان}{\pLRE {٢٩٩}}{lstnumber.-42.٩}%
+\contentsline {chapter}{الفصل 55: المشروع الثاني — تطبيق الطقس (النسخة الشبكية)}{٣٠١}{section*.116}%
+\contentsline {section}{أولًا: طلب API طقس مجاني}{٣٠١}{section*.117}%
+\contentsline {section}{ثانيًا: طبقة الشبكة: Retrofit + تحليل JSON}{٣٠١}{Item.599}%
+\contentsline {section}{ثالثًا: حالات الواجهة الثلاث: جارٍ التحميل / نجاح / فشل}{٣٠٢}{lstnumber.-43.١٨}%
+\contentsline {section}{رابعًا: كود الواجهة عمليًا: لرسم الطقس}{٣٠٢}{lstnumber.-44.٢٤}%
+\contentsline {section}{خامسًا: تفاصيل الواجهة والتفاعل}{\pLRE {٣٠٣}}{lstnumber.-45.٢٥}%
+\contentsline {chapter}{الفصل 56: تطبيقك جاهز، انشره على Google Play}{٣٠٥}{section*.118}%
+\contentsline {section}{ثانياً: الاختبارات — تأمين على الكود}{٣٠٥}{section*.119}%
+\contentsline {section}{ثالثاً: التوقيع والتجزئة — وضع «الختم» على التطبيق}{\pLRE {٣٠٦}}{lstnumber.-46.١٩}%
+\contentsline {section}{رابعاً: خطوات النشر على Google Play كاملة}{\pLRE {٣٠٦}}{Item.607}%
+\contentsline {section}{خامساً: إعداد مواد المتجر — الانطباع الأول هو تحميلاتك}{\pLRE {٣٠٧}}{Item.607}%
+\contentsline {section}{سادسًا: قائمة مختصرة لتحسين الأداء والإبلاغ عن الانهيارات}{\pLRE {٣٠٧}}{Item.607}%
+\contentsline {chapter}{الفصل 57: طريق التقدم — الأذونات والإشعارات والبنية الحديثة}{\pLRE {٣٠٩}}{section*.120}%
+\contentsline {section}{أولاً: الأذونات أثناء التشغيل — اطرق الباب قبل الدخول}{\pLRE {٣٠٩}}{section*.121}%
+\contentsline {section}{ثانياً: الإشعارات — قل الكلمة المفيدة في الوقت المناسب}{\pLRE {٣١٠}}{lstnumber.-47.١٦}%
+\contentsline {section}{ثالثاً: تقدّم في البنية — حقن التبعيات والتجزئة إلى وحدات}{\pLRE {٣١٠}}{lstnumber.-48.٢١}%
+\contentsline {section}{خامساً: تحسين أداء Compose وأدوات تصحيحه}{\pLRE {٣١١}}{lstnumber.-48.٢١}%
+\contentsline {chapter}{الفصل 58: دليل المراجعة السريعة والمصادر}{\pLRE {٣١٣}}{section*.122}%
+\contentsline {section}{أولاً: بطاقة المراجعة السريعة للكود الشائع}{\pLRE {٣١٣}}{section*.123}%
+\contentsline {section}{ثانياً: الأسئلة الشائعة}{\pLRE {٣١٣}}{section*.123}%
+\contentsline {section}{ثالثاً: مصادر تعلم موصى بها}{\pLRE {٣١٤}}{section*.123}%
+\contentsline {section}{رابعاً: مراجعة سريعة لأوامر Gradle الشائعة}{\pLRE {٣١٥}}{section*.123}%
+\contentsline {section}{خامساً: خاتمة — من أول تطبيق إلى التطبيق رقم N}{\pLRE {٣١٥}}{section*.123}%
+\contentsline {section}{المراجع}{\pLRE {٣١٥}}{section*.123}%
+\contentsline {part}{تاسعًا: قسم تطوير iOS عمليًا (الفصول 59-69)}{\pLRE {٣١٦}}{section*.124}%
+\contentsline {chapter}{الفصل 59: التعرف على iOS — بيئة Apple وبيئة التطوير}{\pLRE {٣١٧}}{section*.125}%
+\contentsline {section}{أولاً: نشأة iOS — هاتف واحد يغيّر صناعة كاملة}{\pLRE {٣١٧}}{section*.126}%
+\contentsline {section}{ثانياً: الحديقة المسوّرة — «قواعد» بيئة Apple و«أرباحها»}{\pLRE {٣١٧}}{section*.126}%
+\contentsline {section}{ثالثاً: بأي لغة نكتب — Objective-C أم Swift؟}{\pLRE {٣١٨}}{section*.126}%
+\contentsline {section}{رابعاً: كيف يولد التطبيق؟}{\pLRE {٣١٨}}{lstnumber.-50.١}%
+\contentsline {section}{خامساً: منظومة تقنيات iOS الكاملة — «قائمة أسلحتك»}{\pLRE {٣١٩}}{lstnumber.-50.١}%
+\contentsline {chapter}{الفصل 60: تجهيز بيئة التطوير — Xcode وأول مشروع}{\pLRE {٣٢٠}}{section*.127}%
+\contentsline {section}{أولاً: تجهيز جهاز Mac}{\pLRE {٣٢٠}}{section*.128}%
+\contentsline {section}{ثانياً: تثبيت Xcode}{\pLRE {٣٢٠}}{section*.128}%
+\contentsline {section}{ثالثاً: إنشاء أول مشروع لك}{\pLRE {٣٢١}}{Item.624}%
+\contentsline {section}{رابعاً: تشريح بنية المشروع — ما وظيفة كل ملف}{\pLRE {٣٢١}}{Item.624}%
+\contentsline {section}{خامساً: حيل إتقان Xcode — خمس «إضافات اختصارات» للمبتدئ}{\pLRE {٣٢٢}}{Item.624}%
+\contentsline {section}{سابعاً: أول تجربة + إسعاف الأخطاء الشائعة}{\pLRE {٣٢٣}}{Item.628}%
+\contentsline {chapter}{الفصل 61: انطلاقة سريعة مع Swift — اللغة الأولى لتطوير Apple}{\pLRE {٣٢٤}}{section*.129}%
+\contentsline {section}{أولاً: المتغيرات والأنواع — تسمية البيانات}{\pLRE {٣٢٤}}{section*.130}%
+\contentsline {section}{ثالثاً: الدوال والإغلاقات — تغليف المنطق في «أزرار»}{\pLRE {٣٢٥}}{lstnumber.-52.١٥}%
+\contentsline {section}{رابعاً: البنى والبروتوكولات — نظام «الليغو» في Swift}{\pLRE {٣٢٦}}{lstnumber.-53.١٣}%
+\contentsline {section}{خامسًا: بطاقة مراجعة سريعة لقواعد اللغة للمبتدئين تمامًا}{\pLRE {٣٢٦}}{lstnumber.-54.١٦}%
+\contentsline {chapter}{الفصل 62: تطوير الواجهات — مدخل إلى SwiftUI}{\pLRE {٣٢٨}}{section*.131}%
+\contentsline {section}{أولًا: فكرة SwiftUI — تقريري لا أمري}{\pLRE {٣٢٨}}{section*.132}%
+\contentsline {section}{ثانيًا: العروض الأساسية — نص وزر وحقل إدخال وصورة}{\pLRE {٣٢٨}}{lstnumber.-55.١٥}%
+\contentsline {section}{ثالثًا: ثالوث التخطيط — VStack وHStack وZStack}{٣٢٩}{lstnumber.-55.١٥}%
+\contentsline {section}{رابعًا: الحالة والربط — كيف تنبض الواجهة بالحياة}{٣٢٩}{lstnumber.-56.١٤}%
+\contentsline {section}{خامسًا: المعاينة والسمات والحركة — «قوى SwiftUI الخارقة»}{\pLRE {٣٣٠}}{lstnumber.-58.٩}%
+\contentsline {chapter}{الفصل 63: العروض والحالة والتنقل}{\pLRE {٣٣٣}}{section*.133}%
+\contentsline {section}{أولًا: «المشهد الكامل» لتدفق البيانات في إدارة الحالة}{\pLRE {٣٣٣}}{section*.134}%
+\contentsline {section}{ثانيًا: NavigationStack — «المكدس» الذي ينقل بين الصفحات}{٣٣٤}{lstnumber.-60.١٩}%
+\contentsline {section}{رابعًا: List — «قائمة الجميع» في iOS}{\pLRE {٣٣٥}}{lstnumber.-62.٢٤}%
+\contentsline {section}{خامسًا: دورة حياة التطبيق — المقدمة والخلفية}{\pLRE {٣٣٦}}{lstnumber.-63.١٤}%
+\contentsline {chapter}{الفصل 64: تخزين البيانات وطلبات الشبكة}{\pLRE {٣٣٧}}{section*.135}%
+\contentsline {section}{أولًا: كيف تختار حل التخزين — انظر إلى هذا الجدول أولًا}{\pLRE {٣٣٧}}{section*.136}%
+\contentsline {section}{ثانيًا: UserDefaults — لتخزين الإعدادات الصغيرة}{\pLRE {٣٣٧}}{section*.136}%
+\contentsline {section}{ثالثًا: SwiftData — بيت «حقيقي» للبيانات}{٣٣٨}{lstnumber.-65.١٠}%
+\contentsline {section}{رابعًا: Codable — «مترجم» JSON}{٣٣٩}{lstnumber.-66.٤٦}%
+\contentsline {section}{خامسًا: URLSession مع async/await — الحوار مع الخادم}{٣٣٩}{lstnumber.-67.١٤}%
+\contentsline {chapter}{الفصل 65: المشروع الأول — دفتر حساباتي (نسخة محلية)}{٣٤٢}{section*.137}%
+\contentsline {section}{أولًا: التفكير في المتطلبات — اسأل خمسة أسئلة أولًا}{٣٤٢}{section*.138}%
+\contentsline {section}{ثانيًا: طبقة البيانات — بيت لـ«الحساب»}{٣٤٢}{Item.637}%
+\contentsline {section}{ثالثًا: MVVM — «فصل الواجهة عن المنطق»}{٣٤٣}{lstnumber.-70.١٨}%
+\contentsline {section}{رابعًا: الواجهة — صفحة القائمة ونافذة الإدخال}{٣٤٤}{lstnumber.-71.٣٠}%
+\contentsline {section}{خامسًا: التحرير والحذف والملخص}{\pLRE {٣٤٥}}{lstnumber.-72.٣١}%
+\contentsline {section}{سادسًا: القبول — فحص بثلاث طبقات وتحديان متقدمان}{\pLRE {٣٤٥}}{lstnumber.-73.١٣}%
+\contentsline {chapter}{الفصل 66: المشروع الثاني — تطبيق الاستعلام عن الطقس (نسخة شبكية)}{٣٤٧}{section*.139}%
+\contentsline {section}{أولًا: طلب واجهة طقس مجانية (API)}{٣٤٧}{section*.140}%
+\contentsline {section}{ثانيًا: طبقة الشبكة — URLSession مع Codable}{٣٤٧}{Item.642}%
+\contentsline {section}{ثالثًا: حالات الواجهة الثلاث — جار التحميل / النجاح / الفشل}{\pLRE {٣٤٨}}{lstnumber.-74.٢٤}%
+\contentsline {section}{رابعًا: كود الواجهة عمليًا — نرسم الطقس}{\pLRE {٣٤٩}}{lstnumber.-75.٢٨}%
+\contentsline {section}{خامسًا: تفاصيل التفاعل والمدن المفضلة}{\pLRE {٣٤٩}}{lstnumber.-76.٢٠}%
+\contentsline {chapter}{الفصل 67: الصقل والنشر — الاختبار والتنقيح والنشر على App Store}{\pLRE {٣٥١}}{section*.141}%
+\contentsline {section}{أولًا: أدوات التنقيح الثلاث — print ونقاط التوقف والمعاينة}{\pLRE {٣٥١}}{section*.142}%
+\contentsline {section}{ثانيًا: الاختبار — تأمين على الكود}{\pLRE {٣٥٢}}{section*.142}%
+\contentsline {section}{ثالثًا: التوقيع والتغليف — ختم على التطبيق}{\pLRE {٣٥٢}}{lstnumber.-77.٢٠}%
+\contentsline {section}{رابعًا: الدورة الكاملة للنشر على App Store}{\pLRE {٣٥٣}}{lstnumber.-77.٢٠}%
+\contentsline {section}{سادسًا: قائمة مختصرة للإبلاغ عن الانهيارات وتحسين الأداء}{\pLRE {٣٥٣}}{lstnumber.-77.٢٠}%
+\contentsline {chapter}{الفصل 68: طريق التقدم — الأذونات والإشعارات والمعماريات الحديثة}{\pLRE {٣٥٥}}{section*.143}%
+\contentsline {section}{أولًا: الأذونات — اطرق الباب أولًا ثم ادخل}{\pLRE {٣٥٥}}{section*.144}%
+\contentsline {section}{ثانيًا: الإشعارات — قل كلامًا نافعًا في الوقت الصحيح}{\pLRE {٣٥٦}}{lstnumber.-78.٢١}%
+\contentsline {section}{ثالثًا: ترقية المعمارية — تعميق MVVM وقابلية الاختبار}{\pLRE {٣٥٦}}{lstnumber.-79.٢٦}%
+\contentsline {section}{خامسًا: أساسيات التزامن في Swift — @MainActor وTask}{\pLRE {٣٥٨}}{lstnumber.-79.٢٦}%
+\contentsline {chapter}{الفصل 69: دليل المراجعة السريعة والمصادر}{\pLRE {٣٥٩}}{section*.145}%
+\contentsline {section}{أولًا: بطاقة المراجعة السريعة للكود الشائع}{\pLRE {٣٥٩}}{section*.146}%
+\contentsline {section}{ثانيًا: الأسئلة الشائعة FAQ}{\pLRE {٣٥٩}}{section*.146}%
+\contentsline {section}{ثالثًا: مرجع سريع لاختصارات Xcode الأكثر استخدامًا}{\pLRE {٣٦٠}}{section*.146}%
+\contentsline {section}{رابعًا: مصادر التعلم الموصى بها}{\pLRE {٣٦١}}{section*.146}%
+\contentsline {section}{خامسًا: الخاتمة — من أول تطبيق إلى التطبيق رقم N}{\pLRE {٣٦١}}{section*.146}%
+\contentsline {section}{المراجع}{\pLRE {٣٦١}}{section*.146}%
+\contentsline {part}{عاشرًا: الملاحق}{\pLRE {٣٦٣}}{section*.147}%
+\contentsline {chapter}{الملحق A: عملية فتح صندوق الهاتف الجديد “خطوة بخطوة”}{\pLRE {٣٦٤}}{section*.148}%
+\contentsline {section}{فحص الصندوق “الثلاثي”:}{\pLRE {٣٦٤}}{section*.149}%
+\contentsline {section}{التنشيط والإعدادات الأولية “تذكير مهم”:}{\pLRE {٣٦٤}}{section*.149}%
+\contentsline {section}{تثبيت التطبيقات “الأمان أولاً”:}{\pLRE {٣٦٤}}{section*.149}%
+\contentsline {chapter}{الملحق B: علقت في التمرين؟}{\pLRE {٣٦٥}}{section*.150}%
+\contentsline {chapter}{الملحق C: جدول مصطلحات تقنية “مبسطة”}{\pLRE {٣٦٦}}{section*.151}%
+\contentsline {chapter}{الملحق D: أين أجد مصادر موثوقة؟}{\pLRE {٣٦٨}}{section*.152}%
+\contentsline {section}{الدعم الرسمي هو الخيار الأول:}{\pLRE {٣٦٨}}{section*.153}%
+\contentsline {section}{مواقع مفيدة ومنشورون:}{\pLRE {٣٦٨}}{section*.153}%
+\contentsline {section}{قائمة فحص أمني بجملة واحدة:}{\pLRE {٣٦٨}}{section*.153}%
+\contentsline {section}{روابط مفيدة · دورسان آخران «ناقصان»：}{\pLRE {٣٦٨}}{Item.669}%
+\contentsline {chapter}{الملحق E: شكر وتوضيحات}{\pLRE {٣٦٩}}{section*.154}%
+\contentsline {section}{أبرز مستجدات الإصدار 1.6}{\pLRE {٣٦٩}}{section*.155}%
+\contentsline {section}{أبرز مستجدات الإصدار 1.7}{\pLRE {٣٦٩}}{section*.155}%
+\contentsline {section}{أبرز مستجدات الإصدار 1.8}{\pLRE {٣٧٠}}{section*.155}%
+\contentsline {section}{إضافات المحتوى: البرمجيات العملية وحجب المزعجات}{\pLRE {٣٧١}}{section*.155}%
+\contentsline {section}{إضافات المحتوى: التعاون عبر الأجهزة وأدوات الإنتاجية}{\pLRE {٣٧١}}{section*.155}%
+\contentsline {chapter}{الملحق و: موضوع شراء واستخدام الهواتف القابلة للطي}{\pLRE {٣٧٢}}{section*.156}%
+\contentsline {section}{أولاً: إلى أي مدى تطورت الشاشات القابلة للطي حاليًا؟}{\pLRE {٣٧٢}}{section*.157}%
+\contentsline {section}{ثانيًا: من هم المناسبون لشراء شاشة قابلة للطي؟}{\pLRE {٣٧٢}}{section*.157}%
+\contentsline {section}{ثالثًا: نقاط الشراء: انظر لهذه 6 مؤشرات}{\pLRE {٣٧٣}}{Item.673}%
+\contentsline {section}{رابعًا: نصائح استخدام خاصة بالشاشات القابلة للطي}{\pLRE {٣٧٣}}{Item.679}%
+\contentsline {section}{خامساً: نقاط الصيانة: اجعل الشاشة القابلة للطي تعيش أطول}{\pLRE {٣٧٤}}{Item.679}%
+\contentsline {section}{سادساً: “المخاطر” والتوقعات النفسية للشاشات القابلة للطي}{\pLRE {٣٧٥}}{Item.679}%
+\contentsline {section}{سابعاً: كيف تختار العلامات (2026)}{\pLRE {٣٧٥}}{Item.679}%
+\contentsline {chapter}{خاتمة: افهم هاتفك، هذا كل ما في الأمر}{\pLRE {٣٧٧}}{section*.158}%
+\contentsline {chapter}{الملحق G: الفهرس المرجعي السريع لكامل الكتاب}{\pLRE {٣٧٨}}{section*.159}%
+\contentsline {chapter}{الملحق H: خارطة طريق الإصدارات}{\pLRE {٣٨١}}{section*.160}%
+\contentsfinish 
