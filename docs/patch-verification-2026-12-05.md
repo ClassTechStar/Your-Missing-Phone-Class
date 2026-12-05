@@ -16,6 +16,8 @@
 | `4559a3f` | 门户 / 分享 | 120 条目录改链分章页、canonical/og 补全、删除重复主题脚本、新增自测/勘误/语言/PDF 入口、恢复 `cover-og.png` |
 | `30ab535` | APK / 安全 | 口令环境变量化、WebView 加固、应用名本地化、更新包 SHA-256 校验、构建产出 `checksums.sha256` |
 | `55208e3` | MCP | 补 `re` 导入、「第20章/20」解析、参数错误 `isError`、单请求异常隔离 |
+| `7ddaa67` | 阅读器 / 字体 | S10 小结全部迁回源稿；S9.3/9.4/9.5 兼容性与主题三态；OPT-1 按语言字体子集 |
+| `c03db99` | LaTeX / PDF | S22 RTL 编译、PDF 元数据编码、插图加载修复、重复管线清理 |
 
 ## 2. 关键修复与验收点
 
@@ -66,10 +68,10 @@
 | `py scripts/web_smoke.py` | 35 页，失败 0（console 零报错、锚点解析、h3 计数） |
 | `py scripts/html_audit.py v1.8 v1.9` | 0 个问题文件（9 个非阻断提示） |
 | `py scripts/site_lint.py` | OK（中文 124 页 + 外语 1530 页） |
-| `py scripts/extract_translations.py` | 18/18 语言、84/84 章一致 |
+| `py scripts/extract_translations.py` | 18/18 语言、84/84 个区块一致 |
 | `py -m bookkit lint --all-versions` | 0 error / 0 warn / 0 info |
 | `py -m bookkit check --claims` | 0 error |
-| `py scripts/consistency_lint.py` | OK（120 章 · 15 篇 · 371.9 万字 · 19 语） |
+| `py scripts/consistency_lint.py` | OK（120 章 · 15 篇 · 372 万字 · 19 语） |
 | `py -m bookkit index --check` | 与 manifest 一致 |
 | `py -m bookkit i18n --check-spacing --fail-on error` | 0 处缺空格 |
 | `py scripts/i18n_align_check.py --max-hits 800` | 730 处（低于阈值 800，防回归基线） |
@@ -77,21 +79,63 @@
 | `py scripts/verify_pdf_toc.py` | 离群 0（zh-CN 缺 main.toc 按 SKIP 处理） |
 | 浏览器 E2E（题库 + 门户 13 项） | 13/13 PASS |
 | APK 构建（临时密钥，zh-CN） | PASS（签名校验通过，产物与密钥已清理） |
+| v1.9 静态小结 | 104 → 115；模板 `summaries` 归零；反解仍为 115 |
+| 19 语静态小结 | 每语 70（源稿 70），模板 `summaries` 归零 |
+| 主题三态 E2E | 系统深色首帧即 dark 且不写存储；手动切换写入 light |
+| 按语言字体 | en 56KB、zh-CN 393KB（统一母本 611KB）；实测只请求本语言文件 |
+| LaTeX 实编译 | zh-CN 431 页、ar 437 页、he 454 页，`halt-on-error` 全通过；ar `/Title` 正常 |
 
 浏览器 E2E 覆盖：题库按语言加载、每章 5 题、答题入复习队列、复习卷完成、复习重做不崩溃、清空双数据、
-门户 120 条分章链接、canonical 正确、主题脚本各 1 份、控制台零报错。
+门户 120 条分章链接、canonical 正确、主题脚本各 1 份、控制台零报错；第二轮另覆盖首帧主题、
+静态小结 115、en 字体子集请求与英文小结渲染。
 
-## 4. 范围边界与后续事项
+## 4. 剩余边界与后续事项
 
-以下事项不作为本次提交的验收项，原因如下（避免「改得快、坏得静」）：
+以下事项仍未完成或需要外部条件，均已明确原因：
 
-1. **20 份模板抽公共 `reader.js`（S9）**：属于跨 19 语言的运行时重构，需要逐语言交互回归；本轮保留各模板内联，仅做同步的行为与无障碍修复。
-2. **章节小结迁回源稿（S10）**：涉及 120 章内容结构迁移与逐章校对，应与内容修订同批进行，不适合与代码修复混提。
-3. **LaTeX RTL / PDF 管线合并（S22）**：需要 XeLaTeX 与各语言字体环境实测，仓库内无完整编译链；PDF 仍按既有 Release 流程维护。
-4. **按语言字体子集（OPT-1）**：当前统一 `MiSans-subset.woff2`（611KB），已比 TTF 母本降约 92%；进一步按语言裁剪需要 fontTools 与逐语言字表校验。
-5. **官方 APK 重签发布（S7 尾巴）**：本机无正式 keystore/口令。已用临时密钥完成编译、打包、签名与元数据验证；正式发布需用轮换后的密钥重新构建，并把 `checksums.sha256` 与 APK 一起上传到同一 Release。
+1. **20 份模板抽公共 `reader.js`（S9 主体）**：S9.3 兼容性降级、S9.4 主题三态、S9.5 首帧主题已完成；
+   但把 58KB 主脚本抽成 `source/shared/reader.js` + 19 份 i18n 字符串表仍属结构性重构，
+   需要逐语言校对字符串并全量交互回归，本轮未做。
+2. **LaTeX 双管线合并（S22 剩余）**：已修复 RTL、元数据、文本层、插图与重复目录；但尚未把
+   `手机课-LaTeX-PDF/typeset.py` 的完整版式序言抽成 `latex/_preamble.tex` 并让两条管线共用。
+   该步骤需要同时验证封面、TikZ 扉页与 PDF Release 产物，风险高于本轮改动。
+3. **官方 APK 重签发布（S7 尾巴）**：本机无正式 keystore/口令。已用临时密钥完成编译、打包、签名与元数据验证；
+   正式发布需用轮换后的密钥重新构建，并把 `checksums.sha256` 与 APK 一起上传到同一 Release。
 
-## 5. 复现方式
+## 5. 第二轮边界项处理（2026-12-05 续）
+
+### 5.1 S10 本章小结迁回源稿
+
+- 用 Node 从 20 份模板安全求值 `summaries` 对象，按语言并入对应源稿章末：
+  v1.9 补 11 章（104 → 115），v1.8 中文与 18 语各补 29 章（41 → 70）。
+- 删除 20 份模板的 `addChapterSummary`、`const summaries` 与注入循环；构建产物不再下发约 80 行死数据。
+- 验证：v1.9 单文件静态 `.chapter-summary`=115、`const summaries`=0；19 语 v1.8 构建数=源稿数；
+  `bookkit extract --version v1.9` 反解出 115 个小结；MCP `get_chapter` 返回正文含「本章小结」。
+
+### 5.2 S9.3 / S9.4 / S9.5
+
+- 可选链 `?.` 全部改为显式判空；第二个 `IntersectionObserver` 增加能力守卫。
+- 主题改为 `light | dark | auto`：默认 auto、不写存储；手动切换才落盘；auto 下监听系统主题变化。
+- `<head>` 增加首帧主题引导，深色用户不再先看到白屏；实测 `color_scheme=dark` + 空存储时首帧即 dark。
+
+### 5.3 OPT-1 按语言字体子集
+
+- 新增 `scripts/build_font_subsets.py`，按各语言构建产物实际字符集裁剪并输出 woff2。
+- 体积：en 56KB、ja 248KB、zh-CN 393KB（统一母本 611KB）；19 份合计 2.39MB。
+- 模板、分章复制、站点同步、APK 打包均改为本语言字体，并保留统一母本作为第二兜底源。
+
+### 5.4 S22 LaTeX / PDF
+
+- 元数据：`pdfsubject` 由 book.json 统计生成；补 `pdfencoding=unicode`、`pdflang`、`XeTeXgenerateactualtext=1`。
+- RTL：ar/he 使用 polyglossia + bidi，跳过 xeCJK，代码块包 `LTR`，补 `\UseMathForPositioningText` 与
+  阿拉伯/希伯来字体族；th 增加泰文断行与字体。
+- 插图：reportlab PDF 先经 `pdftocairo` 重写（保留矢量），解决 XeTeX `Unable to load picture`；
+  无 pdftocairo 时退回 PNG。
+- 清理：删除 `latex/` 根目录重复的 `main.tex`、`chapters/`、`q1-001.png`；`main.toc` 退跟踪，
+  `*.toc/aux/log/out/xdv` 加入 `.gitignore`。
+- 实编译：zh-CN 431 页、ar 437 页、he 454 页，`-halt-on-error` 均通过；ar 的 PDF `/Title` 读出正常阿拉伯文。
+
+## 6. 复现方式
 
 ```powershell
 cd C:\Users\18948\Documents\GitHub\Your-Missing-Phone-Class
