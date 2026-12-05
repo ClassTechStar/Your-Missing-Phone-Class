@@ -99,7 +99,7 @@ footer { text-align:center; color:var(--muted); font-size:.84rem; margin-top:28p
 <body>
 <header>
   <h1>章节自测</h1>
-  <p>《你缺失的那门手机课》· 每章 3 题，答完即时批改</p>
+  <p>《你缺失的那门手机课》· 每章最多 5 题，答完即时批改</p>
   <p style="margin-top:4px" id="bankInfo"></p>
   <p style="margin-top:8px"><button class="back" id="revBtn" style="display:none"><i class="fas fa-rotate-right" aria-hidden="true"></i> 开始复习（<span id="revCount">0</span> 题到期）</button></p>
 </header>
@@ -138,7 +138,7 @@ footer { text-align:center; color:var(--muted); font-size:.84rem; margin-top:28p
 </section>
 
 <footer>
-  <p><a href="index.html">← 返回书目</a> · <a href="v1.9/zh-CN.html#di-ling-zhang">去读书</a></p>
+  <p><a href="index.html">← 返回书目</a> · <a href="v1.9/zh-CN.html#di-ling-zhang" id="readLink">去读书</a></p>
   <p style="margin-top:6px"><a href="#" id="reset">清空我的进度</a></p>
 </footer>
 
@@ -172,25 +172,35 @@ function dueQuestions() {
   app.chapters.forEach((c, ci) => c.questions.forEach((q, qi) => {
     const id = c.id + '#' + qi;
     const e = r[id];
-    if (!e && app.answeredMap && app.answeredMap[id]) return;
-    if (!e || (e.due || 0) <= now) due.push({ ci, qi, id });
+    // 只复习「已经答过」的题：未答过的题在章节练习里首次遇到，
+    // 否则复习卷会把全书 600 道未答题一次性倒给读者。
+    if (e && (e.due || 0) <= now) due.push({ ci, qi, id });
   }));
   return due;
 }
-/* M11：写失败补发队列（localStorage 抛错时暂存内存，2s 后重试） */
-window.addEventListener('unhandledrejection', () => {});
-setInterval(() => {
-  try { localStorage.setItem('__probe', '1'); localStorage.removeItem('__probe'); }
-  catch { return; }
-}, 5000);
+function bankLang() {
+  /* 题库按语言加载：?lang=ja 或浏览器语言为日语时用日语题库，其余回退中文。
+     manifest 只登记了这两份题库，未登记的语言直接回退，避免 404 空白页。 */
+  const q = new URLSearchParams(location.search).get('lang');
+  const nav = (navigator.language || '').toLowerCase();
+  return (q === 'ja' || (!q && nav.startsWith('ja'))) ? 'ja' : 'zh-CN';
+}
 
 async function boot() {
-  const res = await fetch('quiz/zh-CN.json').catch(() => null);
-  if (!res || !res.ok) {
-    $('grid').innerHTML = '<p style="color:var(--muted)">题库加载失败：请用本地服务器打开本页（file:// 下无法读取 JSON）。</p>';
+  const lang = bankLang();
+  let data = null;
+  try {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 8000);
+    const res = await fetch(`quiz/${lang}.json`, { signal: ctl.signal });
+    clearTimeout(timer);
+    if (res.ok) data = await res.json();
+  } catch (e) { data = null; }
+  if (!data || !Array.isArray(data.chapters)) {
+    $('grid').innerHTML = '<p style="color:var(--muted)">题库加载失败：请用本地服务器打开本页（file:// 下无法读取 JSON），或检查网络后重试。</p>';
     return;
   }
-  app.data = await res.json();
+  app.data = data;
   app.chapters = app.data.chapters;
   // 题库版本与章数写明在页面上：题库与书的版本错位会让章节 id 变成死链，
   // 读者一眼就该知道自己答的是哪一版。
@@ -198,6 +208,13 @@ async function boot() {
   const totalQ = app.chapters.reduce((s, c) => s + c.questions.length, 0);
   $('bankInfo').textContent = (bv ? `题库版本 ${bv} · ` : '') +
     `共 ${app.chapters.length} 章 · ${totalQ} 题`;
+  const rl = $('readLink');
+  if (rl) {
+    const ver = bv || 'v1.9';
+    rl.href = ver === 'v1.9'
+      ? `v1.9/${lang}.html#di-ling-zhang`
+      : `v1.8/${lang}.html#di-ling-zhang`;
+  }
   renderOverview();
   renderGrid();
   // 支持 #chapter-id 直接进入
@@ -303,7 +320,9 @@ function openChapter(i) {
           if (xi === q.answer) x.classList.add('right');
           else if (xi === oi) x.classList.add('wrong');
         });
-        if (oi === q.answer) app.correct++;
+        const ok = oi === q.answer;
+        if (ok) app.correct++;
+        reviewUpdate(c.id + '#' + qi, ok);
         ex.classList.add('show');
         $('qBar').style.width = (app.answered / c.questions.length * 100) + '%';
         if (app.answered === c.questions.length) finish(c);
@@ -313,8 +332,8 @@ function openChapter(i) {
     const ex = makeExplain(c, q);
     div.appendChild(ex);
     body.appendChild(div);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function finish(c) {
@@ -345,12 +364,19 @@ function backToList() {
 }
 
 $('back').onclick = backToList;
-$('retry').onclick = () => openChapter(app.idx);
+$('retry').onclick = () => {
+  if (app.mode === 'review') openReview();
+  else if (app.idx >= 0) openChapter(app.idx);
+};
 $('next').onclick = () => { if (app.idx < app.chapters.length - 1) openChapter(app.idx + 1); };
 /* P1-3 复习模式：跨章收集到期题，合成临时"复习卷" */
 function openReview() {
   const due = dueQuestions();
   if (!due.length) {
+    $('quiz').classList.add('hidden');
+    $('list').classList.remove('hidden');
+    $('overview').classList.remove('hidden');
+    renderOverview(); renderGrid();
     $('ovSub').textContent = '🎉 没有到期题目——按遗忘曲线，明天再来复习';
     return;
   }
@@ -408,8 +434,8 @@ function openReview() {
     const ex = makeExplain(c, q);
     div.appendChild(ex);
     body.appendChild(div);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 /* 到期数提示（总览渲染时刷新） */
@@ -422,8 +448,9 @@ $('revBtn').onclick = openReview;
 
 $('reset').onclick = (e) => {
   e.preventDefault();
-  if (confirm('清空所有自测进度？此操作不可撤销。')) {
-    localStorage.removeItem(KEY); renderOverview(); renderGrid();
+  if (confirm('清空所有自测进度与错题复习记录？此操作不可撤销。')) {
+    try { localStorage.removeItem(KEY); localStorage.removeItem(RKEY); } catch {}
+    renderOverview(); renderGrid();
   }
 };
 
