@@ -245,6 +245,18 @@ def build(root: Path, lang: str = 'zh-CN', out: Path = None, book_path: Path = N
     if not shell_path.is_file():
         shell_path = (root / 'source') / book['template']
     shell = shell_path.read_text(encoding='utf-8')
+    # S9：共享阅读器运行时。模板只留两个占位符，单文件仍内联（自包含），
+    # split 会在分章构建时把这两段外置为 assets/book.js。
+    if '{{READER_JS}}' in shell:
+        shared = root / 'source' / 'shared'
+        reader_js = (shared / 'reader.js').read_text(encoding='utf-8')
+        key = 'zh-CN-v1.9' if book.get('version') == 'v1.9' else lang
+        i18n_path = shared / 'reader-i18n' / f'{key}.json'
+        if not i18n_path.is_file():
+            raise BookError(f'共享阅读器字符串表缺失：{i18n_path.relative_to(root)}')
+        shell = shell.replace('{{READER_JS}}', reader_js)
+        shell = shell.replace('{{READER_I18N}}',
+                              i18n_path.read_text(encoding='utf-8').strip())
     # canonical 注入在这里做，不走模板占位符：本书有 20 份模板副本
     # （每种语言一份，RTL/字体各不相同），改模板等于改 20 个文件，
     # 而真正需要 canonical 的只有站点上发布的那一版。
