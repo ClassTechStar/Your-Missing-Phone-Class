@@ -3,7 +3,7 @@
 
 产物：dist/apk_build/out/MissingPhoneClass-1.8-<lang>.apk
   - label 新书名《你缺失的那门手机课 · v1.8》
-  - versionCode 3 / versionName 1.8-r3（覆盖安装 versionCode ≤2 的旧包）
+  - versionCode 4 / versionName 1.8-r4（覆盖安装 versionCode ≤3 的旧包）
   - WebView 壳：JS + domStorage + 返回键回退 + 悬浮「更新」按钮
   - 应用内检查更新：更新源默认 GitHub Release（apk-v* 通道，24h 节流自动检查）
     发现新版本 → 下载对应语言 APK → PackageInstaller 安装确认（API≥24）
@@ -13,6 +13,9 @@
   tag:   apk-v<书版号>-r<修订号>，如 apk-v1.8-r3；修订号必须与 APK 的 versionCode 一致
   资产:  MissingPhoneClass-<书版号>-<lang>.apk
 """
+import hashlib
+import json
+import os
 import shutil
 import subprocess
 import zipfile
@@ -25,12 +28,28 @@ JDK = Path(r'C:\Program Files\Java\jdk-26.0.2.1') / 'bin'
 AJAR = SDK / 'platforms' / 'android-34' / 'android.jar'
 WORK = ROOT / 'dist' / 'apk_build' / 'work'
 OUT = ROOT / 'dist' / 'apk_build' / 'out'
-KS = ROOT / 'dist' / 'apk_build' / 'phoneclass.keystore'
-KS_PASS = 'phoneclass2026'
+KS = Path(os.environ.get('APK_KS_PATH',
+                         str(ROOT / 'dist' / 'apk_build' / 'phoneclass.keystore')))
+# 签名口令只经环境变量注入，绝不写入仓库（审计方案 P0-4）
+KS_PASS = os.environ.get('APK_KS_PASS')
+if not KS_PASS:
+    raise SystemExit('未设置环境变量 APK_KS_PASS（签名口令不再入库，见 SECURITY.md）')
 LANGS = ['ar', 'de', 'el', 'en', 'es', 'fr', 'he', 'id', 'it', 'ja',
          'ko', 'lzh', 'ms', 'pt', 'ru', 'th', 'yue', 'zh-CN', 'zh-TW']
 PKG = {'zh-CN': 'zhcn', 'zh-TW': 'zhtw'}  # 其余语言码即包名后缀
 LABEL = '你缺失的那门手机课 · v1.8'
+
+
+def _app_labels():
+    """各语言 APK 用各自语言的应用名（审计方案 P3-8）。"""
+    try:
+        mf = json.loads((ROOT / 'manifest' / 'languages.json').read_text(encoding='utf-8'))
+        return {k: (v.get('name') or LABEL) for k, v in (mf.get('languages') or {}).items()}
+    except Exception:
+        return {}
+
+
+APP_LABEL = _app_labels()
 
 # 测试构建可用环境变量覆盖：APK_VC / APK_VN / APK_OUT / APK_LANGS（逗号分隔）/ APK_API（检查更新源）
 import os
@@ -107,7 +126,7 @@ def run(cmd, **kw):
 if not KS.exists():
     run([str(JDK / 'keytool.exe'), '-genkeypair', '-v', '-keystore', str(KS), '-alias', 'phoneclass',
          '-keyalg', 'RSA', '-keysize', '2048', '-validity', '9000',
-         '-storepass', KS_PASS, '-keypass', KS_PASS,
+         '-storepass:env', 'APK_KS_PASS', '-keypass:env', 'APK_KS_PASS',
          '-dname', 'CN=ClassTechStar, O=PhoneClass, C=CN'])
     print('keystore 已生成')
 
@@ -138,10 +157,29 @@ public class MainActivity extends Activity {
         WebSettings st = web.getSettings();
         st.setJavaScriptEnabled(true);
         st.setDomStorageEnabled(true);
-        st.setAllowFileAccess(true);
+        // 只加载内置资源：关掉文件/内容访问与跨源文件访问（审计方案 P1-3）
+        st.setAllowFileAccess(false);
+        st.setAllowContentAccess(false);
+        st.setAllowFileAccessFromFileURLs(false);
+        st.setAllowUniversalAccessFromFileURLs(false);
         st.setLoadWithOverviewMode(true);
         st.setUseWideViewPort(true);
-        web.setWebViewClient(new WebViewClient());
+        web.setWebViewClient(new WebViewClient() {
+            @Override public boolean shouldOverrideUrlLoading(WebView v, android.webkit.WebResourceRequest req) {
+                android.net.Uri u = req.getUrl();
+                String scheme = u.getScheme();
+                if ("file".equals(scheme)) return !u.toString().startsWith("file:///android_asset/");
+                if ("http".equals(scheme) || "https".equals(scheme)) {
+                    try { startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, u)); }
+                    catch (Exception ignore) { }
+                }
+                return true;   // javascript: / data: / intent: 一律拦截
+            }
+            @Override public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) {
+                recreate();    // 渲染进程崩溃后重建，避免永久白屏
+                return true;
+            }
+        });
         web.loadUrl("file:///android_asset/index.html");
 
         FrameLayout root = new FrameLayout(this);
@@ -200,6 +238,7 @@ import android.util.JsonToken;
 import android.util.Log;
 import android.widget.Toast;
 
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -208,6 +247,7 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -430,6 +470,12 @@ public class UpdateManager {
                 out.close();
                 in.close();
                 c.disconnect();
+                // 完整性校验（审计方案 S7）：发布资产旁必须带 checksums.sha256，
+                // 下载完成后先比对 SHA-256，缺失或不符一律拒绝安装。
+                String want = expectedSha(url, assetFor(tag));
+                if (want == null || !want.equals(sha256(f))) {
+                    throw new IllegalStateException("checksum mismatch");
+                }
                 UI.post(new Runnable() { @Override public void run() {
                     dismissProgress();
                     install(a, f);
@@ -443,6 +489,52 @@ public class UpdateManager {
                 }});
             }
         }}).start();
+    }
+
+    /** 下载文件 SHA-256（小写十六进制）。 */
+    private static String sha256(File f) throws Exception {
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
+        FileInputStream in = new FileInputStream(f);
+        try {
+            byte[] buf = new byte[1 << 15];
+            int n;
+            while ((n = in.read(buf)) > 0) md.update(buf, 0, n);
+        } finally {
+            try { in.close(); } catch (Exception ignore) { }
+        }
+        StringBuilder sb = new StringBuilder();
+        for (byte b : md.digest()) sb.append(String.format("%02x", b));
+        return sb.toString();
+    }
+
+    /** 从发布资产旁的 checksums.sha256 取本语言 APK 的期望哈希；缺失返回 null。 */
+    private static String expectedSha(String apkUrl, String asset) throws Exception {
+        String csUrl = apkUrl.substring(0, apkUrl.lastIndexOf('/') + 1) + "checksums.sha256";
+        HttpURLConnection c = (HttpURLConnection) new URL(csUrl).openConnection();
+        c.setConnectTimeout(10000);
+        c.setReadTimeout(15000);
+        c.setRequestProperty("User-Agent", "PhoneClass-App");
+        try {
+            if (c.getResponseCode() >= 400) return null;
+            BufferedReader br = new BufferedReader(
+                    new InputStreamReader(c.getInputStream(), "UTF-8"));
+            try {
+                String line;
+                while ((line = br.readLine()) != null) {
+                    line = line.trim();
+                    if (line.isEmpty() || line.startsWith("#")) continue;
+                    String[] parts = line.split("\\\\s+");
+                    if (parts.length >= 2 && parts[parts.length - 1].equals(asset)) {
+                        return parts[0].toLowerCase();
+                    }
+                }
+            } finally {
+                try { br.close(); } catch (Exception ignore) { }
+            }
+        } finally {
+            c.disconnect();
+        }
+        return null;
     }
 
     private static void dismissProgress() {
@@ -546,7 +638,7 @@ MANIFEST = """<?xml version="1.0" encoding="utf-8"?>
   <uses-permission android:name="android.permission.INTERNET"/>
   <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
   <application android:label="{label}" android:icon="@mipmap/ic_launcher"
-      android:supportsRtl="true" android:usesCleartextTraffic="true"
+      android:supportsRtl="true"
       android:theme="@android:style/Theme.Material.Light.NoActionBar">
     <activity android:name="com.classtechstar.phoneclass.MainActivity" android:exported="true"
         android:configChanges="orientation|screenSize|keyboardHidden">
@@ -578,7 +670,8 @@ for lang in LANGS:
     tag = f'MissingPhoneClass-1.8-{lang}'
     print(f'… {lang}', flush=True)
     mfile = WORK / f'AndroidManifest-{lang}.xml'
-    mfile.write_text(MANIFEST.format(pkg=pkg, label=LABEL, vc=VC, vn=VN), encoding='utf-8')
+    app_label = APP_LABEL.get(lang, LABEL)
+    mfile.write_text(MANIFEST.format(pkg=pkg, label=app_label, vc=VC, vn=VN), encoding='utf-8')
 
     def wsrc(name, body, **toks):
         s = body
@@ -611,7 +704,13 @@ for lang in LANGS:
     unsigned = WORK / f'{tag}.unsigned.apk'
     shutil.copyfile(WORK / 'base.apk', unsigned)
     with zipfile.ZipFile(unsigned, 'a', zipfile.ZIP_DEFLATED) as z:
-        z.write(ROOT / 'v1.8' / f'{lang}.html', 'assets/index.html')
+        # 字体必须一起打包：HTML 里是 ../fonts/，APK 内改写成 fonts/（审计方案 P1-7）
+        page = (ROOT / 'v1.8' / f'{lang}.html').read_text(encoding='utf-8')
+        page = page.replace('../fonts/', 'fonts/')
+        z.writestr('assets/index.html', page)
+        font = ROOT / 'fonts' / 'MiSans-subset.woff2'
+        if font.is_file():
+            z.write(font, 'assets/fonts/MiSans-subset.woff2')
         if ann.exists():
             z.write(ann, 'assets/announcements.json')
         z.write(WORK / 'classes.dex', 'classes.dex')
@@ -621,10 +720,21 @@ for lang in LANGS:
     run([str(BT / 'zipalign.exe'), '-f', '-P', '16', '4', str(unsigned), str(aligned)])
     final = OUT / f'{tag}.apk'
     run([str(BT / 'apksigner.bat'), 'sign', '--ks', str(KS),
-         '--ks-pass', f'pass:{KS_PASS}', '--key-pass', f'pass:{KS_PASS}',
+         '--ks-pass', 'env:APK_KS_PASS', '--key-pass', 'env:APK_KS_PASS',
          '--out', str(final), str(aligned)])
     run([str(BT / 'apksigner.bat'), 'verify', str(final)])
+
+# 发布资产校验和：必须与 APK 一起上传到 Release（应用内更新会先校验 SHA-256）
+lines = []
+for f in sorted(OUT.glob('*.apk')):
+    h = hashlib.sha256(f.read_bytes()).hexdigest()
+    lines.append(f'{h}  {f.name}')
+if lines:
+    (OUT / 'checksums.sha256').write_text('\n'.join(lines) + '\n',
+                                          encoding='utf-8', newline='\n')
 
 print('全部完成 →', OUT)
 for f in sorted(OUT.glob('*.apk')):
     print(f' {f.name}  {f.stat().st_size//1024} KB')
+if lines:
+    print(f' checksums.sha256  {len(lines)} 个语言包')

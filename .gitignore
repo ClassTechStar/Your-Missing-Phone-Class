@@ -60,3 +60,9 @@ state/
 # MiSans TTF 母本（7.8MB，仅用于本地重新子集化）：Gitee 免费仓库不支持 LFS，
 # 统一不入库；站点与构建使用已入库的 MiSans-subset.woff2
 fonts/MiSans-Normal.ttf
+
+# 签名材料与本地构建路径：绝不入库（口令只经 APK_KS_PASS 环境变量注入）
+*.keystore
+*.jks
+keystore.properties
+local.properties
