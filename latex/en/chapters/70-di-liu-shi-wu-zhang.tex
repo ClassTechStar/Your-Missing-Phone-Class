@@ -1,6 +1,6 @@
 \bookchapter{Chapter 65: Project One—My Expense Tracker (Local Version)}
 
-\chapterintro{Welcome to your first “serious project.” This expense tracker never touches the internet, but it's complete in every part: you can record a transaction, view the running history, see monthly totals, and edit or delete entries. Finishing it means you've walked the whole “data logic interface” path end to end. Don't rush to copy code—think it through first, then build. That's our standing principle.}
+\chapterintro{Welcome to your first “serious project.” This expense tracker never touches the internet, but it's complete in every part: you can record a transaction, view the running history, see monthly totals, and edit or delete entries. Finishing it means you've walked the whole “data logic interface” path end to end. Don't rush to copy code: think it through first, then build. That's our standing principle.}
 
 \booksection{Thinking About Requirements: Ask Five Questions First}
 
@@ -24,31 +24,31 @@ Then break it into small steps where “every step is usable”: 1) build the Sw
 
 \booksection{The Data Layer: Giving Transactions a Home}
 
-First, define what a transaction looks like—enough fields to do the job, but don't get greedy:
+First, define what a transaction looks like, enough fields to do the job, but don't get greedy:
 
 \begin{lstlisting}[language=Swift]
 import SwiftData
 
 @Model
 class Record {
-    var type: String      // "income" = money in | "expense" = money out
-    var amount: Double    // amount (in yuan)
-    var category: String  // category: food, transport, salary...
-    var note: String      // note (optional)
-    var date: Date        // expense date
+ var type: String // "income" = money in | "expense" = money out
+ var amount: Double // amount (in yuan)
+ var category: String // category: food, transport, salary...
+ var note: String // note (optional)
+ var date: Date // expense date
 
-    init(type: String, amount: Double, category: String, note: String = "", date: Date = Date()) {
-        self.type = type
-        self.amount = amount
-        self.category = category
-        self.note = note
-        self.date = date
-    }
+ init(type: String, amount: Double, category: String, note: String = "", date: Date = Date()) {
+ self.type = type
+ self.amount = amount
+ self.category = category
+ self.note = note
+ self.date = date
+ }
 }
 \end{lstlisting}
 
 \begin{tcbinfo}{Tip: Why Use Double for Amounts?}
-Rigorous financial apps use Decimal (exact decimal arithmetic) to avoid floating-point errors (the old 0.1 + 0.2 $\neq$ 0.3 problem). Double is plenty for a practice project; if you ever build a real financial product, remember to switch to Decimal or “an Int counted in cents”—a pitfall countless developers before you have stumbled into.
+Rigorous financial apps use Decimal (exact decimal arithmetic) to avoid floating-point errors (the old 0.1 + 0.2 $\neq$ 0.3 problem). Double is plenty for a practice project; if you ever build a real financial product, remember to switch to Decimal or “an Int counted in cents”:a pitfall countless developers before you have stumbled into.
 
 \end{tcbinfo}
 
@@ -62,83 +62,83 @@ ViewModel (the @Observable logic hub)
 
 Model (the SwiftData data layer)
 
-\begin{center}\small\color{gray}Figure 4: MVVM's three layers—data flows in one direction, and no layer oversteps its bounds\end{center}
+\begin{center}\small\color{gray}Figure 4: MVVM's three layers, data flows in one direction, and no layer oversteps its bounds\end{center}
 
 \begin{lstlisting}[language=Swift]
 import Observation
 
 @Observable
 class RecordViewModel {
-    var records: [Record] = []
-    private let context: ModelContext
+ var records: [Record] = []
+ private let context: ModelContext
 
-    init(context: ModelContext) { self.context = context }
+ init(context: ModelContext) { self.context = context }
 
-    func load() {
-        // filtering + sorting with SwiftData's #Predicate
-        let descriptor = FetchDescriptor<Record>(
-            sortBy: [SortDescriptor(\.date, order: .reverse)]
-        )
-        records = (try? context.fetch(descriptor)) ?? []
-    }
+ func load() {
+ // filtering + sorting with SwiftData's #Predicate
+ let descriptor = FetchDescriptor<Record>(
+ sortBy: [SortDescriptor(\.date, order: .reverse)]
+ )
+ records = (try? context.fetch(descriptor)) ?? []
+ }
 
-    func add(type: String, amount: Double, category: String, note: String) {
-        let r = Record(type: type, amount: amount, category: category, note: note)
-        context.insert(r)
-        try? context.save()
-        load()                       // reload; the UI refreshes
-    }
+ func add(type: String, amount: Double, category: String, note: String) {
+ let r = Record(type: type, amount: amount, category: category, note: note)
+ context.insert(r)
+ try? context.save()
+ load() // reload; the UI refreshes
+ }
 
-    func delete(_ record: Record) {
-        context.delete(record)
-        try? context.save()
-        load()
-    }
+ func delete(_ record: Record) {
+ context.delete(record)
+ try? context.save()
+ load()
+ }
 }
 \end{lstlisting}
 
-In the interface, write @State private var vm = RecordViewModel(...), then render the list straight from vm.records—the moment the data changes, the interface refreshes automatically.
+In the interface, write @State private var vm = RecordViewModel(...), then render the list straight from vm.records, the moment the data changes, the interface refreshes automatically.
 
 \booksection{The Interface: List Screen + Entry Sheet}
 
 \begin{lstlisting}[language=Swift]
 struct RecordListView: View {
-    @State private var vm: RecordViewModel
-    @State private var showAdd = false
+ @State private var vm: RecordViewModel
+ @State private var showAdd = false
 
-    var body: some View {
-        NavigationStack {
-            List {
-                Section("This month's balance") {          // summary card
-                    SummaryRow(records: vm.records)
-                }
-                Section("Transactions") {
-                    ForEach(vm.records) { r in
-                        RecordRow(record: r)
-                    }
-                    .onDelete { idx in
-                        idx.forEach { vm.delete(vm.records[$0]) }
-                    }
-                }
-            }
-            .navigationTitle("My expense tracker")
-            .toolbar {
-                Button { showAdd = true } label: {
-                    Image(systemName: "plus")
-                }
-            }
-            .sheet(isPresented: $showAdd) {
-                AddRecordView(vm: vm)          // the entry dialog
-            }
-        }
-    }
+ var body: some View {
+ NavigationStack {
+ List {
+ Section("This month's balance") { // summary card
+ SummaryRow(records: vm.records)
+ }
+ Section("Transactions") {
+ ForEach(vm.records) { r in
+ RecordRow(record: r)
+ }
+ .onDelete { idx in
+ idx.forEach { vm.delete(vm.records[$0]) }
+ }
+ }
+ }
+ .navigationTitle("My expense tracker")
+ .toolbar {
+ Button { showAdd = true } label: {
+ Image(systemName: "plus")
+ }
+ }
+ .sheet(isPresented: $showAdd) {
+ AddRecordView(vm: vm) // the entry dialog
+ }
+ }
+ }
 }
 \end{lstlisting}
 
 Entry sheet essentials: use .keyboardType(.decimalPad) for the amount field (a number pad), a segmented control (Picker) for income/expense, a menu picker for the category, and on “Save,” call vm.add(...) and dismiss() to close the sheet.
 
 \begin{tcbwarn}{Note: Don't Get Lazy with Input Validation}
-Always validate the amount field: block empty values, negative numbers, and invalid input like “abc” (check with Double(text), which returns nil on failure). One of the most common reasons apps crash is “treating the user's input like a well-behaved child.” Remember: treat everything the user types as hostile until proven otherwise.
+Always validate the amount field: block empty values, negative numbers, and invalid input like “abc” — check with Double(text), which returns nil on failure. One of the most common reasons apps crash is “treating the user's input like a well-behaved child.” Remember: treat everything the user types as hostile until proven otherwise.
 
 \end{tcbwarn}
 
@@ -152,23 +152,23 @@ Always validate the amount field: block empty values, negative numbers, and inva
 
 \begin{lstlisting}[language=Swift]
 func monthSummary(_ records: [Record]) -> (income: Double, expense: Double) {
-    let cal = Calendar.current
-    let monthRecords = records.filter {
-        cal.isDate($0.date, equalTo: Date(), toGranularity: .month)
-    }
-    let income = monthRecords
-        .filter { $0.type == "income" }
-        .reduce(0) { $0 + $1.amount }
-    let expense = monthRecords
-        .filter { $0.type == "expense" }
-        .reduce(0) { $0 + $1.amount }
-    return (income, expense)
+ let cal = Calendar.current
+ let monthRecords = records.filter {
+ cal.isDate($0.date, equalTo: Date(), toGranularity: .month)
+ }
+ let income = monthRecords
+ .filter { $0.type == "income" }
+ .reduce(0) { $0 + $1.amount }
+ let expense = monthRecords
+ .filter { $0.type == "expense" }
+ .reduce(0) { $0 + $1.amount }
+ return (income, expense)
 }
 \end{lstlisting}
 
 \booksection{Acceptance: A Three-Layer Check + Two Advanced Challenges}
 
-When the project is done, run acceptance across three layers—“function edge cases architecture”: can you record and delete, and does the data survive restarting the app (function); does entering 0 or a negative amount crash it (edge cases); are interface and data mixed together, and are any fields hard-coded (architecture)?
+When the project is done, run acceptance across three layers:“function edge cases architecture”: can you record and delete, and does the data survive restarting the app (function); does entering 0 or a negative amount crash it (edge cases); are interface and data mixed together, and are any fields hard-coded (architecture)?
 
 Once the basic version passes acceptance, serve yourself two “advanced dishes”:
 
@@ -178,7 +178,7 @@ Once the basic version passes acceptance, serve yourself two “advanced dishes�
 \end{enumerate}
 
 \begin{tcbpractice}{Get hands-on: finish it this week}
-Work in the order “data layer ViewModel list page entry sheet summary card,” one step a day. If you get stuck, paste the error message straight into a search engine or an AI (remember Part 7, “Hands-On AI Coding”? When describing a problem, clearly state the “expected behavior, actual behavior, and steps to reproduce”). Once it's done, use it to track a week of expenses—using an app you built yourself gives you a sense of accomplishment that will push you forward.
+Work in the order “data layer ViewModel list page entry sheet summary card”. One step a day. If you get stuck, paste the error message straight into a search engine or an AI (remember Part 7, “Hands-On AI Coding”?). When describing a problem, clearly state the “expected behavior, actual behavior, and steps to reproduce”. Once it's done, use it to track a week of expenses. Using an app you built yourself gives you a sense of accomplishment that will push you forward.
 
 \end{tcbpractice}
 
@@ -192,3 +192,5 @@ Work in the order “data layer ViewModel list page entry sheet summary card,”
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Found an error in this chapter?Report it on the errata page— outdated path, wrong fact, unclear wording, all welcome. You can also reach us on QQ group 1074995524.\end{center}

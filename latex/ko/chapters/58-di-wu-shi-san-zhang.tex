@@ -29,14 +29,14 @@ val Context.dataStore by preferencesDataStore(name = "settings")
 
 // 쓰기: 값 저장
 suspend fun saveTheme(isDark: Boolean) {
-    context.dataStore.edit { prefs ->
-        prefs[THEME_KEY] = isDark
-    }
+ context.dataStore.edit { prefs ->
+ prefs[THEME_KEY] = isDark
+ }
 }
 
 // 읽기: 꺼내 오기(Flow가 변화를 자동 알림)
 val themeFlow: Flow<Boolean> = context.dataStore.data
-    .map { it[THEME_KEY] ?: false }
+ .map { it[THEME_KEY] ?: false }
 \end{lstlisting}
 
 반환되는 것이 Flow라는 점에 주목하세요. “흐르는” 데이터 스트림이에요. 값이 바뀌면 그 값을 관찰하는 모든 곳에 새 값이 자동으로 전달돼요. 이 개념(반응형)이 현대 안드로이드 개발의 초석이고, 54장에서 실전으로 써 봐요.
@@ -49,33 +49,33 @@ val themeFlow: Flow<Boolean> = context.dataStore.data
 // 1. Entity: 표 구조(한 표 = data class 하나)
 @Entity(tableName = "records")
 data class Record(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val amount: Double,
-    val category: String,
-    val note: String,
-    val date: String
+ @PrimaryKey(autoGenerate = true) val id: Long = 0,
+ val amount: Double,
+ val category: String,
+ val note: String,
+ val date: String
 )
 
 // 2. Dao: 조작 인터페이스(생성·조회·수정·삭제)
 @Dao
 interface RecordDao {
-    @Query("SELECT * FROM records ORDER BY date DESC")
-    fun getAll(): Flow<List<Record>>
+ @Query("SELECT * FROM records ORDER BY date DESC")
+ fun getAll(): Flow<List<Record>>
 
-    @Insert
-    suspend fun insert(record: Record)
+ @Insert
+ suspend fun insert(record: Record)
 
-    @Delete
-    suspend fun delete(record: Record)
+ @Delete
+ suspend fun delete(record: Record)
 
-    @Query("SELECT SUM(amount) FROM records WHERE category = :c")
-    suspend fun sumByCategory(c: String): Double
+ @Query("SELECT SUM(amount) FROM records WHERE category = :c")
+ suspend fun sumByCategory(c: String): Double
 }
 
 // 3. Database: 총조립
 @Database(entities = [Record::class], version = 1)
 abstract class AppDatabase : RoomDatabase() {
-    abstract fun recordDao(): RecordDao
+ abstract fun recordDao(): RecordDao
 }
 \end{lstlisting}
 
@@ -88,16 +88,16 @@ abstract class AppDatabase : RoomDatabase() {
 \begin{lstlisting}[language=Kotlin]
 // 1. 인터페이스 정의: HTTP 요청을 함수로 기술
 interface WeatherApi {
-    @GET("v1/weather")
-    suspend fun getWeather(@Query("city") city: String): WeatherResponse
+ @GET("v1/weather")
+ suspend fun getWeather(@Query("city") city: String): WeatherResponse
 }
 
 // 2. 인스턴스 생성
 val api = Retrofit.Builder()
-    .baseUrl("https://api.example.com/")
-    .addConverterFactory(GsonConverterFactory.create())
-    .build()
-    .create(WeatherApi::class.java)
+ .baseUrl("https://api.example.com/")
+ .addConverterFactory(GsonConverterFactory.create())
+ .build()
+ .create(WeatherApi::class.java)
 
 // 3. 함수 호출하듯 사용(코루틴 안에서)
 val result = api.getWeather("베이징")
@@ -128,9 +128,9 @@ kotlinx.serialization & 공식 컴파일 시점 방식, 더 빠르고 더 안전
 // 데이터 클래스에 @Serializable 어노테이션 추가
 @Serializable
 data class WeatherResponse(
-    val weather: List<Weather>,
-    val main: Main,
-    val name: String
+ val weather: List<Weather>,
+ val main: Main,
+ val name: String
 )
 
 // Retrofit에 맞는 Converter 연결(Retrofit 2.11+ 공식 지원 기준):
@@ -141,20 +141,18 @@ data class WeatherResponse(
 
 \booksection{코루틴: 안드로이드 동시성의 “공용어”}
 
-\booksection{코루틴: 안드로이드 동시성의 “공용어”}
-
 위에서 계속 나온 suspend와 launch는 Kotlin 코루틴(Coroutine)에서 와요. 안드로이드 공식 동시성 방식이죠. 거칠게 이해하면 이래요. “조금 기다려야 하는” 작업(네트워크, 데이터베이스)이 화면을 막지 않게 하는 거예요.
 
 \begin{lstlisting}[language=Kotlin]
 // ViewModel에서 코루틴 시작
 viewModelScope.launch {
-    val records = dao.getAll().first()  // suspend: 자동으로 중단하고 기다려요
-    // 화면 상태 업데이트……
+ val records = dao.getAll().first() // suspend: 자동으로 중단하고 기다려요
+ // 화면 상태 업데이트……
 }
 
 // 키워드 암기 노트:
-// suspend   — "기다려야 해요, 다른 일 막지 마세요"
-// launch    — "일 시작!"
+// suspend — "기다려야 해요, 다른 일 막지 마세요"
+// launch — "일 시작!"
 // viewModelScope — 화면을 따라다니는 "작업실"로, 화면이 소멸하면 자동 마감
 \end{lstlisting}
 
@@ -176,3 +174,5 @@ viewModelScope.launch {
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}이 장에 오류가 있으면오류 신고 페이지로 알려 주세요(오래된 경로, 잘못된 사실, 이해하기 어려운 설명 — 모두 환영). QQ 그룹 1074995524 로도 됩니다.\end{center}

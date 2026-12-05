@@ -9,7 +9,7 @@
 \booksubsection{データ保護}
 
 \begin{itemize}
-  \item \textbf{：新システムをフラッシュしても、元のアカウントパスワードがなければユーザーデータにアクセスできません。}二、BLロック解除の詳細フロー（Xiaomiを例に）
+  \item \textbf{：新システムをフラッシュしても、元のアカウントパスワードがなければユーザーデータにアクセスできません。}二、BLロック解除の詳細フロー（Xiaomiを例に）。
   \item \textbf{ロック解除権限の申請}：Xiaomiのロック解除ツールサイトで解除を申請。
   \item \textbf{アカウント連携}：スマートフォンの設定でXiaomiアカウントを連携。
 \end{itemize}
@@ -108,7 +108,7 @@ SamsungのKnoxヒューズは\textbf{不可逆的}で、一度トリガーされ
 
 \begin{tcbinfo}{決済機能の異常}
 \begin{itemize}
-  \item \textbf{ROM焼きの前に必ず完全なバックアップを行い、チュートリアルを注意深く読み、機種とバージョンの一致を確認してください。}おすすめリソース
+  \item \textbf{ROM焼きの前に必ず完全なバックアップを行い、チュートリアルを注意深く読み、機種とバージョンの一致を確認してください。}おすすめリソース。
   \item \textbf{XDA Developers}：世界最大のAndroid開発者コミュニティ、豊富なROM焼きチュートリアルとROMリソースがあります。
   \item \textbf{Coolapk}：中国国内で有名なデジタルコミュニティ、中国語のチュートリアルや議論が豊富です。
 \end{itemize}
@@ -129,3 +129,15 @@ SamsungのKnoxヒューズは\textbf{不可逆的}で、一度トリガーされ
   \item カスタムRecovery（TWRPなど）のフラッシュ。
   \item Recovery経由でMagiskなどのRoot管理ツールをフラッシュし、bootイメージをパッチしてRoot権限を取得。
 \end{enumerate}
+
+\begin{tcbsummary}{この章のまとめ}
+\begin{itemize}
+  \item Bootloaderは起動の門番、署名検証で改ざんを防ぐ
+  \item BL解除はブランドごとに方針が異なる（Xiaomi可/Huawei不可）
+  \item Rootの方法：Magisk/KernelSU/SuperSU
+  \item ROM書き換えの3類型：公式ROM/サードパーティRecovery/サードパーティROM
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}この章に誤りがありましたら、勘誤ページへ（古いパス、違う事実、読みにくい表現、すべて歓迎）。QQ グループ 1074995524 でも報告できます。\end{center}

@@ -15,15 +15,15 @@ import CoreLocation
 
 @Observable
 class LocationModel {
-    private let manager = CLLocationManager()
+ private let manager = CLLocationManager()
 
-    func request() {
-        switch manager.authorizationStatus {
-        case .notDetermined: manager.requestWhenInUseAuthorization()
-        case .denied, .restricted: /* zu den Einstellungen führen, um es zu aktivieren */
-        default: /* erlaubt, los geht's */
-        }
-    }
+ func request() {
+ switch manager.authorizationStatus {
+ case .notDetermined: manager.requestWhenInUseAuthorization()
+ case .denied, .restricted: /* zu den Einstellungen führen, um es zu aktivieren */
+ default: /* erlaubt, los geht's */
+ }
+ }
 }
 
 // 3. nach Ablehnung elegant abfallen: Hinweis zeigen und zu den Einstellungen springen
@@ -35,7 +35,9 @@ Der Berechtigungsdialog unter iOS erscheint nur ein einziges Mal – lehnt der N
 
 \end{tcbwarn}
 
-\booksection{Benachrichtigungen: zur richtigen Zeit etwas Nützliches sagen}
+\begin{enumerate}
+  \item Benachrichtigungen: zur richtigen Zeit etwas Nützliches sagen
+\end{enumerate}
 
 Benachrichtigungen sind der Kanal, über den die App ihre Nutzer erreicht – und zugleich die Funktion, die am ehesten „blockiert“ wird. iOS nutzt das UserNotifications-Framework; drei Disziplinen beim Versenden: nur Nützliches senden, dem Nutzer das Abschalten ermöglichen, nachts nicht stören. Die Grundverwendung:
 
@@ -44,27 +46,27 @@ import UserNotifications
 
 // 1. Benachrichtigungsberechtigung anfragen (einmaliger Dialog)
 UNUserNotificationCenter.current()
-    .requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
-        print(granted ? "Erlaubt" : "Abgelehnt")
-    }
+ .requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
+ print(granted ? "Erlaubt" : "Abgelehnt")
+ }
 
 // 2. eine "Erinnerung zum Ausgaben-Erfassen jeden Tag um 20:00 Uhr" planen
 func scheduleDailyReminder() {
-    let content = UNMutableNotificationContent()
-    content.title = "Ausgaben-Erinnerung"
-    content.body = "Heute hast du noch nichts erfasst"
-    content.sound = .default
+ let content = UNMutableNotificationContent()
+ content.title = "Ausgaben-Erinnerung"
+ content.body = "Heute hast du noch nichts erfasst"
+ content.sound = .default
 
-    var comps = DateComponents()
-    comps.hour = 20
-    let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: true)
+ var comps = DateComponents()
+ comps.hour = 20
+ let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: true)
 
-    let request = UNNotificationRequest(
-        identifier: "daily-reminder",
-        content: content,
-        trigger: trigger
-    )
-    UNUserNotificationCenter.current().add(request)
+ let request = UNNotificationRequest(
+ identifier: "daily-reminder",
+ content: content,
+ trigger: trigger
+ )
+ UNUserNotificationCenter.current().add(request)
 }
 \end{lstlisting}
 
@@ -77,7 +79,7 @@ In Kapitel 65 hast du MVVM benutzt; hier kommen drei weiterführende Punkte:
 \begin{itemize}
   \item Protokoll-Abstraktion: Das ViewModel soll von einem Protokoll (protocol) abhängen, nicht von einer konkreten Klasse – beim Testen lässt sich dann eine „Fake-Datenquelle“ injizieren; das ist der Grundstein der Testbarkeit;
   \item Einzelpflicht: Ein ViewModel kümmert sich nur um eine Sache (das Haushaltsbuch nicht ums Wetter); werden es mehr Funktionen, aufteilen;
-  \item Nicht überdesignen: Für ein kleines Einzelprojekt genügen „@Observable-Klasse + Protokoll-Abstraktion“. Schwergewichtige Architekturen wie VIPER oder Clean Architecture warten, bis Team und Komplexität an der Tür klopfen – Werkzeuge dienen dem Ziel, sie sind kein Selbstzweck.
+  \item Nicht überdesignen: Für ein kleines Einzelprojekt genügen „@Observable-Klasse + Protokoll-Abstraktion“. Schwergewichtige Architekturen wie VIPER oder Clean Architecture warten, bis Team und Komplexität an der Tür klopfen – Werkzeuge dienen dem Ziel, sie sind kein Selbstzweck
 \end{itemize}
 
 \begin{tcbinfo}{Tipp: SwiftUIs „Ökosystem-Dividende“}
@@ -118,20 +120,20 @@ Das Nebenläufigkeitssystem von Swift 6 hat zwei Regeln, die Einsteiger unbeding
 
 \begin{lstlisting}[language=Swift]
 struct WeatherScreen: View {
-    @State private var vm = WeatherViewModel()
+ @State private var vm = WeatherViewModel()
 
-    var body: some View {
-        Group {
-            switch vm.state {
-            case .loading: ProgressView()
-            case .success(let d): WeatherContent(data: d)
-            case .error(let m): Text(m)
-            }
-        }
-        .task {                       // startet beim Erscheinen, bricht beim Verschwinden ab
-            await vm.search(city: "Berlin")
-        }
-    }
+ var body: some View {
+ Group {
+ switch vm.state {
+ case .loading: ProgressView()
+ case .success(let d): WeatherContent(data: d)
+ case .error(let m): Text(m)
+ }
+ }
+ .task { // startet beim Erscheinen, bricht beim Verschwinden ab
+ await vm.search(city: "Berlin")
+ }
+ }
 }
 \end{lstlisting}
 
@@ -152,3 +154,5 @@ Hinter diesen beiden Regeln steckt Swift 6s Design für „Datenrennen-Sicherhei
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Fehler in diesem Kapitel gefunden?Melden Sie ihn auf der Errata-Seite— veralteter Pfad, falsche Angabe, unklarer Satz: alles willkommen. Sie erreichen uns auch in der QQ-Gruppe 1074995524.\end{center}

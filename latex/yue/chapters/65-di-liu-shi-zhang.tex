@@ -31,13 +31,13 @@ iPad 上面免費嘅 Swift Playgrounds 可以學 Swift 語言基礎（唔使 Mac
 Xcode 係蘋果官方嘅集成開發環境，免費。三步裝好：
 
 \begin{enumerate}
-  \item 喺 Mac 打開 App Store，搜「Xcode」，㩒安裝——留意佢有成幾個 GB，搵個網速好嘅時段；
-  \item 裝完第一次啟動，同意協議、裝完組件（自動完成）；
-  \item 選單 Xcode Settings Locations，確認 Command Line Tools 已經揀咗——命令行工具係好多腳本同第三方工具嘅前提。
+  \item 喺 Mac 打開 App Store，搜「Xcode」，㩒安裝，留意佢有成幾個 GB，搵個網速好嘅時段。
+  \item 裝完第一次啟動，同意協議、裝完組件（自動完成）。
+  \item 選單 Xcode Settings Locations，確認 Command Line Tools 已經揀咗，命令行工具係好多腳本同第三方工具嘅前提。
 \end{enumerate}
 
 \begin{tcbwarn}{注意：版本同系統嘅「配對遊戲」}
-新 Xcode 好多時都要求最新 macOS，舊 Mac 就會卡喺舊版本。上架 App Store 嗰陣，蘋果會要求用較新嘅 Xcode 構建（通常會畀一段寬限期）。所以系統更新唔好拖太耐——iOS 開發者係「追新版」最勤力嘅一群人。
+新 Xcode 好多時都要求最新 macOS，舊 Mac 就會卡喺舊版本。上架 App Store 嗰陣，蘋果會要求用較新嘅 Xcode 構建（通常會畀一段寬限期）。所以系統更新唔好拖太耐：iOS 開發者係「追新版」最勤力嘅一群人。
 
 \end{tcbwarn}
 
@@ -61,25 +61,23 @@ Language & Swift & 唔使解釋 \tabularnewline
 
 \begin{center}\small\color{gray}建立項目要填嘅五樣嘢\end{center}
 
-㩒 Create 之後，Xcode 會生成一個可以直接行嘅項目。左上角揀一部模擬器（例如 iPhone 17），㩒 > 運行——幾秒之後，模擬器屏幕上面會出現一個寫住 “Hello, world!” 嘅窗口。你嘅第一個 iOS App 已經誕生咗喇。
+㩒 Create 之後，Xcode 會生成一個可以直接行嘅項目。左上角揀一部模擬器（例如 iPhone 17），㩒 > 運行：幾秒之後，模擬器屏幕上面會出現一個寫住 “Hello, world!” 嘅窗口。你嘅第一個 iOS App 已經誕生咗喇。
 
 \booksection{四、工程結構拆解：每個檔案係做乜嘢嘅}
 
 左邊係工程導航器，新手只需要識呢幾個：
 
 \begin{center}
-\includegraphics[width=0.92\linewidth]{figures/fig-di-liu-shi-zhang-1}
+\includegraphics[width=0.92\linewidth]{figures/fig-di-liu-shi-zhang-1.pdf}
 \\[2pt]\small 圖 2：新手必識嘅 Xcode 工程結構
 \end{center}
 
 \begin{itemize}
-  \item MyFirstAppApp.swift：程式入口，喺 SwiftUI 入面佢只有幾行——「啟動，跟住顯示主界面」；
-  \item ContentView.swift：主界面視圖，你而家見到嘅一切都在呢度；
-  \item Assets.xcassets：資源倉庫——圖標、圖片、顏色都擺喺呢度；
+  \item MyFirstAppApp.swift：程式入口，喺 SwiftUI 入面佢只有幾行，「啟動，跟住顯示主界面」。
+  \item ContentView.swift：主界面視圖，你而家見到嘅一切都在呢度。
+  \item Assets.xcassets：資源倉庫，圖標、圖片、顏色都擺喺呢度。
   \item Target 設定：㩒左邊藍色工程圖標入去，版本號、最低 iOS 版本、簽名都在入面。App 顯示名、圖標都係喺呢度配置。
 \end{itemize}
-
-\booksection{五、真機除錯：將 App 裝入你嘅 iPhone}
 
 \booksection{五、Xcode 效率技巧：新手嘅五個「快捷鍵外掛」}
 
@@ -101,29 +99,27 @@ Language & Swift & 唔使解釋 \tabularnewline
 
 \begin{center}\small\color{gray}Xcode 高頻快捷鍵（新手五件套）\end{center}
 
-另外兩個隱藏福利：多開模擬器（同時行 iPhone 同 iPad 對比佈局）同代碼片段庫（將常用嘅幾行代碼拖入右邊 Snippets 面板，下次一鍵插入）——效率工具先用起上嚟，手感自然就上嚟喇。
+另外兩個隱藏福利：多開模擬器（同時行 iPhone 同 iPad 對比佈局）同代碼片段庫（將常用嘅幾行代碼拖入右邊 Snippets 面板，下次一鍵插入），效率工具先用起上嚟，手感自然就上嚟喇。
 
 \booksection{六、真機除錯：將 App 裝入你嘅 iPhone}
 
 模擬器雖然好，但真機先係終點。用免費 Apple ID 都可以真機除錯：
 
 \begin{enumerate}
-  \item 數據線駁上 iPhone（或者同 Wi-Fi 無線除錯）；
-  \item Xcode 頂部設備列表揀你部手機，第一次會提示登入 Apple ID 並且自動配置簽名；
-  \item iPhone 上面 [設定] [一般] [VPN與設備管理] 信任你嘅開發者證書；
+  \item 數據線駁上 iPhone（或者同 Wi-Fi 無線除錯）。
+  \item Xcode 頂部設備列表揀你部手機，第一次會提示登入 Apple ID 並且自動配置簽名。
+  \item iPhone 上面 [設定] [一般] [VPN與設備管理] 信任你嘅開發者證書。
   \item 㩒 >，App 就裝入真機。
 \end{enumerate}
 
 \begin{tcbwarn}{注意：免費賬號嘅「七日限制」}
-免費 Apple ID 簽名嘅 App 7 日之後會失效（重新運行一次就可以續期）。呢個係蘋果嘅防濫用機制，學習階段完全夠用；付費開發者賬號（99 美元/年）就冇呢個限制，第 67 章會詳細講。
+免費 Apple ID 簽名嘅 App 7 日之後會失效（重新運行一次就可以續期）。呢個係蘋果嘅防濫用機制。學習階段完全夠用；付費開發者賬號（99 美元/年）就冇呢個限制，第 67 章會詳細講。
 
 \end{tcbwarn}
 
 \booksection{七、小試牛刀 + 常見報錯急救}
 
-\booksection{九、小試牛刀 + 常見報錯急救}
-
-打開 ContentView.swift，將 Text(“Hello, world!”) 入面嘅字換成你個名，㩒 CmdR 重新運行——幾秒之後模擬器上面就會顯示你個名。恭喜，你完成咗第一次完整嘅「改代碼 編譯 安裝 運行」循環。
+打開 ContentView.swift，將 Text(“Hello, world!”) 入面嘅字換成你個名，㩒 CmdR 重新運行：幾秒之後模擬器上面就會顯示你個名。恭喜，你完成咗第一次完整嘅「改代碼 編譯 安裝 運行」循環。
 
 \begin{center}
 \begin{tabularx}{\linewidth}{|X|X|X|}
@@ -155,3 +151,5 @@ Xcode 下載慢/裝唔到 & App Store 網絡波動 & 轉個時段；或者去蘋
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}呢一章有錯？去勘誤頁講（路徑過時、事實唔啱、講唔明，都歡迎講），或者加 QQ 群 1074995524。本頁路徑版本見章首錨點。\end{center}

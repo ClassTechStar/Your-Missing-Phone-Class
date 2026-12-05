@@ -23,7 +23,7 @@
 
 \booksubsection{AES-256 加密}
 
-AES（高級加密標準）乃美國國家標準與技術研究院（NIST）認可之對稱加密算法，爲銀行、軍方、政府廣泛使用。“256”指密鑰長度爲 256 位——理論上須超過宇宙年齡之時間才能暴力破解。主流密碼管理器（1Password、Bitwarden、KeePass 等）皆用 AES-256 加密汝之密碼庫。
+AES（高級加密標準）乃美國國家標準與技術研究院（NIST）認可之對稱加密算法，爲銀行、軍方、政府廣泛使用。“256”指密鑰長度爲 256 位，理論上須超過宇宙年齡之時間才能暴力破解。主流密碼管理器（1Password、Bitwarden、KeePass 等）皆用 AES-256 加密汝之密碼庫。
 
 \booksubsection{零知架構（Zero-Knowledge Architecture）}
 
@@ -36,16 +36,16 @@ AES（高級加密標準）乃美國國家標準與技術研究院（NIST）認�
   \item 下次登錄時，服務器以密文下發，客戶端再次用主密碼解密。
 \end{enumerate}
 
-鍵點：\textbf{主密碼本身自不離開汝之設備}，服務器上亦沒有。故縱服務商爲黑，黑客拿至之亦只是一堆無法解密之密文——除非彼等能猜出汝之主密碼。
+鍵點：\textbf{主密碼本身自不離開汝之設備}，服務器上亦沒有。故縱服務商爲黑，黑客拿至之亦只是一堆無法解密之密文，除非彼等能猜出汝之主密碼。
 
 \begin{tcbinfo}{何故"零知識"意味着服務商亦觀不至汝之密碼？}
-蓋因解密密鑰由汝之主密碼派生，而主密碼唯存在於汝腦中、唯於汝本地設備上使用。服務商之服務器上既沒有主密碼，亦沒有解密密鑰，只有密文。這就是何故 Bitwarden、1Password 等正規服務商皆明確聲明“我們亦無法看到汝之密碼”——非彼等不欲觀，乃技術上作不至。
+蓋因解密密鑰由汝之主密碼派生，而主密碼唯存在於汝腦中、唯於汝本地設備上使用。服務商之服務器上既沒有主密碼，亦沒有解密密鑰，只有密文。這就是何故 Bitwarden、1Password 等正規服務商皆明確聲明“我們亦無法看到汝之密碼”：非彼等不欲觀，乃技術上作不至。
 
 \end{tcbinfo}
 
 \booksubsection{密鑰派生函數：PBKDF2 與 Argon2}
 
-主密碼不可直接用作加密密鑰——它須經過“密鑰派生函數”處理。此函數之作用乃\textbf{故意使計算變慢}，使黑客暴力破解之成本高至不可行。
+主密碼不可直接用作加密密鑰，它須經過“密鑰派生函數”處理。此函數之作用乃\textbf{故意使計算變慢}，使黑客暴力破解之成本高至不可行。
 
 \begin{itemize}
   \item \textbf{PBKDF2}：老牌標準，爲 iCloud 鑰匙串、Bitwarden、LastPass 等廣泛使用。通過反覆迭代（通常 10 萬次以上）哈希來拖慢破解。
@@ -59,7 +59,7 @@ AES（高級加密標準）乃美國國家標準與技術研究院（NIST）認�
 2022 年 8 月，老牌密碼管理器 LastPass 公告其開發環境爲入侵；同年 11 月進一步披露，黑客拿走矣用戶之密碼庫備份（加密後之密文）。事件之關鍵教訓：
 
 \begin{itemize}
-  \item \textbf{零知識架構守住矣底線}：由於密碼庫本身乃加密之，黑客拿至密文但解不開——前提乃用戶之主密碼足夠強。
+  \item \textbf{零知識架構守住矣底線}：由於密碼庫本身乃加密之，黑客拿至密文但解不開：前提乃用戶之主密碼足夠強。
   \item \textbf{弱主密用戶最危}：黑客可離線暴力破解弱主密碼，因此使用弱主密碼或重複主密碼之用戶面臨實質風險。
   \item \textbf{元數據亦泄露}：雖密碼內容加密，但站點 URL、備註等元數據或未加密，將暴露用戶使用矣何服務。
 \end{itemize}
@@ -142,7 +142,7 @@ AES（高級加密標準）乃美國國家標準與技術研究院（NIST）認�
 
 \booksection{六、Passkey：無密登錄之未來}
 
-2024-2026 年，密碼技術方經歷一場革命——\textbf{Passkey（通行密鑰）}有望徹底淘汰傳統密碼。Apple、Google、Microsoft 三大平臺聯合推動，FIDO 聯盟與萬維網聯盟（W3C）背書，這乃數十年來登錄方式最大之一次變革。
+2024-2026 年，密碼技術方經歷一場革命\textbf{Passkey（通行密鑰）}有望徹底淘汰傳統密碼。Apple、Google、Microsoft 三大平臺聯合推動，FIDO 聯盟與萬維網聯盟（W3C）背書，這乃數十年來登錄方式最大之一次變革。
 
 \booksubsection{何乃 Passkey？}
 
@@ -180,7 +180,7 @@ Passkey 基於 FIDO2 / WebAuthn 標準，用\textbf{設備上之密鑰對}替代
 \end{itemize}
 
 \begin{tcbinfo}{跨設備同步乃關鍵突破}
-早期 Passkey 之最大痛點乃“綁定單臺設備”——換手機遂要重新創建。2023 年起 Apple、Google、Microsoft 實現矣 Passkey 之雲端同步：iCloud 鑰匙串同步跨 Apple 設備，Google 密碼管理器同步跨安卓設備。1Password 等第三方則打通矣跨生態同步。這意味着 Passkey 已具備替代密碼之實用性。
+早期 Passkey 之最大痛點乃“綁定單臺設備”，換手機遂要重新創建。2023 年起 Apple、Google、Microsoft 實現矣 Passkey 之雲端同步：iCloud 鑰匙串同步跨 Apple 設備，Google 密碼管理器同步跨安卓設備。1Password 等第三方則打通矣跨生態同步。這意味着 Passkey 已具備替代密碼之實用性。
 
 \end{tcbinfo}
 
@@ -229,13 +229,13 @@ Passkey 基於 FIDO2 / WebAuthn 標準，用\textbf{設備上之密鑰對}替代
 \end{tcbpractice}
 
 \begin{tcbwarn}{過渡期宜}
-Passkey 並未悉取代密——許多網站仍處於“Passkey + 密”並存階段。宜：高價值賬號優先開啓 Passkey，但\textbf{勿立即刪除傳統密碼}，留作備用；同時繼續使用密碼管理器，蓋因非所有網站皆支持 Passkey。以 Passkey 觀作“密碼管理器之強力補充”而非“立刻替換”。
+Passkey 並未悉取代密，許多網站仍處於“Passkey + 密”並存階段。宜：高價值賬號優先開啓 Passkey。但\textbf{勿立即刪除傳統密碼}，留作備用；同時繼續使用密碼管理器，蓋因非所有網站皆支持 Passkey。以 Passkey 觀作“密碼管理器之強力補充”而非“立刻替換”。
 
 \end{tcbwarn}
 
 \booksection{七、硬件安全密鑰}
 
-若汝對安全之要求高於普通用戶——比如持有大量加密貨幣、乃高管/記者/活動人士、或保護企業核心賬號——硬件安全密鑰乃比短信驗證碼更可靠之選擇。
+若汝對安全之要求高於普通用戶，比如持有大量加密貨幣、乃高管/記者/活動人士、或保護企業核心賬號，硬件安全密鑰乃比短信驗證碼更可靠之選擇。
 
 \booksubsection{何乃硬件安全密鑰？}
 
@@ -262,7 +262,7 @@ Passkey 並未悉取代密——許多網站仍處於“Passkey + 密”並存�
 \begin{itemize}
   \item 加密貨幣交易所賬號、財包復。
   \item 企業 SSO、遠程辦公 VPN、SSH 登錄服器。
-  \item 郵箱、GitHub、社交媒體等"主賬號"——一旦爲攻破可重置所有其他賬號。
+  \item 郵箱、GitHub、社交媒體等"主賬號"：一旦爲攻破可重置所有其他賬號。
   \item 記者、律師、高管等高敏感人羣。
 \end{itemize}
 
@@ -279,7 +279,7 @@ Passkey 並未悉取代密——許多網站仍處於“Passkey + 密”並存�
   \item 於"兩步驗證"設置裏，以硬件密鑰設爲首選驗證方式，短信驗證碼作爲備用。
 \end{enumerate}
 
-主流支持之網站：Google、GitHub、Microsoft、Apple ID、Facebook、Twitter、Dropbox、GitLab、AWS、Coinbase、Binance 等。
+主流支持之網站：Google、GitHub、Microsoft、Apple ID、Facebook。Twitter、Dropbox、GitLab、AWS、Coinbase、Binance 等。
 
 \begin{tcbinfo}{雙密鑰策}
 硬件密鑰最大之風險乃“丟失”。建議：(1) 同時註冊兩以不同之密鑰；(2) 一以隨身攜帶（鑰匙扣），一以存放於家中保險櫃或銀行保管箱；(3) 部分網站允許以“備用恢復碼”打印出來離線保存。這樣縱主密鑰丟失，亦未能爲永久鎖於賬號外。
@@ -287,7 +287,7 @@ Passkey 並未悉取代密——許多網站仍處於“Passkey + 密”並存�
 \end{tcbinfo}
 
 \begin{tcbwarn}{購機渠要慎}
-務必自官方店鋪或授權代理購買，勿買二手或來源不明之密鑰——理論上預置過之硬件或已爲植入後門。YubiKey 之固件於出廠後無法更新，但 Yubico 將持續推送安全公告，關注其官網即可。
+務必自官方店鋪或授權代理購買，勿買二手或來源不明之密鑰：理論上預置過之硬件或已爲植入後門。YubiKey 之固件於出廠後無法更新，但 Yubico 將持續推送安全公告，關注其官網即可。
 
 \end{tcbwarn}
 
@@ -330,13 +330,13 @@ Bitwarden 之免費版支持個人密碼共享（通過“發送 Send”功能�
 \begin{itemize}
   \item \textbf{1Password Teams / Business}：可按部門、項目組創建多保險庫，細粒度權限控制，凡訪問行爲可審計。
   \item \textbf{Bitwarden Teams / Enterprise}：開源策，可自託，企業版支 SSO 集成、目錄同步。
-  \item \textbf{職責分離則}：管員密不應祇由一人掌握——設 2-3 名"應急聯繫人"，保鍵人員離職/休假時業務不中斷。
+  \item \textbf{職責分離則}：管員密不應祇由一人掌握，設 2-3 名"應急聯繫人"，保鍵人員離職/休假時業務不中斷。
   \item \textbf{離職程}：員工離職時立即撤銷其密碼管理器訪問權限，必要時旋轉所有他接觸過之高敏感密碼。
 \end{itemize}
 
 \booksubsection{緊急訪問（Emergency Access）：萬一汝出事}
 
-想象一個場景：汝獨自管理家庭所有重要賬號，但意外住院或不幸離世，家人無法登錄銀行、郵箱、保險賬號。\textbf{“緊急訪問”能}正是爲此設計——授權一位信任之家人/朋友，於汝無法響應時獲取汝之密碼庫。
+想象一個場景：汝獨自管理家庭所有重要賬號，但意外住院或不幸離世，家人無法登錄銀行、郵箱、保險賬號。\textbf{“緊急訪問”能}正是爲此設計，授權一位信任之家人/朋友，於汝無法響應時獲取汝之密碼庫。
 
 \textbf{Bitwarden 緊急訪問設：}
 
@@ -391,3 +391,24 @@ Bitwarden 之免費版支持個人密碼共享（通過“發送 Send”功能�
 \end{enumerate}
 
 \end{tcbpractice}
+
+\begin{tcbsummary}{本章小結}
+\begin{itemize}
+  \item 密碼之管，惟記主碼一而已
+  \item Bitwarden 開源而免費，1Password 用之甚適
+  \item 主碼宜長而繁，並啟再驗之證
+  \item 時審密碼之安
+  \item 零知之構：供者亦莫見爾碼，密於本地而成
+  \item AES-256 + PBKDF2/Argon2 派生之函，乃密碼庫安全之基石
+  \item LastPass 2022 之變誡曰：主碼弱者，其險最甚
+  \item 密碼之強視乎「熵」：長與亂，愈於繁符
+  \item HaveIBeenPwned 以查洩，1Password Watchtower 以監異
+  \item Passkey 本於 FIDO2/WebAuthn，抗釣魚而毋須傳碼
+  \item Passkey 跨器同步：iCloud 鑰匙之串/Google 密碼之管已承之
+  \item 硬鑰（YubiKey/Titan）抗釣魚與 SIM 之劫，宜高敏之人
+  \item 1Password 共享保險之庫，兼 Bitwarden 緊急之訪，家室同用彌安
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}此章有誤乎？往勘誤頁言之（路徑過時、事實有訛、不能明言者，皆可言之），或入 QQ 群 1074995524。本頁路徑版本，見章首之錨。\end{center}

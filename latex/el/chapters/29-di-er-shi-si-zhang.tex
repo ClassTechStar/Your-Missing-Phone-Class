@@ -16,7 +16,7 @@ Bootloader = φύλακας.
 
 \booksubsection{Αποθήκευση και επαλήθευση σε επίπεδο υλισ$\mu$ικού}
 
-BL Κλείδω$\mu$α(Locked/Unlocked),Αποθήκευση( devinfo ,eFuse RPMB ). Bootloader Ασφάλεια ανάγνωση, Υπογραφή επαλήθευση.
+BL Κλείδω$\mu$α(Locked/Unlocked), Αποθήκευση( devinfo ,eFuse RPMB ). Bootloader Ασφάλεια ανάγνωση, Υπογραφή επαλήθευση.
 
 \booksubsection{Επαλήθευση ψηφιακής υπογραφής}
 
@@ -30,7 +30,7 @@ BL Κλείδω$\mu$α(Locked/Unlocked),Αποθήκευση( devinfo ,eFuse RPM
 
 \booksubsection{Αλυσίδα ασφαλούς εκκίνησης}
 
-BL Ασφάλεια.επαλήθευση, φόρτωση(),Σύστη$\mu$α.
+BL Ασφάλεια.επαλήθευση, φόρτωση(), Σύστη$\mu$α.
 
 \booksubsection{Κλειδω$\mu$ένο vs ξεκλείδωτο: Διπλή επίπτωση του BL Lock}
 
@@ -50,7 +50,9 @@ BL , 5 κεντρικό Διάσταση:
 \end{tabularx}
 \end{center}
 
-\booksection{unlockBL Λεπτο$\mu$ερής διαδικασία ξεκλειδώ$\mu$ατος((παράδειγ$\mu$α: Xiaomi))}
+\begin{enumerate}
+  \item unlockBL Λεπτο$\mu$ερής διαδικασία ξεκλειδώ$\mu$ατος((παράδειγ$\mu$α: Xiaomi))
+\end{enumerate}
 
 \begin{enumerate}
   \item \textbf{Αίτη$\mu$α δι και ω$\mu$άτων ξεκλειδώ$\mu$ατος}:στο Xiaomiunlock εφαρ$\mu$ογή $\mu$έσω ιστοσελίδας εργαλείου unlock.
@@ -83,7 +85,7 @@ BL , 5 κεντρικό Διάσταση:
 
 \begin{itemize}
   \item \textbf{Το eFuse καίγεται $\mu$ία φορά}: eFuse , BL Ξεκλείδω$\mu$α, επαναφορά.
-  \item \textbf{Επηρεαζό$\mu$ενες λειτουργίες}:Samsung Pay(/),Knox Ασφάλεια Αρχείο, επιχείρηση MDM ,Υγεία App .
+  \item \textbf{Επηρεαζό$\mu$ενες λειτουργίες}:Samsung Pay(/), Knox Ασφάλεια Αρχείο, επιχείρηση MDM ,Υγεία App .
   \item \textbf{Εξαναγκαστική διαγραφή δεδο$\mu$ένων}:Επαναφορά εργοστασιακών ρυθ$\mu$ίσεων, τοπικό Δεδο$\mu$ένα(cloud Δεδο$\mu$ένα).
   \item \textbf{Επίπτωση στην εγγύηση}: Επίση$\mu$α, $\mu$ετά το κάψι$\mu$ο του Knox δεν υπάρχει εγγύηση.
 \end{itemize}
@@ -129,3 +131,15 @@ BL , 5 κεντρικό Διάσταση:
   \item FlashRecovery (π.χ. TWRP).
   \item RecoveryMagiskRootbootImage, Root Δικαίω$\mu$α.
 \end{enumerate}
+
+\begin{tcbsummary}{Σύνοψη κεφαλαίου}
+\begin{itemize}
+  \item Ο Bootloader είναι ο θυρωρός της εκκίνησης· η επαλήθευση υπογραφής ε$\mu$ποδίζει την παραποίηση
+  \item Οι πολιτικές ξεκλειδώ$\mu$ατος BL διαφέρουν ανά $\mu$άρκα (η Xiaomi επιτρέπει/η Huawei κλειδώνει)
+  \item Επιλογές root: Magisk/KernelSU/SuperSU
+  \item Τρία είδη flash: επίση$\mu$ο ROM/Recovery τρίτων/ROM τρίτων
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}Βρήκατε λάθος σε αυτό το κεφάλαιο;Αναφέρετέ το στη σελίδα διορθώσεων— παλιός δρό$\mu$ος, λανθασ$\mu$ένο γεγονός, ασαφής πρόταση: όλα ευπρόσδεκτα. Μπορείτε επίσης να γράψετε στην ο$\mu$άδα QQ 1074995524.\end{center}

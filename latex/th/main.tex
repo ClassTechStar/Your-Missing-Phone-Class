@@ -1,4 +1,5 @@
 \documentclass[11pt,a4paper,openany]{book}
+\XeTeXgenerateactualtext=1
 \usepackage[UTF8, fontset=windows]{ctex}
 \usepackage{geometry}
 \geometry{a4paper,left=2.6cm,right=2.6cm,top=2.6cm,bottom=2.4cm}
@@ -13,6 +14,9 @@
 \usepackage{fancyhdr}
 \usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black]{hyperref}
 \usepackage{titlesec}
+\IfFontExistsTF{Leelawadee UI}{\setmainfont{Leelawadee UI}}{}
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip=0pt plus 0.5pt
 
 \setlength{\emergencystretch}{3em}
 \tolerance=2000
@@ -74,8 +78,8 @@
 \date{}
 
 \hypersetup{pdftitle={ครองสมาร์ทโฟน V1.8 v1.8},
-  pdfauthor={ClassTechStar},pdfcreator={XeLaTeX + ctex},
-  pdfsubject={69 章 + 8 附录的智能手机使用指南},bookmarksnumbered=true}
+  pdfauthor={ClassTechStar},pdfcreator={XeLaTeX + ctex},  pdfencoding=unicode,pdflang={th},
+  pdfsubject={70 chapters · 8 appendices · 11 parts},bookmarksnumbered=true}
 \begin{document}
 \begin{titlepage}
 \centering
@@ -141,8 +145,8 @@
 \addcontentsline{toc}{part}{6. ภาคมองไปข้างหน้าและภาครถอัจฉริยะ (บทที่ 33-34)}
 \input{chapters/38-di-san-shi-san-zhang.tex}
 \input{chapters/39-di-san-shi-si-zhang.tex}
-\part*{หัวข้อพิเศษเรื่องเด็กกับสมาร์ทโฟน (บทที่ 35)}
-\addcontentsline{toc}{part}{หัวข้อพิเศษเรื่องเด็กกับสมาร์ทโฟน (บทที่ 35)}
+\part*{หัวข้อพิเศษเรื่องเด็กกับสมาร์ทโฟน (บทที่ 35-36)}
+\addcontentsline{toc}{part}{หัวข้อพิเศษเรื่องเด็กกับสมาร์ทโฟน (บทที่ 35-36)}
 \input{chapters/40-di-san-shi-wu-zhang.tex}
 \input{chapters/41-di-san-shi-liu-zhang.tex}
 \part*{7. ภาคลงมือทำเขียนโค้ดด้วย AI (บทที่ 37-47)}

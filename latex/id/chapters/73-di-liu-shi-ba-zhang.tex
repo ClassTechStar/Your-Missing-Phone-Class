@@ -1,6 +1,6 @@
 \bookchapter{Bab 68: Jalan Menuju Level Lanjut — Izin, Notifikasi, dan Arsitektur Modern}
 
-\chapterintro{Bisa membuat App baru permulaan. Bab ini membahas beberapa rintangan dari “bisa membuat” menuju “membuat dengan baik”: cara mengajukan izin dengan anggun, cara mengirim notifikasi tanpa mengganggu, cara mengangkat arsitektur satu tingkat lagi, dan — pada 2026 — cara menulis kode iOS berdua dengan AI. Semuanya adalah hal yang akan segera kamu temui di proyek nyata.}
+\chapterintro{Bisa membuat App baru permulaan. Bab ini membahas beberapa rintangan dari “bisa membuat” menuju “membuat dengan baik”: cara mengajukan izin dengan anggun, cara mengirim notifikasi tanpa mengganggu, cara mengangkat arsitektur satu tingkat lagi, dan, pada 2026, cara menulis kode iOS berdua dengan AI. Semuanya adalah hal yang akan segera kamu temui di proyek nyata.}
 
 \booksection{Izin: Ketuk Pintu Dulu, Baru Masuk}
 
@@ -15,15 +15,15 @@ import CoreLocation
 
 @Observable
 class LocationModel {
-    private let manager = CLLocationManager()
+ private let manager = CLLocationManager()
 
-    func request() {
-        switch manager.authorizationStatus {
-        case .notDetermined: manager.requestWhenInUseAuthorization()
-        case .denied, .restricted: /* Arahkan ke pengaturan */
-        default: /* Sudah diizinkan, gas! */
-        }
-    }
+ func request() {
+ switch manager.authorizationStatus {
+ case .notDetermined: manager.requestWhenInUseAuthorization()
+ case .denied, .restricted: /* Arahkan ke pengaturan */
+ default: /* Sudah diizinkan, gas! */
+ }
+ }
 }
 
 // 3. Jika ditolak, degradasi dengan elegan: tampilkan pesan + arahkan ke pengaturan
@@ -31,7 +31,7 @@ class LocationModel {
 \end{lstlisting}
 
 \begin{tcbwarn}{Perhatian: "Sekali Saja" Izin iOS}
-Dialog izin iOS hanya muncul satu kali — setelah pengguna menolak, tidak akan muncul lagi. Karena itu: ajukan izin pada saat “tepat ketika pengguna hendak memakainya” (bukan memunculkan segudang dialog begitu aplikasi dibuka), dan tulisannya harus menjelaskan kegunaannya. Panduan antarmuka setelah ditolak (“buka lokasi di Pengaturan”) adalah fitur wajib; jangan biarkan pengguna terjebak di jalan buntu.
+Dialog izin iOS hanya muncul satu kali, setelah pengguna menolak, tidak akan muncul lagi. Karena itu: ajukan izin pada saat “tepat ketika pengguna hendak memakainya” (bukan memunculkan segudang dialog begitu aplikasi dibuka), dan tulisannya harus menjelaskan kegunaannya. Panduan antarmuka setelah ditolak (“buka lokasi di Pengaturan”) adalah fitur wajib; jangan biarkan pengguna terjebak di jalan buntu.
 
 \end{tcbwarn}
 
@@ -44,27 +44,27 @@ import UserNotifications
 
 // 1. Minta izin notifikasi (popup sekali)
 UNUserNotificationCenter.current()
-    .requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
-        print(granted ? "Diizinkan" : "Ditolak")
-    }
+ .requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
+ print(granted ? "Diizinkan" : "Ditolak")
+ }
 
 // 2. Menjadwalkan "setiap hari 20:00 pengingat mencatat"
 func scheduleDailyReminder() {
-    let content = UNMutableNotificationContent()
-    content.title = "Pengingat mencatat"
-    content.body = "Hari ini belum mencatat, lho"
-    content.sound = .default
+ let content = UNMutableNotificationContent()
+ content.title = "Pengingat mencatat"
+ content.body = "Hari ini belum mencatat, lho"
+ content.sound = .default
 
-    var comps = DateComponents()
-    comps.hour = 20
-    let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: true)
+ var comps = DateComponents()
+ comps.hour = 20
+ let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: true)
 
-    let request = UNNotificationRequest(
-        identifier: "daily-reminder",
-        content: content,
-        trigger: trigger
-    )
-    UNUserNotificationCenter.current().add(request)
+ let request = UNNotificationRequest(
+ identifier: "daily-reminder",
+ content: content,
+ trigger: trigger
+ )
+ UNUserNotificationCenter.current().add(request)
 }
 \end{lstlisting}
 
@@ -75,13 +75,13 @@ Perhatian: izin notifikasi iOS juga “hanya muncul sekali”, dan pengguna bisa
 Bab 65 sudah memakai MVVM; di sini ditambah tiga poin lanjutan:
 
 \begin{itemize}
-  \item Abstraksi protokol: buat ViewModel bergantung pada protokol (protocol) alih-alih kelas konkret — saat pengujian bisa disuntik "sumber data palsu"; inilah fondasi keterujian;
+  \item Abstraksi protokol: buat ViewModel bergantung pada protokol (protocol) alih-alih kelas konkret: saat pengujian bisa disuntik "sumber data palsu"; inilah fondasi keterujian;
   \item Tanggung jawab tunggal: satu ViewModel hanya mengurus satu hal (yang mencatat keuangan tidak mengurus cuaca); kalau fiturnya bertambah, pecah saja;
-  \item Jangan over-engineering: untuk proyek kecil satu orang, "kelas @Observable + abstraksi protokol" sudah cukup. Arsitektur berat seperti VIPER atau Clean Architecture, tunggu saja sampai tim dan kompleksitas datang mengetuk — alat adalah untuk melayani tujuan, bukan untuk dipamerkan.
+  \item Jangan over-engineering: untuk proyek kecil satu orang, "kelas @Observable + abstraksi protokol" sudah cukup. Arsitektur berat seperti VIPER atau Clean Architecture, tunggu saja sampai tim dan kompleksitas datang mengetuk — alat adalah untuk melayani tujuan, bukan untuk dipamerkan
 \end{itemize}
 
 \begin{tcbinfo}{Tips: "Bonus Ekosistem" SwiftUI}
-Ekosistem iOS masih punya dua cara bermain lanjutan yang “tak ada duanya”: widget (WidgetKit) memungkinkan pengguna melihat informasi tanpa membuka App (“pengeluaran bulan ini” dari buku catatan keuangan ditaruh di layar utama), dan Pintasan (App Intents) memungkinkan pengguna memanggil fiturmu lewat Siri atau otomatisasi. Keduanya punya framework resmi dengan biaya masuk yang tidak tinggi, tetapi menambah pengalaman pengguna secara luar biasa — layak diprioritaskan untuk dibuka di jalan menuju level lanjut.
+Ekosistem iOS masih punya dua cara bermain lanjutan yang “tak ada duanya”: widget (WidgetKit) memungkinkan pengguna melihat informasi tanpa membuka App ,(“pengeluaran bulan ini” dari buku catatan keuangan ditaruh di layar utama), dan Pintasan (App Intents) memungkinkan pengguna memanggil fiturmu lewat Siri atau otomatisasi. Keduanya punya framework resmi dengan biaya masuk yang tidak tinggi, tetapi menambah pengalaman pengguna secara luar biasa — layak diprioritaskan untuk dibuka di jalan menuju level lanjut.
 
 \end{tcbinfo}
 
@@ -104,7 +104,7 @@ Memperbaiki bug & Tempelkan log crash + kode terkait, AI menemukan lokasi dan me
 
 \begin{center}\small\color{gray}Empat skenario pengembangan iOS berbantuan AI\end{center}
 
-Metodologi konkretnya — cara memberi instruksi ke AI, cara menerima hasil kerja, cara menghindari jebakan — dibahas lengkap dalam 11 bab di Bagian 7 buku ini, “Praktik Pemrograman dengan AI” (Bab 37–47). Sangat disarankan membaca keduanya bersamaan: sintaks Swift diserahkan ke bagian ini, kiat kerja sama dengan AI diserahkan ke Bagian 7.
+Metodologi konkretnya — cara memberi instruksi ke AI, cara menerima hasil kerja, cara menghindari jebakan: dibahas lengkap dalam 11 bab di Bagian 7 buku ini, “Praktik Pemrograman dengan AI” (Bab 37–47). Sangat disarankan membaca keduanya bersamaan: sintaks Swift diserahkan ke bagian ini, kiat kerja sama dengan AI diserahkan ke Bagian 7.
 
 \begin{tcbpractice}{Praktik: Menambahkan "Trio" ke Buku Catatan Keuangan}
 \booksection{Poin Penting Concurrency Swift: @MainActor dan Task}
@@ -113,25 +113,25 @@ Sistem concurrency Swift 6 punya dua aturan yang wajib dipahami pemula:
 
 \begin{itemize}
   \item Antarmuka hanya boleh diperbarui di thread utama: view SwiftUI secara bawaan adalah @MainActor, jadi callback jaringan harus kembali ke thread utama sebelum mengubah state (dengan await MainActor.run \{ ... \} atau menandai ViewModel sebagai @MainActor);
-  \item Tugas asinkron dikelola dengan Task: modifier .task \{ \} otomatis mulai saat view muncul dan otomatis dibatalkan saat view hilang — inilah posisi standar memulai kerja asinkron di SwiftUI; jangan asal menulis Task telanjang di dalam body.
+  \item Tugas asinkron dikelola dengan Task: modifier .task \{ \} otomatis mulai saat view muncul dan otomatis dibatalkan saat view hilang, inilah posisi standar memulai kerja asinkron di SwiftUI; jangan asal menulis Task telanjang di dalam body.
 \end{itemize}
 
 \begin{lstlisting}[language=Swift]
 struct WeatherScreen: View {
-    @State private var vm = WeatherViewModel()
+ @State private var vm = WeatherViewModel()
 
-    var body: some View {
-        Group {
-            switch vm.state {
-            case .loading: ProgressView()
-            case .success(let d): WeatherContent(data: d)
-            case .error(let m): Text(m)
-            }
-        }
-        .task {                       // Mulai begitu muncul, batal begitu hilang
-            await vm.search(city: "Beijing")
-        }
-    }
+ var body: some View {
+ Group {
+ switch vm.state {
+ case .loading: ProgressView()
+ case .success(let d): WeatherContent(data: d)
+ case .error(let m): Text(m)
+ }
+ }
+ .task { // Mulai begitu muncul, batal begitu hilang
+ await vm.search(city: "Beijing")
+ }
+ }
 }
 \end{lstlisting}
 
@@ -152,3 +152,5 @@ Di balik dua aturan ini ada desain “keamanan data race” Swift 6 — kompiler
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Menemukan kesalahan di bab ini?Laporkan di halaman koreksi— jalur yang usang, fakta yang keliru, kalimat yang membingungkan: semuanya diterima. Anda juga bisa menghubungi kami di grup QQ 1074995524.\end{center}

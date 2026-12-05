@@ -1,4 +1,4 @@
-\bookchapter{Kapitel 39: Kontextengineering – damit KI Ihre Absicht versteht}
+\bookchapter{Kapitel 39: Die KI versteht dich nicht: Du warst unklar}
 
 \chapterintro{Kennst Sie das: Ein neues Chat-Fenster, und die KI scheint alles vergessen zu haben? Das ist keine Böswilligkeit, sondern „Vergesslichkeit“ von Natur aus. Dieses Kapitel zeigt, wie man der KI ein „Langzeitgedächtnis“ verpasst – und stellt eine der angesagtesten Entwicklungsparadigmen 2026 vor: spec-driven development.}
 
@@ -42,10 +42,10 @@ Eine Full-Stack-App zur Verwaltung persönlicher Ausgaben, mit der der Nutzer Ei
 - Jede Funktion braucht einen JSDoc-Kommentar
 ## Verzeichnisstruktur
 /src
-  /frontend  - Frontend-Code
-  /backend   - Backend-Code
-  /shared    - gemeinsame Typen für Frontend/Backend
-  /tests     - Testdateien
+ /frontend - Frontend-Code
+ /backend - Backend-Code
+ /shared - gemeinsame Typen für Frontend/Backend
+ /tests - Testdateien
 ## Entwicklungskonventionen
 - Commit-Meldungen auf Deutsch
 - Neue Funktionen immer zuerst mit Test
@@ -68,7 +68,7 @@ Der SDD-Ablauf in fünf Schritten:
   \item Schnittstellen und Datenstrukturen festlegen (in der Spec-Datei);
   \item KI generiert die Implementierung nach Spec;
   \item Tests prüfen, ob das Ergebnis zur Spec passt;
-  \item Falls nicht: Spec korrigieren oder KI den Code nachbessern lassen.
+  \item Falls nicht: Spec korrigieren oder KI den Code nachbessern lassen
 \end{enumerate}
 
 In diesem Ablauf ist die Spec-Datei die „einzige Wahrheitsquelle“ – Code lässt sich neu erzeugen, die Spec muss stimmen.
@@ -144,3 +144,5 @@ Such dir ein Projekt aus, an dem du gerade arbeitest (oder arbeiten willst), und
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Fehler in diesem Kapitel gefunden?Melden Sie ihn auf der Errata-Seite— veralteter Pfad, falsche Angabe, unklarer Satz: alles willkommen. Sie erreichen uns auch in der QQ-Gruppe 1074995524.\end{center}

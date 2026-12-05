@@ -9,7 +9,7 @@ Para practicar en casa van bien OpenWeatherMap o, en China, QWeather (HeFeng); a
 \begin{enumerate}
   \item Crea una cuenta genera una Key (apikey) en la página API keys;
   \item El plan gratuito permite llamar al endpoint Current Weather (tiempo actual): api.openweathermap.org/data/2.5/weather? q=beijing\&appid=TU\_CLAVE\&units=metric;
-  \item Pruébalo primero en el navegador para ver cómo es el JSON que devuelve: es la "lección previa" obligatoria antes de enchufarte a cualquier API.
+  \item Pruébalo primero en el navegador para ver cómo es el JSON que devuelve: es la "lección previa" obligatoria antes de enchufarte a cualquier API
 \end{enumerate}
 
 \textbf{Aviso para esquivar problemas: la clave jamás clavada en el código}\par
@@ -23,21 +23,21 @@ Define primero el “modelo de datos” según el JSON que devuelve la API; los 
 \begin{lstlisting}[language=Kotlin]
 // JSON: {"weather":[{"description":"Despejado"}],"main":{"temp":26.5,"humidity":40},"name":"Madrid"}
 data class WeatherResponse(
-    val weather: List<Weather>,
-    val main: Main,
-    val name: String
+ val weather: List<Weather>,
+ val main: Main,
+ val name: String
 )
 data class Weather(val description: String)
 data class Main(val temp: Double, val humidity: Int)
 
 interface WeatherApi {
-    @GET("data/2.5/weather")
-    suspend fun getWeather(
-        @Query("q") city: String,
-        @Query("appid") key: String,
-        @Query("units") metric: String = "metric",
-        @Query("lang") lang: String = "zh_cn"
-    ): WeatherResponse
+ @GET("data/2.5/weather")
+ suspend fun getWeather(
+ @Query("q") city: String,
+ @Query("appid") key: String,
+ @Query("units") metric: String = "metric",
+ @Query("lang") lang: String = "zh_cn"
+ ): WeatherResponse
 }
 \end{lstlisting}
 
@@ -49,28 +49,28 @@ El alma de una app conectada está en la “gestión de estados”. Red lenta, s
 
 \begin{lstlisting}[language=Kotlin]
 sealed class UiState {
-    object Loading : UiState()                    // cargando
-    data class Success(val data: WeatherResponse) : UiState()  // éxito
-    data class Error(val message: String) : UiState()          // fallo
+ object Loading : UiState() // cargando
+ data class Success(val data: WeatherResponse) : UiState() // éxito
+ data class Error(val message: String) : UiState() // fallo
 }
 
 // en el ViewModel:
 fun search(city: String) {
-    viewModelScope.launch {
-        _state.value = UiState.Loading
-        _state.value = try {
-            UiState.Success(api.getWeather(city))
-        } catch (e: Exception) {
-            UiState.Error("No encuentro esa ciudad, ¿pruebas con otro nombre?")
-        }
-    }
+ viewModelScope.launch {
+ _state.value = UiState.Loading
+ _state.value = try {
+ UiState.Success(api.getWeather(city))
+ } catch (e: Exception) {
+ UiState.Error("No encuentro esa ciudad, ¿pruebas con otro nombre?")
+ }
+ }
 }
 
 // en la interfaz:
 when (val s = state) {
-    is UiState.Loading -> CircularProgressIndicator()   // rueda de carga
-    is UiState.Success -> WeatherContent(s.data)        // muestra
-    is UiState.Error -> Text(s.message)                 // muestra el error
+ is UiState.Loading -> CircularProgressIndicator() // rueda de carga
+ is UiState.Success -> WeatherContent(s.data) // muestra
+ is UiState.Error -> Text(s.message) // muestra el error
 }
 \end{lstlisting}
 
@@ -83,28 +83,28 @@ Con el estado listo, la interfaz queda así (fragmentos clave):
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun WeatherContent(data: WeatherResponse) {
-    Column(
-        Modifier.fillMaxSize().padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(data.name, fontSize = 28.sp, fontWeight = FontWeight.Bold)
-        Text(
-            "${data.main.temp}°C",
-            fontSize = 72.sp,
-            fontWeight = FontWeight.Light
-        )
-        Text(
-            data.weather.firstOrNull()?.description ?: "Desconocido",
-            fontSize = 20.sp,
-            color = Color.Gray
-        )
-        Spacer(Modifier.height(16.dp))
-        Row {
-            Text(" Humedad ${data.main.humidity}%")
-            Spacer(Modifier.width(24.dp))
-            Text(" Sensación ${data.main.temp}°C")
-        }
-    }
+ Column(
+ Modifier.fillMaxSize().padding(24.dp),
+ horizontalAlignment = Alignment.CenterHorizontally
+ ) {
+ Text(data.name, fontSize = 28.sp, fontWeight = FontWeight.Bold)
+ Text(
+ "${data.main.temp}°C",
+ fontSize = 72.sp,
+ fontWeight = FontWeight.Light
+ )
+ Text(
+ data.weather.firstOrNull()?.description ?: "Desconocido",
+ fontSize = 20.sp,
+ color = Color.Gray
+ )
+ Spacer(Modifier.height(16.dp))
+ Row {
+ Text(" Humedad ${data.main.humidity}%")
+ Spacer(Modifier.width(24.dp))
+ Text(" Sensación ${data.main.temp}°C")
+ }
+ }
 }
 \end{lstlisting}
 
@@ -112,13 +112,11 @@ Detalles que valen la pena aprender: firstOrNull() coge el primer elemento sin r
 
 \booksection{Detalles de interfaz e interacción}
 
-\booksection{Detalles de interfaz e interacción}
-
 \begin{itemize}
   \item Cuadro de búsqueda: un TextField arriba, escribes el nombre de la ciudad y pulsas buscar (configura la acción "Buscar" en el teclado: enter y busca);
   \item Tarjeta del tiempo: temperatura en letra grande (26,5°), descripción del tiempo (despejado), humedad y nombre de la ciudad;
   \item Ciudades favoritas: guarda las que consultas a menudo en DataStore y la próxima vez que abras la app se consultan solas; de regalo, repaso del capítulo 6;
-  \item Deslizar para actualizar: en Compose usa PullToRefreshBox (lo trae Material 3) y la sensación pasa a "profesional" al instante.
+  \item Deslizar para actualizar: en Compose usa PullToRefreshBox (lo trae Material 3) y la sensación pasa a "profesional" al instante
 \end{itemize}
 
 \begin{tcbinfo}{Consejo: las imágenes dan vida a la interfaz}
@@ -141,3 +139,5 @@ Asigna a cada tipo de tiempo un emoji o icono () mapeándolos con when(descripti
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}¿Has encontrado un error en este capítulo?Repórtalo en la página de erratas— ruta obsoleta, dato incorrecto, frase confusa: todo bienvenido. También puedes escribir en el grupo QQ 1074995524.\end{center}

@@ -2,7 +2,7 @@
 
 \chapterintro{La teoría ya está; ahora toca hacer. Este capítulo no es un tutorial de “escribir lo que yo escribo”, sino una metodología práctica de “cómo pensar, cómo pedir y cómo verificar”. Con tres proyectos de distinta dificultad mostraremos el proceso completo de razonamiento, desde los requisitos hasta el producto terminado. Uses la herramienta que uses, este flujo te sirve.}
 
-\booksection{I. Proyecto uno: web minimalista de herramientas personales (nivel inicial)}
+I. Proyecto uno: web minimalista de herramientas personales (nivel inicial)
 
 \booksubsection{Pensar los requisitos}
 
@@ -19,10 +19,10 @@ Crea una web personal de herramientas con estos requisitos:
 1. HTML de un solo archivo (CSS y JS en línea), sin frameworks
 2. Tema oscuro, estilo moderno y minimalista
 3. Muestra 4 tarjetas de acceso a herramientas:
-   - Resumidor de texto
-   - Contador de palabras
-   - Selector de color
-   - Generador de códigos QR
+ - Resumidor de texto
+ - Contador de palabras
+ - Selector de color
+ - Generador de códigos QR
 4. Cada tarjeta con icono, título y descripción breve
 5. Las tarjetas tienen animación al pasar el ratón
 6. Diseño responsive, usable en el móvil
@@ -36,7 +36,7 @@ Cuando la IA entregue el código, haz la aceptación con la verificación de tre
 
 Si además quieres implementar la función de alguna tarjeta (y no solo la entrada), puedes ir añadiéndola poco a poco: añade la función de una herramienta, verifícala y pasa a la siguiente. Es la aplicación en la práctica de la estrategia de “pasos pequeños y rápidos”.
 
-\booksection{II. Proyecto dos: sistema de contabilidad full stack (nivel intermedio)}
+II. Proyecto dos: sistema de contabilidad full stack (nivel intermedio)
 
 \booksubsection{Pensar los requisitos y el PRD}
 
@@ -82,17 +82,17 @@ Requisitos:
 1. Servidor Express, puerto 3001
 2. Base de datos SQLite, tabla records
 3. Campos de la tabla records:
-   id (TEXT PRIMARY KEY)
-   amount (REAL)
-   type (TEXT: 'income'|'expense')
-   category (TEXT)
-   note (TEXT)
-   date (TEXT: YYYY-MM-DD)
+ id (TEXT PRIMARY KEY)
+ amount (REAL)
+ type (TEXT: 'income'|'expense')
+ category (TEXT)
+ note (TEXT)
+ date (TEXT: YYYY-MM-DD)
 4. Endpoints CRUD:
-   GET /api/records - obtener todos los registros
-   POST /api/records - añadir un registro
-   PUT /api/records/:id - actualizar un registro
-   DELETE /api/records/:id - borrar un registro
+ GET /api/records - obtener todos los registros
+ POST /api/records - añadir un registro
+ PUT /api/records/:id - actualizar un registro
+ DELETE /api/records/:id - borrar un registro
 5. Middleware de gestión de errores
 Dame la estructura completa del código del backend.
 \end{lstlisting}
@@ -101,7 +101,7 @@ Fíjate en los rasgos de esta instrucción: describe solo el paso actual (el esq
 
 Cuando la IA entregue el código, verifícalo enseguida: arranca el servidor y prueba cada endpoint con curl o Postman. Si todo está bien, abre una conversación nueva para el Paso 2 (páginas básicas del frontend). En cada paso se repite el ciclo “instrucción, verificación, nueva conversación”.
 
-\booksection{III. Proyecto tres: aplicación potenciada con IA (nivel avanzado)}
+III. Proyecto tres: aplicación potenciada con IA (nivel avanzado)
 
 \booksubsection{Concebir el proyecto}
 
@@ -117,7 +117,7 @@ Este proyecto toca varios puntos técnicos que no aparecieron en los dos anterio
   \item Gestión de las claves de API: las claves nunca van dentro del código; se gestionan con variables de entorno;
   \item Tratamiento de respuestas en streaming: las respuestas de los grandes modelos suelen llegar en streaming y hay que mostrarlas palabra a palabra;
   \item Control del consumo de tokens: los grandes modelos cobran por token, así que el gasto se controla a nivel de aplicación;
-  \item Gestión de plantillas de prompt: cada función usa su propia plantilla de prompt y conviene gestionarlas de forma estructurada.
+  \item Gestión de plantillas de prompt: cada función usa su propia plantilla de prompt y conviene gestionarlas de forma estructurada
 \end{itemize}
 
 La IA puede ayudarte a implementar todos estos puntos, pero tú necesitas entender el “porqué” de cada uno: ¿por qué las claves no van en el código? ¿Por qué hacen falta respuestas en streaming? ¿Por qué hay que controlar el consumo de tokens? Solo entendiendo el porqué podrás juzgar si la solución de la IA es razonable.
@@ -160,3 +160,5 @@ Toma la “web de herramientas personales” de la sección 1 del capítulo 44 c
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}¿Has encontrado un error en este capítulo?Repórtalo en la página de erratas— ruta obsoleta, dato incorrecto, frase confusa: todo bienvenido. También puedes escribir en el grupo QQ 1074995524.\end{center}

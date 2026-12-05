@@ -1,4 +1,4 @@
-\bookchapter{Capítulo 45: Garantía de calidad — que el código escrito por la IA sea fiable}
+\bookchapter{Capítulo 45: La IA escribe, pero el trabajo no acaba}
 
 \chapterintro{El código escrito por la IA tiene un rasgo característico: suele “parecer correcto”, con nombres de variables bien puestos, comentarios completos y lógica clara. Pero “parecer correcto” no es “ser correcto”. Los problemas escondidos en el código de la IA suelen ser más difíciles de descubrir que en el escrito a mano, porque su calidad superficial es tan alta que invita a bajar la guardia. Este capítulo te enseña a montar un sistema eficaz de garantía de calidad para el código de la IA: con tres líneas de defensa (pruebas, revisión y control de versiones) pasaremos de “parece correcto” a “es correcto”.}
 
@@ -12,16 +12,16 @@ El flujo de la programación con IA guiada por pruebas es: primero pides a la IA
 Escribe pruebas unitarias para la función calculate_discount.
 Los casos de prueba deben cubrir:
 1. Camino normal:
-   - 100 yuan con 20 % de descuento -> 80
-   - 200 yuan con 50 % de descuento -> 100
+ - 100 yuan con 20 % de descuento -> 80
+ - 200 yuan con 50 % de descuento -> 100
 2. Casos límite:
-   - 0 yuan con 20 % de descuento -> 0
-   - 100 yuan sin descuento -> 100 (no hay rebaja)
-   - 100 yuan a precio completo -> 100 (precio íntegro)
+ - 0 yuan con 20 % de descuento -> 0
+ - 100 yuan sin descuento -> 100 (no hay rebaja)
+ - 100 yuan a precio completo -> 100 (precio íntegro)
 3. Casos de error:
-   - precio negativo -> debe lanzar un error
-   - descuento > 1 -> debe lanzar un error
-   - entrada no numérica -> Debe lanzar un error
+ - precio negativo -> debe lanzar un error
+ - descuento > 1 -> debe lanzar un error
+ - entrada no numérica -> Debe lanzar un error
 Usa el framework Vitest y dame el archivo de tests completo.
 \end{lstlisting}
 
@@ -49,7 +49,7 @@ Gestión de dependencias & Si las dependencias incorporadas son necesarias y las
 
 No tienes que comprobarlo todo tú mismo: puedes pedirle a la IA que haga la primera ronda de revisión. Una instrucción como: “revisa la seguridad, el manejo de errores y el rendimiento de este código y señala los posibles problemas”. La capacidad de autorrevisión de la IA mejora sin parar; no sustituye del todo a la revisión humana, pero te filtra la mayoría de los problemas evidentes.
 
-\booksection{III. Control de versiones: el papel de Git en la programación con IA}
+III. Control de versiones: el papel de Git en la programación con IA
 
 En la programación con IA, Git importa todavía más que en la programación tradicional. Como cada cambio de la IA puede traer variaciones imprevisibles, necesitas un “remedio” fiable: el control de versiones es ese remedio.
 
@@ -104,3 +104,5 @@ Si ya empezaste el proyecto uno (la web de herramientas): (1) pide a la IA que e
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}¿Has encontrado un error en este capítulo?Repórtalo en la página de erratas— ruta obsoleta, dato incorrecto, frase confusa: todo bienvenido. También puedes escribir en el grupo QQ 1074995524.\end{center}

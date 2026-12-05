@@ -1,6 +1,6 @@
 \bookchapter{Capitolo 51: Sviluppare l'interfaccia — introduzione a Jetpack Compose}
 
-\chapterintro{L'interfaccia è tutto ciò che l'utente vede. Prima che arrivasse Compose, le interfacce Android si scrivevano in XML — un grattacapo simile a un esercizio da riempire; nel 2021 Google ha lanciato Jetpack Compose: l'interfaccia si «disegna» direttamente in codice Kotlin, quello che vedi è quello che ottieni, cambi una riga e l'anteprima si aggiorna all'istante. Nel 2026 Compose è assolutamente lo standard dei nuovi progetti. In questo capitolo impariamo a «disegnare».}
+\chapterintro{L'interfaccia è tutto ciò che l'utente vede. Prima che arrivasse Compose, le interfacce Android si scrivevano in XML, un grattacapo simile a un esercizio da riempire; nel 2021 Google ha lanciato Jetpack Compose: l'interfaccia si «disegna» direttamente in codice Kotlin, quello che vedi è quello che ottieni, cambi una riga e l'anteprima si aggiorna all'istante. Nel 2026 Compose è assolutamente lo standard dei nuovi progetti. In questo capitolo impariamo a «disegnare».}
 
 \booksection{L'idea di Compose: l'interfaccia è una funzione}
 
@@ -9,25 +9,27 @@ L'idea centrale di Compose in una frase: interfaccia = funzione. Ogni cosa che p
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun Greeting(name: String) {
-    Text(text = "Ciao, $name!")     // un "mattoncino di testo"
+ Text(text = "Ciao, $name!") // un "mattoncino di testo"
 }
 
 // Composizione annidata: mattoni grandi dentro mattoni piccoli
 @Composable
 fun HomeScreen() {
-    Column {                          // disposizione verticale
-        Greeting(name = Marco)
-        Greeting(name = Anna)
-        Button(onClick = { /* cosa fare al tocco */ }) {
-            Text("Toccami")
-        }
-    }
+ Column { // disposizione verticale
+ Greeting(name = Marco)
+ Greeting(name = Anna)
+ Button(onClick = { /* cosa fare al tocco */ }) {
+ Text("Toccami")
+ }
+ }
 }
 \end{lstlisting}
 
 Occhio al «cappello» @Composable — dice al compilatore «questo è un mattoncino di interfaccia». I mattoncini si possono annidare all'infinito: questo è tutto il segreto di Compose.
 
-\booksection{I componenti base: testo, pulsante, campo di input, immagine}
+\begin{enumerate}
+  \item I componenti base: testo, pulsante, campo di input, immagine
+\end{enumerate}
 
 I componenti di Compose sono «mattoncini»: i quattro più comuni sono:
 
@@ -49,18 +51,18 @@ Image & Mostrare un'immagine & painter (risorsa grafica) \tabularnewline
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun BasicWidgets() {
-    Column {
-        Text(text = "Questo è un testo")
-        Button(onClick = { println("cliccato") }) {
-            Text("Pulsante")
-        }
-        var input by remember { mutableStateOf("") }
-        TextField(
-            value = input,
-            onValueChange = { input = it },
-            label = { Text("Scrivi qualcosa") }
-        )
-    }
+ Column {
+ Text(text = "Questo è un testo")
+ Button(onClick = { println("cliccato") }) {
+ Text("Pulsante")
+ }
+ var input by remember { mutableStateOf("") }
+ TextField(
+ value = input,
+ onValueChange = { input = it },
+ label = { Text("Scrivi qualcosa") }
+ )
+ }
 }
 \end{lstlisting}
 
@@ -73,39 +75,39 @@ I componenti ci sono: come disporli? Ricorda tre «scatole»:
 \begin{itemize}
   \item Column: li mette in colonna (come la fila alla mensa);
   \item Row: li mette in riga (come sedersi uno accanto all'altro);
-  \item Box: li sovrappone (come carte da gioco impilate, perfetto per badge e coperture).
+  \item Box: li sovrappone (come carte da gioco impilate, perfetto per badge e coperture)
 \end{itemize}
 
 \begin{lstlisting}[language=Kotlin]
 Column {
-    Text("Prima riga")
-    Row {
-        Text("Sinistra")
-        Text("Destra")
-    }
-    Box {
-        Text("Livello sotto")
-        Text("Badge sovrapposto")
-    }
+ Text("Prima riga")
+ Row {
+ Text("Sinistra")
+ Text("Destra")
+ }
+ Box {
+ Text("Livello sotto")
+ Text("Badge sovrapposto")
+ }
 }
 \end{lstlisting}
 
-Vuoi un layout più bello? Aggiungi ai componenti un Modifier (modificatore) — è come truccare i mattoncini:
+Vuoi un layout più bello? Aggiungi ai componenti un Modifier (modificatore), è come truccare i mattoncini:
 
 \begin{lstlisting}[language=Kotlin]
 Text(
-    text = "Testo carino",
-    modifier = Modifier
-        .padding(16.dp)          // margine su tutti i lati
-        .fillMaxWidth()          // occupa tutta la larghezza
-        .background(Color.Blue)  // colore di sfondo
-        .clickable { /* tocco */ }// cliccabile
+ text = "Testo carino",
+ modifier = Modifier
+ .padding(16.dp) // margine su tutti i lati
+ .fillMaxWidth() // occupa tutta la larghezza
+ .background(Color.Blue) // colore di sfondo
+ .clickable { /* tocco */ }// cliccabile
 )
 // Chiamate a catena: una dopo l'altra, l'ordine conta (prima padding poi background, lo sfondo non include il margine)
 \end{lstlisting}
 
 \begin{tcbwarn}{Attenzione: l'ordine dei Modifier ha il suo perché}
-padding(16.dp).background(Blue) e background(Blue).padding(16.dp) danno risultati diversi — la prima è «prima lo spazio, poi il colore» (lo sfondo non include il margine), la seconda è «prima il colore, poi lo spazio» (lo sfondo include il margine). È qui che i principianti più spesso si ritrovano con «bordi bianchi inspiegabili». Nel dubbio, scambia l'ordine e prova: l'anteprima ti dà subito la risposta.
+padding(16.dp).background(Blue) e background(Blue).padding(16.dp) danno risultati diversi: la prima è «prima lo spazio, poi il colore» (lo sfondo non include il margine), la seconda è «prima il colore, poi lo spazio» (lo sfondo include il margine). È qui che i principianti più spesso si ritrovano con «bordi bianchi inspiegabili». Nel dubbio, scambia l'ordine e prova: l'anteprima ti dà subito la risposta.
 
 \end{tcbwarn}
 
@@ -116,15 +118,15 @@ Un'interfaccia statica non diverte nessuno. Per far sì che il pulsante aumenti 
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun Counter() {
-    // remember + mutableStateOf: ricorda questo valore che cambia
-    var count by remember { mutableStateOf(0) }
+ // remember + mutableStateOf: ricorda questo valore che cambia
+ var count by remember { mutableStateOf(0) }
 
-    Column {
-        Text(text = "Hai toccato $count volte")
-        Button(onClick = { count++ }) {   // cambia lo stato
-            Text("Toccami +1")                // l'interfaccia si aggiorna da sola
-        }
-    }
+ Column {
+ Text(text = "Hai toccato $count volte")
+ Button(onClick = { count++ }) { // cambia lo stato
+ Text("Toccami +1") // l'interfaccia si aggiorna da sola
+ }
+ }
 }
 \end{lstlisting}
 
@@ -140,14 +142,16 @@ L'interfaccia si ridisegna da sola (ricomposizione)
 
 \begin{center}\small\color{gray}Figura 3: il flusso di dati a senso unico «stato interfaccia» di Compose\end{center}
 
-\booksection{Tema e modalità scura: si configura una volta, vale ovunque}
+\begin{enumerate}
+  \item Tema e modalità scura: si configura una volta, vale ovunque
+\end{enumerate}
 
 Nel progetto modello, MyFirstAppTheme \{ ... \} è il tema. Si basa sulle specifiche di design di Material 3 e ti aiuta a gestire in modo unitario colori, font e forme. Per supportare la modalità scura bastano tre passi:
 
 \begin{enumerate}
   \item definisci nel tema entrambe le palette chiara/scura (il modello genera già da solo il ColorScheme);
   \item quando il sistema passa alla modalità scura, isSystemInDarkTheme() lo rileva da solo;
-  \item usa i colori forniti dal tema (come MaterialTheme.colorScheme.primary) invece di scrivere valori di colore fissi.
+  \item usa i colori forniti dal tema (come MaterialTheme.colorScheme.primary) invece di scrivere valori di colore fissi
 \end{enumerate}
 
 \begin{tcbinfo}{Consiglio: i colori dinamici di Material 3}
@@ -160,28 +164,28 @@ Da Android 12 in poi, «Material You» permette all'app di ricavare i colori dal
 Tre «power-up» di Compose per l'esperienza di sviluppo: una volta provati, non torni più indietro:
 
 \begin{itemize}
-  \item L'anteprima @Preview: aggiungi l'annotazione @Preview a una Composable e Android Studio la renderizza subito a destra — vedi il risultato mentre scrivi il codice, senza installare ogni volta sul telefono;
+  \item L'anteprima @Preview: aggiungi l'annotazione @Preview a una Composable e Android Studio la renderizza subito a destra, vedi il risultato mentre scrivi il codice, senza installare ogni volta sul telefono;
   \item Live Edit: la versione 2026 di Android Studio supporta l'«hot update» di alcune modifiche su emulatore/dispositivo reale: ritocchi come cambiare il colore di un testo appaiono sul dispositivo in un batter d'occhio;
-  \item Le API di animazione: animateFloatAsState, AnimatedVisibility — poche righe per far muovere gli elementi con dolcezza — spesso quella sensazione di «qualità alta» dipende proprio da una ventina di righe così.
+  \item Le API di animazione: animateFloatAsState, AnimatedVisibility: poche righe per far muovere gli elementi con dolcezza — spesso quella sensazione di «qualità alta» dipende proprio da una ventina di righe così
 \end{itemize}
 
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun AnimatedBox() {
-    var big by remember { mutableStateOf(false) }
-    // quando il valore cambia, transita dolcemente verso il target
-    val size by animateDpAsState(if (big) 120.dp else 60.dp)
+ var big by remember { mutableStateOf(false) }
+ // quando il valore cambia, transita dolcemente verso il target
+ val size by animateDpAsState(if (big) 120.dp else 60.dp)
 
-    Box(Modifier
-        .size(size)
-        .background(MaterialTheme.colorScheme.primary)
-        .clickable { big = !big }
-    )
+ Box(Modifier
+ .size(size)
+ .background(MaterialTheme.colorScheme.primary)
+ .clickable { big = !big }
+ )
 }
 \end{lstlisting}
 
 \begin{tcbinfo}{Consiglio: prima le funzioni, poi le animazioni}
-Il difetto tipico dei principianti è «l'interfaccia non è ancora giusta e già si litiga sulle animazioni». Prima fai funzionare le cose, poi aggiungi le animazioni in un colpo solo — è anche il principio «la semplicità prima di tutto»: le animazioni sono la ciliegina sulla torta, le funzioni sono il pane quotidiano.
+Il difetto tipico dei principianti è «l'interfaccia non è ancora giusta e già si litiga sulle animazioni». Prima fai funzionare le cose, poi aggiungi le animazioni in un colpo solo: è anche il principio «la semplicità prima di tutto»: le animazioni sono la ciliegina sulla torta, le funzioni sono il pane quotidiano.
 
 \end{tcbinfo}
 
@@ -195,9 +199,11 @@ Trasforma il progetto modello in un cambio-umore: un pulsante che a ogni tocco c
   \item L'idea di Compose: interfaccia = funzione @Composable, annidata come mattoncini
   \item I quattro componenti base: Text / Button / TextField / Image
   \item Il trio dei layout: Column in colonna, Row in riga, Box sovrapposto
-  \item Modifier a catena per «truccare»: padding, fillMaxWidth, background, clickable — l'ordine ha un significato
+  \item Modifier a catena per «truccare»: padding, fillMaxWidth, background, clickable, l'ordine ha un significato
   \item Lo stato è l'anima: remember + mutableStateOf, cambi i dati e l'interfaccia si ridisegna da sola
   \item Tema con Material 3 + colori dinamici: la modalità scura si configura una volta e vale ovunque
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Trovato un errore in questo capitolo?Segnalalo sulla pagina delle correzioni— percorso superato, fatto impreciso, frase poco chiara: tutto benvenuto. Puoi anche scrivere nel gruppo QQ 1074995524.\end{center}

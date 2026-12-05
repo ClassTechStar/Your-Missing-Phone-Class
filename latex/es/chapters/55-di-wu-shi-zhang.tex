@@ -7,14 +7,14 @@
 Un programa es “datos + lógica”. Una variable no es más que ponerle nombre a un dato y guardarlo. En Kotlin hay dos formas de declararla:
 
 \begin{lstlisting}[language=Kotlin]
-val name = "Luis"        // val: variable de solo lectura (usa esta por defecto)
-var age = 18             // var: variable mutable (podrás cambiarla luego)
+val name = "Luis" // val: variable de solo lectura (usa esta por defecto)
+var age = 18 // var: variable mutable (podrás cambiarla luego)
 
-age = 19                 // <i class="fas fa-check-circle mr-1"></i> var sí se puede cambiar
-// name = "María"         // <i class="fas fa-times-circle mr-1"></i> val no se puede cambiar: el compilador dará error
+age = 19 // var sí se puede cambiar
+// name = "María" // val no se puede cambiar: el compilador dará error
 
-val score: Int = 100     // también se puede declarar el tipo explícitamente
-val pi = 3.14            // si no lo escribes, se deduce automáticamente
+val score: Int = 100 // también se puede declarar el tipo explícitamente
+val pi = 3.14 // si no lo escribes, se deduce automáticamente
 \end{lstlisting}
 
 Los tipos más usados son solo unos pocos; apréndelos con esta tabla:
@@ -46,15 +46,15 @@ Una función es un trozo de lógica con nombre, como un botón del mando a dista
 
 \begin{lstlisting}[language=Kotlin]
 fun greet(name: String): String {
-    return "¡Hola, $name!"     // el símbolo $ inserta la variable en la cadena
+ return "¡Hola, $name!" // el símbolo $ inserta la variable en la cadena
 }
 
-println(greet("Luis"))        // salida: ¡Hola, Luis!
+println(greet("Luis")) // salida: ¡Hola, Luis!
 
 // las funciones de una línea se pueden escribir como expresión
 fun add(a: Int, b: Int) = a + b
 
-println(add(3, 5))            // salida: 8
+println(add(3, 5)) // salida: 8
 \end{lstlisting}
 
 Algunos puntos clave: los parámetros van entre paréntesis (primero el nombre, luego el tipo, separados por dos puntos); el tipo de retorno se escribe después del paréntesis; y las plantillas de cadena \$nombreVariable son la comodidad estrella de Kotlin: se acabó ir concatenando “cadena + variable” como en Java.
@@ -67,23 +67,23 @@ La “inteligencia” de un programa nace de dos cosas: saber decidir (if/when) 
 // condición: if / else
 val age = 17
 if (age >= 18) {
-    println("Adulto")
+ println("Adulto")
 } else {
-    println("Menor de edad")
+ println("Menor de edad")
 }
 
 // varias ramas: when (cien veces mejor que switch)
 val score = 85
 val level = when {
-    score >= 90 -> "Excelente"
-    score >= 60 -> "Aprobado"
-    else -> "¡Sigue así!"
+ score >= 90 -> "Excelente"
+ score >= 60 -> "Aprobado"
+ else -> "¡Sigue así!"
 }
 
 // repetir: bucle for
 val fruits = listOf("manzana", "plátano", "naranja")
 for (fruit in fruits) {
-    println("Me encanta comer $fruit")
+ println("Me encanta comer $fruit")
 }
 \end{lstlisting}
 
@@ -94,15 +94,15 @@ when es la forma más usada en Kotlin de escribir decisiones con varias ramas; e
 El bug más famoso de la era Java se llama NullPointerException (excepción de puntero nulo): el programa toca algo “que no existe” y se viene abajo de golpe. Según las estadísticas, lleva años mandando en la lista de caídas de Android. Kotlin lo resuelve a nivel de lenguaje: por defecto no se permiten valores nulos.
 
 \begin{lstlisting}[language=Kotlin]
-var name: String = "Luis"   // tipo normal: nunca puede ser null
-// name = null                // <i class="fas fa-times-circle mr-1"></i> error de compilación: te frena al instante
+var name: String = "Luis" // tipo normal: nunca puede ser null
+// name = null // error de compilación: te frena al instante
 
 var nickname: String? = null // añade un signo ?: permite null
 nickname = "Tommy"
 
 // con tipos nullable hay que manejarlos con seguridad:
-println(nickname?.length)    // llamada segura: si es null devuelve null, sin crash
-val len = nickname?.length ?: 0   // operador Elvis: valor por defecto si es null
+println(nickname?.length) // llamada segura: si es null devuelve null, sin crash
+val len = nickname?.length ?: 0 // operador Elvis: valor por defecto si es null
 println(len)
 \end{lstlisting}
 
@@ -118,22 +118,24 @@ La clase es el “molde” de los objetos y el objeto, la “pieza salida del mo
 \begin{lstlisting}[language=Kotlin]
 // clase normal: el molde
 class Dog(val name: String) {
-    fun bark() = println("$name: ¡guau!")
+ fun bark() = println("$name: ¡guau!")
 }
 
-val dog = Dog("Rex")      // crea el objeto
-dog.bark()                 // Rex: ¡guau!
+val dog = Dog("Rex") // crea el objeto
+dog.bark() // Rex: ¡guau!
 
 // data class: la caja que guarda datos (con equals/copy etc. de serie)
 data class User(val id: Int, val name: String, val email: String)
 
 val me = User(1, "Luis", "zhangsan@example.com")
-val twin = me.copy(name = "Luisa")   // copia y cambia un campo
+val twin = me.copy(name = "Luisa") // copia y cambia un campo
 \end{lstlisting}
 
 Cuando hagas tu app de gastos, cada movimiento será una data class: data class Record(val amount: Double, val category: String, val date: String). ¿Te das cuenta? Ya sabes escribir la estructura de código de un proyecto de verdad.
 
-\booksection{Lambdas y funciones de orden superior: el “azúcar sintáctico” de Kotlin}
+\begin{enumerate}
+  \item Lambdas y funciones de orden superior: el "azúcar sintáctico" de Kotlin
+\end{enumerate}
 
 En el código Android verás a diario esas “funciones sin nombre” con forma de \{ ... \}; se llaman lambdas (funciones anónimas). El onClick = \{ count++ \} de un Button es una lambda: empaqueta en un bloque “qué hacer al pulsar” y se lo entrega al botón.
 
@@ -143,7 +145,7 @@ fun double(x: Int) = x * 2
 val result = listOf(1, 2, 3).map(::double)
 
 // forma lambda: se define en el sitio, ágil y directa
-val result2 = listOf(1, 2, 3).map { it * 2 }   // it = el elemento actual
+val result2 = listOf(1, 2, 3).map { it * 2 } // it = el elemento actual
 
 // filtrar + transformar en cadena (súper común en proyectos reales)
 val bills = listOf(12.5, 88.0, 5.0, 200.0)
@@ -153,7 +155,9 @@ val bigBills = bills.filter { it > 50 }.sorted()
 
 Apúntate estos “combos” de colecciones de uso diario: filter (filtrar), map (transformar), sorted (ordenar) y sum (sumar). El 90 \% del trabajo con listas que harás en el futuro es combinación de estas cuatro jugadas. La filosofía de Kotlin es: si una lógica se puede decir en una frase, jamás la escribas en cinco.
 
-\booksection{Tarjeta de repaso rápido de sintaxis para quien parte de cero}
+\begin{enumerate}
+  \item Tarjeta de repaso rápido de sintaxis para quien parte de cero
+\end{enumerate}
 
 No intentes memorizar toda la sintaxis en un día. Guarda esta tarjeta y consúltala mientras escribes código: en dos semanas te saldrá natural:
 
@@ -193,3 +197,5 @@ Abre en el navegador play.kotlinlang.org (el patio de juegos oficial de Kotlin),
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}¿Has encontrado un error en este capítulo?Repórtalo en la página de erratas— ruta obsoleta, dato incorrecto, frase confusa: todo bienvenido. También puedes escribir en el grupo QQ 1074995524.\end{center}

@@ -1,8 +1,10 @@
-\bookchapter{Capitolo 3: Collegare il telefono alla “linea di vita” — La rete}
+\bookchapter{Capitolo 3: Niente rete? Non riavviare subito}
 
 \chapterintro{Senza rete, lo smartphone perde metà della sua “intelligenza”. La rete è la linea di vita del telefono moderno: capirla, usarla bene e proteggerla è una materia obbligatoria per ogni utente.}
 
-\booksection{Non perdersi nella connessione — distinguere “strada” e “veicolo” tra Wi-Fi e traffico dati}
+\begin{enumerate}
+  \item Non perdersi nella connessione — distinguere "strada" e "veicolo" tra Wi-Fi e traffico dati
+\end{enumerate}
 
 Molte persone vedono contemporaneamente accese le icone Wi-Fi e segnale sul telefono, ma sono totalmente confuse sulla differenza essenziale. L'equivoco più classico è:\textbf{sei connesso al Wi-Fi ma le pagine non si caricano}— perché il router ha perso la connessione, e il telefono non è tornato automaticamente al traffico dati. Per capire a fondo il problema, dobbiamo costruire un modello cognitivo “strada e veicolo”.
 
@@ -26,7 +28,7 @@ Apri [Impostazioni] > [Rete mobile] > [Gestione traffico] e verifica quanti GB t
 
 \booksubsection{Considerazioni di sicurezza: il Wi-Fi pubblico è un “campo di pesca” nascosto}
 
-Per la sicurezza, i dati mobili sono in genere più sicuri del Wi-Fi pubblico. I dati mobili sono cifrati dall'operatore, mentre il Wi-Fi pubblico può essere facilmente trasformato in “hotspot falso” dai hacker per intercettare traffico non cifrato. Va però chiarito: oggi, con la diffusione capillare di HTTPS, l'attaccante può intercettare\textbf{quali siti hai visitato}(dominio) e i\textbf{contenuti HTTP non cifrati}; ma i messaggi WeChat, le password di login delle app bancarie e altri dati cifrati con HTTPS\textbf{non possono essere letti direttamente}— a meno che non venga messo in atto un attacco SSL stripping più complesso e l'utente ignori gli avvisi sui certificati. In ogni caso, per pagamenti fuori casa, usare direttamente i dati mobili resta la scelta più sicura.
+Per la sicurezza, i dati mobili sono in genere più sicuri del Wi-Fi pubblico. I dati mobili sono cifrati dall'operatore, mentre il Wi-Fi pubblico può essere facilmente trasformato in “hotspot falso” dai hacker per intercettare traffico non cifrato. Va però chiarito: oggi, con la diffusione capillare di HTTPS, l'attaccante può intercettare\textbf{quali siti hai visitato}(dominio) e i\textbf{contenuti HTTP non cifrati}; ma i messaggi WeChat, le password di login delle app bancarie e altri dati cifrati con HTTPS\textbf{non possono essere letti direttamente}. A meno che non venga messo in atto un attacco SSL stripping più complesso e l'utente ignori gli avvisi sui certificati. In ogni caso, per pagamenti fuori casa, usare direttamente i dati mobili resta la scelta più sicura.
 
 \textbf{Promemoria di sicurezza}\par
 
@@ -34,7 +36,7 @@ In aeroporti, centri commerciali, caffè e altri luoghi pubblici, non connettert
 
 \booksubsection{Verifica lato telefono: capire il “linguaggio segreto” della barra di stato}
 
-Come sapere cosa sta usando il telefono in questo momento? Su un telefono Huawei, ad esempio, la comparsa dell'\textbf{icona a doppia freccia}accanto al segnale dell'operatore o al segnale WLAN nella barra di stato indica che si sta usando quel metodo per la connessione; se entrambe sono accese, l'accelerazione di rete è attiva e il telefono sta usando entrambi i canali.
+Come sapere cosa sta usando il telefono in questo momento? Su un telefono Huawei, ad esempio, la comparsa dell'\textbf{icona a doppia freccia}accanto al segnale dell'operatore o al segnale WLAN nella barra di stato indica , che si sta usando quel metodo per la connessione; se entrambe sono accese, l'accelerazione di rete è attiva e il telefono sta usando entrambi i canali.
 
 Per gli utenti iPhone è più diretto: se l'icona Wi-Fi è accesa, si sta usando il Wi-Fi; se è spenta, guarda le barre di segnale in alto a destra per capire che stai usando il traffico dati. Alcuni telefoni Android mostrano anche “5G” o “4G” nella barra di stato, indicando il tipo di rete mobile corrente.
 
@@ -110,9 +112,11 @@ Il Wi-Fi pubblico può esporre a intercettazioni o a hotspot esca. Regole d'oro:
   \item Usa siti HTTPS (icona del lucchetto nella barra degli indirizzi).
 \end{itemize}
 
-\booksection{Bluetooth: l'onnipresente della comunicazione wireless a breve distanza}
+\begin{enumerate}
+  \item Bluetooth: l'onnipresente della comunicazione wireless a breve distanza
+\end{enumerate}
 
-Il Bluetooth è probabilmente una delle tecnologie wireless più usate sul tuo telefono — cuffie wireless, smartwatch, sistemi auto, tastiere e mouse si connettono tutti grazie a essa.
+Il Bluetooth è probabilmente una delle tecnologie wireless più usate sul tuo telefono, cuffie wireless, smartwatch, sistemi auto, tastiere e mouse si connettono tutti grazie a essa.
 
 \booksubsection{Principio tecnico:}
 
@@ -141,7 +145,9 @@ Il Bluetooth opera nella banda ISM a 2.4GHz e usa la tecnica FHSS (Frequency Hop
   \item \textbf{Casa intelligente}: rete Bluetooth Mesh per controllare lampadine, serrature ecc.
 \end{itemize}
 
-\booksection{Telecommando a infrarossi: il telefono diventa un telecomando universale}
+\begin{enumerate}
+  \item Telecommando a infrarossi: il telefono diventa un telecomando universale
+\end{enumerate}
 
 Il telecommando a infrarossi è una delle tecnologie di controllo wireless più antiche, ma ancora utile sui telefoni. Alcuni telefoni Android (come alcuni modelli Xiaomi e Huawei) integrano un trasmettitore IR, in grado di controllare TV, condizionatori, decoder e altri elettrodomestici.
 
@@ -168,7 +174,7 @@ NFC deriva dalla tecnologia RFID e supporta tre modalità di funzionamento:
 \begin{itemize}
   \item \textbf{Modalità lettura/scrittura}: il telefono legge informazioni da un tag NFC, ad esempio un adesivo NFC che attiva un'azione.
   \item \textbf{Modalità peer-to-peer}: due dispositivi NFC si scambiano dati, come Android Beam (discontinuato).
-  \item \textbf{Modalità card emulation}: il telefono emula una smart card — è la modalità più usata: carte bus, badge di accesso, carte bancarie si basano su di essa.
+  \item \textbf{Modalità card emulation}: il telefono emula una smart card: è la modalità più usata: carte bus, badge di accesso, carte bancarie si basano su di essa.
 \end{itemize}
 
 \booksubsection{Meccanismi di sicurezza:}
@@ -189,7 +195,9 @@ NFC deriva dalla tecnologia RFID e supporta tre modalità di funzionamento:
   \item \textbf{Autenticazione d'identità}: lettura di carte d'identità NFC, verifica della patente elettronica.
 \end{itemize}
 
-\booksection{Hotspot personale: trasforma il telefono in un router Wi-Fi}
+\begin{enumerate}
+  \item Hotspot personale: trasforma il telefono in un router Wi-Fi
+\end{enumerate}
 
 Quando hai molto traffico dati, puoi attivare l'hotspot per tablet e computer.
 
@@ -207,3 +215,16 @@ Quando hai molto traffico dati, puoi attivare l'hotspot per tablet e computer.
 \end{enumerate}
 
 \end{tcbpractice}
+
+\begin{tcbsummary}{In sintesi}
+\begin{itemize}
+  \item 4G/5G hanno ruoli diversi; il 5G-A è la versione potenziata
+  \item Differenze tecniche chiave di Wi-Fi 6/6E/7
+  \item Con il Wi-Fi pubblico massima cautela: non digitare dati sensibili
+  \item Bluetooth 5.x continua a crescere, il LE Audio inizia a diffondersi
+  \item L’NFC lavora entro 10cm: la prossimità fisica è essa stessa la garanzia
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}Trovato un errore in questo capitolo?Segnalalo sulla pagina delle correzioni— percorso superato, fatto impreciso, frase poco chiara: tutto benvenuto. Puoi anche scrivere nel gruppo QQ 1074995524.\end{center}

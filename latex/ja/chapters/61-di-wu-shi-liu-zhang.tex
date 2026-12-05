@@ -1,4 +1,4 @@
-\bookchapter{第五十六章：仕上げとリリース——テスト、デバッグ、Google Playへの出品}
+\bookchapter{第五十六章：Appをストアに出すまで}
 
 \chapterintro{アプリができました。それで次は？　この章では「動くもの」から「届けられるもの」へ進むための3つのことを扱います。効率よくデバッグしてバグを見つける方法。テストを書いてデグレを防ぐ方法。そしてアプリをGoogle Playに並べて、世界中にダウンロードしてもらう方法です。出品は儀式ではありません。作品を製品に変える分水嶺です。}
 
@@ -25,7 +25,7 @@ Layout Inspector & 動いている画面の構造を見る & メニューのTool
 
 \booksection{テスト：コードに保険をかける}
 
-手動テストは頼りになりません。ある機能を直したら、別の機能がこっそり壊れていた——そんなことはよくあります。テストは「後悔しないための薬」であり、「防弾チョッキ」です。Androidのテストは3層に分かれています。初心者はまず第1層をしっかり押さえましょう。
+手動テストは頼りになりません。ある機能を直したら、別の機能がこっそり壊れていた：そんなことはよくあります。テストは「後悔しないための薬」であり、「防弾チョッキ」です。Androidのテストは3層に分かれています。初心者はまず第1層をしっかり押さえましょう。
 
 \begin{center}
 \begin{tabularx}{\linewidth}{|X|X|X|X|}
@@ -44,22 +44,22 @@ Layout Inspector & 動いている画面の構造を見る & メニューのTool
 \begin{lstlisting}[language=Kotlin]
 // 「金額文字列を数値へ変換」するロジックを純粋関数として切り出す
 fun parseAmount(input: String): Double? {
-    val v = input.trim().toDoubleOrNull()
-    return if (v != null && v > 0) v else null
+ val v = input.trim().toDoubleOrNull()
+ return if (v != null && v > 0) v else null
 }
 
 // テストする（JUnit4）
 @Test
 fun emptyInputReturnsNull() {
-    assertEquals(null, parseAmount(""))
+ assertEquals(null, parseAmount(""))
 }
 @Test
 fun negativeReturnsNull() {
-    assertEquals(null, parseAmount("-5"))
+ assertEquals(null, parseAmount("-5"))
 }
 @Test
 fun normalValueParses() {
-    assertEquals(12.5, parseAmount("12.5"))
+ assertEquals(12.5, parseAmount("12.5"))
 }
 \end{lstlisting}
 
@@ -71,7 +71,7 @@ Androidでは、すべてのインストールパッケージに署名が必須�
 
 \begin{enumerate}
   \item メニューのBuild Generate Signed Bundle / APK を選ぶ。
-  \item keystoreファイル（キーストア）を作る——パスワードを設定して、大切に保管する。
+  \item keystoreファイル（キーストア）を作る：パスワードを設定して、大切に保管する。
   \item release＋AAB形式を選んで、ビルド完了。
 \end{enumerate}
 
@@ -98,11 +98,11 @@ AABをアップロード
 \begin{itemize}
   \item 登録：25ドルの一回払いの登録料。使えるGoogleアカウントが必要。
   \item 素材：アプリのアイコン（512×512）、スクリーンショット（2枚以上）、機能の説明、プライバシーポリシーのリンク（データを集める場合は必須）。
-  \item データセーフティフォーム：どんなデータを集めるかを正直に申告する——ネットにつながらない家計簿なら「ゼロ収集」にできます。
+  \item データセーフティフォーム：どんなデータを集めるかを正直に申告する，ネットにつながらない家計簿なら「ゼロ収集」にできます。
   \item 審査：新しいアカウントの初出品は、人手による審査になることがよくあります。数時間から数日。差し戻されたら指摘に従って直します。
 \end{itemize}
 
-中国国内の読者へ：Google Playには特別なネット環境が必要で、中国大陸向けの配信は普通、国内ストア（Huawei、Xiaomi、Tencent（応用宝）など）を使います。国内ストアへの出品も流れはよく似ていますが、ストアごとに審査の好みがあります。同じAAB/APKを複数のストアで配信できます。練習としては、まず1つでいいので通せば勝ちです。
+中国国内の読者へ：Google Playには特別なネット環境が必要で、中国大陸向けの配信は普通、国内ストア（Huawei、Xiaomi、Tencent「応用宝」など）を使います。国内ストアへの出品も流れはよく似ていますが、ストアごとに審査の好みがあります。同じAAB/APKを複数のストアで配信できます。練習としては、まず1つでいいので通せば勝ちです。
 
 \booksection{ストア素材の作り方：第一印象がそのままダウンロード数になる}
 
@@ -147,7 +147,19 @@ AABをアップロード
   \item クラッシュの読み方：スタックトレースを下から上へ、自分のパッケージ名の最初の行を探す
   \item テストの3層：ユニット（秒単位、まずこれを学ぶ）／インストゥルメンテーション／手動
   \item リリースには署名が必須：keystoreとパスワードはバックアップ必須。失うとアプリは「別のアプリ」になる
-  \item 出品の6ステップ：登録 素材 AABをアップロード データセーフティフォーム 審査 出品
 \end{itemize}
 
+出品の6ステップ：
+
+\begin{enumerate}
+  \item 登録
+  \item 素材
+  \item AABをアップロード
+  \item データセーフティフォーム
+  \item 審査
+  \item 出品
+\end{enumerate}
+
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}この章に誤りがありましたら、勘誤ページへ（古いパス、違う事実、読みにくい表現、すべて歓迎）。QQ グループ 1074995524 でも報告できます。\end{center}

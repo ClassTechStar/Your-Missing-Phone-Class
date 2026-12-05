@@ -1,6 +1,6 @@
 \bookchapter{第五十一章：UI開発——Jetpack Compose入門}
 
-\chapterintro{UIとは、ユーザーの目に見えるすべてのものです。Composeが登場する前、AndroidのUIはXMLで書かれていました——穴埋め問題のように面倒な作業です。2021年、GoogleはJetpack Composeを発表しました。Kotlinコードで直接UIを「描く」方式で、書いたものがそのまま形になり、コードを1行変えればプレビューがすぐ更新されます。2026年の今、Composeは新規プロジェクトの揺るぎない主流です。この章では、「お絵描き」を学びます。}
+\chapterintro{UIとは、ユーザーの目に見えるすべてのものです。Composeが登場する前、AndroidのUIはXMLで書かれていました，穴埋め問題のように面倒な作業です。2021年、GoogleはJetpack Composeを発表しました。Kotlinコードで直接UIを「描く」方式で、書いたものがそのまま形になり、コードを1行変えればプレビューがすぐ更新されます。2026年の今、Composeは新規プロジェクトの揺るぎない主流です。この章では、「お絵描き」を学びます。}
 
 \booksection{Composeの発想：UI＝関数}
 
@@ -9,19 +9,19 @@ Composeの核心はひと言で言えます。UI＝関数。画面に表示で�
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun Greeting(name: String) {
-    Text(text = "こんにちは、$name！")     // ひとつの「文字ブロック」
+ Text(text = "こんにちは、$name！") // ひとつの「文字ブロック」
 }
 
 // 入れ子の組み合わせ：大きいブロックに小さいブロック
 @Composable
 fun HomeScreen() {
-    Column {                          // 縦に並べる
-        Greeting(name = "たろう")
-        Greeting(name = "はなこ")
-        Button(onClick = { /* 押したら何をするか */ }) {
-            Text("押して")
-        }
-    }
+ Column { // 縦に並べる
+ Greeting(name = "たろう")
+ Greeting(name = "はなこ")
+ Button(onClick = { /* 押したら何をするか */ }) {
+ Text("押して")
+ }
+ }
 }
 \end{lstlisting}
 
@@ -49,22 +49,22 @@ Image & 画像を表示 & painter（画像リソース） \tabularnewline
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun BasicWidgets() {
-    Column {
-        Text(text = "これはテキストです")
-        Button(onClick = { println("押された") }) {
-            Text("ボタン")
-        }
-        var input by remember { mutableStateOf("") }
-        TextField(
-            value = input,
-            onValueChange = { input = it },
-            label = { Text("何か入力") }
-        )
-    }
+ Column {
+ Text(text = "これはテキストです")
+ Button(onClick = { println("押された") }) {
+ Text("ボタン")
+ }
+ var input by remember { mutableStateOf("") }
+ TextField(
+ value = input,
+ onValueChange = { input = it },
+ label = { Text("何か入力") }
+ )
+ }
 }
 \end{lstlisting}
 
-入力欄の2行に出てきたremember \{ mutableStateOf(“”) \}——これがComposeの「状態」の魔法です。この章の第5節でじっくり解説します。今は、顔見知りになってもらえれば十分です。
+入力欄の2行に出てきたremember \{ mutableStateOf(“”) \}，これがComposeの「状態」の魔法です。この章の第5節でじっくり解説します。今は、顔見知りになってもらえれば十分です。
 
 \booksection{レイアウトの3点セット：Column、Row、Box}
 
@@ -78,15 +78,15 @@ fun BasicWidgets() {
 
 \begin{lstlisting}[language=Kotlin]
 Column {
-    Text("1行目")
-    Row {
-        Text("左")
-        Text("右")
-    }
-    Box {
-        Text("下の層")
-        Text("上に重なる小さなバッジ")
-    }
+ Text("1行目")
+ Row {
+ Text("左")
+ Text("右")
+ }
+ Box {
+ Text("下の層")
+ Text("上に重なる小さなバッジ")
+ }
 }
 \end{lstlisting}
 
@@ -94,12 +94,12 @@ Column {
 
 \begin{lstlisting}[language=Kotlin]
 Text(
-    text = "見栄えのするテキスト",
-    modifier = Modifier
-        .padding(16.dp)          // 四方に余白
-        .fillMaxWidth()          // 幅いっぱいに
-        .background(Color.Blue)  // 背景色
-        .clickable { /* クリック */ }// クリックできる
+ text = "見栄えのするテキスト",
+ modifier = Modifier
+ .padding(16.dp) // 四方に余白
+ .fillMaxWidth() // 幅いっぱいに
+ .background(Color.Blue) // 背景色
+ .clickable { /* クリック */ }// クリックできる
 )
 // チェーン呼び出し：順番に意味がある（先にpadding、後に背景。背景は余白を含まない）
 \end{lstlisting}
@@ -116,19 +116,19 @@ padding(16.dp).background(Blue)とbackground(Blue).padding(16.dp)は、結果が
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun Counter() {
-    // remember + mutableStateOf：変わる値を覚えておく
-    var count by remember { mutableStateOf(0) }
+ // remember + mutableStateOf：変わる値を覚えておく
+ var count by remember { mutableStateOf(0) }
 
-    Column {
-        Text(text = "$count回押しました")
-        Button(onClick = { count++ }) {   // 状態を変える
-            Text("押して +1")                // 画面は自動更新
-        }
-    }
+ Column {
+ Text(text = "$count回押しました")
+ Button(onClick = { count++ }) { // 状態を変える
+ Text("押して +1") // 画面は自動更新
+ }
+ }
 }
 \end{lstlisting}
 
-3行のコードで、生きているカウンターのできあがりです。ここが従来の書き方よりComposeが気持ちいいところです。UIを手動で「更新」する必要はなく、データを変えるだけでよい。大事な2つの関数を覚えましょう。remember（画面の再構成で値が消えないようにする）と、mutableStateOf（「この値が変わったら描き直して」とComposeに伝える）です。
+3行のコードで。生きているカウンターのできあがりです。ここが従来の書き方よりComposeが気持ちいいところです。UIを手動で「更新」する必要はなく、データを変えるだけでよい。大事な2つの関数を覚えましょう。remember（画面の再構成で値が消えないようにする）と、mutableStateOf（「この値が変わったら描き直して」とComposeに伝える）です。
 
 ユーザーがタップ
 
@@ -168,15 +168,15 @@ Android 12からの「Material You」は、アプリが壁紙から色を取り�
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun AnimatedBox() {
-    var big by remember { mutableStateOf(false) }
-    // 値が変わると目標値へ自動でなめらかに遷移
-    val size by animateDpAsState(if (big) 120.dp else 60.dp)
+ var big by remember { mutableStateOf(false) }
+ // 値が変わると目標値へ自動でなめらかに遷移
+ val size by animateDpAsState(if (big) 120.dp else 60.dp)
 
-    Box(Modifier
-        .size(size)
-        .background(MaterialTheme.colorScheme.primary)
-        .clickable { big = !big }
-    )
+ Box(Modifier
+ .size(size)
+ .background(MaterialTheme.colorScheme.primary)
+ .clickable { big = !big }
+ )
 }
 \end{lstlisting}
 
@@ -195,9 +195,11 @@ fun AnimatedBox() {
   \item Composeの発想：UI＝@Composable関数。積み木のように組み合わせる
   \item 4大コンポーネント：Text／Button／TextField／Image
   \item レイアウト3点セット：Columnは縦並び、Rowは横並び、Boxは重ね置き
-  \item Modifierはチェーンで「メイク」：padding、fillMaxWidth、background、clickable——順番に意味がある
+  \item Modifierはチェーンで「メイク」：padding、fillMaxWidth、background、clickable，順番に意味がある
   \item 状態こそ魂：remember＋mutableStateOf。データを変えればUIは自動で描き直される
   \item テーマはMaterial 3＋ダイナミックカラー。ダークモードは1回の設定で全体に効く
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}この章に誤りがありましたら、勘誤ページへ（古いパス、違う事実、読みにくい表現、すべて歓迎）。QQ グループ 1074995524 でも報告できます。\end{center}

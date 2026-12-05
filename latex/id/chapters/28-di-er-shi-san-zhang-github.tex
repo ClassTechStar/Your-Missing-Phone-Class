@@ -1,12 +1,12 @@
 \bookchapter{Lampiran Bab 23: Panduan Pemula GitHub—Dari Hosting Kode ke Platform Kolaborasi}
 
-\chapterintro{Bab sebelumnya membahas “pemikiran pemrograman”, dan untuk benar-benar mewujudkan pemikiran pemrograman dan mengerjakan proyek bersama orang lain, tidak bisa dipisahkan dari satu nama—GitHub. Baik Anda mahasiswa ilmu komputer yang ingin mengikuti kompetisi, ingin menyimpan karya kode Anda, atau sekadar ingin melihat apa yang dikerjakan developer global, GitHub adalah platform yang harus Anda kenal. Bagian ini dimulai dari konsep paling dasar, membantu Anda membangun pemahaman yang jelas.}
+\chapterintro{Bab sebelumnya membahas “pemikiran pemrograman”, dan untuk benar-benar mewujudkan pemikiran pemrograman dan mengerjakan proyek bersama orang lain, tidak bisa dipisahkan dari satu nama, GitHub. Baik Anda mahasiswa ilmu komputer yang ingin mengikuti kompetisi, ingin menyimpan karya kode Anda, atau sekadar ingin melihat apa yang dikerjakan developer global, GitHub adalah platform yang harus Anda kenal. Kita mulai dari konsep paling dasar, membantu Anda membangun pemahaman yang jelas.}
 
 \booksection{Apa Sebenarnya GitHub Itu?}
 
 Singkatnya, GitHub adalah\textbf{platform hosting kode dan kolaborasi berbasis Git}. Diluncurkan pada 2008, diakuisisi Microsoft pada 2018, hingga kini masih menjadi platform hosting kode open source terbesar di dunia, menampung ratusan juta repository, mencakup hampir semua bahasa pemrograman mainstream.
 
-Jika menggunakan analogi:\textbf{Git adalah buku harian di komputer Anda, GitHub adalah platform blog publik}—Anda bisa mempublikasikan karya Anda, mengikuti proyek orang lain, berpartisipasi dalam diskusi dan kolaborasi. Ia bukan hanya “gudang backstage programmer”, tapi lebih seperti “kota teknologi” yang dibangun bersama oleh developer global—proyek lahir, diiterasi, didiskusikan, dan digunakan ulang di sini.
+Jika menggunakan analogi:\textbf{Git adalah buku harian di komputer Anda, GitHub adalah platform blog publik}—Anda bisa mempublikasikan karya Anda, mengikuti proyek orang lain, berpartisipasi dalam diskusi dan kolaborasi. Ia bukan hanya “gudang backstage programmer”, tapi lebih seperti “kota teknologi” yang dibangun bersama oleh developer global: proyek lahir, diiterasi, didiskusikan, dan digunakan ulang di sini.
 
 Bagi orang biasa, GitHub juga tidak terlalu jauh dari jangkauan. Banyak non-programmer menggunakannya untuk hosting catatan, buku elektronik, blog pribadi, bahkan untuk backup file konfigurasi. Selama Anda memiliki sedikit kebutuhan “ingin mengatur dan membagikan barang Anda”, GitHub layak untuk dipelajari.
 
@@ -63,7 +63,9 @@ GitHub tidak hanya menyediakan penyimpanan kode, tetapi juga:
   \item \textbf{Komunitas open source}: Anda bisa Star (koleksi) proyek favorit, Watch (ikuti) dinamika proyek, Follow (ikuti) developer, berpartisipasi dalam kolaborasi open source global.
 \end{itemize}
 
-\booksection{Registrasi dan Memulai: Buat Repository Pertama Anda dalam Lima Menit}
+\begin{enumerate}
+  \item Registrasi dan Memulai: Buat Repository Pertama Anda dalam Lima Menit
+\end{enumerate}
 
 \booksubsection{Registrasi Akun}
 
@@ -81,12 +83,12 @@ GitHub tidak hanya menyediakan penyimpanan kode, tetapi juga:
   \item Isi nama repository (Repository name), misalnya\texttt{my-\allowbreak first-\allowbreak project}.
   \item Tulis deskripsi singkat (Description), agar orang tahu untuk apa repository ini.
   \item Pilih Public atau Private. Repository publik terlihat oleh semua orang, private hanya oleh Anda dan kolaborator. Akun gratis juga mendukung repository private tak terbatas.
-  \item Centang "Add a README file"—README adalah "buku panduan" proyek, setiap repository disarankan memilikinya.
+  \item Centang "Add a README file",README adalah "buku panduan" proyek, setiap repository disarankan memilikinya.
   \item Klik "Create repository", repository GitHub pertama Anda lahir!
 \end{enumerate}
 
 \begin{tcbinfo}{Pengetahuan Kecil: Apa itu README}
-README.md adalah file format Markdown, konten pertama yang dilihat orang saat membuka repository Anda. README yang baik biasanya berisi: pengenalan proyek, cara instalasi, contoh penggunaan, lisensi, kontak. Menulis README yang baik adalah kompetensi dasar programmer, juga ambang pertama apakah proyek bisa digunakan orang lain.
+README.md adalah file format Markdown, konten pertama yang dilihat orang saat membuka repository Anda. README yang baik biasanya berisi: pengenalan proyek. cara instalasi, contoh penggunaan, lisensi, kontak. Menulis README yang baik adalah kompetensi dasar programmer, juga ambang pertama apakah proyek bisa digunakan orang lain.
 
 \end{tcbinfo}
 
@@ -117,13 +119,13 @@ Hal terkuat dari GitHub adalah mekanisme kolaborasinya. Workflow kolaborasi tim 
   \item \textbf{Merge}: Setelah review lolos, klik "Merge" untuk merge kode ke branch utama. Kontribusi Anda resmi masuk ke proyek!
 \end{enumerate}
 
-Workflow ini memastikan\textbf{setiap kode ditinjau sebelum masuk ke branch utama}, sangat mengurangi probabilitas error. Proyek open source juga menggunakan mekanisme ini untuk menerima kontribusi dari orang asing di seluruh dunia—Anda benar-benar bisa mengajukan PR di proyek open source terkenal, setelah diterima Anda menjadi kontributor proyek tersebut.
+Workflow ini memastikan\textbf{setiap kode ditinjau sebelum masuk ke branch utama}, sangat mengurangi probabilitas error. Proyek open source juga menggunakan mekanisme ini untuk menerima kontribusi dari orang asing di seluruh dunia, Anda benar-benar bisa mengajukan PR di proyek open source terkenal, setelah diterima Anda menjadi kontributor proyek tersebut.
 
 \booksection{Skenario Aplikasi Tipikal GitHub}
 
 \booksubsection{Mahasiswa Mengikuti Kompetisi dan Proyek Mata Kuliah}
 
-Mahasiswa ilmu komputer mengikuti ACM, hackathon, tugas akhir, hampir selalu membutuhkan GitHub. Ia bisa menjadi platform kolaborasi tim sekaligus jendela tampilan karya—juri kompetisi bisa langsung melihat repository Anda, memahami kualitas kode dan proses kolaborasi. Banyak perusahaan saat rekrutmen juga meminta melampirkan halaman GitHub, sebagai bukti kemampuan teknis.
+Mahasiswa ilmu komputer mengikuti ACM, hackathon, tugas akhir, hampir selalu membutuhkan GitHub. Ia bisa menjadi platform kolaborasi tim sekaligus jendela tampilan karya, juri kompetisi bisa langsung melihat repository Anda, memahami kualitas kode dan proses kolaborasi. Banyak perusahaan saat rekrutmen juga meminta melampirkan halaman GitHub, sebagai bukti kemampuan teknis.
 
 \booksubsection{Hosting Basis Pengetahuan dan Catatan Pribadi}
 
@@ -154,7 +156,7 @@ Gunakan repository kode sebagai cloud drive, saat ganti komputer atau kerja mult
 
 \begin{tcbwarn}{Peringatan Keamanan}
 \begin{itemize}
-  \item Jangan pernah commit informasi sensitif seperti kata sandi, API key, string koneksi database ke GitHub, terutama repository publik—sekali bocor, akan di-scrape dalam hitungan detik, konsekuensinya serius.
+  \item Jangan pernah commit informasi sensitif seperti kata sandi, API key, string koneksi database ke GitHub, terutama repository publik: sekali bocor, akan di-scrape dalam hitungan detik, konsekuensinya serius.
   \item Jika tidak sengaja commit informasi sensitif, hanya menghapus file tidak cukup (masih ada di riwayat), gunakan\texttt{git filter-\allowbreak branch}atau alat profesional untuk membersihkan riwayat, dan segera ganti key yang bocor.
   \item Repository private juga tidak absolut aman, informasi sensitif sebaiknya dikelola dengan environment variable, tidak masuk ke repository kode.
 \end{itemize}
@@ -172,7 +174,7 @@ GitHub Pages memungkinkan Anda hosting situs web statis secara gratis, dipadukan
 
 \booksection{Kesimpulan: Mengapa Semua Orang Harus Mengenal GitHub}
 
-GitHub sudah lama bukan hanya “alat programmer”, ia lebih seperti\textbf{cara kerja era digital}: kontrol versi membuat segalanya traceable, mekanisme kolaborasi membuat tim beroperasi efisien, semangat open source membuat pengetahuan mengalir bebas. Bahkan jika Anda tidak menulis kode, memahami konsep “commit, branch, merge” juga bisa membantu Anda mengelola konten apa pun yang membutuhkan “modifikasi berulang + kolaborasi multi-orang” dengan lebih baik—dari makalah ke dokumen, dari catatan ke proposal.
+GitHub sudah lama bukan hanya “alat programmer”, ia lebih seperti\textbf{cara kerja era digital}: kontrol versi membuat segalanya traceable, mekanisme kolaborasi membuat tim beroperasi efisien, semangat open source membuat pengetahuan mengalir bebas. Bahkan jika Anda tidak menulis kode, memahami konsep “commit, branch, merge” juga bisa membantu Anda mengelola konten apa pun yang membutuhkan “modifikasi berulang + kolaborasi multi-orang” dengan lebih baik, dari makalah ke dokumen, dari catatan ke proposal.
 
 Bagi mahasiswa ilmu komputer, GitHub adalah keterampilan wajib: ia adalah portofolio Anda, platform kolaborasi, perpustakaan sumber belajar, juga “resume” yang paling meyakinkan saat mencari pekerjaan di masa depan. Daftarkan akun lebih awal, unggah tugas mata kuliah dan proyek kecil Anda, kumpulkan secara bertahap, beberapa tahun kemudian Anda akan memiliki resume teknis yang membuat interviewer terkesan.
 
@@ -186,3 +188,5 @@ Bagi mahasiswa ilmu komputer, GitHub adalah keterampilan wajib: ia adalah portof
 \end{enumerate}
 
 \end{tcbpractice}
+
+\begin{center}\small\color{gray}Menemukan kesalahan di bab ini?Laporkan di halaman koreksi— jalur yang usang, fakta yang keliru, kalimat yang membingungkan: semuanya diterima. Anda juga bisa menghubungi kami di grup QQ 1074995524.\end{center}

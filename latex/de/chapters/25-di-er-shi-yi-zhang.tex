@@ -1,4 +1,4 @@
-\bookchapter{Kapitel 21: Mobilfunk und Informationssicherheit vertieft}
+\bookchapter{Kapitel 21: Darf man öffentliches WLAN wirklich nutzen?}
 
 \chapterintro{Wir nutzen täglich das Smartphone zum Surfen, Bezahlen, Chatten – das fühlt sich sehr bequem an. Aber hast du schon einmal darüber nachgedacht, ob deine Chatverläufe, Zahlungspasswörter und Fotos im Netz „nackt“ herumlaufen? Ehrlich: Die meisten denken nie darüber nach, aber wenn etwas passiert – Account gehackt, Bankkarte leergeräumt – ist es zu spät für Reue. In diesem Kapitel besprechen wir, wie du dein digitales Leben weniger „transparent” machst.}
 
@@ -15,7 +15,7 @@ Was kann ein VPN also? Kurz gesagt: Erstens,\textbf{deine Privatsphäre im öffe
 
 Außerdem ist ein VPN kein Allheilmittel. Es schützt nur die Daten „auf dem Transportweg“ – wenn die Zielwebsite selbst unsicher ist oder auf deinem Smartphone bereits Malware installiert ist, kann dir auch ein VPN nicht helfen.
 
-\booksection{II. Öffentliches Wi-Fi – die „süße Falle“, gefährlicher als du denkst}
+II. Öffentliches Wi-Fi – die „süße Falle“, gefährlicher als du denkst
 
 Du denkst vielleicht, kostenloses Wi-Fi sei doch harmlos? Eine wahre Geschichte: Sicherheitsforscher stellten am Flughafen einen Hotspot namens „Starbucks\_Free“ auf – innerhalb einer Stunde verbanden sich über hundert Personen. Tatsächlich war der Hotspot von den Forschern selbst eingerichtet, und der gesamte\textbf{unverschlüsselte Datenverkehr}– z. B. HTTP-Webseiten, App-Kommunikation ohne TLS – konnte tatsächlich mitgelesen und eingesehen werden.
 
@@ -77,7 +77,7 @@ Was er nicht kann:
 
 Also merken: Der Inkognito-Modus ist „lokales Löschen“, kein „Netz-Tarnumhang”. Wenn du deine Surfspuren wirklich verbergen willst, brauchst du eine Kombination wie VPN + Tor-Browser. Für den Alltag reicht es aber, das hier zu wissen.
 
-\booksection{VI. Browser-Datenschutz: Lass deinen Browser dich nicht verkaufen}
+VI. Browser-Datenschutz: Lass deinen Browser dich nicht verkaufen
 
 Vielleicht merkst du es gar nicht, aber der Browser selbst ist eine riesige Datensammelstelle – Cookies, Surf-Historie, Cache, Auto-Ausfüllen, Standortberechtigungen – jedes einzelne kann deine Privatsphäre verraten. Ein paar Empfehlungen:
 
@@ -89,7 +89,7 @@ Vielleicht merkst du es gar nicht, aber der Browser selbst ist eine riesige Date
   \item \textbf{App-Berechtigungen prüfen}: In den Smartphone-Einstellungen prüfen, welche Berechtigungen dein Browser hat – braucht er wirklich Standort, Mikrofon, Kontakte? Wahrscheinlich nicht.
 \end{itemize}
 
-\booksection{VII. Praktische Sicherheits-Checkliste: Schütze dich ab jetzt}
+VII. Praktische Sicherheits-Checkliste: Schütze dich ab jetzt
 
 Nach all dem Reden hier eine einfach-brisante Sicherheits-Checkliste – eine halbe Stunde investieren, und deine Smartphone-Sicherheit macht einen Quantensprung:
 
@@ -111,3 +111,17 @@ Nach all dem Reden hier eine einfach-brisante Sicherheits-Checkliste – eine ha
 \end{enumerate}
 
 \end{tcbpractice}
+
+\begin{tcbsummary}{Merksatz}
+\begin{itemize}
+  \item VPN = verschlüsselter Tunnel; ein Gratis-VPN kann selbst deine Daten stehlen
+  \item Schutz vor Man-in-the-Middle im öffentlichen WLAN: HTTPS vertrauen, Auto-Connect aus, heikles nur über mobile Daten
+  \item Der HTTPS-Handshake verschlüsselt in vier Durchläufen, doch auch Phishing-Seiten nutzen HTTPS
+  \item DoH/DoT verschlüsseln DNS-Anfragen: der Anbieter späht deine Surfrouten nicht mehr aus
+  \item Inkognito = lokaler Radiergummi, kein Tarnumhang: Anbieter und Websites sehen dich weiterhin
+  \item Sicherheitscheckliste: automatisches WLAN abschalten, auf verschlüsseltes DNS wechseln, 2FA aktivieren, App-Berechtigungen prüfen, Juice Jacking blockieren
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}Fehler in diesem Kapitel gefunden?Melden Sie ihn auf der Errata-Seite— veralteter Pfad, falsche Angabe, unklarer Satz: alles willkommen. Sie erreichen uns auch in der QQ-Gruppe 1074995524.\end{center}

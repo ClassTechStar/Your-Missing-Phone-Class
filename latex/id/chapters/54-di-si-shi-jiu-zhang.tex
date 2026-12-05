@@ -1,6 +1,6 @@
 \bookchapter{Bab 49: Menyiapkan Lingkungan Pengembangan—Android Studio dan Proyek Pertama}
 
-\chapterintro{Ada pepatah: untuk bekerja dengan baik, tajamkan dulu alatmu. Di bab ini kita menyiapkan 'dapurnya': memasang Android Studio, menjalankan emulator, membuat proyek Android pertama dalam hidupmu, lalu membongkar struktur proyeknya sampai benar-benar paham. Setelah lingkungan siap, untuk pertama kalinya kamu akan melihat kode tulisanmu berubah menjadi tombol yang bisa ditekan—momen yang oleh banyak orang diingat seumur hidup.}
+\chapterintro{Ada pepatah: untuk bekerja dengan baik, tajamkan dulu alatmu. Di bab ini kita menyiapkan 'dapurnya': memasang Android Studio, menjalankan emulator, membuat proyek Android pertama dalam hidupmu, lalu membongkar struktur proyeknya sampai benar-benar paham. Setelah lingkungan siap, untuk pertama kalinya kamu akan melihat kode tulisanmu berubah menjadi tombol yang bisa ditekan: momen yang oleh banyak orang diingat seumur hidup.}
 
 \booksection{Memasang Android Studio}
 
@@ -8,9 +8,9 @@ Android Studio adalah lingkungan pengembangan terpadu (IDE) resmi dari Google, g
 
 \begin{enumerate}
   \item Buka situs resmi developer.android.com/studio, unduh versi stabil terbaru (per Agustus 2026: versi setelah Narwhal; tersedia untuk Windows/Mac/Linux);
-  \item Jalankan berkas pemasangannya, tinggal klik 'Berikutnya' terus—wizard instalasi otomatis menyertakan Android SDK dan komponen emulator;
+  \item Jalankan berkas pemasangannya, tinggal klik 'Berikutnya' terus, wizard instalasi otomatis menyertakan Android SDK dan komponen emulator;
   \item Saat dijalankan pertama kali, unduh komponen SDK sesuai petunjuk (cukup pakai pilihan bawaan; butuh beberapa menit dan beberapa GB ruang);
-  \item Setelah selesai kamu akan melihat halaman selamat datang—selamat, 'dapurnya' sudah terpasang.
+  \item Setelah selesai kamu akan melihat halaman selamat datang, selamat, 'dapurnya' sudah terpasang
 \end{enumerate}
 
 \begin{tcbwarn}{Perhatian: Ketahui Persyaratan Perangkat Keras}
@@ -36,10 +36,10 @@ Minimum SDK & API 26(Android 8.0) & Versi minimum yang didukung, mencakup 95\%+ 
 
 \begin{center}\small\color{gray}Tiga hal yang diisi saat membuat proyek\end{center}
 
-Setelah klik Finish, Android Studio akan otomatis mengunduh dependensi dan membangun proyek dengan Gradle (pertama kali perlu menunggu beberapa menit, setelah itu jauh lebih cepat). Begitu build selesai, kamu punya aplikasi yang bisa jalan—walau untuk sekarang hanya menampilkan tulisan 'Hello Android!'.
+Setelah klik Finish, Android Studio akan otomatis mengunduh dependensi dan membangun proyek dengan Gradle (pertama kali perlu menunggu beberapa menit, setelah itu jauh lebih cepat). Begitu build selesai, kamu punya aplikasi yang bisa jalan, walau untuk sekarang hanya menampilkan tulisan 'Hello Android!'.
 
 \begin{tcbinfo}{Tips: Seluk-Beluk Nama Paket}
-Nama paket (package name) ibarat 'nomor identitas' aplikasi; tidak boleh ada yang sama di seluruh dunia, dan setelah naik toko tidak bisa diubah lagi. Untuk latihan pribadi, com.example.xxx sudah cukup; produk resmi harus diganti dengan domainmu sendiri yang dibalik (misalnya com.namamu.namaaplikasi). Jangan pernah naik toko dengan com.example—toko akan menolaknya.
+Nama paket (package name) ibarat 'nomor identitas' aplikasi; tidak boleh ada yang sama di seluruh dunia, dan setelah naik toko tidak bisa diubah lagi. Untuk latihan pribadi, com.example.xxx sudah cukup; produk resmi harus diganti dengan domainmu sendiri yang dibalik (misalnya com.namamu.namaaplikasi). Jangan pernah naik toko dengan com.example, toko akan menolaknya.
 
 \end{tcbinfo}
 
@@ -53,13 +53,13 @@ Emulator adalah ponsel Android yang divirtualisasi di dalam komputer. Di Android
 
 \booksubsection{Debugging Ponsel Asli (Lebih Disarankan)}
 
-Ponsel asli selalu jadi lingkungan uji paling nyata—rasa gesekannya, jaringannya, sensor aslinya, tidak ada yang bisa ditandingi emulator. Debugging dengan ponsel Android asli itu mudah:
+Ponsel asli selalu jadi lingkungan uji paling nyata, rasa gesekannya, jaringannya, sensor aslinya, tidak ada yang bisa ditandingi emulator. Debugging dengan ponsel Android asli itu mudah:
 
 \begin{enumerate}
   \item Di ponsel buka [Pengaturan] [Tentang Ponsel], ketuk 'Nomor Versi' 7 kali berturut-turut untuk mengaktifkan 'Opsi Pengembang';
   \item Di [Opsi Pengembang], aktifkan USB Debugging;
   \item Sambungkan ponsel ke komputer dengan kabel data; saat ponsel memunculkan popup, pilih 'Izinkan USB Debugging';
-  \item Kembali ke Android Studio, ponselmu akan muncul di daftar perangkat di toolbar, lalu klik Run.
+  \item Kembali ke Android Studio, ponselmu akan muncul di daftar perangkat di toolbar, lalu klik Run
 \end{enumerate}
 
 \textbf{Awas Jebakan: Jangan Biarkan USB Debugging Menyala Terus}\par
@@ -71,7 +71,7 @@ USB Debugging ibarat membuka 'pintu belakang' bagi komputer. Saat mengisi daya d
 Pertama kali membuka proyek, pohon berkas di sebelah kiri bisa membuatmu pusing. Tenang, 90\% waktumu dalam pengembangan sehari-hari hanya berurusan dengan beberapa hal berikut:
 
 \begin{center}
-\includegraphics[width=0.92\linewidth]{figures/fig-di-si-shi-jiu-zhang-1}
+\includegraphics[width=0.92\linewidth]{figures/fig-di-si-shi-jiu-zhang-1.pdf}
 \\[2pt]\small Gambar 2: Struktur proyek yang wajib dipahami pemula (pegangan: sentuh saja direktori app/)
 \end{center}
 
@@ -79,7 +79,7 @@ Pertama kali membuka proyek, pohon berkas di sebelah kiri bisa membuatmu pusing.
   \item MainActivity.kt: 'pintu gerbang' aplikasi. Saat pengguna mengetuk ikonnya, inilah yang pertama dibangunkan. Di templat sekarang, ia bertugas menampilkan 'Hello Android!'.
   \item AndroidManifest.xml: 'buku keluarga' aplikasi—menyatakan aplikasi ini bernama apa, ikonnya yang mana, ada halaman apa saja, dan izin apa saja yang dipakai (kamera, lokasi, dst.).
   \item Direktori res/: gudang sumber daya, menyimpan gambar, ikon, teks, warna. Menaruh teks di berkas sumber daya alih-alih menulisnya mati di kode adalah kebiasaan baik pengembangan Android (memudahkan ganti bahasa, ganti tema).
-  \item build.gradle.kts: resep build—menyatakan versi minimum yang didukung dan pustaka apa saja yang dipakai (misalnya Compose).
+  \item build.gradle.kts: resep build, menyatakan versi minimum yang didukung dan pustaka apa saja yang dipakai (misalnya Compose).
 \end{itemize}
 
 \booksection{Coba-Coba: Ganti 'Hello' dengan Namamu}
@@ -88,18 +88,20 @@ Buka MainActivity.kt, kamu akan melihat kode yang dihasilkan templat Compose. Te
 
 \begin{lstlisting}[language=Kotlin]
 setContent {
-    MyFirstAppTheme {
-        Surface(modifier = Modifier.fillMaxSize()) {
-            // v Ubah bagian ini menjadi teks Anda sendiri
-            Text("Halo, Zhang San! Ini aplikasi pertamaku")
-        }
-    }
+ MyFirstAppTheme {
+ Surface(modifier = Modifier.fillMaxSize()) {
+ // v Ubah bagian ini menjadi teks Anda sendiri
+ Text("Halo, Zhang San! Ini aplikasi pertamaku")
+ }
+ }
 }
 \end{lstlisting}
 
-Selamat, kamu baru saja menyelesaikan satu siklus lengkap 'ubah kode kompilasi pasang jalankan'. Siklus inilah rutinitas pengembangan untuk setiap hari ke depan. Sekalian saja coba ubah yang lain: perbesar ukuran huruf, ganti warna—bab berikutnya kita akan belajar dari mana semua 'sihir' itu berasal.
+Selamat, kamu baru saja menyelesaikan satu siklus lengkap 'ubah kode kompilasi pasang jalankan'. Siklus inilah rutinitas pengembangan untuk setiap hari ke depan. Sekalian saja coba ubah yang lain: perbesar ukuran huruf, ganti warna, bab berikutnya kita akan belajar dari mana semua 'sihir' itu berasal.
 
-\booksection{Pertolongan Pertama Error Umum: 'Ruang Gawat Darurat' Dua Pekan Pertama Pemula}
+\begin{enumerate}
+  \item Pertolongan Pertama Error Umum: 'Ruang Gawat Darurat' Dua Pekan Pertama Pemula
+\end{enumerate}
 
 Pada tahap penyiapan lingkungan dan build pertama, kemungkinan besar kamu akan menemui tiga error berikut. Tenang, semuanya ada penawarnya:
 
@@ -123,7 +125,12 @@ Baris pertama pesan error paling bernilai—salin persis ke mesin pencari, tamba
 \end{tcbinfo}
 
 \begin{tcbpractice}{Praktik: Selesaikan Daftar 'Ritual Peresmian' Pengembangmu}
-(1) Pasang Android Studio dan berhasil menjalankan emulator; (2) jalankan aplikasimu sendiri sekali di ponsel asli dan simpan tangkapan layarnya; (3) ubah teks Hello menjadi namamu; (4) arsipkan proyeknya dalam bentuk zip. Selesai empat langkah ini, kamu berhak mengumumkan di media sosial: aku juga pengembang Android sekarang (bukti tangkapan layar).
+\begin{enumerate}
+  \item Pasang Android Studio dan berhasil menjalankan emulator;
+  \item jalankan aplikasimu sendiri sekali di ponsel asli dan simpan tangkapan layarnya;
+  \item ubah teks Hello menjadi namamu;
+  \item arsipkan proyeknya dalam bentuk zip. Selesai empat langkah ini, kamu berhak mengumumkan di media sosial: aku juga pengembang Android sekarang (bukti tangkapan layar).
+\end{enumerate}
 
 \end{tcbpractice}
 
@@ -132,8 +139,10 @@ Baris pertama pesan error paling bernilai—salin persis ke mesin pencari, tamba
   \item Android Studio = IDE resmi gratis; disarankan RAM 16 GB + disk 20 GB + aktifkan virtualisasi
   \item Tiga unsur proyek baru: nama, nama paket (unik global, jangan naik toko dengan com.example), SDK minimum (mulai API 26)
   \item Dua cara menjalankan: emulator (ponsel virtual di komputer) dan ponsel asli (aktifkan USB Debugging, ingat dimatikan setelah pakai)
-  \item Pegangan proyek: sentuh saja direktori app/—MainActivity.kt pintu gerbang, Manifest buku keluarga, res/ gudang sumber daya
+  \item Pegangan proyek: sentuh saja direktori app/,MainActivity.kt pintu gerbang, Manifest buku keluarga, res/ gudang sumber daya
   \item Rutinitas pengembangan = ubah kode Run lihat hasilnya, berulang-ulang
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Menemukan kesalahan di bab ini?Laporkan di halaman koreksi— jalur yang usang, fakta yang keliru, kalimat yang membingungkan: semuanya diterima. Anda juga bisa menghubungi kami di grup QQ 1074995524.\end{center}

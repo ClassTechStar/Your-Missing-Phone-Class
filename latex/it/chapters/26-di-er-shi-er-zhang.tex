@@ -1,12 +1,16 @@
-\bookchapter{Capitolo 22: Come funziona l'IA nel telefono}
+\bookchapter{Capitolo 22: Cosa fa davvero l'IA nel tuo telefono?}
 
 \chapterintro{Benvenuti alla “sparizione magica” più cool del telefono, il protagonista è l'intelligenza artificiale. Le foto “bell'e pronte” che usi ogni giorno, l'assistente vocale pronto a rispondere, la tastiera che più la usi più ti capisce: dietro c'è questo cervello invisibile.}
 
-\booksection{Fotocamera AI: la tua “camera oscura di post-produzione” si è trasferita nel telefono}
+\begin{enumerate}
+  \item Fotocamera AI: la tua "camera oscura di post-produzione" si è trasferita nel telefono
+\end{enumerate}
 
 L'odierna fotografia computazionale AI assomiglia più a un team professionale di ritoccatori e fotografi stipato direttamente nel tasto otturatore. Prima che tu prema l'otturatore, l'IA ha già cominciato a lavorare: scansiona la scena e riconosce “questo è cielo azzurro”, “questa è una faccia”, “questa è una scena notturna”.
 
-\booksection{Assistente vocale: come fa il tuo “segretario vocale” a capirti?}
+\begin{enumerate}
+  \item Assistente vocale: come fa il tuo "segretario vocale" a capirti?
+\end{enumerate}
 
 \begin{enumerate}
   \item \textbf{Sentire chiaro (riconoscimento vocale)}: trasforma le onde sonore in testo.
@@ -18,9 +22,11 @@ L'odierna fotografia computazionale AI assomiglia più a un team professionale d
 
 L'IA on-device mantiene il calcolo nel telefono: è veloce, rispetta la privacy e funziona offline. L'IA cloud richiede connessione, ma può gestire compiti più complessi.
 
-\booksection{Grandi modelli IA e telefono: il tuo assistente intelligente personale}
+\begin{enumerate}
+  \item Grandi modelli IA e telefono: il tuo assistente intelligente personale
+\end{enumerate}
 
-Nel 2025-2026, l'esplosione dei grandi modelli IA (come DeepSeek R1, ChatGPT-5, Wenxin Yiyan 5.0, Tongyi Qianwen 3, ecc.) ha cambiato profondamente il modo in cui si usa il telefono. Il telefono non è più solo uno strumento che esegue comandi, ma un partner intelligente in grado di comprendere, ragionare e creare. I chip IA on-device (con potenza di calcolo NPU oltre gli 80 TOPS) hanno permesso per la prima volta di eseguire l'inferenza dei grandi modelli localmente sul telefono, usando l'IA anche senza connessione.
+Nel 2025-2026, l'esplosione dei grandi modelli IA (come DeepSeek R1, ChatGPT-5, Wenxin Yiyan 5.0, Tongyi Qianwen 3, ecc.) ha cambiato profondamente il modo in cui si usa il telefono. Il telefono non è più solo uno strumento che esegue comandi, ma un partner intelligente in grado di comprendere, ragionare e creare. I chip IA on-device, (con potenza di calcolo NPU oltre gli 80 TOPS) hanno permesso per la prima volta di eseguire l'inferenza dei grandi modelli localmente sul telefono, usando l'IA anche senza connessione.
 
 \booksubsection{Che cos'è un grande modello IA?}
 
@@ -29,7 +35,7 @@ Un grande modello IA (Large Language Model, LLM) è un sistema IA addestrato con
 \booksubsection{Applicazioni dei grandi modelli IA sul telefono:}
 
 \begin{itemize}
-  \item \textbf{Assistenti conversazionali}: App come DeepSeek, ChatGPT, Doubao, Kimi, con cui puoi fare domande, tradurre, scrivere testi e riassumere articoli in qualsiasi momento. Più intelligenti dei motori di ricerca tradizionali — non ti danno solo link, ma direttamente la risposta.
+  \item \textbf{Assistenti conversazionali}: App come DeepSeek, ChatGPT, Doubao, Kimi, con cui puoi fare domande, tradurre, scrivere testi e riassumere articoli in qualsiasi momento. Più intelligenti dei motori di ricerca tradizionali, non ti danno solo link, ma direttamente la risposta.
   \item \textbf{Scrittura e creazione}: lascia che l'IA ti aiuti a scrivere email, riassumere verbali di riunione, rifinire articoli, generare testi creativi.
   \item \textbf{Generazione e modifica di immagini}: l'IA elimina con un clic i passanti dalle foto, espande i bordi dell'immagine, converte lo stile o genera immagini a partire da descrizioni testuali.
   \item \textbf{Traduzione in tempo reale}: traduzione in tempo reale delle chiamate, traduzione di dialoghi faccia a faccia, traduzione di foto: niente più barriere linguistiche in viaggio all'estero.
@@ -90,12 +96,14 @@ Per farti percepire in modo più intuitivo i “superpoteri” dell'IA sul telef
 
 \textbf{Principio alla base}: i modelli di visione artificiale (CV) trasformano il contenuto delle immagini in vettori (Embedding), da confrontare poi con la query testuale per similarità. Questa “ricerca multimodale” rappresenta un grande salto nella gestione dell'album del telefono.
 
-\booksection{Ottimizzazione dei prompt: la “formula di comunicazione” per far ubbidire l'IA}
+\begin{enumerate}
+  \item Ottimizzazione dei prompt: la "formula di comunicazione" per far ubbidire l'IA
+\end{enumerate}
 
 La qualità delle risposte dell'IA dipende in gran parte da come “poni la domanda”. Per la stessa domanda, modi diversi di chiedere producono risposte completamente diverse. Qui sotto presentiamo un approccio\textbf{molto pratico e facile da usare, basato su “Ruolo-Background-Compito-Vincoli”}, con molti esempi.
 
 \begin{tcbinfo}{Perché serve un framework?}
-Molti usano l'IA come usano Baidu — inserendo qualche parola chiave. Ma l'IA non è un motore di ricerca, è un modello linguistico che “legge, comprende e poi risponde”.\textbf{Dandole più contesto, dicendo chiaramente cosa vuoi e limitandola per evitare derive}, otterrai risultati precisi. Il framework serve a tradurre nella tua mente “come dev'essere una buona risposta” in istruzioni comprensibili all'IA.
+Molti usano l'IA come usano Baidu — inserendo qualche parola chiave. Ma l'IA non è un motore di ricerca. È un modello linguistico che “legge, comprende e poi risponde”.\textbf{Dandole più contesto, dicendo chiaramente cosa vuoi e limitandola per evitare derive}, otterrai risultati precisi. Il framework serve a tradurre nella tua mente “come dev'essere una buona risposta” in istruzioni comprensibili all'IA.
 
 \end{tcbinfo}
 
@@ -198,7 +206,7 @@ Prima versione insoddisfacente & Non riscrivere, aggiungi al prompt originale "u
 \begin{tcbinfo}{Scenario 1: assistente di vita (consigli per la colazione)}
 \textbf{Prompt}:
 
-Sei un blogger di colazione esperto di abbinamenti nutrizionali (\textbf{ruolo}). Sono una mamma lavoratrice, ho solo 15 minuti ogni mattina per preparare la colazione, a casa ho un bambino di 6 anni e una suocera di 60 (\textbf{background}).\textbf{Elenca 7 menu della colazione diversi per 7 giorni}(\textbf{compito}). Ogni colazione deve: (1) richiedere al massimo 15 minuti di preparazione (2) essere nutrizionalmente equilibrata (proteine + carboidrati + frutta e verdura) (3) essere adatta a tutti (4) con ingredienti reperibili in un supermercato normale (\textbf{vincoli}).
+Sei un blogger di colazione esperto di abbinamenti nutrizionali (\textbf{ruolo}). Sono una mamma lavoratrice, ho solo 15 minuti ogni mattina per preparare la colazione, a casa ho un bambino di 6 anni e una suocera di 60 (\textbf{background}).\textbf{Elenca 7 menu della colazione diversi per 7 giorni}(\textbf{compito}). Ogni colazione deve: (1) richiedere al massimo 15 minuti di preparazione. (2) essere nutrizionalmente equilibrata (proteine + carboidrati + frutta e verdura). (3) essere adatta a tutti. (4) con ingredienti reperibili in un supermercato normale (\textbf{vincoli}).
 
 \textbf{Perché funziona}: il ruolo fissa il livello professionale, il background dà le caratteristiche comuni a tre categorie di persone, il compito definisce chiaramente il risultato, i 4 vincoli ne garantiscono l'eseguibilità.
 
@@ -207,7 +215,7 @@ Sei un blogger di colazione esperto di abbinamenti nutrizionali (\textbf{ruolo})
 \begin{tcbinfo}{Scenario 2: supporto allo studio (preparazione all'esame di inglese di Livello 6)}
 \textbf{Prompt}:
 
-Sei un\textbf{professore di inglese di Livello 6 con molta esperienza}(ruolo). Sono uno studente universitario,\textbf{al Livello 4 ho preso 480, il mio obiettivo al Livello 6 è 500, ho ancora 3 mesi}(background).\textbf{Prepara per me un piano di studio di 12 settimane eseguibile}(compito). Requisiti: (1) ogni settimana con ripartizione chiara del tempo tra ascolto, parlato, lettura e scrittura (2) indica la direzione di miglioramento per ogni mese (3) consiglia 3 materiali di ripasso adatti (spiegando il motivo in cinese) (4) output in formato tabella (vincoli).
+Sei un\textbf{professore di inglese di Livello 6 con molta esperienza}(ruolo). Sono uno studente universitario,\textbf{al Livello 4 ho preso 480, il mio obiettivo al Livello 6 è 500, ho ancora 3 mesi}(background).\textbf{Prepara per me un piano di studio di 12 settimane eseguibile}(compito). Requisiti: (1) ogni settimana con ripartizione chiara del tempo tra ascolto, parlato, lettura e scrittura. (2) indica la direzione di miglioramento per ogni mese. (3) consiglia 3 materiali di ripasso adatti (spiegando il motivo in cinese). (4) output in formato tabella (vincoli).
 
 \textbf{Perché funziona}: il ruolo fissa il background professionale, il background fornisce i punti di ancoraggio di punteggio e tempo, il compito definisce chiaramente un “piano a fasi”, i vincoli richiedono “tabella” ed “eseguibile”.
 
@@ -229,7 +237,7 @@ Prova questi usi avanzati per sperimentare la vera forza dell'IA:
 \begin{itemize}
   \item \textbf{Ottimizzazione multi-turno}: se la risposta dell'IA non ti soddisfa, puoi dire "è troppo tecnico, spiegalo di nuovo con parole comprensibili a un bambino delle elementari".
   \item \textbf{Chain of Thought (CoT)}: chiedi all'IA di "pensare passo dopo passo", in genere la qualità della risposta è superiore: "analizza passo dopo passo questo problema di matematica".
-  \item \textbf{Collaborazione tra più IA}: usa A per la prima bozza, B per la rifinitura, C per la traduzione — combinarle dà risultati migliori.
+  \item \textbf{Collaborazione tra più IA}: usa A per la prima bozza, B per la rifinitura, C per la traduzione, combinarle dà risultati migliori.
   \item \textbf{Prompt di sistema}: preimposta nelle impostazioni dell'IA la tua identità, le preferenze, gli argomenti tabù, per avere risposte più in linea con le tue esigenze.
 \end{itemize}
 
@@ -268,8 +276,25 @@ Anche se potente, l'IA non è affatto “onnipotente”. Riconoscere lucidamente
 \begin{tcbinfo}{Caso 2: flusso completo di migrazione dati al cambio telefono}
 \begin{itemize}
   \item \textbf{Scenario}: iPhone 13 Xiaomi 15, cambio cross-brand.
-  \item \textbf{Passaggi}: (1) backup su iCloud/WeChat integrato del vecchio telefono (2) logout dell'Apple ID + disattivazione di "Trova" (3) sul nuovo telefono scansione con l'app "Xiaomi Switch" (4) selezione degli elementi da migrare (5) migrazione separata di WeChat con "Migrazione cronologia chat" (6) verifica dei dati chiave (contatti/album/WeChat) (7) cancellazione crittografata del vecchio telefono.
+  \item \textbf{Passaggi}: (1) backup su iCloud/WeChat integrato del vecchio telefono . (2) logout dell'Apple ID + disattivazione di "Trova" . (3) sul nuovo telefono scansione con l'app "Xiaomi Switch" . (4) selezione degli elementi da migrare . (5) migrazione separata di WeChat con "Migrazione cronologia chat" . (6) verifica dei dati chiave (contatti/album/WeChat) . (7) cancellazione crittografata del vecchio telefono.
   \item \textbf{Risultato atteso}: nessuna perdita di dati, il vecchio telefono può essere rivenduto in sicurezza.
 \end{itemize}
 
 \end{tcbinfo}
+
+\begin{tcbsummary}{In sintesi}
+\begin{itemize}
+  \item Fotocamera AI: riconosce la scena fonde più scatti ottimizza in modo intelligente
+  \item Assistenti vocali: sentire capire eseguire, in tre passi
+  \item AI sul dispositivo: veloce, rispettosa della privacy, funziona offline
+  \item I grandi modelli AI coprono conversazione/scrittura/traduzione/immagini/studio
+  \item Usi tipici: traduzione dal vivo, gomma AI, ritocco AI, gestione documenti, ricerca immagini AI
+  \item Framework di prompt CRISPE: ruolo + richiesta + contesto + output + tono + esempi
+  \item Con l’AI bada alle allucinazioni e alle fughe di privacy
+  \item “Ruolo-Contesto-Compito-Vincoli” è un approccio ai prompt più facile da iniziare
+  \item Qualità di un buon prompt: concreto, con contesto, con formato, con vincoli, verificabile
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}Trovato un errore in questo capitolo?Segnalalo sulla pagina delle correzioni— percorso superato, fatto impreciso, frase poco chiara: tutto benvenuto. Puoi anche scrivere nel gruppo QQ 1074995524.\end{center}

@@ -1,6 +1,6 @@
 \booksection{第二十章附：Termux——Android设备上的便携式Linux终端环境}
 
-\chapterintro{如果你觉得开发者模式还不够“硬核”，想要在手机上体验完整的Linux命令行，那么Termux正是为你准备的。它无需root权限，就能把一台普通的安卓手机变成一台便携的Linux工作站，是进阶用户探索移动端开发与运维的利器。}
+\chapterintro{如果你觉得开发者模式还不够「硬核」，想要在手机上体验完整的Linux命令行，那么Termux正是为你准备的。它无需root权限，就能把一台普通的安卓手机变成一台便携的Linux工作站，是进阶用户探索移动端开发与运维的利器。}
 
 \booksubsection{一、什么是Termux}
 
@@ -12,7 +12,7 @@ Termux的核心优势在于轻量化和高度可扩展性，适合开发、学�
 
 \subsubsection*{完整的Linux环境}
 
-Termux\textbf{仅内置Bash}这一种Shell。如果想使用Zsh或fish等其他Shell，需要通过包管理器手动安装，例如：\texttt{pkg install zsh}或\texttt{pkg install fish}。同时Termux支持Vim、Nano、Emacs等编辑器，提供接近原生的命令行体验。用户可以通过“pkg install”安装2000+软件包，包括GCC、OpenSSH、SQLMap等开发和安全工具。
+Termux\textbf{仅内置Bash}这一种Shell。如果想使用Zsh或fish等其他Shell，需要通过包管理器手动安装，例如：\texttt{pkg install zsh}或\texttt{pkg install fish}。同时Termux支持Vim、Nano、Emacs等编辑器，提供接近原生的命令行体验，输入手感跟真终端差不了多少。用户可以通过「pkg install」安装2000+软件包，包括GCC、OpenSSH、SQLMap等开发和安全工具。
 
 \subsubsection*{强大的包管理}
 
@@ -44,11 +44,11 @@ Termux的核心应用程序可以通过几个可选的插件应用进行扩展�
 \textbf{插件名称} & \textbf{功能描述} \tabularnewline
 \hline
 Termux:API & 向命令行程序公开Android API功能 \tabularnewline
-Termux: Boot & 允许在设备启动时运行脚本 \tabularnewline
-Termux: Float & 提供浮动终端窗口 \tabularnewline
-Termux: Styling & 为终端启用颜色方案和字体自定义 \tabularnewline
-Termux: Tasker & 将Termux脚本与Tasker自动化应用集成 \tabularnewline
-Termux: Widget & 允许从主屏幕小部件运行脚本 \tabularnewline
+Termux:Boot & 允许在设备启动时运行脚本 \tabularnewline
+Termux:Float & 提供浮动终端窗口 \tabularnewline
+Termux:Styling & 为终端启用颜色方案和字体自定义 \tabularnewline
+Termux:Tasker & 将Termux脚本与Tasker自动化应用集成 \tabularnewline
+Termux:Widget & 允许从主屏幕小部件运行脚本 \tabularnewline
 \hline
 \end{tabularx}
 \end{center}
@@ -64,7 +64,7 @@ Termux及其插件必须从同一来源安装，因为它们共享相同的share
 
 \begin{enumerate}
   \item \textbf{下载应用}：从官方渠道（F-Droid或GitHub）下载安装Termux，无需root权限。
-  \item \textbf{初始化系统}：首次启动后等待"Installing bootstrap packages"完成。
+  \item \textbf{初始化系统}：首次启动后等待「Installing bootstrap packages」完成。
   \item \textbf{获取存储权限}：执行\texttt{termux-\allowbreak setup-\allowbreak storage}获取手机文件系统权限。
   \item \textbf{更新软件源}：执行\texttt{pkg update \&\& pkg upgrade}更新软件包列表。
 \end{enumerate}
@@ -89,7 +89,7 @@ Termux及其插件必须从同一来源安装，因为它们共享相同的share
 
 \subsubsection*{学习Linux操作}
 
-提供真实的Linux环境，是学习命令行和系统管理的理想平台，可练习Shell脚本编写、Linux文件权限管理（如\texttt{chmod 755}设置 rwxr-xr-x 权限位、\texttt{chown user: group}修改文件归属、\texttt{ls -\allowbreak l}查看 owner/group/other 三组九位权限）等基础命令。注意这是Unix/Linux经典的“三组九位”权限模型（owner / group / other × 读 / 写 / 执行），与Windows NTFS的ACL访问控制列表是完全不同的两套体系。
+提供真实的Linux环境，是学习命令行和系统管理的理想平台，可练习Shell脚本编写、Linux文件权限管理（如\texttt{chmod 755}设置 rwxr-xr-x 权限位、\texttt{chown user:group}修改文件归属、\texttt{ls -\allowbreak l}查看 owner/group/other 三组九位权限）等基础命令。注意这是Unix/Linux经典的「三组九位」权限模型（owner / group / other × 读 / 写 / 执行），与Windows NTFS的ACL访问控制列表是完全不同的两套体系。
 
 \subsubsection*{网络安全测试}
 
@@ -100,7 +100,7 @@ Termux及其插件必须从同一来源安装，因为它们共享相同的share
 Termux的最新稳定版本是v0.118.2，适用于Android $\geq$ 7的设备。需要注意的是，Termux在Android 12及更高版本上可能存在不稳定性，建议关注官方更新日志以获取最新兼容性信息。
 
 \begin{tcbinfo}{总结}
-Termux将强大的Linux终端体验带到了Android设备上，让手机成为一台便携的开发和学习工具。无论是开发者、系统管理员还是技术爱好者，都可以利用Termux在移动设备上享受完整的命令行体验，实现“口袋里的Linux”这一理念。
+Termux将强大的Linux终端体验带到了Android设备上，让手机成为一台便携的开发和学习工具。无论是开发者、系统管理员还是技术爱好者，都可以利用Termux在移动设备上享受完整的命令行体验，实现「口袋里的Linux」这一理念。
 
 \end{tcbinfo}
 
@@ -109,7 +109,9 @@ Termux将强大的Linux终端体验带到了Android设备上，让手机成为�
   \item 从F-Droid下载并安装Termux，首次启动等待初始化完成。
   \item 执行\texttt{pkg update \&\& pkg upgrade}更新软件包。
   \item 安装Python：\texttt{pkg install python}。
-  \item 输入\texttt{python3 -\allowbreak c "print('Hello from Termux!')"}，感受在手机上运行代码的乐趣。
+  \item 输入\texttt{python3 -\allowbreak c 「print('Hello from Termux!')」}，感受在手机上运行代码的乐趣。
 \end{enumerate}
 
 \end{tcbpractice}
+
+\begin{center}\small\color{gray}发现这一章有错？到勘误页报告（路径过时、事实有误、说不清，都欢迎提），或加 QQ 群 1074995524。本页路径版本见章首锚点。\end{center}

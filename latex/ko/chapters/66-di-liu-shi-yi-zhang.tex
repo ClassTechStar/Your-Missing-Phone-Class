@@ -7,16 +7,16 @@
 프로그램이란 '데이터 + 로직'이에요. 변수는 데이터에 이름을 붙여 저장하는 것이고요. Swift는 let과 var로 선언해요.
 
 \begin{lstlisting}[language=Swift]
-let name = 김철수        // let: 상수(기본으로 추천)
-var age = 18             // var: 변수(나중에 바꿀 수 있어요)
+let name = 김철수 // let: 상수(기본으로 추천)
+var age = 18 // var: 변수(나중에 바꿀 수 있어요)
 
-age = 19                 // <i class="fas fa-check-circle mr-1"></i> var는 바꿀 수 있어요
-// name = 이영희         // <i class="fas fa-times-circle mr-1"></i> let은 바꿀 수 없어요, 컴파일 오류
+age = 19 // var는 바꿀 수 있어요
+// name = 이영희 // let은 바꿀 수 없어요, 컴파일 오류
 
-let score: Int = 100     // 타입을 직접 쓸 수도 있어요
-let pi = 3.14            // 생략해도 자동으로 추론해요
+let score: Int = 100 // 타입을 직접 쓸 수도 있어요
+let pi = 3.14 // 생략해도 자동으로 추론해요
 
-print("안녕, \(name)")   // 문자열 보간: 역슬래시 + 괄호
+print("안녕, \(name)") // 문자열 보간: 역슬래시 + 괄호
 \end{lstlisting}
 
 자주 쓰는 타입은 표 하나로 외우세요.
@@ -47,20 +47,20 @@ Swift 커뮤니티의 철칙: 기본은 let, 정말 필요할 때만 var. let으
 이것이 Swift에서 가장 중요한 개념이에요. 다른 것이 아닌 바로 그것이죠. 한 문장으로 말하면, 값이 '없을 수도' 있을 때 Swift는 여러분이 그것을 처리하도록 강제해요. 언어 차원에서 '널 포인터 크래시'라는 업계의 악몽을 없앤 거예요.
 
 \begin{lstlisting}[language=Swift]
-var name: String = 김철수   // 일반 타입: 절대 nil이면 안 돼요
-// name = nil                // <i class="fas fa-times-circle mr-1"></i> 컴파일 오류로 바로 막혀요
+var name: String = 김철수 // 일반 타입: 절대 nil이면 안 돼요
+// name = nil // 컴파일 오류로 바로 막혀요
 
-var nickname: String? = nil  // 물음표 하나: nil 허용(옵셔널)
+var nickname: String? = nil // 물음표 하나: nil 허용(옵셔널)
 nickname = "순이"
 
 // 옵셔널을 쓰려면 반드시 "언래핑"해야 해요:
-if let n = nickname {        // if let: 안전 언래핑
-    print("안녕, \(n)")
+if let n = nickname { // if let: 안전 언래핑
+ print("안녕, \(n)")
 } else {
-    print("아직 닉네임이 없어요")
+ print("아직 닉네임이 없어요")
 }
 
-let len = nickname?.count ?? 0   // ?? 기본값 제공(널 병합 연산자)
+let len = nickname?.count ?? 0 // ?? 기본값 제공(널 병합 연산자)
 print(len)
 \end{lstlisting}
 
@@ -76,16 +76,16 @@ print(len)
 \begin{lstlisting}[language=Swift]
 // 함수: 이름이 먼저, 매개변수와 반환 타입이 뒤에
 func greet(name: String) -> String {
-    return "안녕, \(name)!"
+ return "안녕, \(name)!"
 }
-print(greet(name: "김철수"))     // 호출할 때는 매개변수 이름을 붙여야 해요
+print(greet(name: "김철수")) // 호출할 때는 매개변수 이름을 붙여야 해요
 
 // 클로저: 그 자리에서 정의, 가볍고 직접적
 let numbers = [1, 2, 3, 4]
-let doubled = numbers.map { $0 * 2 }   // $0 = 현재 원소
+let doubled = numbers.map { $0 * 2 } // $0 = 현재 원소
 // [2, 4, 6, 8]
 
-let big = numbers.filter { $0 > 2 }    // 필터
+let big = numbers.filter { $0 > 2 } // 필터
 // [3, 4]
 \end{lstlisting}
 
@@ -98,20 +98,20 @@ Swift의 공식 선호는 분명해요. 구조체(struct)를 우선하고, 상�
 \begin{lstlisting}[language=Swift]
 // 구조체: 데이터를 담는 상자
 struct Record {
-    var id = UUID()
-    var amount: Double
-    var category: String
-    var date: Date
+ var id = UUID()
+ var amount: Double
+ var category: String
+ var date: Date
 
-    // 구조체는 "멤버와이즈 이니셜라이저"가 기본 제공돼요: 바로 생성 가능
+ // 구조체는 "멤버와이즈 이니셜라이저"가 기본 제공돼요: 바로 생성 가능
 }
 let r = Record(amount: 25.5, category: "식사", date: Date())
 
 // 프로토콜: "어떤 능력을 갖춰야 하는지"의 약속
 protocol Identifiable {
-    var id: UUID { get }
+ var id: UUID { get }
 }
-struct Record: Identifiable { ... }   // 프로토콜 채택 = 요구사항을 구현하겠다는 약속
+struct Record: Identifiable { ... } // 프로토콜 채택 = 요구사항을 구현하겠다는 약속
 \end{lstlisting}
 
 SwiftUI에서는 거의 모든 것이 struct예요(View는 프로토콜이에요). 지금 이 말이 이해되지 않아도 괜찮아요. 제62장에서 매일 마주치게 될 테니까요. Swift의 세계에서는 일단 struct를 받아들이세요.
@@ -153,3 +153,5 @@ Mac이 있으면 Xcode Playground를 열고, 없으면 iPad의 Swift Playgrounds
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}이 장에 오류가 있으면오류 신고 페이지로 알려 주세요(오래된 경로, 잘못된 사실, 이해하기 어려운 설명 — 모두 환영). QQ 그룹 1074995524 로도 됩니다.\end{center}

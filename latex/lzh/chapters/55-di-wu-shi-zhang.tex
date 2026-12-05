@@ -1,20 +1,20 @@
 \bookchapter{第五十章：Kotlin 速成——安卓開發之首語}
 
-\chapterintro{此章吾儕始正學其語。勿怯——Kotlin 素以待新手甚善稱，且汝毋須背語法之書：先通其百分之二十之語法，則能曉且書日常代碼之百分之八十。其餘者，且作項目且查之可也。記吾儕為學之則：曉之 > 記之，能用 > 精熟。}
+\chapterintro{此章吾儕始正學其語。勿怯，Kotlin 素以待新手甚善稱，且汝毋須背語法之書：先通其百分之二十之語法，則能曉且書日常代碼之百分之八十。其餘者，且作項目且查之可也。記吾儕為學之則：曉之 > 記之，能用 > 精熟。}
 
 \booksection{一、變量與類型：為數據命名}
 
 程序者，「數據 + 邏輯」也。變量者，與數據命一名而儲之也。Kotlin 有二聲明之法：
 
 \begin{lstlisting}[language=Kotlin]
-val name = "張三"        // val：唯讀變量（宜以為默認）
-var age = 18             // var：可變變量（後尚可改）
+val name = "張三" // val：唯讀變量（宜以為默認）
+var age = 18 // var：可變變量（後尚可改）
 
-age = 19                 // <i class="fas fa-check-circle mr-1"></i> var 可改
-// name = "李四"         // <i class="fas fa-times-circle mr-1"></i> val 不能改，編譯會報錯
+age = 19 // var 可改
+// name = "李四" // val 不能改，編譯會報錯
 
-val score: Int = 100     // 亦可明書其型
-val pi = 3.14            // 不書亦自推之
+val score: Int = 100 // 亦可明書其型
+val pi = 3.14 // 不書亦自推之
 \end{lstlisting}
 
 常用之類不過數種，一表可記：
@@ -36,25 +36,25 @@ List< T> & 一組數據 & listOf(1, 2, 3) \tabularnewline
 \begin{center}\small\color{gray}Kotlin 常用基礎類型\end{center}
 
 \begin{tcbinfo}{小識：val 為先之則}
-Kotlin 社區之鐵律：常則用 val，誠有必要方用 var。可用 val 處而用 var，IDE 將以黃字警汝。此習能免汝一大類「變量遭意外改易」之 bug——代碼愈少變，愈易推演。
+Kotlin 社區之鐵律：常則用 val，誠有必要方用 var。可用 val 處而用 var，IDE 將以黃字警汝。此習能免汝一大類「變量遭意外改易」之 bug：代碼愈少變，愈易推演。
 
 \end{tcbinfo}
 
 \booksection{二、函數：束邏輯為「按鈕」}
 
-函數者，有名之邏輯一段也，猶遙控器上之鈕——按之（調用），則行一串之動。Kotlin 以 fun 聲明：
+函數者，有名之邏輯一段也，猶遙控器上之鈕，按之（調用），則行一串之動。Kotlin 以 fun 聲明：
 
 \begin{lstlisting}[language=Kotlin]
 fun greet(name: String): String {
-    return "汝好，$name！"     // $ 符插變量於字串
+ return "汝好，$name！" // $ 符插變量於字串
 }
 
-println(greet("張三"))        // 輸出：汝好，張三！
+println(greet("張三")) // 輸出：汝好，張三！
 
 // 單行函數可簡寫成表達式
 fun add(a: Int, b: Int) = a + b
 
-println(add(3, 5))            // 輸出：8
+println(add(3, 5)) // 輸出：8
 \end{lstlisting}
 
 數要點：參數書於括中（名於前、類於後，以冒號隔之）；返回之類書於括後；字符串模板 \$變量名 者，Kotlin 招牌之便也——不必如 Java 之「字符串 + 變量」輾轉相拼矣。
@@ -67,23 +67,23 @@ println(add(3, 5))            // 輸出：8
 // 判斷：if / else
 val age = 17
 if (age >= 18) {
-    println("成年人")
+ println("成年人")
 } else {
-    println("未成年")
+ println("未成年")
 }
 
 // 多分支：when（比 switch 好用一百倍）
 val score = 85
 val level = when {
-    score >= 90 -> "優秀"
-    score >= 60 -> "及格"
-    else -> "再接再厲"
+ score >= 90 -> "優秀"
+ score >= 60 -> "及格"
+ else -> "再接再厲"
 }
 
 // 重複：for 循環
 val fruits = listOf("蘋果", "香蕉", "橙子")
 for (fruit in fruits) {
-    println("吾好食$fruit")
+ println("吾好食$fruit")
 }
 \end{lstlisting}
 
@@ -91,18 +91,18 @@ when 者，Kotlin 最常用之多分支寫法也，安卓開發之中汝將日�
 
 \booksection{四、空安全：Kotlin 之「保命符」}
 
-Java 之世，至著名之 bug 曰 NullPointerException（空指針之異）——程序觸一「空無所有」之物，遂崩。稽諸統計，其恆居安卓崩潰之榜首。Kotlin 自語言之層決之：常則不許空值。
+Java 之世，至著名之 bug 曰 NullPointerException（空指針之異），程序觸一「空無所有」之物，遂崩。稽諸統計，其恆居安卓崩潰之榜首。Kotlin 自語言之層決之：常則不許空值。
 
 \begin{lstlisting}[language=Kotlin]
-var name: String = "張三"   // 普通之型：決不容為 null
-// name = null                // <i class="fas fa-times-circle mr-1"></i> 編譯之誤，徑阻汝
+var name: String = "張三" // 普通之型：決不容為 null
+// name = null // 編譯之誤，徑阻汝
 
 var nickname: String? = null // 加問號：許為 null
 nickname = "三兒"
 
 // 用可空之型，必安處之：
-println(nickname?.length)    // 安全調用：null 則返 null，不崩
-val len = nickname?.length ?: 0   // Elvis 運算符：null 時予默認值
+println(nickname?.length) // 安全調用：null 則返 null，不崩
+val len = nickname?.length ?: 0 // Elvis 運算符：null 時予默認值
 println(len)
 \end{lstlisting}
 
@@ -113,22 +113,22 @@ String? 者，「許其為空」也；a ?: b 者，「a 空則用 b」也（形�
 
 \booksection{五、類與對象：造「零件」之模}
 
-類者，對象之「模」也；對象者，類之「成品」也。安卓中萬物——頁面、按鈕、數據——皆對象也。Kotlin 有神器曰 data class（數據類），專以盛數據，一行可抵 Java 數十行：
+類者，對象之「模」也；對象者，類之「成品」也。安卓中萬物——頁面、按鈕、數據：皆對象也。Kotlin 有神器曰 data class（數據類），專以盛數據，一行可抵 Java 數十行：
 
 \begin{lstlisting}[language=Kotlin]
 // 普通類：模具
 class Dog(val name: String) {
-    fun bark() = println("$name 汪汪！")
+ fun bark() = println("$name 汪汪！")
 }
 
-val dog = Dog("旺財")      // 造物件
-dog.bark()                 // 旺財 汪汪！
+val dog = Dog("旺財") // 造物件
+dog.bark() // 旺財 汪汪！
 
 // data class：盛數據之盒（自動帶 equals/copy 等）
 data class User(val id: Int, val name: String, val email: String)
 
 val me = User(1, "張三", "zhangsan@example.com")
-val twin = me.copy(name = "張三豐")   // 複製並改一個字段
+val twin = me.copy(name = "張三豐") // 複製並改一個字段
 \end{lstlisting}
 
 他日汝作記賬之冊，一筆之賬即一 data class：data class Record(val amount: Double, val category: String, val date: String)。觀之，汝已能書真實項目代碼之構矣。
@@ -143,7 +143,7 @@ fun double(x: Int) = x * 2
 val result = listOf(1, 2, 3).map(::double)
 
 // lambda 寫法：就地定義，輕快直接
-val result2 = listOf(1, 2, 3).map { it * 2 }   // it = 當前元素
+val result2 = listOf(1, 2, 3).map { it * 2 } // it = 當前元素
 
 // 篩選 + 變換連招（真實項目裏極常見）
 val bills = listOf(12.5, 88.0, 5.0, 200.0)
@@ -193,3 +193,5 @@ val bigBills = bills.filter { it > 50 }.sorted()
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}此章有誤乎？往勘誤頁言之（路徑過時、事實有訛、不能明言者，皆可言之），或入 QQ 群 1074995524。本頁路徑版本，見章首之錨。\end{center}

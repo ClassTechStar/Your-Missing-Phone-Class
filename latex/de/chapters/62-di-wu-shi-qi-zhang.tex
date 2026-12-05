@@ -12,16 +12,16 @@ Kamera, Standort, Kontakte, Benachrichtigungen ... Diese „sensiblen Zonen“ m
 
 @Composable
 fun CameraButton() {
-    val permission = rememberPermissionState(
-        permission = android.Manifest.permission.CAMERA
-    )
-    Button(onClick = {
-        when {
-            permission.status.isGranted -> openCamera()
-            permission.status.shouldShowRationale -> showExplainDialog()
-            else -> permission.launchPermissionRequest()
-        }
-    }) { Text("Foto aufnehmen") }
+ val permission = rememberPermissionState(
+ permission = android.Manifest.permission.CAMERA
+ )
+ Button(onClick = {
+ when {
+ permission.status.isGranted -> openCamera()
+ permission.status.shouldShowRationale -> showExplainDialog()
+ else -> permission.launchPermissionRequest()
+ }
+ }) { Text("Foto aufnehmen") }
 }
 \end{lstlisting}
 
@@ -30,7 +30,9 @@ Wenn der Nutzer „Nicht mehr fragen“ angehakt hat, öffnet launchPermissionRe
 
 \end{tcbwarn}
 
-\booksection{Benachrichtigungen: zur richtigen Zeit etwas Nützliches sagen}
+\begin{enumerate}
+  \item Benachrichtigungen: zur richtigen Zeit etwas Nützliches sagen
+\end{enumerate}
 
 Benachrichtigungen sind der Kanal, über den eine App Nutzer erreicht – und zugleich die Funktion, die Nutzer am ehesten „blockieren“. Drei Disziplinen: nur Nützliches senden, das Ausschalten ermöglichen und nachts nicht stören. Die Grundanwendung:
 
@@ -39,28 +41,30 @@ Benachrichtigungen sind der Kanal, über den eine App Nutzer erreicht – und zu
 
 // 1. Benachrichtigungskanal anlegen (ab Android 8 Pflicht)
 val channel = NotificationChannel(
-    "reminder", "Erinnerungen", NotificationManager.IMPORTANCE_DEFAULT
+ "reminder", "Erinnerungen", NotificationManager.IMPORTANCE_DEFAULT
 )
 val manager = getSystemService(NotificationManager::class.java)
 manager.createNotificationChannel(channel)
 
 // 2. Benachrichtigung senden
 val notification = NotificationCompat.Builder(this, "reminder")
-    .setSmallIcon(R.drawable.ic_notification)
-    .setContentTitle("Ausgaben-Erinnerung")
-    .setContentText("Heute hast du noch nichts erfasst")
-    .setPriority(NotificationCompat.PRIORITY_DEFAULT)
-    .build()
+ .setSmallIcon(R.drawable.ic_notification)
+ .setContentTitle("Ausgaben-Erinnerung")
+ .setContentText("Heute hast du noch nichts erfasst")
+ .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+ .build()
 if (ActivityCompat.checkSelfPermission(this,
-        Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+ Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 ) {
-    manager.notify(1, notification)
+ manager.notify(1, notification)
 }
 \end{lstlisting}
 
 Für geplante Aufgaben (etwa „jeden Tag um 20:00 ans Buchen erinnern“) nimm WorkManager – der offiziell empfohlene „Hintergrund-Planer“ sorgt dafür, dass Aufgaben zum passenden Zeitpunkt laufen, ohne dass du dich um Akkuoptimierung kümmern musst. Für alles Weckerartige ist er die sichere Wahl.
 
-\booksection{Architektur für Fortgeschrittene: Dependency Injection und Modularisierung}
+\begin{enumerate}
+  \item Architektur für Fortgeschrittene: Dependency Injection und Modularisierung
+\end{enumerate}
 
 Sobald das Projekt wächst, melden sich zwei „süße Sorgen“:
 
@@ -74,7 +78,9 @@ Hilt und Modularisierung sind gute Werkzeuge, aber greif bei Ein-Personen-Projek
 
 \end{tcbinfo}
 
-\booksection{Die neuen Spielregeln 2026: Android-Entwicklung mit KI-Unterstützung}
+\begin{enumerate}
+  \item Die neuen Spielregeln 2026: Android-Entwicklung mit KI-Unterstützung
+\end{enumerate}
 
 2026 ist KI tief in den Android-Entwicklungsprozess eingebettet. Wenn du schneller werden willst, ist diese Schlagkombination längst erprobt:
 
@@ -102,7 +108,7 @@ Mit Compose zu schreiben macht Spaß, aber „zu viele Recompositions“ können
 \begin{itemize}
   \item Parameter stabilisieren: Datenklassen mit @Immutable versehen oder derivedStateOf verwenden, damit irrelevante Zustandsänderungen keine großflächige Recomposition auslösen;
   \item Denk an den key: items(list, key = \{ it.id \}) sorgt dafür, dass beim Einfügen und Löschen nur der betroffene Eintrag angefasst wird – ohne key kann ein einziges Löschen die ganze Liste neu zeichnen;
-  \item Der Compose-Modus des Layout Inspectors: Er zeigt in Echtzeit, wie oft jedes Composable rekompiniert wurde – auf einen Blick erkennst du die Häufigen und optimierst gezielt an den Hotspots.
+  \item Der Compose-Modus des Layout Inspectors: Er zeigt in Echtzeit, wie oft jedes Composable rekompiniert wurde – auf einen Blick erkennst du die Häufigen und optimierst gezielt an den Hotspots
 \end{itemize}
 
 Schalte zusätzlich den Compose-Compiler-Bericht (Metrics) ein; er erzeugt eine Übersicht, „welche Komponenten instabil“ sind – auf dem Weg nach vorn sind Daten immer verlässlicher als Gefühl.
@@ -122,3 +128,5 @@ Schalte zusätzlich den Compose-Compiler-Bericht (Metrics) ein; er erzeugt eine 
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Fehler in diesem Kapitel gefunden?Melden Sie ihn auf der Errata-Seite— veralteter Pfad, falsche Angabe, unklarer Satz: alles willkommen. Sie erreichen uns auch in der QQ-Gruppe 1074995524.\end{center}

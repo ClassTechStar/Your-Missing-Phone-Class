@@ -1,22 +1,22 @@
 \bookchapter{Chapter 61: Swift Quick Start—Apple's Top Development Language}
 
-\chapterintro{In this chapter we officially start learning the language. Don't worry—Swift is famous for being “beginner-friendly,” and you don't need to memorize a grammar book: once you've mastered 20\% of the syntax, you can read and write 80\% of everyday code. Look up the rest as you go, while working on projects. Remember our learning principle: understanding beats memorizing, and being able to use it beats being an expert.}
+\chapterintro{In this chapter we officially start learning the language. Don't worry:Swift is famous for being “beginner-friendly,” and you don't need to memorize a grammar book: once you've mastered 20\% of the syntax, you can read and write 80\% of everyday code. Look up the rest as you go, while working on projects. Remember our learning principle: understanding beats memorizing, and being able to use it beats being an expert.}
 
 \booksection{Variables and Types: Giving Data a Name}
 
 A program is just “data + logic.” A variable is simply a name you give to a piece of data so you can store it. Swift declares them with let and var:
 
 \begin{lstlisting}[language=Swift]
-let name = "Alex"        // let: constant (the recommended default)
-var age = 18             // var: variable (can change later)
+let name = "Alex" // let: constant (the recommended default)
+var age = 18 // var: variable (can change later)
 
-age = 19                 // <i class="fas fa-check-circle mr-1"></i> var can change
-// name = "Sam"         // <i class="fas fa-times-circle mr-1"></i> let can't be changed — compile error
+age = 19 // var can change
+// name = "Sam" // let can't be changed — compile error
 
-let score: Int = 100     // you can also declare the type explicitly
-let pi = 3.14            // omitted, it's still inferred automatically
+let score: Int = 100 // you can also declare the type explicitly
+let pi = 3.14 // omitted, it's still inferred automatically
 
-print("Hello, \(name)")   // string interpolation: backslash + parentheses
+print("Hello, \(name)") // string interpolation: backslash + parentheses
 \end{lstlisting}
 
 Memorize the common types with one table:
@@ -38,7 +38,7 @@ Bool & True/false & true / false \tabularnewline
 \begin{center}\small\color{gray}Common basic types in Swift\end{center}
 
 \begin{tcbinfo}{Tip: The let-First Principle}
-An iron rule of the Swift community: use let by default, and only use var when it's truly necessary. If you use var where let would do, Xcode will warn you with yellow text. This habit saves you from a whole family of “variable got changed by accident” bugs—the less your code changes, the easier it is to reason about.
+An iron rule of the Swift community: use let by default, and only use var when it's truly necessary. If you use var where let would do, Xcode will warn you with yellow text. This habit saves you from a whole family of “variable got changed by accident” bugs, the less your code changes, the easier it is to reason about.
 
 \end{tcbinfo}
 
@@ -47,25 +47,25 @@ An iron rule of the Swift community: use let by default, and only use var when i
 This is the most important concept in Swift, bar none. In one sentence: when a value might “not exist,” Swift forces you to deal with it—wiping out the industry's nightmare of “null pointer crashes” at the language level.
 
 \begin{lstlisting}[language=Swift]
-var name: String = Alex   // a regular type: never allowed to be nil
-// name = nil                // <i class="fas fa-times-circle mr-1"></i> compile error — it stops you outright
+var name: String = Alex // a regular type: never allowed to be nil
+// name = nil // compile error — it stops you outright
 
-var nickname: String? = nil  // add a question mark: nil is allowed (an optional)
+var nickname: String? = nil // add a question mark: nil is allowed (an optional)
 nickname = "Al"
 
 // To use an optional, you must "unwrap" it:
-if let n = nickname {        // if let: safe unwrapping
-    print("Hello, \(n)")
+if let n = nickname { // if let: safe unwrapping
+ print("Hello, \(n)")
 } else {
-    print("No nickname yet")
+ print("No nickname yet")
 }
 
-let len = nickname?.count ?? 0   // ?? provides a default (the nil-coalescing operator)
+let len = nickname?.count ?? 0 // ?? provides a default (the nil-coalescing operator)
 print(len)
 \end{lstlisting}
 
 \begin{tcbwarn}{Note: ! Is a "High-Risk Operation"}
-Writing nickname! in code (force unwrapping) is like shouting at the compiler, “I guarantee it's not nil”—guess wrong once, and the app crashes on the spot. Beginner rule: use if let / ?? wherever possible, and never use !. When Xcode autocompletes your code it occasionally slips in a !—remember to swap it out.
+Writing nickname! in code (force unwrapping) is like shouting at the compiler, “I guarantee it's not nil”,guess wrong once, and the app crashes on the spot. Beginner rule: use if let / ?? wherever possible, and never use !. When Xcode autocompletes your code it occasionally slips in a !.remember to swap it out.
 
 \end{tcbwarn}
 
@@ -76,45 +76,45 @@ A function is a named piece of logic, like a button on a remote control. A closu
 \begin{lstlisting}[language=Swift]
 // Functions: name first, then parameters and return type
 func greet(name: String) -> String {
-    return "Hello, \(name)!"
+ return "Hello, \(name)!"
 }
-print(greet(name: "Alex"))     // the argument label is required at the call site
+print(greet(name: "Alex")) // the argument label is required at the call site
 
 // Closures: defined inline, quick and direct
 let numbers = [1, 2, 3, 4]
-let doubled = numbers.map { $0 * 2 }   // $0 = the current element
+let doubled = numbers.map { $0 * 2 } // $0 = the current element
 // [2, 4, 6, 8]
 
-let big = numbers.filter { $0 > 2 }    // filter
+let big = numbers.filter { $0 > 2 } // filter
 // [3, 4]
 \end{lstlisting}
 
-Closures are everywhere in SwiftUI: the braces after Button(“Tap me”) \{ ... \} are a closure. Please commit these “collection combo moves” to memory—map, filter, and sorted—because 90\% of the list handling you'll ever do is just combinations of them.
+Closures are everywhere in SwiftUI: the braces after Button(“Tap me”) \{ ... \} are a closure. Please commit these “collection combo moves” to memory: map, filter, and sorted, because 90\% of the list handling you'll ever do is just combinations of them.
 
 \booksection{Structs and Protocols: Swift's “LEGO” System}
 
-Swift's official preference is clear: prefer structs, and use classes only when you need inheritance. A struct is a “value type”—each copy lives its own separate life, which naturally cuts out a whole family of bugs:
+Swift's official preference is clear: prefer structs, and use classes only when you need inheritance. A struct is a “value type”,each copy lives its own separate life, which naturally cuts out a whole family of bugs:
 
 \begin{lstlisting}[language=Swift]
 // A struct: a box for data
 struct Record {
-    var id = UUID()
-    var amount: Double
-    var category: String
-    var date: Date
+ var id = UUID()
+ var amount: Double
+ var category: String
+ var date: Date
 
-    // Structs come with a built-in "memberwise initializer": you can create one directly
+ // Structs come with a built-in "memberwise initializer": you can create one directly
 }
 let r = Record(amount: 25.5, category: "Food", date: Date())
 
 // A protocol: a contract for "which abilities are required"
 protocol Identifiable {
-    var id: UUID { get }
+ var id: UUID { get }
 }
-struct Record: Identifiable { ... }   // conforming to a protocol = promising to fulfill its requirements
+struct Record: Identifiable { ... } // conforming to a protocol = promising to fulfill its requirements
 \end{lstlisting}
 
-Almost everything in SwiftUI is a struct (View is a protocol). It's fine if that sentence doesn't click yet—you'll run into it every day in Chapter 62. In the world of Swift, embrace the struct first.
+Almost everything in SwiftUI is a struct (View is a protocol). It's fine if that sentence doesn't click yet: you'll run into it every day in Chapter 62. In the world of Swift, embrace the struct first.
 
 \booksection{A Syntax Cheat Sheet for Absolute Beginners}
 
@@ -146,10 +146,12 @@ If you have a Mac, open Xcode > Playground; if not, use Swift Playgrounds on the
 \begin{tcbsummary}{Chapter summary}
 \begin{itemize}
   \item let first, var with care; types are inferred automatically, but you can also declare them explicitly after a colon
-  \item Optionals are the soul of Swift: if a value might be missing, you must handle it—if let / ?? are your protective charm, and ! is a high-risk move
+  \item Optionals are the soul of Swift: if a value might be missing, you must handle it: if let / ?? are your protective charm, and ! is a high-risk move
   \item Function calls carry argument names; a closure = a function without a name, and they're everywhere in SwiftUI
   \item Prefer structs and conform to protocols; almost everything in SwiftUI is a struct
   \item 20\% of the syntax does 80\% of the work: learn to use it first, master it later
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Found an error in this chapter?Report it on the errata page— outdated path, wrong fact, unclear wording, all welcome. You can also reach us on QQ group 1074995524.\end{center}

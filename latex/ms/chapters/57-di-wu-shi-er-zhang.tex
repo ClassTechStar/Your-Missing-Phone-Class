@@ -23,7 +23,9 @@ ContentProvider & Berkongsi data merentas aplikasi & Kabinet fail awam — conto
 
 Pada peringkat pemula, 95\% masa anda dihabiskan berurusan dengan Activity; Service dan BroadcastReceiver digunakan semasa memainkan muzik atau menghantar pemberitahuan; ContentProvider paling jarang digunakan (sistem sudah membungkus data yang lazim). Juga perhatikan: keempat-empat komponen mesti 'mendaftar' dalam AndroidManifest.xml; tanpa pendaftaran, sistem tidak jumpa mereka.
 
-\booksection{Kitaran Hayat Activity: 'Peta Harta Karun' Pertama Pembangunan Android}
+\begin{enumerate}
+  \item Kitaran Hayat Activity: 'Peta Harta Karun' Pertama Pembangunan Android
+\end{enumerate}
 
 Aplikasi pada telefon boleh terganggu bila-bila masa: panggilan telefon masuk, pengguna bertukar ke WeChat untuk membalas mesej, memori sistem tidak cukup lalu mematikan anda… Sepanjang hayat Activity, ia melawati rajah ini secara berulang:
 
@@ -71,12 +73,12 @@ Intent (niat) ialah 'tiket' komunikasi antara komponen. Mahu melompat dari satu 
 \begin{lstlisting}[language=Kotlin]
 // Cara satu: Intent eksplisit—nyatakan halaman destinasi dengan jelas
 val intent = Intent(this, DetailActivity::class.java)
-intent.putExtra("name", "Zhang San")     // Seperti menitipkan "bagasi" dalam kenderaan (data)
+intent.putExtra("name", "Zhang San") // Seperti menitipkan "bagasi" dalam kenderaan (data)
 startActivity(intent)
 
 // Cara dua: Intent implisit—cukup sebut mahu buat apa, sistem carikan pelakunya
 val web = Intent(Intent.ACTION_VIEW, Uri.parse("https://developer.android.com"))
-startActivity(web)   // Sistem akan buka pelayar/atau minta anda pilih
+startActivity(web) // Sistem akan buka pelayar/atau minta anda pilih
 \end{lstlisting}
 
 Kedua-dua cara ada kegunaan masing-masing: eksplisit untuk lompatan halaman di dalam aplikasi sendiri; implisit untuk memanggil kebolehan sistem atau aplikasi lain (membuka laman web, membuat panggilan, berkongsi). Dalam projek Compose, dalam Composable gunakan LocalContext.current untuk mendapatkan Context maka boleh startActivity.
@@ -89,16 +91,16 @@ Aplikasi sebenar semuanya ada berbilang halaman. Penyelesaian navigasi yang disy
 val navController = rememberNavController()
 
 NavHost(navController, startDestination = "home") {
-    composable("home") { HomeScreen(navController) }
-    composable("detail/{name}") { entry ->
-        val name = entry.arguments?.getString("name")
-        DetailScreen(name ?: "Tidak diketahui")
-    }
+ composable("home") { HomeScreen(navController) }
+ composable("detail/{name}") { entry ->
+ val name = entry.arguments?.getString("name")
+ DetailScreen(name ?: "Tidak diketahui")
+ }
 }
 
 // Berpindah halaman dalam halaman:
-navController.navigate("detail/Zhang San")     // dengan parameter
-navController.popBackStack()              // kembali ke halaman sebelumnya
+navController.navigate("detail/Zhang San") // dengan parameter
+navController.popBackStack() // kembali ke halaman sebelumnya
 \end{lstlisting}
 
 \begin{tcbinfo}{Petua: Kalau Halaman Makin Banyak Macam Mana?}
@@ -106,7 +108,9 @@ Apabila projek membesar, kumpulkan semua laluan halaman dalam satu fail (contohn
 
 \end{tcbinfo}
 
-\booksection{Sambil Membiasa Diri: Apa Itu Fragment (dan Kenapa Buku Ini Tidak Mengajarnya)}
+\begin{enumerate}
+  \item Sambil Membiasa Diri: Apa Itu Fragment (dan Kenapa Buku Ini Tidak Mengajarnya)
+\end{enumerate}
 
 Semasa merujuk tutorial lama, anda pasti akan bertemu Fragment — ia 'cekak antara muka boleh guna semula' dalam Activity, wira utama dalam seni bina berbilang halaman lama. Tetapi di era Compose, halaman cukup menggunakan fungsi Composable + laluan Navigation, dan pihak rasmi pun sudah melemahkan kedudukan Fragment. Maka buku ini tidak memasukkannya ke dalam laluan utama.
 
@@ -127,3 +131,5 @@ Ubah suai pengira Bab 51: (1) tukar remember kepada rememberSaveable, pusingkan 
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Jumpa ralat dalam bab ini?Laporkan di halaman ralat— laluan lapuk, fakta salah, ayat yang mengelirukan: semuanya dialtrexceka. Anda juga boleh menghubungi kami dalam kumpulan QQ 1074995524.\end{center}

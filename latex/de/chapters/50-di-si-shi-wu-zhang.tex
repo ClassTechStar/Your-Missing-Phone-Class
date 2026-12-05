@@ -1,4 +1,4 @@
-\bookchapter{Kapitel 45: Qualitätssicherung – KI-Code zuverlässig machen}
+\bookchapter{Kapitel 45: KI-Code geschrieben? Dann ist es nicht fertig}
 
 \chapterintro{KI-Code hat eine Eigenheit: Er „sieht meist richtig aus“ – sauber benannte Variablen, ausführliche Kommentare, klare Logik. Aber „richtig aussehen“ ist nicht „wirklich richtig“. Versteckte Probleme in KI-Code sind oft schwerer zu finden als in handgeschriebenem Code, denn die hohe Oberflächenqualität macht sorglos. Dieses Kapitel zeigt dir, wie du für KI-Code ein wirksames Qualitätssicherungssystem aufbaust – mit den drei Verteidigungslinien Tests, Review und Versionskontrolle wird aus „sieht richtig aus“ ein „ist wirklich richtig“.}
 
@@ -12,16 +12,16 @@ Der testgetriebene Ablauf beim KI-Programmieren: Zuerst lässt du die KI den Fun
 Schreibe Unit-Tests für die Funktion calculate_discount.
 Die Testfälle sollen abdecken:
 1. Normalfall:
-   - 100 Yuan mit 20 % Rabatt -> 80
-   - 200 Yuan mit 50 % Rabatt -> 100
+ - 100 Yuan mit 20 % Rabatt -> 80
+ - 200 Yuan mit 50 % Rabatt -> 100
 2. Grenzfälle:
-   - 0 Yuan mit 20 % Rabatt -> 0
-   - 100 Yuan ohne Rabatt -> 100 (keine Ermäßigung)
-   - 100 Yuan zum Vollpreis -> 100 (voller Preis)
+ - 0 Yuan mit 20 % Rabatt -> 0
+ - 100 Yuan ohne Rabatt -> 100 (keine Ermäßigung)
+ - 100 Yuan zum Vollpreis -> 100 (voller Preis)
 3. Fehlerfälle:
-   - negativer Preis -> muss einen Fehler werfen
-   - Rabatt > 1 -> muss einen Fehler werfen
-   - Eingabe keine Zahl -> Muss einen Fehler werfen
+ - negativer Preis -> muss einen Fehler werfen
+ - Rabatt > 1 -> muss einen Fehler werfen
+ - Eingabe keine Zahl -> Muss einen Fehler werfen
 Verwende das Vitest-Framework und gib die vollständige Testdatei.
 \end{lstlisting}
 
@@ -49,7 +49,9 @@ Abhängigkeitsverwaltung & Sind die eingesetzten Abhängigkeiten nötig? Sind di
 
 Beim Review musst du nicht alles selbst durchgehen – lass die KI die erste Runde übernehmen. Anweisung zum Beispiel: „Prüfe bitte Sicherheit, Fehlerbehandlung und Leistung dieses Codes und nenne potenzielle Probleme.“ Die Selbstprüfungsfähigkeit der KI wird immer besser; sie ersetzt das menschliche Review zwar nicht vollständig, filtert aber die meisten offenkundigen Probleme heraus.
 
-\booksection{Versionskontrolle: Die Rolle von Git beim KI-Programmieren}
+\begin{enumerate}
+  \item Versionskontrolle: Die Rolle von Git beim KI-Programmieren
+\end{enumerate}
 
 Git ist beim KI-Programmieren noch wichtiger als in der klassischen Programmierung. Da jede KI-Änderung unvorhersehbare Folgen haben kann, brauchst du ein verlässliches „Rückgängig“ – die Versionskontrolle ist genau dieses Rückgängig.
 
@@ -104,3 +106,5 @@ Wenn du mit Projekt 1 (die Tool-Seite) schon angefangen hast: (1) Lass die KI f�
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Fehler in diesem Kapitel gefunden?Melden Sie ihn auf der Errata-Seite— veralteter Pfad, falsche Angabe, unklarer Satz: alles willkommen. Sie erreichen uns auch in der QQ-Gruppe 1074995524.\end{center}

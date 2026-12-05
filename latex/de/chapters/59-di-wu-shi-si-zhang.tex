@@ -2,7 +2,9 @@
 
 \chapterintro{Willkommen bei deinem ersten “richtigen Projekt”. Dieses Haushaltsbuch geht zwar nicht ins Netz, aber es hat alles, was dazugehört: eine Buchung erfassen, den Verlauf ansehen, monatliche Auswertungen, Löschen und Ändern. Wenn du fertig bist, hast du den kompletten Ablauf “Daten Logik Oberfläche” einmal durchlaufen. Und: Nicht sofort den Code abschreiben – erst klar denken, dann anpacken. Das ist unser Prinzip von Anfang an.}
 
-\booksection{Über die Anforderungen nachdenken: erst fünf Fragen stellen}
+\begin{enumerate}
+  \item Über die Anforderungen nachdenken: erst fünf Fragen stellen
+\end{enumerate}
 
 Bevor du loslegst, sortiere deine Idee mit den “fünf Anforderungsfragen”:
 
@@ -31,12 +33,12 @@ Definiere zuerst, wie eine Buchung aussieht – die Felder sollen reichen, aber 
 \begin{lstlisting}[language=Kotlin]
 @Entity(tableName = "records")
 data class Record(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val type: String,        // "income" Einnahme | "expense" Ausgabe
-    val amount: Double,      // Betrag (Yuan)
-    val category: String,    // Kategorie: Essen, Verkehr, Gehalt …
-    val note: String = "",   // Notiz (optional)
-    val date: String         // "2026-08-15"
+ @PrimaryKey(autoGenerate = true) val id: Long = 0,
+ val type: String, // "income" Einnahme | "expense" Ausgabe
+ val amount: Double, // Betrag (Yuan)
+ val category: String, // Kategorie: Essen, Verkehr, Gehalt …
+ val note: String = "", // Notiz (optional)
+ val date: String // "2026-08-15"
 )
 \end{lstlisting}
 
@@ -45,20 +47,20 @@ In den Dao kommen zwei “Statistik-Abfragen” – sie sind die Seele des Haush
 \begin{lstlisting}[language=Kotlin]
 @Dao
 interface RecordDao {
-    @Query("SELECT * FROM records ORDER BY date DESC, id DESC")
-    fun getAll(): Flow<List<Record>>
+ @Query("SELECT * FROM records ORDER BY date DESC, id DESC")
+ fun getAll(): Flow<List<Record>>
 
-    @Insert
-    suspend fun insert(record: Record)
+ @Insert
+ suspend fun insert(record: Record)
 
-    @Delete
-    suspend fun delete(record: Record)
+ @Delete
+ suspend fun delete(record: Record)
 
-    @Query("SELECT COALESCE(SUM(amount),0) FROM records WHERE type='income' AND date LIKE :month || '%'")
-    suspend fun monthIncome(month: String): Double   // month hat das Format "2026-08"
+ @Query("SELECT COALESCE(SUM(amount),0) FROM records WHERE type='income' AND date LIKE :month || '%'")
+ suspend fun monthIncome(month: String): Double // month hat das Format "2026-08"
 
-    @Query("SELECT COALESCE(SUM(amount),0) FROM records WHERE type='expense' AND date LIKE :month || '%'")
-    suspend fun monthExpense(month: String): Double
+ @Query("SELECT COALESCE(SUM(amount),0) FROM records WHERE type='expense' AND date LIKE :month || '%'")
+ suspend fun monthExpense(month: String): Double
 }
 \end{lstlisting}
 
@@ -82,21 +84,21 @@ Model (Datenlayer mit Room)
 \begin{lstlisting}[language=Kotlin]
 class RecordViewModel(private val dao: RecordDao) : ViewModel() {
 
-    // wandelt den Flow in einen von der UI beobachtbaren Zustand
-    val records = dao.getAll()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), emptyList())
+ // wandelt den Flow in einen von der UI beobachtbaren Zustand
+ val records = dao.getAll()
+ .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), emptyList())
 
-    // Nutzeraktionen: suspend-Funktionen aufrufen
-    fun addRecord(type: String, amount: Double, category: String, note: String, date: String) {
-        viewModelScope.launch {
-            dao.insert(Record(type = type, amount = amount,
-                category = category, note = note, date = date))
-        }
-    }
+ // Nutzeraktionen: suspend-Funktionen aufrufen
+ fun addRecord(type: String, amount: Double, category: String, note: String, date: String) {
+ viewModelScope.launch {
+ dao.insert(Record(type = type, amount = amount,
+ category = category, note = note, date = date))
+ }
+ }
 
-    fun deleteRecord(record: Record) {
-        viewModelScope.launch { dao.delete(record) }
-    }
+ fun deleteRecord(record: Record) {
+ viewModelScope.launch { dao.delete(record) }
+ }
 }
 \end{lstlisting}
 
@@ -109,34 +111,34 @@ Für die Listenseite nimm LazyColumn (träge ladende Liste) – selbst bei riesi
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun RecordListScreen(vm: RecordViewModel) {
-    val records by vm.records.collectAsState()
+ val records by vm.records.collectAsState()
 
-    Column {
-        // oben die Zusammenfassungs-Karte (Einnahmen - Ausgaben = Saldo)
-        SummaryCard(records)
+ Column {
+ // oben die Zusammenfassungs-Karte (Einnahmen - Ausgaben = Saldo)
+ SummaryCard(records)
 
-        // Liste der Buchungen
-        LazyColumn {
-            items(records, key = { it.id }) { record ->
-                RecordRow(record) { vm.deleteRecord(record) }
-            }
-        }
+ // Liste der Buchungen
+ LazyColumn {
+ items(records, key = { it.id }) { record ->
+ RecordRow(record) { vm.deleteRecord(record) }
+ }
+ }
 
-        // schwebender Button "Ausgabe erfassen"  öffnet den Eingabedialog
-        FloatingActionButton(onClick = { showAddDialog = true }) {
-            Text("+")
-        }
-    }
+ // schwebender Button "Ausgabe erfassen"  öffnet den Eingabedialog
+ FloatingActionButton(onClick = { showAddDialog = true }) {
+ Text("+")
+ }
+ }
 }
 
 @Composable
 fun RecordRow(record: Record, onDelete: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(12.dp)) {
-        Text(record.category, fontWeight = FontWeight.Bold)
-        Spacer(Modifier.weight(1f))
-        Text(if (record.type == "income") "+${record.amount}" else "-${record.amount}",
-             color = if (record.type == "income") Color(0xFF27AE60) else Color(0xFFC0392B))
-    }
+ Row(Modifier.fillMaxWidth().padding(12.dp)) {
+ Text(record.category, fontWeight = FontWeight.Bold)
+ Spacer(Modifier.weight(1f))
+ Text(if (record.type == "income") "+${record.amount}" else "-${record.amount}",
+ color = if (record.type == "income") Color(0xFF27AE60) else Color(0xFFC0392B))
+ }
 }
 \end{lstlisting}
 
@@ -147,7 +149,9 @@ Das Betragsfeld musst du unbedingt prüfen: Leere Werte, Negativeingaben, “abc
 
 \end{tcbwarn}
 
-\booksection{Bearbeiten und Löschen: Daten müssen “rein und raus” können}
+\begin{enumerate}
+  \item Bearbeiten und Löschen: Daten müssen "rein und raus" können
+\end{enumerate}
 
 Ein Haushaltsbuch, das nur hinzufügen kann, ist nach drei Tagen unbrauchbar. Zwei Operationen noch:
 
@@ -165,9 +169,9 @@ suspend fun deleteById(id: Long)
 
 Zwei Erfahrungsregeln für die Bedienung: Beim Löschen immer eine zweite Bestätigung (gegen Versehen), beim Bearbeiten möglichst die Originalwerte voreintragen (ein Zeichen ändern ist leichter als alles neu tippen). Unterschätz diese Details nicht – “Produktgefühl” besteht genau aus solchen Details.
 
-\booksection{Abnahme: drei Prüfebenen + zwei Fortgeschrittenen-Herausforderungen}
-
-\booksection{Abnahme: drei Prüfebenen + zwei Fortgeschrittenen-Herausforderungen}
+\begin{enumerate}
+  \item Abnahme: drei Prüfebenen + zwei Fortgeschrittenen-Herausforderungen
+\end{enumerate}
 
 Wenn das Projekt fertig ist, nimm die Abnahme in drei Ebenen vor: “Funktion Grenzfälle Architektur”: Kannst du erfassen? Löschen? Sind die Daten nach einem Neustart noch da (Funktion)? Stürzt die App bei Betrag 0 oder negativ ab? Gehen bei einer Bildschirmdrehung Daten verloren (Grenzfälle)? Sind Oberfläche und Daten sauber getrennt, sind Felder hart kodiert (Architektur)?
 
@@ -194,3 +198,5 @@ Arbeite in der Reihenfolge “Datenschicht ViewModel Listenseite Erfassungsseite
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Fehler in diesem Kapitel gefunden?Melden Sie ihn auf der Errata-Seite— veralteter Pfad, falsche Angabe, unklarer Satz: alles willkommen. Sie erreichen uns auch in der QQ-Gruppe 1074995524.\end{center}

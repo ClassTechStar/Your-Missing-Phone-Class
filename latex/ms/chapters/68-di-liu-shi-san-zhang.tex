@@ -26,20 +26,20 @@ Alat state SwiftUI bukan setakat @State. Lihat dahulu peta menyeluruh ini untuk 
 import Observation
 
 @Observable
-class CounterModel {                 // View model
-    var count = 0
-    func increment() { count += 1 }
+class CounterModel { // View model
+ var count = 0
+ func increment() { count += 1 }
 }
 
 struct CounterView: View {
-    @State private var model = CounterModel()   // Memegang model
+ @State private var model = CounterModel() // Memegang model
 
-    var body: some View {
-        VStack {
-            Text("Anda menekan \(model.count) kali")
-            Button("Tekan saya") { model.increment() }
-        }
-    }
+ var body: some View {
+ VStack {
+ Text("Anda menekan \(model.count) kali")
+ Button("Tekan saya") { model.increment() }
+ }
+ }
 }
 \end{lstlisting}
 
@@ -47,36 +47,36 @@ Nasihat terus untuk pemula: state peribadi halaman guna @State, yang merentas ha
 
 \booksection{NavigationStack: 'tindanan' lompatan halaman}
 
-Mulai iOS 16, navigasi berbilang halaman menggunakan NavigationStack — seperti timbunan pinggan: satu dimasukkan satu demi satu, dan dikeluarkan satu demi satu semasa kembali:
+Mulai iOS 16, navigasi berbilang halaman menggunakan NavigationStack, seperti timbunan pinggan: satu dimasukkan satu demi satu, dan dikeluarkan satu demi satu semasa kembali:
 
 \begin{lstlisting}[language=Swift]
 struct HomeView: View {
-    var body: some View {
-        NavigationStack {
-            List {
-                NavigationLink("Buku akaun Zhang San") {
-                    DetailView(name: "Buku akaun Zhang San")   // halaman destinasi
-                }
-                NavigationLink("Buku akaun Li Si") {
-                    DetailView(name: "Buku akaun Li Si")
-                }
-            }
-            .navigationTitle("Senarai buku akaun")   // tajuk besar di atas
-        }
-    }
+ var body: some View {
+ NavigationStack {
+ List {
+ NavigationLink("Buku akaun Zhang San") {
+ DetailView(name: "Buku akaun Zhang San") // halaman destinasi
+ }
+ NavigationLink("Buku akaun Li Si") {
+ DetailView(name: "Buku akaun Li Si")
+ }
+ }
+ .navigationTitle("Senarai buku akaun") // tajuk besar di atas
+ }
+ }
 }
 
 struct DetailView: View {
-    let name: String
-    var body: some View {
-        Text("Halaman butiran \(name)")
-            .navigationTitle(name)
-            .navigationBarTitleDisplayMode(.inline)
-    }
+ let name: String
+ var body: some View {
+ Text("Halaman butiran \(name)")
+ .navigationTitle(name)
+ .navigationBarTitleDisplayMode(.inline)
+ }
 }
 \end{lstlisting}
 
-NavigationLink ialah 'pautan lompatan yang boleh ditekan'; navigationTitle menjana tajuk bar navigasi dan butang kembali secara automatik. Untuk lompatan secara berprogram (contohnya kembali automatik selepas menekan 'Simpan'), gunakan @Environment(\textbackslash{}.dismiss) untuk menutup halaman semasa — dengan dua helah ini, 90\% keperluan navigasi sudah lengkap.
+NavigationLink ialah 'pautan lompatan yang boleh ditekan'; navigationTitle menjana tajuk bar navigasi dan butang kembali secara automatik. Untuk lompatan secara berprogram (contohnya kembali automatik selepas menekan 'Simpan'), gunakan @Environment(\textbackslash{}.dismiss) untuk menutup halaman semasa, dengan dua helah ini, 90\% keperluan navigasi sudah lengkap.
 
 \booksection{Pop timbul dan tab bawah: sheet dan TabView}
 
@@ -85,27 +85,27 @@ Selain 'menolak halaman', ada dua lagi interaksi klasik:
 \begin{lstlisting}[language=Swift]
 // 1. Pop separuh skrin/skrin penuh dari bawah (kegemaran borang input)
 struct HomeView: View {
-    @State private var showAdd = false
-    var body: some View {
-        Button("Catat") { showAdd = true }
-            .sheet(isPresented: $showAdd) {
-                AddRecordView()     // Halaman input yang dipaparkan
-            }
-    }
+ @State private var showAdd = false
+ var body: some View {
+ Button("Catat") { showAdd = true }
+ .sheet(isPresented: $showAdd) {
+ AddRecordView() // Halaman input yang dipaparkan
+ }
+ }
 }
 
 // 2. Bar tab bawah ("rangka" aplikasi)
 struct MainTabView: View {
-    var body: some View {
-        TabView {
-            RecordListView()
-                .tabItem { Label("Buku akaun", systemImage: "book") }
-            StatsView()
-                .tabItem { Label("Statistik", systemImage: "chart.pie") }
-            SettingsView()
-                .tabItem { Label("Tetapan", systemImage: "gear") }
-        }
-    }
+ var body: some View {
+ TabView {
+ RecordListView()
+ .tabItem { Label("Buku akaun", systemImage: "book") }
+ StatsView()
+ .tabItem { Label("Statistik", systemImage: "chart.pie") }
+ SettingsView()
+ .tabItem { Label("Tetapan", systemImage: "gear") }
+ }
+ }
 }
 \end{lstlisting}
 
@@ -116,26 +116,26 @@ Peraturan pengalaman: aliran utama guna NavigationStack untuk menolak halaman (s
 
 \booksection{List: senarai paling popular di iOS}
 
-Komponen paling kerap digunakan dan paling 'berbau Apple' di iOS ialah List — sedia ada garis pemisah, padam dengan leretan dan sorotan semasa ditekan:
+Komponen paling kerap digunakan dan paling 'berbau Apple' di iOS ialah List, sedia ada garis pemisah, padam dengan leretan dan sorotan semasa ditekan:
 
 \begin{lstlisting}[language=Swift]
 struct RecordListView: View {
-    @State private var records = ["Makan tengah hari 25.5", "LRT 6.0", "Gaji +8000"]
+ @State private var records = ["Makan tengah hari 25.5", "LRT 6.0", "Gaji +8000"]
 
-    var body: some View {
-        List {
-            ForEach(records, id: \.self) { r in
-                Text(r)
-            }
-            .onDelete { indexSet in          // leret kiri untuk padam
-                records.remove(atOffsets: indexSet)
-            }
-        }
-    }
+ var body: some View {
+ List {
+ ForEach(records, id: \.self) { r in
+ Text(r)
+ }
+ .onDelete { indexSet in // leret kiri untuk padam
+ records.remove(atOffsets: indexSet)
+ }
+ }
+ }
 }
 \end{lstlisting}
 
-Senarai + NavigationLink + sheet + TabView — gabungkan empat elemen ini, dan anda sudah boleh membina kerangka App lengkap 'senarai rekod buka butiran tekan + muncul borang kemasukan'. Projek buku rekod perbelanjaan bab seterusnya dibina begini.
+Senarai + NavigationLink + sheet + TabView, gabungkan empat elemen ini, dan anda sudah boleh membina kerangka App lengkap 'senarai rekod buka butiran tekan + muncul borang kemasukan'. Projek buku rekod perbelanjaan bab seterusnya dibina begini.
 
 \begin{tcbpractice}{Praktik: Bina 'kerangka tiga halaman'}
 \booksection{Kitaran hayat aplikasi: hadapan dan latar belakang}
@@ -145,27 +145,27 @@ Sama seperti kitaran hayat Activity pada Android, App iOS juga mengalami perubah
 \begin{lstlisting}[language=Swift]
 @main
 struct MyApp: App {
-    @Environment(\.scenePhase) private var phase
+ @Environment(\.scenePhase) private var phase
 
-    var body: some Scene {
-        WindowGroup {
-            ContentView()
-        }
-        .onChange(of: phase) { _, newPhase in
-            switch newPhase {
-            case .active:    print("Kembali ke hadapan, sambung segar semula")
-            case .inactive:  print("Dalam peralihan (panggilan masuk/baru beralih ke latar)")
-            case .background: print("Masuk latar, simpan draf")
-            @unknown default: break
-            }
-        }
-    }
+ var body: some Scene {
+ WindowGroup {
+ ContentView()
+ }
+ .onChange(of: phase) { _, newPhase in
+ switch newPhase {
+ case .active: print("Kembali ke hadapan, sambung segar semula")
+ case .inactive: print("Dalam peralihan (panggilan masuk/baru beralih ke latar)")
+ case .background: print("Masuk latar, simpan draf")
+ @unknown default: break
+ }
+ }
+ }
 }
 \end{lstlisting}
 
-Kegunaan tipikal: segarkan data semasa kembali ke hadapan, simpan draf semasa masuk ke latar belakang. iOS mengawal pelaksanaan latar belakang dengan sangat ketat — App biasa akan segera digantung (dibekukan) selepas masuk latar belakang; jangan berharap boleh membuat kerja berat secara senyap-senyap di latar belakang. Jika benar-benar perlu tugasan berkala, gunakan pemberitahuan tempatan dalam Bab 68, bukan 'kekal berjalan di latar belakang'.
+Kegunaan tipikal: segarkan data semasa kembali ke hadapan, simpan draf semasa masuk ke latar belakang. iOS mengawal pelaksanaan latar belakang dengan sangat ketat, App biasa akan segera digantung (dibekukan) selepas masuk latar belakang; jangan berharap boleh membuat kerja berat secara senyap-senyap di latar belakang. Jika benar-benar perlu tugasan berkala, gunakan pemberitahuan tempatan dalam Bab 68, bukan 'kekal berjalan di latar belakang'.
 
-Bina kerangka versi data palsu buku rekod perbelanjaan: TabView tiga tab (Rekod/Statistik/Tetapan) halaman rekod guna List memaparkan data palsu, tekan baris untuk ke butiran (NavigationStack) butang '+' penjuru atas kanan memunculkan sheet kemasukan. Tanpa menyimpan data, tanpa internet — semata-mata latihan kerangka. Kerangka ini siap, mengisinya dengan data sebenar pada Bab 65 menjadi perkara semula jadi.
+Bina kerangka versi data palsu buku rekod perbelanjaan: TabView tiga tab (Rekod/Statistik/Tetapan) halaman rekod guna List memaparkan data palsu, tekan baris untuk ke butiran (NavigationStack) butang '+' penjuru atas kanan memunculkan sheet kemasukan. Tanpa menyimpan data, tanpa internet, semata-mata latihan kerangka. Kerangka ini siap, mengisinya dengan data sebenar pada Bab 65 menjadi perkara semula jadi.
 
 \end{tcbpractice}
 
@@ -179,3 +179,5 @@ Bina kerangka versi data palsu buku rekod perbelanjaan: TabView tiga tab (Rekod/
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Jumpa ralat dalam bab ini?Laporkan di halaman ralat— laluan lapuk, fakta salah, ayat yang mengelirukan: semuanya dialtrexceka. Anda juga boleh menghubungi kami dalam kumpulan QQ 1074995524.\end{center}

@@ -4,7 +4,7 @@
 
 \booksection{一、深入理解Bootloader}
 
-Bootloader是手机启动时第一个运行的程序，它的任务是初始化硬件、加载操作系统内核。可以把Bootloader理解为手机的“守门人”。
+Bootloader是手机启动时第一个运行的程序，它的任务是初始化硬件、加载操作系统内核。可以把Bootloader理解为手机的「守门人」。
 
 \booksubsection{BL锁的工作原理：}
 
@@ -79,7 +79,7 @@ BL锁是整个安全启动链的第一环。它验证通过后，才会加载并
 
 \booksection{五、三星Knox：BL解锁的不可逆代价}
 
-与其他安卓厂商不同，三星手机的BL解锁机制有一个独特的“熔断”设计：\textbf{对于三星手机来说，解锁会触发Knox熔断，永久失去部分安全功能（如Samsung Pay）；会清除所有受保护数据；影响保修}。具体来说：
+与其他安卓厂商不同，三星手机的BL解锁机制有一个独特的「熔断」设计：\textbf{对于三星手机来说，解锁会触发Knox熔断，永久失去部分安全功能（如Samsung Pay）；会清除所有受保护数据；影响保修}。具体来说：
 
 \begin{itemize}
   \item \textbf{熔断器是一次性的}：手机内部有一颗 eFuse 熔丝，一旦检测到 BL 被解锁就会永久烧断，无法恢复。
@@ -129,3 +129,15 @@ BL锁是整个安全启动链的第一环。它验证通过后，才会加载并
   \item 刷入自定义Recovery（如TWRP）。
   \item 通过Recovery刷入Magisk等Root管理器来修补boot镜像，从而获取Root权限。
 \end{enumerate}
+
+\begin{tcbsummary}{本章小结}
+\begin{itemize}
+  \item Bootloader 是启动守门人，签名验证防篡改
+  \item BL 解锁各品牌政策不同（小米可/华为锁）
+  \item Root 方案：Magisk/Kernelsu/SuperSU
+  \item 刷机三类型：官方 ROM/第三方 Recovery/第三方 ROM
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}发现这一章有错？到勘误页报告（路径过时、事实有误、说不清，都欢迎提），或加 QQ 群 1074995524。本页路径版本见章首锚点。\end{center}

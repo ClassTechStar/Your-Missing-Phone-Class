@@ -1,20 +1,20 @@
 \bookchapter{Chapitre 50 : Kotlin en un rien de temps — le premier langage du développement Android}
 
-\chapterintro{Dans ce chapitre, on se met sérieusement au langage. Pas de stress — Kotlin est réputé « adapté aux débutants », et pas besoin d'apprendre la grammaire par cœur : avec 20 \% de la syntaxe maîtrisée, tu comprends et écris déjà 80 \% du code du quotidien. Le reste, tu le consulteras en travaillant sur tes projets. Retiens notre principe d'apprentissage : comprendre vaut mieux que mémoriser, savoir utiliser vaut mieux que tout maîtriser.}
+\chapterintro{Dans ce chapitre, on se met sérieusement au langage. Pas de stress, Kotlin est réputé « adapté aux débutants », et pas besoin d'apprendre la grammaire par cœur : avec 20 \% de la syntaxe maîtrisée, tu comprends et écris déjà 80 \% du code du quotidien. Le reste, tu le consulteras en travaillant sur tes projets. Retiens notre principe d'apprentissage : comprendre vaut mieux que mémoriser, savoir utiliser vaut mieux que tout maîtriser.}
 
 \booksection{Variables et types : donner un nom aux données}
 
 Un programme, c'est « données + logique ». Une variable, c'est un nom donné à une donnée pour la ranger. Kotlin propose deux façons de la déclarer :
 
 \begin{lstlisting}[language=Kotlin]
-val name = "Léa"        // val : variable en lecture seule (à privilégier par défaut)
-var age = 18             // var : variable modifiable (modifiable plus tard)
+val name = "Léa" // val : variable en lecture seule (à privilégier par défaut)
+var age = 18 // var : variable modifiable (modifiable plus tard)
 
-age = 19                 // <i class="fas fa-check-circle mr-1"></i> var peut être modifié
-// name = "Emma"         // <i class="fas fa-times-circle mr-1"></i> val ne peut pas être modifié : erreur de compilation
+age = 19 // var peut être modifié
+// name = "Emma" // val ne peut pas être modifié : erreur de compilation
 
-val score: Int = 100     // on peut aussi préciser le type explicitement
-val pi = 3.14            // sans l'écrire, il est déduit automatiquement
+val score: Int = 100 // on peut aussi préciser le type explicitement
+val pi = 3.14 // sans l'écrire, il est déduit automatiquement
 \end{lstlisting}
 
 Les types courants tiennent en quelques-uns : retiens-les avec ce tableau :
@@ -36,30 +36,32 @@ List< T> & Un ensemble de données & listOf(1, 2, 3) \tabularnewline
 \begin{center}\small\color{gray}Les types de base courants de Kotlin\end{center}
 
 \begin{tcbinfo}{Petit conseil : la règle du val d'abord}
-La règle d'or de la communauté Kotlin : utilise val par défaut, et var seulement si c'est vraiment nécessaire. Si tu emploies var là où val suffirait, l'IDE te le signalera en jaune. Cette habitude élimine toute une catégorie de bugs de « variable modifiée par accident » — moins le code change, plus il est facile à raisonner.
+La règle d'or de la communauté Kotlin : utilise val par défaut, et var seulement si c'est vraiment nécessaire. Si tu emploies var là où val suffirait, l'IDE te le signalera en jaune. Cette habitude élimine toute une catégorie de bugs de « variable modifiée par accident », moins le code change, plus il est facile à raisonner.
 
 \end{tcbinfo}
 
 \booksection{Les fonctions : emballer la logique en « boutons »}
 
-Une fonction est un morceau de logique qui porte un nom, comme un bouton de télécommande — on appuie (on l'appelle) et une suite d'actions s'exécute. En Kotlin, on la déclare avec fun :
+Une fonction est un morceau de logique qui porte un nom, comme un bouton de télécommande: on appuie (on l'appelle) et une suite d'actions s'exécute. En Kotlin, on la déclare avec fun :
 
 \begin{lstlisting}[language=Kotlin]
 fun greet(name: String): String {
-    return "Bonjour, $name !"     // le symbole $ insère la variable dans la chaîne
+ return "Bonjour, $name !" // le symbole $ insère la variable dans la chaîne
 }
 
-println(greet("Léa"))        // sortie : Bonjour Léa !
+println(greet("Léa")) // sortie : Bonjour Léa !
 
 // une fonction d'une ligne peut s'écrire comme expression
 fun add(a: Int, b: Int) = a + b
 
-println(add(3, 5))            // sortie : 8
+println(add(3, 5)) // sortie : 8
 \end{lstlisting}
 
-Quelques points clés : les paramètres s'écrivent entre parenthèses (le nom d'abord, le type ensuite, séparés par deux points) ; le type de retour s'écrit après la parenthèse fermante ; le gabarit de chaîne \$nomVariable est la commodité signature de Kotlin — plus besoin de concaténer « chaîne + variable » comme en Java.
+Quelques points clés : les paramètres s'écrivent entre parenthèses (le nom d'abord, le type ensuite, séparés par deux points) ; le type de retour s'écrit après la parenthèse fermante ; le gabarit de chaîne \$nomVariable est la commodité signature de Kotlin, plus besoin de concaténer « chaîne + variable » comme en Java.
 
-\booksection{Conditions et boucles : donner de la « réflexion » au programme}
+\begin{enumerate}
+  \item Conditions et boucles : donner de la « réflexion » au programme
+\end{enumerate}
 
 L'intelligence d'un programme tient à deux choses : savoir décider (if/when) et savoir répéter (for/while).
 
@@ -67,23 +69,23 @@ L'intelligence d'un programme tient à deux choses : savoir décider (if/when) e
 // condition : if / else
 val age = 17
 if (age >= 18) {
-    println("Adulte")
+ println("Adulte")
 } else {
-    println("Mineur")
+ println("Mineur")
 }
 
 // branches multiples : when (cent fois mieux que switch)
 val score = 85
 val level = when {
-    score >= 90 -> "Excellent"
-    score >= 60 -> "Passable"
-    else -> "Continue comme ça !"
+ score >= 90 -> "Excellent"
+ score >= 60 -> "Passable"
+ else -> "Continue comme ça !"
 }
 
 // répéter : boucle for
 val fruits = listOf("pomme", "banane", "orange")
 for (fruit in fruits) {
-    println("J'adore manger $fruit")
+ println("J'adore manger $fruit")
 }
 \end{lstlisting}
 
@@ -91,51 +93,53 @@ when est la structure multi-branches la plus utilisée de Kotlin ; en développe
 
 \booksection{La null safety : le « gilet de sauvetage » de Kotlin}
 
-Le bug le plus célèbre de l'ère Java s'appelle NullPointerException (exception de pointeur null) — le programme accède à quelque chose qui « n'existe pas » et plante immédiatement. Statistiquement, il trône depuis toujours en tête du classement des plantages Android. Kotlin le règle au niveau du langage : les valeurs nulles sont interdites par défaut.
+Le bug le plus célèbre de l'ère Java s'appelle NullPointerException (exception de pointeur null), le programme accède à quelque chose qui « n'existe pas » et plante immédiatement. Statistiquement, il trône depuis toujours en tête du classement des plantages Android. Kotlin le règle au niveau du langage : les valeurs nulles sont interdites par défaut.
 
 \begin{lstlisting}[language=Kotlin]
-var name: String = "Léa"   // type normal : ne peut jamais être null
-// name = null                // <i class="fas fa-times-circle mr-1"></i> erreur de compilation : ça te bloque direct
+var name: String = "Léa" // type normal : ne peut jamais être null
+// name = null // erreur de compilation : ça te bloque direct
 
 var nickname: String? = null // ajoute un point d'interrogation : autorise null
 nickname = "Tommy"
 
 // avec les types nullables, il faut gérer en sécurité :
-println(nickname?.length)    // appel sûr : si null, renvoie null, pas de crash
-val len = nickname?.length ?: 0   // opérateur Elvis : valeur par défaut si null
+println(nickname?.length) // appel sûr : si null, renvoie null, pas de crash
+val len = nickname?.length ?: 0 // opérateur Elvis : valeur par défaut si null
 println(len)
 \end{lstlisting}
 
 \begin{tcbwarn}{Attention : ne confonds pas ? et ?}
-String? signifie « peut être null », et a ?: b signifie « si a est null, utilise b » (sa silhouette évoque la banane d'Elvis Presley, d'où le nom d'opérateur Elvis). Quand tu commences à coder, si le compilateur te signale une « erreur liée à null », c'est dans neuf cas sur dix que tu as oublié de traiter un type nullable — c'est le langage qui te protège.
+String? signifie « peut être null », et a ?: b signifie « si a est null, utilise b » (sa silhouette évoque la banane d'Elvis Presley, d'où le nom d'opérateur Elvis). Quand tu commences à coder, si le compilateur te signale une « erreur liée à null », c'est dans neuf cas sur dix que tu as oublié de traiter un type nullable, c'est le langage qui te protège.
 
 \end{tcbwarn}
 
 \booksection{Classes et objets : le moule à « pièces »}
 
-La classe est le « moule » de l'objet, l'objet est le « produit fini » de la classe. Tout dans Android — écrans, boutons, données — est un objet. Kotlin possède une pépite nommée data class (classe de données), conçue justement pour « contenir des données » : une ligne vaut des dizaines de lignes de Java :
+La classe est le « moule » de l'objet, l'objet est le « produit fini » de la classe. Tout dans Android, écrans, boutons, données: est un objet. Kotlin possède une pépite nommée data class (classe de données), conçue justement pour « contenir des données » : une ligne vaut des dizaines de lignes de Java :
 
 \begin{lstlisting}[language=Kotlin]
 // classe normale : le moule
 class Dog(val name: String) {
-    fun bark() = println("$name : ouah !")
+ fun bark() = println("$name : ouah !")
 }
 
-val dog = Dog("Rex")      // crée l'objet
-dog.bark()                 // Rex : ouah !
+val dog = Dog("Rex") // crée l'objet
+dog.bark() // Rex : ouah !
 
 // data class : la boîte à données (avec equals/copy etc. d'office)
 data class User(val id: Int, val name: String, val email: String)
 
 val me = User(1, "Léa", "zhangsan@example.com")
-val twin = me.copy(name = "Hugo")   // copie et modifie un champ
+val twin = me.copy(name = "Hugo") // copie et modifie un champ
 \end{lstlisting}
 
 Quand tu feras ton carnet de comptes, chaque écriture sera une data class : data class Record(val amount: Double, val category: String, val date: String). Vois-tu : tu es déjà capable d'écrire la structure de code d'un vrai projet.
 
-\booksection{Lambdas et fonctions d'ordre supérieur : le « sucre syntaxique » de Kotlin}
+\begin{enumerate}
+  \item Lambdas et fonctions d'ordre supérieur : le « sucre syntaxique » de Kotlin
+\end{enumerate}
 
-Dans le code Android, tu verras chaque jour des fonctions « sans nom » comme \{ ... \}, appelées lambdas (fonctions anonymes). Button avec onClick = \{ count++ \} est un lambda — on emballe « quoi faire au clic » en un paquet et on le tend au bouton.
+Dans le code Android, tu verras chaque jour des fonctions « sans nom » comme \{ ... \}, appelées lambdas (fonctions anonymes). Button avec onClick = \{ count++ \} est un lambda, on emballe « quoi faire au clic » en un paquet et on le tend au bouton.
 
 \begin{lstlisting}[language=Kotlin]
 // façon normale : définir une fonction nommée puis la passer
@@ -143,7 +147,7 @@ fun double(x: Int) = x * 2
 val result = listOf(1, 2, 3).map(::double)
 
 // façon lambda : définie sur place, légère et directe
-val result2 = listOf(1, 2, 3).map { it * 2 }   // it = l'élément courant
+val result2 = listOf(1, 2, 3).map { it * 2 } // it = l'élément courant
 
 // filtrer + transformer en chaîne (très courant dans les vrais projets)
 val bills = listOf(12.5, 88.0, 5.0, 200.0)
@@ -193,3 +197,5 @@ Ouvre play.kotlinlang.org dans ton navigateur (le bac à sable officiel de Kotli
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Une erreur dans ce chapitre ?Signalez-la sur la page des errata— chemin obsolète, fait inexact, phrase confuse : tout est bienvenu. Vous pouvez aussi écrire dans le groupe QQ 1074995524.\end{center}

@@ -1,4 +1,4 @@
-\bookchapter{Chapter 4: Installing and Managing Apps}
+\bookchapter{Chapter 4: Before You Install an App, Take a Closer Look}
 
 \chapterintro{Apps make your phone capable of anything, but they need to be managed. Just like you'd assign a new employee a desk and permissions, installing apps requires a standardized process.}
 
@@ -12,7 +12,7 @@
 
 Core security value: reviewed, guaranteed updates, payment security. Action guideline:\textbf{prioritize downloading only from official stores!}
 
-\booksection{II. Pure/Protection Mode: Turn On Your Phone's “Antivirus Wall”}
+II. Pure/Protection Mode: Turn On Your Phone's “Antivirus Wall”
 
 Mainstream domestic brands (Huawei, Xiaomi, OPPO, vivo, Honor) all have a built-in\textbf{Pure Mode}or\textbf{Protection Mode}—a system-level security switch.\textbf{Strongly recommended for all users to enable}.
 
@@ -23,7 +23,7 @@ The core function of Pure Mode (also called “Protection Mode”) is to\textbf{
 \booksubsection{Who it's for}
 
 \begin{itemize}
-  \item \textbf{Elderly users}: Can't tell "official" from "fake" ads—Pure Mode is the most reliable safeguard.
+  \item \textbf{Elderly users}: Can't tell "official" from "fake" ads, Pure Mode is the most reliable safeguard.
   \item \textbf{Users insensitive to app permissions}: Don't need to install niche apps, beta versions, or foreign-region games.
   \item \textbf{All users who want to improve device security}: Even for power users, having it on is better than off—if you have a temporary need, just turn it off briefly.
 \end{itemize}
@@ -33,21 +33,21 @@ The core function of Pure Mode (also called “Protection Mode”) is to\textbf{
 \begin{itemize}
   \item \textbf{Huawei/HarmonyOS}: [Settings] > [System \& Updates] >\textbf{[Pure Mode]}, select "Enable."
   \item \textbf{Xiaomi}: [Settings] > [Privacy Protection] >\textbf{[Protect Privacy]}, or [Settings] > [App Settings] > [App Installation], turn off "Install unknown apps."
-  \item \textbf{OPPO/vivo}: [Settings] > [Security] >\textbf{[Install Apps from External Sources]}, turn off each authorization one by one.
+  \item \textbf{OPPO/vivo}: [Settings] > [Security] >\textbf{[Install Apps from External Sources]}, turn off each authorization one by one
 \end{itemize}
 
 \booksubsection{App Store Security Detection Mechanisms}
 
-App stores aren't just for show—there's a complete security pipeline behind them:
+App stores aren't just for show, there's a complete security pipeline behind them:
 
 \begin{itemize}
   \item \textbf{Virus scanning}: Each app is jointly scanned by multiple antivirus engines before listing, to identify known trojan and virus signatures.
   \item \textbf{Permission review}: The store reviews whether the permissions an app requests are "reasonable"—a flashlight app asking for contacts? Directly rejected or delisted.
-  \item \textbf{Developer certification}: Listing requires enterprise qualification, personal ID, or credit card verification. If problems arise, someone can be held accountable—not a "black app."
+  \item \textbf{Developer certification}: Listing requires enterprise qualification, personal ID, or credit card verification. If problems arise, someone can be held accountable—not a "black app.".
   \item \textbf{Continuous monitoring}: Listed apps are also continuously rescanned, and newly discovered malicious behavior results in forced delisting.
 \end{itemize}
 
-\booksection{III. Third-Party Sources and “Electronic Parasites”: Extremely High Risk!}
+III. Third-Party Sources and “Electronic Parasites”: Extremely High Risk!
 
 Downloading apps from webpages or unknown links may bundle viruses, steal privacy, or commit payment fraud. Here we specifically mention a new concept:\textbf{“electronic parasites.”}.
 
@@ -58,10 +58,10 @@ This refers to\textbf{.}—you think you “saved money,” but actually “got 
 \begin{itemize}
   \item "Cracked," "free," "ad-free" versions of paid software;
   \item "Like-farming," "red packet grabbing," "game cheats" and other gray-area tools;
-  \item So-called "internal versions" of apps recommended by "small ads" in group chats.
+  \item So-called "internal versions" of apps recommended by "small ads" in group chats
 \end{itemize}
 
-These programs appear usable, but behind the scenes they may be\textbf{stealing contacts, reading SMS, eavesdropping on the microphone, mining in the background}. Pure Mode is the\textbf{first line of defense}against them—simply not letting you install them.
+These programs appear usable, but behind the scenes they may be\textbf{stealing contacts, reading SMS, eavesdropping on the microphone, mining in the background}. Pure Mode is the\textbf{first line of defense}against them, simply not letting you install them.
 
 \booksubsection{Second line of defense recommendations:}
 
@@ -173,7 +173,7 @@ Modern app optimization methods:
 
 \begin{itemize}
   \item \textbf{App Bundle (Android)}: Google Play's dynamic delivery technology. Users only download resources suited to their device when downloading (e.g., only images for the corresponding screen resolution), greatly reducing download size.
-  \item \textbf{App Thinning (iOS)}: Similar technology—Apple automatically trims unneeded resources based on the device.
+  \item \textbf{App Thinning (iOS)}: Similar technology:Apple automatically trims unneeded resources based on the device.
   \item \textbf{On-demand download}: Large apps like games can download the core package first, then download resource packs later.
 \end{itemize}
 
@@ -186,3 +186,18 @@ Game apps are usually the largest because they contain lots of high-definition t
 Pick 3 commonly used apps (e.g., social, shopping, tool), go to the app permission management page in [Settings], review each item, and turn off or change unnecessary sensitive permissions to “Only while using the app.”
 
 \end{tcbpractice}
+
+\begin{tcbsummary}{Chapter summary}
+\begin{itemize}
+  \item App installs: official app stores first
+  \item An APK package = certificate + resources + config + binary
+  \item Be careful with “cleaner/booster” apps; apps staying in the background can be reasonable
+  \item App signature verification prevents tampering: system-level protection
+  \item Pure mode = only official store installs allowed; the first wall against malware
+  \item “Digital parasites” refers to cracked software with trojans planted inside
+  \item App store review mechanism: virus scan + permission review + developer verification
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}Found an error in this chapter?Report it on the errata page— outdated path, wrong fact, unclear wording, all welcome. You can also reach us on QQ group 1074995524.\end{center}

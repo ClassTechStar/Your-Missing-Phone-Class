@@ -1,6 +1,6 @@
 \bookchapter{Chapitre 60 : Monter l’environnement de développement — Xcode et le premier projet}
 
-\chapterintro{Pour bien faire le travail, il faut d’abord affûter ses outils. Dans ce chapitre, on monte la « cuisine » : installer Xcode, faire tourner le simulateur, créer le tout premier projet iOS de ta vie, puis décortiquer la structure du projet pour tout comprendre. Une fois l’environnement prêt, tu verras pour la première fois ton code se transformer en bouton cliquable — un instant que beaucoup gardent toute leur vie en mémoire.}
+\chapterintro{Pour bien faire le travail, il faut d’abord affûter ses outils. Dans ce chapitre, on monte la « cuisine » : installer Xcode, faire tourner le simulateur, créer le tout premier projet iOS de ta vie, puis décortiquer la structure du projet pour tout comprendre. Une fois l’environnement prêt, tu verras pour la première fois ton code se transformer en bouton cliquable, un instant que beaucoup gardent toute leur vie en mémoire.}
 
 \booksection{S’équiper d’un Mac}
 
@@ -31,9 +31,9 @@ Swift Playgrounds, gratuit sur iPad, permet d’apprendre les bases du langage S
 Xcode est l’environnement de développement intégré officiel d’Apple, et il est gratuit. Trois étapes suffisent :
 
 \begin{enumerate}
-  \item Sur Mac, ouvre l’App Store, cherche « Xcode » et clique sur Installer — attention, il pèse plusieurs Go, choisis un créneau avec du bon réseau ;
+  \item Sur Mac, ouvre l’App Store, cherche « Xcode » et clique sur Installer, attention, il pèse plusieurs Go, choisis un créneau avec du bon réseau ;
   \item au premier lancement après l’installation, accepte le contrat et laisse se terminer l’installation des composants (c’est automatique) ;
-  \item dans le menu Xcode Settings Locations, vérifie que Command Line Tools est bien sélectionné — les outils en ligne de commande sont le préalable de beaucoup de scripts et d’outils tiers.
+  \item dans le menu Xcode Settings Locations, vérifie que Command Line Tools est bien sélectionné — les outils en ligne de commande sont le préalable de beaucoup de scripts et d’outils tiers
 \end{enumerate}
 
 \begin{tcbwarn}{Attention : le jeu d’appariement entre versions et système}
@@ -61,14 +61,14 @@ Language & Swift & Sans commentaire \tabularnewline
 
 \begin{center}\small\color{gray}Les cinq champs à remplir à la création du projet\end{center}
 
-Après avoir cliqué sur Create, Xcode génère un projet qui tourne immédiatement. Choisis un simulateur en haut à gauche (par exemple iPhone 17) et clique sur > — quelques secondes plus tard, une fenêtre affichant « Hello, world! » apparaît sur l’écran du simulateur. Ta première app iOS vient de naître.
+Après avoir cliqué sur Create, Xcode génère un projet qui tourne immédiatement. Choisis un simulateur en haut à gauche (par exemple iPhone 17) et clique sur >, quelques secondes plus tard, une fenêtre affichant « Hello, world! » apparaît sur l’écran du simulateur. Ta première app iOS vient de naître.
 
 \booksection{Anatomie du projet : à quoi sert chaque fichier}
 
 À gauche se trouve le navigateur de projet ; en tant que débutant, il te suffit de reconnaître ceci :
 
 \begin{center}
-\includegraphics[width=0.92\linewidth]{figures/fig-di-liu-shi-zhang-1}
+\includegraphics[width=0.92\linewidth]{figures/fig-di-liu-shi-zhang-1.pdf}
 \\[2pt]\small Figure 2 : la structure d’un projet Xcode que tout débutant doit connaître
 \end{center}
 
@@ -76,12 +76,12 @@ Après avoir cliqué sur Create, Xcode génère un projet qui tourne immédiatem
   \item MyFirstAppApp.swift : le point d’entrée du programme ; en SwiftUI, il ne compte que quelques lignes — « démarre, puis affiche l’écran principal » ;
   \item ContentView.swift : la vue de l’écran principal ; tout ce que tu vois en ce moment est ici ;
   \item Assets.xcassets : l’entrepôt des ressources — icônes, images et couleurs se rangent ici ;
-  \item Réglages du Target : clique sur l’icône bleue du projet à gauche pour y entrer ; le numéro de version, la version minimale d’iOS et la signature s’y trouvent. Le nom d’affichage de l’app et l’icône se règlent aussi ici.
+  \item Réglages du Target : clique sur l’icône bleue du projet à gauche pour y entrer ; le numéro de version, la version minimale d’iOS et la signature s’y trouvent. Le nom d’affichage de l’app et l’icône se règlent aussi ici
 \end{itemize}
 
-\booksection{Débogage sur appareil réel : installer l’app dans ton iPhone}
-
-\booksection{Astuces d’efficacité dans Xcode : les cinq « raccourcis bonus » du débutant}
+\begin{enumerate}
+  \item Astuces d’efficacité dans Xcode : les cinq « raccourcis bonus » du débutant
+\end{enumerate}
 
 Une fois rodés, ces raccourcis te donneront des allures de « grand pro » :
 
@@ -101,9 +101,11 @@ Commenter/décommenter & Cmd/ & Activer/désactiver du code à la volée pendant
 
 \begin{center}\small\color{gray}Raccourcis très utilisés de Xcode (le kit de cinq du débutant)\end{center}
 
-Deux bonus cachés : le multi-simulateur (faire tourner en même temps iPhone et iPad pour comparer les dispositions) et la bibliothèque d’extraits de code (glisse tes quelques lignes favorites dans le panneau Snippets à droite, et insère-les en un clic la prochaine fois) — utilise ces outils d’efficacité, et le tour de main viendra tout seul.
+Deux bonus cachés : le multi-simulateur (faire tourner en même temps iPhone et iPad pour comparer les dispositions) et la bibliothèque d’extraits de code (glisse tes quelques lignes favorites dans le panneau Snippets à droite, et insère-les en un clic la prochaine fois), utilise ces outils d’efficacité, et le tour de main viendra tout seul.
 
-\booksection{Débogage sur appareil réel : installer l’app dans ton iPhone}
+\begin{enumerate}
+  \item Débogage sur appareil réel : installer l’app dans ton iPhone
+\end{enumerate}
 
 Le simulateur est bien, mais l’appareil réel reste la destination finale. Avec un identifiant Apple gratuit, tu peux déboguer sur un vrai appareil :
 
@@ -111,7 +113,7 @@ Le simulateur est bien, mais l’appareil réel reste la destination finale. Ave
   \item relie l’iPhone par câble (ou débogue en sans fil sur le même Wi-Fi) ;
   \item dans la liste des appareils en haut de Xcode, choisis ton téléphone ; au premier essai, il te proposera de te connecter à ton identifiant Apple et configurera la signature automatiquement ;
   \item sur l’iPhone, [Réglages] [Général] [VPN et gestion des appareils] accorde ta confiance au certificat de développeur ;
-  \item clique sur >, et l’app s’installe dans l’appareil réel.
+  \item clique sur >, et l’app s’installe dans l’appareil réel
 \end{enumerate}
 
 \begin{tcbwarn}{Attention : la « limite de sept jours » du compte gratuit}
@@ -119,11 +121,11 @@ Une app signée avec un identifiant Apple gratuit expire au bout de 7 jours (il 
 
 \end{tcbwarn}
 
-\booksection{Premier essai + premiers secours contre les erreurs courantes}
+\begin{enumerate}
+  \item Premier essai + premiers secours contre les erreurs courantes
+\end{enumerate}
 
-\booksection{Premier essai + premiers secours contre les erreurs courantes}
-
-Ouvre ContentView.swift, remplace le texte de Text(“Hello, world!”) par ton prénom, puis relance avec CmdR — quelques secondes plus tard, ton prénom s’affiche sur le simulateur. Félicitations, tu viens d’accomplir ta première boucle complète « modifier le code compiler installer exécuter ».
+Ouvre ContentView.swift, remplace le texte de Text(“Hello, world!”) par ton prénom, puis relance avec CmdR, quelques secondes plus tard, ton prénom s’affiche sur le simulateur. Félicitations, tu viens d’accomplir ta première boucle complète « modifier le code compiler installer exécuter ».
 
 \begin{center}
 \begin{tabularx}{\linewidth}{|X|X|X|}
@@ -155,3 +157,5 @@ Téléchargement de Xcode trop lent / installation impossible & Le réseau de l�
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Une erreur dans ce chapitre ?Signalez-la sur la page des errata— chemin obsolète, fait inexact, phrase confuse : tout est bienvenu. Vous pouvez aussi écrire dans le groupe QQ 1074995524.\end{center}

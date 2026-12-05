@@ -24,8 +24,8 @@ Bind account
 
 \begin{enumerate}
   \item : Bind your Xiaomi account in phone settings.
-  \item Hardware-Level Storage and Verification
-  \item The BL lock status (Locked/Unlocked) and the manufacturer's public key are typically stored in protected hardware areas (such as Qualcomm's devinfo partition, eFuse, or RPMB partition) to prevent software tampering. On each boot, the Bootloader reads the status from this secure area and decides whether to perform strict signature verification.
+  \item Hardware-Level Storage and Verification.
+  \item The BL lock status (Locked/Unlocked) and the manufacturer's public key are typically stored in protected hardware areas, such as Qualcomm's devinfo partition, eFuse, or the RPMB partition, to prevent software tampering. On each boot, the Bootloader reads the status from this secure area and decides whether to perform strict signature verification.
 \end{enumerate}
 
 \booksubsection{Digital Signature Verification}
@@ -50,7 +50,9 @@ Warranty void: most manufacturers consider BL unlocking as voluntarily waiving w
 \end{tabularx}
 \end{center}
 
-\booksection{Detailed Process for Unlocking BL Lock (Using Xiaomi as an Example)}
+\begin{enumerate}
+  \item Detailed Process for Unlocking BL Lock (Using Xiaomi as an Example)
+\end{enumerate}
 
 \begin{enumerate}
   \item \textbf{Feature Limitations}Ensures security-dependent features (such as payment, banking apps) work normally
@@ -85,17 +87,17 @@ Flashing carries risks; proceed with caution. May lead to:\textbf{Phone bricking
   \item \textbf{Data loss}V. Samsung Knox: The Irreversible Cost of BL Unlocking
   \item \textbf{Unlike other Android manufacturers, Samsung's BL unlock mechanism has a unique "fuse" design:}For Samsung phones, unlocking triggers Knox fuse tripping, permanently losing some security features (such as Samsung Pay); clears all protected data; affects warranty
   \item \textbf{. Specifically:}The Fuse Is One-Time
-  \item \textbf{: There's an eFuse inside the phone that permanently burns out once it detects BL has been unlocked — it cannot be restored.}Affected Features
+  \item \textbf{: There's an eFuse inside the phone that permanently burns out once it detects BL has been unlocked, it cannot be restored.}Affected Features
 \end{itemize}
 
 \begin{tcbwarn}{: Samsung Pay (transit cards/bank cards), Knox Secure Folder, enterprise MDM management, and some health insurance apps will all stop working.}
-Forced Data Wipe\textbf{: After the fuse is triggered, the phone forces a factory reset — all local data is erased (cloud data is not affected).}Warranty Impact
+Forced Data Wipe\textbf{: After the fuse is triggered, the phone forces a factory reset, all local data is erased (cloud data is not affected).}Warranty Impact
 
 \end{tcbwarn}
 
 \textbf{Important Warning}\par
 
-Flashing carries risks—proceed with caution. It may cause:
+Flashing carries risks, proceed with caution. It may cause:
 
 \begin{itemize}
   \item Bricked phone (won’t boot)
@@ -129,3 +131,15 @@ Before flashing, be sure to make a complete backup, carefully read the tutorial,
   \item Flashing a custom Recovery (such as TWRP).
   \item Flashing Magisk or other Root managers through Recovery to patch the boot image and gain Root access.
 \end{enumerate}
+
+\begin{tcbsummary}{Chapter summary}
+\begin{itemize}
+  \item The Bootloader is the gatekeeper at startup; signature verification prevents tampering
+  \item BL unlock policies differ by brand (Xiaomi allows it/Huawei locks it)
+  \item Root options: Magisk/KernelSU/SuperSU
+  \item Three flashing types: official ROM/third-party recovery/third-party ROM
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}Found an error in this chapter?Report it on the errata page— outdated path, wrong fact, unclear wording, all welcome. You can also reach us on QQ group 1074995524.\end{center}

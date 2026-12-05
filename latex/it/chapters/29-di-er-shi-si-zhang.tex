@@ -16,7 +16,7 @@ Il Bootloader è il primo programma eseguito all'avvio del telefono; il suo comp
 
 \booksubsection{Archiviazione e verifica a livello hardware}
 
-Lo stato del BL lock (Locked/Unlocked) e la chiave pubblica del produttore sono di solito memorizzati in un'area hardware protetta (come la partizione devinfo di Qualcomm, eFuse o partizione RPMB), per impedire manomissioni software. A ogni avvio, il Bootloader legge lo stato da questa area sicura e in base a ciò decide se eseguire o meno una verifica rigorosa della firma.
+Lo stato del BL lock, (Locked/Unlocked) e la chiave pubblica del produttore sono di solito memorizzati in un'area hardware protetta (come la partizione devinfo di Qualcomm, eFuse o partizione RPMB), per impedire manomissioni software. A ogni avvio, il Bootloader legge lo stato da questa area sicura e in base a ciò decide se eseguire o meno una verifica rigorosa della firma.
 
 \booksubsection{Verifica della firma digitale}
 
@@ -50,7 +50,9 @@ Limitazioni funzionali & Garantisce il funzionamento di funzioni che dipendono d
 \end{tabularx}
 \end{center}
 
-\booksection{Procedura dettagliata di sblocco del BL lock (esempio Xiaomi)}
+\begin{enumerate}
+  \item Procedura dettagliata di sblocco del BL lock (esempio Xiaomi)
+\end{enumerate}
 
 \begin{enumerate}
   \item \textbf{Richiedere l'autorizzazione di sblocco}: sul sito dell'utility di sblocco Xiaomi.
@@ -129,3 +131,15 @@ Prima del flashing fai un backup completo, leggi con attenzione il tutorial e ve
   \item Flashare una Recovery personalizzata (come TWRP).
   \item Tramite Recovery, flashare un gestore Root come Magisk per patchare l'immagine di boot e ottenere i permessi di Root.
 \end{enumerate}
+
+\begin{tcbsummary}{In sintesi}
+\begin{itemize}
+  \item Il Bootloader è il guardiano dell’avvio; la verifica della firma impedisce manomissioni
+  \item Le politiche di sblocco BL variano per marca (Xiaomi lo consente/Huawei lo blocca)
+  \item Soluzioni di root: Magisk/KernelSU/SuperSU
+  \item Tre tipi di flashing: ROM ufficiale/Recovery di terze parti/ROM di terze parti
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}Trovato un errore in questo capitolo?Segnalalo sulla pagina delle correzioni— percorso superato, fatto impreciso, frase poco chiara: tutto benvenuto. Puoi anche scrivere nel gruppo QQ 1074995524.\end{center}

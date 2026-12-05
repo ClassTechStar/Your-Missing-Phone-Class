@@ -23,7 +23,7 @@ ContentProvider & שיתוף נתונים בין אפליקציות & ארון �
 
 בשלב המתחיל תבלו כ-95\% מהזמן עם Activity; ‏Service ו-BroadcastReceiver נדרשים לנגינת מוזיקה ולדחיפת התראות; את ContentProvider תשתמשו הכי פחות (המערכת כבר עוטפת את הנתונים הנפוצים). שימו לב: כל אחד מארבעת הרכיבים חייב “להירשם” ב-AndroidManifest.xml – בלי רישום, המערכת פשוט לא תמצא אותם.
 
-\booksection{ב' מחזור החיים של Activity: “מפת האוצר” הראשונה בפיתוח אנדרואיד}
+ב' מחזור החיים של Activity: “מפת האוצר” הראשונה בפיתוח אנדרואיד
 
 אפליקציה בטלפון עלולה להיקטע בכל רגע: שיחה נכנסת, המשתמש עובר לענות ב-WeChat, למערכת אין מספיק זיכרון והיא מסיימת את התהליך שלך... חיי Activity הם מסע מעגלי על המפה הזאת:
 
@@ -68,16 +68,18 @@ onDestroy & לפני ההריסה & ניקוי אחרון \tabularnewline
 
 ‏Intent (כוונה) הוא “כרטיס הנסיעה” לתקשורת בין רכיבים. כדי לקפוץ ממסך אחד לאחר, לפתוח דפדפן או להפעיל מצלמה – צריך “לקנות כרטיס ולעלות לרכבת”:
 
+\begin{LTR}
 \begin{lstlisting}[language=Kotlin]
 // דרך 1: Intent מפורש – מציינים בבירור לאיזה מסך ללכת
 val intent = Intent(this, DetailActivity::class.java)
-intent.putExtra("name", "דני")     // לוקח "מזוודות" לדרך (הנתונים)
+intent.putExtra("name", "דני") // לוקח "מזוודות" לדרך (הנתונים)
 startActivity(intent)
 
 // דרך 2: Intent גלוי-מרומז – אומרים רק מה לעשות והמערכת מוצאת מי יעשה
 val web = Intent(Intent.ACTION_VIEW, Uri.parse("https://developer.android.com"))
-startActivity(web)   // המערכת תפתח את הדפדפן (או תבקש ממך לבחור)
+startActivity(web) // המערכת תפתח את הדפדפן (או תבקש ממך לבחור)
 \end{lstlisting}
+\end{LTR}
 
 לשתי הדרכים שימושים שונים: מפורשת – למעברים בין מסכים בתוך האפליקציה שלכם; מרומזת – להפעלת יכולות של המערכת או של אפליקציות אחרות (פתיחת דף אינטרנט, שיחה, שיתוף). בפרויקט Compose, בתוך Composable משיגים את ה-Context עם LocalContext.current, ואז אפשר להריץ startActivity.
 
@@ -85,21 +87,23 @@ startActivity(web)   // המערכת תפתח את הדפדפן (או תבקש �
 
 לכל אפליקציה אמיתית יש כמה מסכים. פתרון הניווט הרשמי המומלץ ל-Compose הוא Navigation Compose (ספריית התלות androidx.navigation):
 
+\begin{LTR}
 \begin{lstlisting}[language=Kotlin]
 val navController = rememberNavController()
 
 NavHost(navController, startDestination = "home") {
-    composable("home") { HomeScreen(navController) }
-    composable("detail/{name}") { entry ->
-        val name = entry.arguments?.getString("name")
-        DetailScreen(name ?: "לא ידוע")
-    }
+ composable("home") { HomeScreen(navController) }
+ composable("detail/{name}") { entry ->
+ val name = entry.arguments?.getString("name")
+ DetailScreen(name ?: "לא ידוע")
+ }
 }
 
 // כדי לנווט מתוך המסך:
-navController.navigate("detail/דני")     // עם פרמטר
-navController.popBackStack()              // חזרה למסך הקודם
+navController.navigate("detail/דני") // עם פרמטר
+navController.popBackStack() // חזרה למסך הקודם
 \end{lstlisting}
+\end{LTR}
 
 \begin{tcbinfo}{טיפ: מה עושים כשהמסכים מתרבים?}
 כשהפרויקט גדל, רכזו את כל נתיבי המסכים בקובץ אחד (למשל AppNavGraph.kt) לניהול אחיד – אל תפזרו את הלוגיקה של “לאן עוברים” בין המסכים. זהו הצעד הראשון מ“רץ” אל “ניתן לתחזוקה”.
@@ -127,3 +131,5 @@ navController.popBackStack()              // חזרה למסך הקודם
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}מצאתם שגיאה בפרק זה?דיווחו בדף התיקונים— נתיב לא מעודכן, עובדה שגויה, ניסוח לא ברור: הכל קבל. אפשר גם לכתוב בקבוצת QQ 1074995524.\end{center}

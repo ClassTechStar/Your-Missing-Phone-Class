@@ -10,23 +10,25 @@ Lo sviluppo delle interfacce all'antica è “imperativo”: dici al sistema “
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {      // body: descrive "come appare lo schermo"
-        VStack {               // disposizione verticale
-            Text("Ciao, mondo!")
-                .font(.largeTitle)      // modificatore: titolo grande
-            Button("Toccami") {
-                print("cliccato")
-            }
-            .buttonStyle(.borderedProminent)  // pulsante blu pieno
-        }
-        .padding()
-    }
+ var body: some View { // body: descrive "come appare lo schermo"
+ VStack { // disposizione verticale
+ Text("Ciao, mondo!")
+ .font(.largeTitle) // modificatore: titolo grande
+ Button("Toccami") {
+ print("cliccato")
+ }
+ .buttonStyle(.borderedProminent) // pulsante blu pieno
+ }
+ .padding()
+ }
 }
 \end{lstlisting}
 
 Punti chiave: una vista è uno struct conforme al protocollo View, la proprietà body descrive l'interfaccia, e i .modificatori() si concatenano a catena come una “truccatura”. Questo è tutto il fondamento di SwiftUI.
 
-\booksection{Le viste di base: testo, pulsanti, campi di input, immagini}
+\begin{enumerate}
+  \item Le viste di base: testo, pulsanti, campi di input, immagini
+\end{enumerate}
 
 \begin{center}
 \begin{tabularx}{\linewidth}{|X|X|X|}
@@ -50,22 +52,22 @@ Nota bene Image(systemName:): Apple include la libreria di icone SF Symbols (mig
 \begin{itemize}
   \item VStack: dispone in verticale (come la fila alla mensa);
   \item HStack: dispone in orizzontale (come sedersi fianco a fianco);
-  \item ZStack: sovrappone (come carte da gioco impilate, ideale per badge e coperture).
+  \item ZStack: sovrappone (come carte da gioco impilate, ideale per badge e coperture)
 \end{itemize}
 
 \begin{lstlisting}[language=Swift]
 VStack(alignment: .leading, spacing: 12) {
-    HStack {
-        Text("Conto")
-        Spacer()                 // spazio elastico: spinge la parte destra al bordo
-        Text("-25.5 yuan").foregroundColor(.red)
-    }
-    Divider()                    // divisore
-    Text("Nota: pranzo")
+ HStack {
+ Text("Conto")
+ Spacer() // spazio elastico: spinge la parte destra al bordo
+ Text("-25.5 yuan").foregroundColor(.red)
+ }
+ Divider() // divisore
+ Text("Nota: pranzo")
 }
-.padding(16)                     // margine su tutti i lati
+.padding(16) // margine su tutti i lati
 .background(Color(.systemGray6)) // sfondo grigio chiaro
-.cornerRadius(12)                // angoli arrotondati
+.cornerRadius(12) // angoli arrotondati
 
 // L'ordine dei modificatori conta: prima padding poi background, lo sfondo non include il margine
 \end{lstlisting}
@@ -81,16 +83,16 @@ Un'interfaccia statica è noiosa. La regola di SwiftUI: l'interfaccia rispecchia
 
 \begin{lstlisting}[language=Swift]
 struct CounterView: View {
-    @State private var count = 0   // @State: se questo valore cambia, ridisegna
+ @State private var count = 0 // @State: se questo valore cambia, ridisegna
 
-    var body: some View {
-        VStack {
-            Text("Hai toccato \(count) volte")
-            Button("Toccami +1") {
-                count += 1          // cambia lo stato; l'interfaccia si aggiorna da sola
-            }
-        }
-    }
+ var body: some View {
+ VStack {
+ Text("Hai toccato \(count) volte")
+ Button("Toccami +1") {
+ count += 1 // cambia lo stato; l'interfaccia si aggiorna da sola
+ }
+ }
+ }
 }
 \end{lstlisting}
 
@@ -98,13 +100,13 @@ I campi di input usano il “binding bidirezionale”: il simbolo \$ passa insie
 
 \begin{lstlisting}[language=Swift]
 struct InputView: View {
-    @State private var text = ""
+ @State private var text = ""
 
-    var body: some View {
-        TextField("Scrivi qualcosa", text: $text)  // $ binding bidirezionale
-            .textFieldStyle(.roundedBorder)
-        Text("Hai digitato: \(text)")   // si aggiorna in tempo reale
-    }
+ var body: some View {
+ TextField("Scrivi qualcosa", text: $text) // $ binding bidirezionale
+ .textFieldStyle(.roundedBorder)
+ Text("Hai digitato: \(text)") // si aggiorna in tempo reale
+ }
 }
 \end{lstlisting}
 
@@ -118,30 +120,32 @@ L'interfaccia si ridisegna da sola (body ricalcolato)
 
 \begin{center}\small\color{gray}Figura 3: il flusso di dati a senso unico “stato interfaccia” di SwiftUI\end{center}
 
-\booksection{Anteprime, tema e animazioni: i “potenziamenti” di SwiftUI}
+\begin{enumerate}
+  \item Anteprime, tema e animazioni: i "potenziamenti" di SwiftUI
+\end{enumerate}
 
 \begin{itemize}
   \item La macro \#Preview: aggiungi in fondo al file \#Preview \{ ContentView() \} e il canvas a destra esegue il rendering in tempo reale: modifichi il codice e vedi subito l'effetto;
   \item Modalità scura gratis: usa i colori di sistema (Color(.systemGray6), .primary) invece dei colori fissi e l'adattamento alla modalità scura avviene da solo, senza scrivere una riga in più;
-  \item Animazioni in una riga: withAnimation \{ count += 1 \} oppure aggiungi .animation(.default, value: count) alla vista: transizioni scorrevoli al punto giusto.
+  \item Animazioni in una riga: withAnimation \{ count += 1 \} oppure aggiungi .animation(.default, value: count) alla vista: transizioni scorrevoli al punto giusto
 \end{itemize}
 
 \begin{lstlisting}[language=Swift]
 struct AnimatedHeartView: View {
-    @State private var liked = false
+ @State private var liked = false
 
-    var body: some View {
-        Button {
-            withAnimation(.spring(duration: 0.4)) {
-                liked.toggle()
-            }
-        } label: {
-            Image(systemName: liked ? "heart.fill" : "heart")
-                .font(.system(size: 48))
-                .foregroundColor(liked ? .red : .gray)
-                .scaleEffect(liked ? 1.3 : 1.0)
-        }
-    }
+ var body: some View {
+ Button {
+ withAnimation(.spring(duration: 0.4)) {
+ liked.toggle()
+ }
+ } label: {
+ Image(systemName: liked ? "heart.fill" : "heart")
+ .font(.system(size: 48))
+ .foregroundColor(liked ? .red : .gray)
+ .scaleEffect(liked ? 1.3 : 1.0)
+ }
+ }
 }
 \end{lstlisting}
 
@@ -151,7 +155,9 @@ Il difetto tipico dei principianti è “mettersi a dibattere le animazioni prim
 \end{tcbinfo}
 
 \begin{tcbpractice}{Mettiti alla prova: crea un "pulsante dell'umore"}
-\booksection{Scheda rapida dei modificatori più usati: una pagina a portata di mano e l'interfaccia non è più un problema}
+\begin{enumerate}
+  \item Scheda rapida dei modificatori più usati: una pagina a portata di mano e l'interfaccia non è più un problema
+\end{enumerate}
 
 \begin{center}
 \begin{tabularx}{\linewidth}{|X|X|}
@@ -164,7 +170,7 @@ Colore di sfondo & \texttt{.\allowbreak background(Color(.\allowbreak systemGray
 Carattere e corpo & \texttt{.\allowbreak font(.\allowbreak title.\allowbreak bold())}/\texttt{.\allowbreak font(.\allowbreak system(size: 20))} \tabularnewline
 Colore in primo piano (testo/icone) & \texttt{.\allowbreak foregroundColor(.\allowbreak red)} \tabularnewline
 Riempi la larghezza & \texttt{.\allowbreak frame(maxWidth: .\allowbreak infinity)} \tabularnewline
-Dimensione fissa & \texttt{.\allowbreak frame(width: 100, height: 44)} \tabularnewline
+Dimensione fissa & \texttt{.\allowbreak frame(width:100, height: 44)} \tabularnewline
 Allineamento & \texttt{VStack(alignment: .\allowbreak leading)} \tabularnewline
 Trasparenza & \texttt{.\allowbreak opacity(0.\allowbreak 6)} \tabularnewline
 Ombra & \texttt{.\allowbreak shadow(radius: 5)} \tabularnewline
@@ -193,3 +199,5 @@ Trasforma il progetto modello in un selettore d'umore: un pulsante che a ogni to
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Trovato un errore in questo capitolo?Segnalalo sulla pagina delle correzioni— percorso superato, fatto impreciso, frase poco chiara: tutto benvenuto. Puoi anche scrivere nel gruppo QQ 1074995524.\end{center}

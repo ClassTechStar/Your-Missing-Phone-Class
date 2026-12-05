@@ -23,7 +23,7 @@ Capire i principi di crittografia del gestore di password aiuta a giudicare se u
 
 \booksubsection{Crittografia AES-256}
 
-AES (Advanced Encryption Standard) è uno standard di crittografia simmetrica riconosciuto dal NIST (National Institute of Standards and Technology) ed è ampiamente usato da banche, esercito e governi. “256” indica una chiave di 256 bit: per forzarla bruta occorrerebbe, in teoria, un tempo superiore all'età dell'universo. I principali gestori di password (1Password, Bitwarden, KeePass ecc.) usano AES-256 per cifrare la tua cassaforte.
+AES (Advanced Encryption Standard) è uno standard di crittografia simmetrica riconosciuto dal NIST, (National Institute of Standards and Technology) ed è ampiamente usato da banche, esercito e governi. “256” indica una chiave di 256 bit: per forzarla bruta occorrerebbe, in teoria, un tempo superiore all'età dell'universo. I principali gestori di password (1Password, Bitwarden, KeePass ecc.) usano AES-256 per cifrare la tua cassaforte.
 
 \booksubsection{Architettura Zero-Knowledge}
 
@@ -111,7 +111,7 @@ Il sito\href{https://haveibeenpwned.com}{haveibeenpwned.com}, gestito dal ricerc
 
 \begin{enumerate}
   \item Inserire l'email per verificare se il tuo account è stato esposto in una violazione.
-  \item Usare la funzione Pwned Passwords per verificare se una password è nei database noti di fughe di dati (i gestori di password e i browser hanno già integrato questa query).
+  \item Usare la funzione Pwned Passwords per verificare se una password è nei database noti di fughe di dati, (i gestori di password e i browser hanno già integrato questa query).
 \end{enumerate}
 
 Se una password è presente nel database delle fughe,\textbf{per quanto complessa possa sembrare, va sostituita immediatamente}: gli attacchi a dizionario proveranno per primi queste password note.
@@ -321,7 +321,7 @@ La versione gratuita di Bitwarden supporta la condivisione di password tra singo
 \end{itemize}
 
 \begin{tcbinfo}{Rapporto qualità-prezzo di 1Password Famiglia}
-1Password Families costa circa 4,99 dollari al mese e supporta fino a 5 membri della famiglia; ciascuno ha una cassaforte personale + 4 casseforti condivise. A persona sono meno di 1 dollaro al mese: è la soluzione con la migliore esperienza di condivisione familiare oggi disponibile. La versione famiglia di Bitwarden a 10 dollari all'anno supporta 6 persone ed è più economica, ma l'interfaccia è leggermente inferiore.
+1Password Families costa circa 4,99 dollari al mese e supporta fino a 5 membri della famiglia. Ciascuno ha una cassaforte personale + 4 casseforti condivise. A persona sono meno di 1 dollaro al mese: è la soluzione con la migliore esperienza di condivisione familiare oggi disponibile. La versione famiglia di Bitwarden a 10 dollari all'anno supporta 6 persone ed è più economica, ma l'interfaccia è leggermente inferiore.
 
 \end{tcbinfo}
 
@@ -391,3 +391,24 @@ Il gestore di password è comodo ma comporta anche rischi: se la password princi
 \end{enumerate}
 
 \end{tcbpractice}
+
+\begin{tcbsummary}{In sintesi}
+\begin{itemize}
+  \item Con un password manager basta ricordare una master password
+  \item Bitwarden è open source e gratuito, 1Password offre la miglior esperienza
+  \item La master password deve essere lunga e complessa, con 2FA attiva
+  \item Fai regolarmente un audit di sicurezza delle password
+  \item Architettura a conoscenza zero: nemmeno il fornitore vede le tue password; la cifratura avviene in locale
+  \item AES-256 + derivazione PBKDF2/Argon2 sono la pietra angolare della sicurezza di un archivio password
+  \item La lezione dell’incidente LastPass 2022: i più esposti sono gli utenti con master password deboli
+  \item La forza della password è “l’entropia”: lunghezza + casualità valgono più dei simboli complicati
+  \item HaveIBeenPwned verifica le fughe di dati, 1Password Watchtower monitora gli incidenti
+  \item Le Passkey si fondano su FIDO2/WebAuthn: immuni al phishing, nessuna password trasmessa
+  \item Sincronizzazione Passkey su più dispositivi: portachiavi iCloud/Google Password Manager la supportano già
+  \item Le chiavi hardware (YubiKey/Titan) resistono a phishing e SIM swap: ideali per chi è più esposto
+  \item Cassaforti condivise 1Password + accesso di emergenza Bitwarden rendono più sicura la condivisione in famiglia e in team
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}Trovato un errore in questo capitolo?Segnalalo sulla pagina delle correzioni— percorso superato, fatto impreciso, frase poco chiara: tutto benvenuto. Puoi anche scrivere nel gruppo QQ 1074995524.\end{center}

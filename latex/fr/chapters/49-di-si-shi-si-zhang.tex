@@ -2,13 +2,15 @@
 
 \chapterintro{La théorie est terminée, place à la pratique. Ce chapitre n'est pas un simple tutoriel à recopier : c'est une méthode de terrain pour apprendre « comment penser, comment demander, comment vérifier ». À travers trois projets de difficulté croissante, nous verrons tout le cheminement, du besoin au produit fini. Quel que soit l'outil que tu utilises, ce processus s'applique.}
 
-\booksection{Projet 1 : un mini-site d'outils personnels (niveau débutant)}
+\begin{enumerate}
+  \item Projet 1 : un mini-site d'outils personnels (niveau débutant)
+\end{enumerate}
 
 \booksubsection{Réfléchir au besoin}
 
 Objectif : créer une page web d'outils personnels qui présente l'accès à 3 ou 4 petits outils pratiques. C'est un projet purement front-end, sans back-end ni base de données. L'important n'est pas la complexité des outils, mais de vivre le parcours complet « du besoin au produit fini ».
 
-Selon les cinq éléments du besoin : Who — un usage personnel. What — une page web présentant l'accès aux outils. Why — regrouper les outils du quotidien sur une seule page, faciles d'accès. How — un fichier unique HTML+CSS+JS, sans framework. Constraint — à réaliser en 30 minutes, sans déploiement.
+Selon les cinq éléments du besoin : Who — un usage personnel. What, une page web présentant l'accès aux outils. Why, regrouper les outils du quotidien sur une seule page, faciles d'accès. How, un fichier unique HTML+CSS+JS, sans framework. Constraint: à réaliser en 30 minutes, sans déploiement.
 
 \booksubsection{Donner les instructions}
 
@@ -19,10 +21,10 @@ Crée une page web personnelle d'outils avec ces exigences :
 1. HTML en un seul fichier (CSS et JS en ligne), sans framework
 2. Thème sombre, style moderne et minimaliste
 3. Affiche 4 cartes d'accès aux outils :
-   - Résumeur de texte
-   - Compteur de mots
-   - Sélecteur de couleur
-   - Générateur de QR codes
+ - Résumeur de texte
+ - Compteur de mots
+ - Sélecteur de couleur
+ - Générateur de QR codes
 4. Chaque carte avec icône, titre et description courte
 5. Les cartes ont une animation au survol
 6. Mise en page responsive, utilisable sur mobile
@@ -36,7 +38,9 @@ Quand l'IA fournit le code, fais la réception avec les trois niveaux de vérifi
 
 Si tu veux aussi implémenter la fonction d'un outil (et pas seulement son accès), procède par étapes — ajoute la fonction d'un outil, vérifie, puis ajoute le suivant. C'est l'application concrète de la stratégie des « petits pas rapides ».
 
-\booksection{Projet 2 : une application de comptabilité full-stack (niveau intermédiaire)}
+\begin{enumerate}
+  \item Projet 2 : une application de comptabilité full-stack (niveau intermédiaire)
+\end{enumerate}
 
 \booksubsection{Réflexion sur le besoin et PRD}
 
@@ -82,32 +86,34 @@ Exigences :
 1. Serveur Express, port 3001
 2. Base de données SQLite, table records
 3. Champs de la table records :
-   id (TEXT PRIMARY KEY)
-   amount (REAL)
-   type (TEXT: 'income'|'expense')
-   category (TEXT)
-   note (TEXT)
-   date (TEXT: YYYY-MM-DD)
+ id (TEXT PRIMARY KEY)
+ amount (REAL)
+ type (TEXT: 'income'|'expense')
+ category (TEXT)
+ note (TEXT)
+ date (TEXT: YYYY-MM-DD)
 4. Endpoints CRUD :
-   GET /api/records - récupérer toutes les entrées
-   POST /api/records - ajouter une entrée
-   PUT /api/records/:id - mettre à jour une entrée
-   DELETE /api/records/:id - supprimer une entrée
+ GET /api/records - récupérer toutes les entrées
+ POST /api/records - ajouter une entrée
+ PUT /api/records/:id - mettre à jour une entrée
+ DELETE /api/records/:id - supprimer une entrée
 5. Middleware de gestion des erreurs
 Donne la structure complète du code backend.
 \end{lstlisting}
 
-Note ce qui fait la force de cette instruction : elle décrit uniquement l'étape en cours (le squelette back-end), sans y mêler de besoins front-end ; elle liste clairement les champs et les points d'entrée (assez de contraintes pour l'IA), tout en laissant le détail de l'implémentation à l'IA ; elle suit le principe « Goal-Driven Execution » — dire « quoi faire » plutôt que « comment faire ».
+Note ce qui fait la force de cette instruction : elle décrit uniquement l'étape en cours (le squelette back-end), sans y mêler de besoins front-end ; elle liste clairement les champs et les points d'entrée (assez de contraintes pour l'IA), tout en laissant le détail de l'implémentation à l'IA ; elle suit le principe « Goal-Driven Execution », dire « quoi faire » plutôt que « comment faire ».
 
 Dès que l'IA fournit le code, vérifie aussitôt : lance le serveur et teste chaque point d'entrée avec curl ou Postman. Une fois tout confirmé, ouvre une nouvelle conversation pour l'étape 2 (les pages de base du front-end). Chaque étape suit la boucle « instruction - vérification - nouvelle conversation ».
 
-\booksection{Projet 3 : une application augmentée par l'IA (niveau avancé)}
+\begin{enumerate}
+  \item Projet 3 : une application augmentée par l'IA (niveau avancé)
+\end{enumerate}
 
 \booksubsection{Concevoir le projet}
 
-Objectif : une application connectée à l'API d'un grand modèle — par exemple un « assistant d'apprentissage IA » : l'utilisateur saisit un contenu à étudier, et l'IA produit un résumé, relie les notions entre elles et recommande des ressources. La particularité de ce projet : ton application appelle elle-même l'IA, et tu dois gérer l'appel d'API, l'ingénierie des prompts, la gestion des erreurs et autres nouveaux défis.
+Objectif : une application connectée à l'API d'un grand modèle, par exemple un « assistant d'apprentissage IA » : l'utilisateur saisit un contenu à étudier, et l'IA produit un résumé, relie les notions entre elles et recommande des ressources. La particularité de ce projet : ton application appelle elle-même l'IA, et tu dois gérer l'appel d'API, l'ingénierie des prompts, la gestion des erreurs et autres nouveaux défis.
 
-La leçon la plus importante de ce projet : quand tu « utilises l'IA pour écrire le code qui appelle l'IA », l'ingénierie des prompts demande une attention toute particulière. Les prompts que ton application envoie à l'API du grand modèle doivent eux aussi suivre les principes vus dans ce guide — clarté, concision, orientation objectif.
+La leçon la plus importante de ce projet : quand tu « utilises l'IA pour écrire le code qui appelle l'IA », l'ingénierie des prompts demande une attention toute particulière. Les prompts que ton application envoie à l'API du grand modèle doivent eux aussi suivre les principes vus dans ce guide, clarté, concision, orientation objectif.
 
 \booksubsection{Les points techniques clés}
 
@@ -117,7 +123,7 @@ Ce projet soulève plusieurs points techniques que tu n'as pas rencontrés dans 
   \item Gestion des clés API : une clé ne doit jamais être codée en dur, gère-la via des variables d'environnement ;
   \item Traitement des réponses en flux : les réponses des grands modèles arrivent généralement en streaming, à afficher mot à mot ;
   \item Maîtrise de la consommation de tokens : les grands modèles facturent au token, il faut contrôler la consommation au niveau de l'application ;
-  \item Gestion des modèles de prompts : chaque fonction a son propre modèle de prompt, à organiser de façon structurée.
+  \item Gestion des modèles de prompts : chaque fonction a son propre modèle de prompt, à organiser de façon structurée
 \end{itemize}
 
 Tu peux confier tous ces points à l'IA, mais tu dois en comprendre le « pourquoi » : pourquoi une clé ne doit pas être codée en dur ? pourquoi des réponses en flux ? pourquoi contrôler la consommation de tokens ? C'est en comprenant le « pourquoi » que tu pourras juger si la solution de l'IA tient la route.
@@ -146,17 +152,19 @@ Quelle que soit la taille du projet, voici une liste de contrôle universelle po
 \begin{center}\small\color{gray}La liste de contrôle universelle de la programmation IA\end{center}
 
 \begin{tcbpractice}{Passe à l'action : termine le « projet 1 » cette semaine}
-Prends le « mini-site d'outils » de la section 1 du chapitre 44 comme ton premier devoir de programmation IA : 5 minutes pour les cinq éléments du besoin, envoie l'instruction à l'IA (n'importe quel outil fera l'affaire), puis fais la réception avec les trois niveaux de vérification. Tu as 30 minutes — et voilà ta première réalisation en programmation IA. Une fois terminé, garde-la précieusement : c'est le trophée de ton passage de « lecteur » à « praticien ».
+Prends le « mini-site d'outils » de la section 1 du chapitre 44 comme ton premier devoir de programmation IA : 5 minutes pour les cinq éléments du besoin, envoie l'instruction à l'IA (n'importe quel outil fera l'affaire), puis fais la réception avec les trois niveaux de vérification. Tu as 30 minutes: et voilà ta première réalisation en programmation IA. Une fois terminé, garde-la précieusement : c'est le trophée de ton passage de « lecteur » à « praticien ».
 
 \end{tcbpractice}
 
 \begin{tcbsummary}{L'essentiel du chapitre}
 \begin{itemize}
-  \item Projet 1 (débutant) : un site d'outils pur front-end — tout le parcours en 30 minutes
-  \item Projet 2 (intermédiaire) : une application de comptabilité full-stack — PRD + fichier mémoire + 5 étapes successives, chacune « utilisable »
-  \item Projet 3 (avancé) : un assistant d'apprentissage IA — écrire avec l'IA le code qui appelle l'IA, en soignant les prompts
+  \item Projet 1 (débutant) : un site d'outils pur front-end, tout le parcours en 30 minutes
+  \item Projet 2 (intermédiaire) : une application de comptabilité full-stack, PRD + fichier mémoire + 5 étapes successives, chacune « utilisable »
+  \item Projet 3 (avancé) : un assistant d'apprentissage IA, écrire avec l'IA le code qui appelle l'IA, en soignant les prompts
   \item Les huit étapes du processus universel : réflexion sur le besoin découpage PRD fichier mémoire implémentation pas à pas tests relecture itération
   \item Chaque étape suit la boucle « instruction - vérification - nouvelle conversation »
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Une erreur dans ce chapitre ?Signalez-la sur la page des errata— chemin obsolète, fait inexact, phrase confuse : tout est bienvenu. Vous pouvez aussi écrire dans le groupe QQ 1074995524.\end{center}

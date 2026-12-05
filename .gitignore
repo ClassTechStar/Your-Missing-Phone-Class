@@ -66,3 +66,11 @@ fonts/MiSans-Normal.ttf
 *.jks
 keystore.properties
 local.properties
+
+# LaTeX 中间文件与目录（由 bookkit latex 生成）
+latex/**/*.toc
+latex/**/*.aux
+latex/**/*.log
+latex/**/*.out
+latex/**/*.xdv
+

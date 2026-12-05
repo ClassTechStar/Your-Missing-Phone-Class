@@ -1,6 +1,6 @@
 \bookchapter{第六十二章：画面づくり——SwiftUI入門}
 
-\chapterintro{画面とは、ユーザーの目に触れるすべてです。SwiftUIはAppleが2019年に発表した宣言型UIフレームワーク——画面を「宣言」するだけで、描画、ダークモード対応、さまざまな画面への対応はシステムが自動で引き受けます。2026年のいま、SwiftUIは新規プロジェクトの圧倒的な主流です。この章では「お絵かき」を学びましょう。}
+\chapterintro{画面とは、ユーザーの目に触れるすべてです。SwiftUIはAppleが2019年に発表した宣言型UIフレームワーク，画面を「宣言」するだけで、描画、ダークモード対応、さまざまな画面への対応はシステムが自動で引き受けます。2026年のいま、SwiftUIは新規プロジェクトの圧倒的な主流です。この章では「お絵かき」を学びましょう。}
 
 \booksection{SwiftUIの考え方：宣言型であって命令型ではない}
 
@@ -10,17 +10,17 @@
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {      // body：「画面の見た目」を記述する
-        VStack {               // 縦に並べる
-            Text("こんにちは、世界！")
-                .font(.largeTitle)      // 修飾子：大きな見出し
-            Button("押して") {
-                print("押された")
-            }
-            .buttonStyle(.borderedProminent)  // 青い塗りつぶしボタン
-        }
-        .padding()
-    }
+ var body: some View { // body：「画面の見た目」を記述する
+ VStack { // 縦に並べる
+ Text("こんにちは、世界！")
+ .font(.largeTitle) // 修飾子：大きな見出し
+ Button("押して") {
+ print("押された")
+ }
+ .buttonStyle(.borderedProminent) // 青い塗りつぶしボタン
+ }
+ .padding()
+ }
 }
 \end{lstlisting}
 
@@ -43,7 +43,7 @@ Image & 画像を表示 & \texttt{Image(systemName: "star.\allowbreak fill")} \t
 
 \begin{center}\small\color{gray}SwiftUIの4大基本ビュー\end{center}
 
-Image(systemName:)に注目——AppleはSF Symbolsというアイコンライブラリを内蔵していて（数千個の無料アイコン）、“star.fill”のような名前を書くだけで、塗りつぶしの星がそのまま表示できます。これぞiOS開発の隠れた特典：画面づくりでは、ほぼアイコン素材探しが不要です。
+Image(systemName:)に注目：AppleはSF Symbolsというアイコンライブラリを内蔵していて（数千個の無料アイコン）、“star.fill”のような名前を書くだけで、塗りつぶしの星がそのまま表示できます。これぞiOS開発の隠れた特典：画面づくりでは、ほぼアイコン素材探しが不要です。
 
 \booksection{レイアウトの3点セット：VStack、HStack、ZStack}
 
@@ -55,23 +55,23 @@ Image(systemName:)に注目——AppleはSF Symbolsというアイコンライ�
 
 \begin{lstlisting}[language=Swift]
 VStack(alignment: .leading, spacing: 12) {
-    HStack {
-        Text("請求書")
-        Spacer()                 // 伸びる空間：右端まで押しやる
-        Text("-25.5 元").foregroundColor(.red)
-    }
-    Divider()                    // 区切り線
-    Text("メモ：昼ごはん")
+ HStack {
+ Text("請求書")
+ Spacer() // 伸びる空間：右端まで押しやる
+ Text("-25.5 元").foregroundColor(.red)
+ }
+ Divider() // 区切り線
+ Text("メモ：昼ごはん")
 }
-.padding(16)                     // 四方に余白
+.padding(16) // 四方に余白
 .background(Color(.systemGray6)) // 薄いグレーの地
-.cornerRadius(12)                // 角丸
+.cornerRadius(12) // 角丸
 
 // 修飾子の順番に意味がある：先にpadding、後にbackground。背景は余白を含まない
 \end{lstlisting}
 
 \begin{tcbwarn}{注意：モディファイアの順番には意味がある}
-padding(16).background(グレー)とbackground(グレー).padding(16)は結果が違います——前者は「余白を取ってから色を塗る」（背景に余白は含まれない）、後者は「色を塗ってから余白を取る」（背景に余白が含まれる）ためです。初心者にいちばんよくある「変な白いすき間」は、みんなここから来ています。迷ったら順番を入れ替えてみましょう。プレビューがすぐ答えを教えてくれます。
+padding(16).background(グレー)とbackground(グレー).padding(16)は結果が違います，前者は「余白を取ってから色を塗る」（背景に余白は含まれない）、後者は「色を塗ってから余白を取る」（背景に余白が含まれる）ためです。初心者にいちばんよくある「変な白いすき間」は、みんなここから来ています。迷ったら順番を入れ替えてみましょう。プレビューがすぐ答えを教えてくれます。
 
 \end{tcbwarn}
 
@@ -81,30 +81,30 @@ padding(16).background(グレー)とbackground(グレー).padding(16)は結果�
 
 \begin{lstlisting}[language=Swift]
 struct CounterView: View {
-    @State private var count = 0   // @State：この値が変わったら再描画
+ @State private var count = 0 // @State：この値が変わったら再描画
 
-    var body: some View {
-        VStack {
-            Text("\(count)回押しました")
-            Button("押して +1") {
-                count += 1          // 状態を変えると画面が自動更新
-            }
-        }
-    }
+ var body: some View {
+ VStack {
+ Text("\(count)回押しました")
+ Button("押して +1") {
+ count += 1 // 状態を変えると画面が自動更新
+ }
+ }
+ }
 }
 \end{lstlisting}
 
-入力欄には「双方向バインディング」を使います——\$マークが「値と書き換え権」をセットで渡してくれます：
+入力欄には「双方向バインディング」を使います，\$マークが「値と書き換え権」をセットで渡してくれます：
 
 \begin{lstlisting}[language=Swift]
 struct InputView: View {
-    @State private var text = ""
+ @State private var text = ""
 
-    var body: some View {
-        TextField("何か入力", text: $text)  // $による双方向バインディング
-            .textFieldStyle(.roundedBorder)
-        Text("入力した内容：\(text)")   // 入力中にリアルタイム更新
-    }
+ var body: some View {
+ TextField("何か入力", text: $text) // $による双方向バインディング
+ .textFieldStyle(.roundedBorder)
+ Text("入力した内容：\(text)") // 入力中にリアルタイム更新
+ }
 }
 \end{lstlisting}
 
@@ -121,32 +121,32 @@ SwiftUIが変化を検知
 \booksection{プレビュー、テーマ、アニメーション：SwiftUIの「裏ワザ」}
 
 \begin{itemize}
-  \item ファイルのいちばん下に\#Preview \{ ContentView() \}を足すと、右側のキャンバスがリアルタイムで描画——コードを直すと、見たままがそのまま反映されます。
+  \item ファイルのいちばん下に\#Preview \{ ContentView() \}を足すと、右側のキャンバスがリアルタイムで描画，コードを直すと、見たままがそのまま反映されます。
   \item ダークモードはタダ：色を直書きせず、システムカラー（Color(.systemGray6)、.primary）を使えばダークモードに自動で対応し、1行も追加で書く必要がありません。
-  \item アニメーションは1行でOK：withAnimation \{ count += 1 \}とするか、ビューに.animation(.default, value: count)を付ける——切り替えがぬるぬる滑らかに。
+  \item アニメーションは1行でOK：withAnimation \{ count += 1 \}とするか、ビューに.animation(.default, value: count)を付ける，切り替えがぬるぬる滑らかに。
 \end{itemize}
 
 \begin{lstlisting}[language=Swift]
 struct AnimatedHeartView: View {
-    @State private var liked = false
+ @State private var liked = false
 
-    var body: some View {
-        Button {
-            withAnimation(.spring(duration: 0.4)) {
-                liked.toggle()
-            }
-        } label: {
-            Image(systemName: liked ? "heart.fill" : "heart")
-                .font(.system(size: 48))
-                .foregroundColor(liked ? .red : .gray)
-                .scaleEffect(liked ? 1.3 : 1.0)
-        }
-    }
+ var body: some View {
+ Button {
+ withAnimation(.spring(duration: 0.4)) {
+ liked.toggle()
+ }
+ } label: {
+ Image(systemName: liked ? "heart.fill" : "heart")
+ .font(.system(size: 48))
+ .foregroundColor(liked ? .red : .gray)
+ .scaleEffect(liked ? 1.3 : 1.0)
+ }
+ }
 }
 \end{lstlisting}
 
 \begin{tcbinfo}{ワンポイント：まず機能、アニメーションはそのあと}
-初心者にありがちな失敗は「画面がまだ正しくできていないのに、アニメーションで悩み始める」こと。まず機能を通るようにして、動きは最後にまとめて足しましょう——アニメーションは華やかさの上乗せ、機能は困ったときの命綱です。これも私たちの一貫した「シンプル第一」の原則です。
+初心者にありがちな失敗は「画面がまだ正しくできていないのに、アニメーションで悩み始める」こと。まず機能を通るようにして、動きは最後にまとめて足しましょう，アニメーションは華やかさの上乗せ、機能は困ったときの命綱です。これも私たちの一貫した「シンプル第一」の原則です。
 
 \end{tcbinfo}
 
@@ -164,7 +164,7 @@ struct AnimatedHeartView: View {
 フォントと文字サイズ & \texttt{.\allowbreak font(.\allowbreak title.\allowbreak bold())}/\texttt{.\allowbreak font(.\allowbreak system(size: 20))} \tabularnewline
 前景色（文字／アイコン） & \texttt{.\allowbreak foregroundColor(.\allowbreak red)} \tabularnewline
 幅いっぱいに広げる & \texttt{.\allowbreak frame(maxWidth: .\allowbreak infinity)} \tabularnewline
-サイズを固定 & \texttt{.\allowbreak frame(width: 100, height: 44)} \tabularnewline
+サイズを固定 & \texttt{.\allowbreak frame(width:100, height: 44)} \tabularnewline
 そろえ方 & \texttt{VStack(alignment: .\allowbreak leading)} \tabularnewline
 不透明度 & \texttt{.\allowbreak opacity(0.\allowbreak 6)} \tabularnewline
 影 & \texttt{.\allowbreak shadow(radius: 5)} \tabularnewline
@@ -176,7 +176,7 @@ struct AnimatedHeartView: View {
 
 \begin{center}\small\color{gray}SwiftUIのよく使うモディファイア早見表\end{center}
 
-覚えられなくても大丈夫——このページは調べるためのもの。実際にいちばん使うのは、上の4つ：padding、角丸、背景、フォントです。
+覚えられなくても大丈夫，このページは調べるためのもの。実際にいちばん使うのは、上の4つ：padding、角丸、背景、フォントです。
 
 テンプレートプロジェクトを「気分チェンジャー」に改造しましょう：ボタンを1つ用意して、タップするたびにうれしい かなしい おこりの間をぐるぐる切り替え、文字と背景色も連動して変わるようにします。ヒント：3組（文字＋色）を配列に入れ、@Stateにインデックスを保存して、タップのたびに(index + 1) \% 3。できたら友だちに送って遊んでもらい、「え、アプリ作れるの？」という最初のリアクションをもらいましょう。
 
@@ -193,3 +193,5 @@ struct AnimatedHeartView: View {
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}この章に誤りがありましたら、勘誤ページへ（古いパス、違う事実、読みにくい表現、すべて歓迎）。QQ グループ 1074995524 でも報告できます。\end{center}

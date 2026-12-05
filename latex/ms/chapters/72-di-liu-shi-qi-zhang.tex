@@ -1,8 +1,10 @@
 \bookchapter{Bab 67: Penggilapan dan Penerbitan — Pengujian, Penyahpepijatan dan Muat Naik ke App Store}
 
-\chapterintro{App sudah siap, kemudian apa? Bab ini menjawab tiga perkara untuk 'dari boleh berjalan' kepada 'boleh dihantar': cara menyahpepiat dan mencari bug dengan cekap, cara menulis ujian untuk mencegah regresi, dan cara menghantar App ke App Store agar boleh dimuat turun oleh seluruh dunia. Muat naik bukan sekadar upacara — ia titik peralihan yang mengubah sesebuah karya menjadi produk.}
+\chapterintro{App sudah siap, kemudian apa? Bab ini menjawab tiga perkara untuk 'dari boleh berjalan' kepada 'boleh dihantar': cara menyahpepiat dan mencari bug dengan cekap, cara menulis ujian untuk mencegah regresi, dan cara menghantar App ke App Store agar boleh dimuat turun oleh seluruh dunia. Muat naik bukan sekadar upacara, ia titik peralihan yang mengubah sesebuah karya menjadi produk.}
 
-\booksection{Tiga senjata penyahpepijatan: print, titik sekatan, pratonton}
+\begin{enumerate}
+  \item Tiga senjata penyahpepijatan: print, titik sekatan, pratonton
+\end{enumerate}
 
 \begin{center}
 \begin{tabularx}{\linewidth}{|X|X|X|}
@@ -19,13 +21,13 @@ Pratonton SwiftUI + penyahpepijat & Melihat antara muka dan hierarki view secara
 \begin{center}\small\color{gray}Tiga senjata penyahpepijatan\end{center}
 
 \begin{tcbinfo}{Petua: Ranap, bagaimana membacanya?}
-Apabila Swift ranap, konsol mencetak 'Fatal error' beserta sebabnya, dan Xcode berhenti pada baris ralat sambil menyerlahkannya. Sejarah ranap pada peranti sebenar boleh dilihat di Xcode Window Organizer Crashes (memerlukan akaun berbayar). Utamakan mencari kata kunci 'ayat pertama sebab ralat + swiftui' — soalan yang tepat barulah mendapat jawapan yang tepat.
+Apabila Swift ranap, konsol mencetak 'Fatal error' beserta sebabnya, dan Xcode berhenti pada baris ralat sambil menyerlahkannya. Sejarah ranap pada peranti sebenar boleh dilihat di Xcode Window Organizer Crashes (memerlukan akaun berbayar). Utamakan mencari kata kunci 'ayat pertama sebab ralat + swiftui'. soalan yang tepat barulah mendapat jawapan yang tepat.
 
 \end{tcbinfo}
 
 \booksection{Pengujian: memberikan insurans kepada kod}
 
-Ujian manual tidak boleh diharap — selepas mengubah fungsi ini, fungsi lain rosak secara senyap. Ujian ialah 'ubat penyesalan' sekali gus 'baju tahan peluru'. iOS menggunakan rangka kerja XCTest, terdiri daripada dua jenis:
+Ujian manual tidak boleh diharap, selepas mengubah fungsi ini, fungsi lain rosak secara senyap. Ujian ialah 'ubat penyesalan' sekali gus 'baju tahan peluru'. iOS menggunakan rangka kerja XCTest, terdiri daripada dua jenis:
 
 \begin{center}
 \begin{tabularx}{\linewidth}{|X|X|X|X|}
@@ -46,21 +48,21 @@ import XCTest
 
 // Pisahkan logik "tukar rentetan jumlah kepada nombor" menjadi fungsi tulen
 func parseAmount(_ input: String) -> Double? {
-    guard let v = Double(input.trimmingCharacters(in: .whitespaces)),
-          v > 0 else { return nil }
-    return v
+ guard let v = Double(input.trimmingCharacters(in: .whitespaces)),
+ v > 0 else { return nil }
+ return v
 }
 
 final class AmountTests: XCTestCase {
-    func testEmptyInputReturnsNil() {
-        XCTAssertNil(parseAmount(""))
-    }
-    func testNegativeReturnsNil() {
-        XCTAssertNil(parseAmount("-5"))
-    }
-    func testNormalValueParses() {
-        XCTAssertEqual(parseAmount("12.5"), 12.5)
-    }
+ func testEmptyInputReturnsNil() {
+ XCTAssertNil(parseAmount(""))
+ }
+ func testNegativeReturnsNil() {
+ XCTAssertNil(parseAmount("-5"))
+ }
+ func testNormalValueParses() {
+ XCTAssertEqual(parseAmount("12.5"), 12.5)
+ }
 }
 \end{lstlisting}
 
@@ -68,7 +70,7 @@ Jalankan ujian: CmdU. Semua hijau barulah ubah kod, hati pun tenang. Pengesahan 
 
 \booksection{Pemeteraian dan pembungkusan: mencap 'cop' pada App}
 
-Setiap App iOS mesti dimeterai sebelum boleh dipasang — sebagai bukti 'pakej ini datang daripada anda dan tidak diganggu gugat'. Hubungan hierarkinya:
+Setiap App iOS mesti dimeterai sebelum boleh dipasang, sebagai bukti 'pakej ini datang daripada anda dan tidak diganggu gugat'. Hubungan hierarkinya:
 
 \begin{itemize}
   \item Peringkat pembelajaran: Apple ID percuma + pemeteraian automatik Xcode (Personal Team), boleh dijalankan pada peranti sebenar, perlu diperbaharui setiap 7 hari;
@@ -99,24 +101,28 @@ Naik ke kedai
 
 \begin{itemize}
   \item Pendaftaran: developer.apple.com, akaun individu 99 dolar AS/tahun;
-  \item Bahan: ikon (1024×1024, jangan sertakan sudut bulat — Apple memotongnya sendiri), tangkapan skrin (pelbagai saiz iPhone), huraian, pautan dasar privasi;
-  \item Soal selidik privasi: isytiharkan dengan jujur data apa yang dikumpul — buku rekod perbelanjaan yang tidak bersambung internet boleh menjawab 'tidak mengumpul sebarang data';
-  \item Semakan: penyerahan pertama sering menunggu 1-7 hari; jika ditolak, ubah satu demi satu mengikut 'nota semakan' — sebab penolakan Apple biasanya ditulis dengan sangat khusus, cukup ikut sahaja;
-  \item TestFlight: sebelum muat naik, kirim dahulu versi ujian kepada rakan untuk ujian dalaman (paling banyak 10000 orang), kumpulkan satu pusingan maklum balas barulah serahkan secara rasmi — sungguh berbau profesional.
+  \item Bahan: ikon (1024×1024, jangan sertakan sudut bulat, Apple memotongnya sendiri), tangkapan skrin (pelbagai saiz iPhone), huraian, pautan dasar privasi;
+  \item Soal selidik privasi: isytiharkan dengan jujur data apa yang dikumpul, buku rekod perbelanjaan yang tidak bersambung internet boleh menjawab 'tidak mengumpul sebarang data';
+  \item Semakan: penyerahan pertama sering menunggu 1-7 hari; jika ditolak, ubah satu demi satu mengikut 'nota semakan', sebab penolakan Apple biasanya ditulis dengan sangat khusus, cukup ikut sahaja;
+  \item TestFlight: sebelum muat naik, kirim dahulu versi ujian kepada rakan untuk ujian dalaman (paling banyak 10000 orang), kumpulkan satu pusingan maklum balas barulah serahkan secara rasmi, sungguh berbau profesional
 \end{itemize}
 
-\booksection{Cara membuat bahan kedai: tanggapan pertama menentukan muat turun}
+\begin{enumerate}
+  \item Cara membuat bahan kedai: tanggapan pertama menentukan muat turun
+\end{enumerate}
 
 Halaman kedai ialah etalase yang dilihat pengguna semasa 'membelah kedai'. Tiga bahan menentukan tanggapan pertama:
 
 \begin{itemize}
   \item Ikon: 1024×1024, jangan gunakan tangkapan skrin sambil lewa. Tiada kemahiran reka bentuk? Jana grafik ringkas dengan alat AI; barulah layak jika masih dapat dikenali dengan sekali pandang walaupun dikecilkan pada skrin utama;
-  \item Tangkapan skrin: sekurang-kurangnya 2 set (saiz utama iPhone), memaparkan senario fungsi paling teras; setiap satu disertai satu ayat teks berbahasa manusia ('catat sekelip mata' sepuluh kali lebih baik daripada 'penyelesaian pengurusan kewangan yang cekap');
-  \item Huraian: ayat pertama menjelaskan 'apa ini + untuk siapa'; jangan menimbunkan 'paling profesional, paling hebat' — kejujuran lebih berkesan daripada pembesaran.
+  \item Tangkapan skrin: sekurang-kurangnya 2 set (saiz utama iPhone), memaparkan senario fungsi paling teras; setiap satu disertai satu ayat teks berbahasa manusia ('catat sekelip mata' sepuluh kali lebih baik dari, pada 'penyelesaian pengurusan kewangan yang cekap');
+  \item Huraian: ayat pertama menjelaskan 'apa ini + untuk siapa'; jangan menimbunkan 'paling profesional, paling hebat', kejujuran lebih berkesan daripada pembesaran
 \end{itemize}
 
 \begin{tcbpractice}{Praktik: 'Hantar' buku rekod perbelanjaan sekali}
-\booksection{Senarai ringkas pelaporan ranap dan pengoptimuman prestasi}
+\begin{enumerate}
+  \item Senarai ringkas pelaporan ranap dan pengoptimuman prestasi
+\end{enumerate}
 
 Sebelum App dimuat naik, dua perkara ini wajar meluangkan setengah jam masing-masing:
 
@@ -130,7 +136,7 @@ App tidak ranap semasa anda menguji tidak bermakna ia tidak akan ranap pada tele
   \item Senarai guna LazyVStack / List: senarai panjang jangan gunakan VStack biasa secara keras — pemuatan malas ialah pelajaran pertama prestasi;
   \item Imej jangan paksa masuk imej asal: guna AsyncImage (imej jauh) dan cache sistem; imej asal 5MB cukup untuk membekukan model lama;
   \item Jangan lakukan kerja berat pada urutan utama: rangkaian dan fail besar semuanya melalui async/await;
-  \item Ukur dengan Instruments: penganalisis prestasi terbina dalam Xcode (Time Profiler, semakan kebocoran memori) — ukur dahulu, kemudian barulah optimumkan, jangan ikut perasaan.
+  \item Ukur dengan Instruments: penganalisis prestasi terbina dalam Xcode (Time Profiler, semakan kebocoran memori) — ukur dahulu, kemudian barulah optimumkan, jangan ikut perasaan
 \end{enumerate}
 
 (1) Tambah 3 ujian unit bagi logik seperti parseAmount (jalankan hijau dengan CmdU); (2) guna titik sekatan untuk menangkap sendiri satu ranap buatan sendiri dan membaikinya; (3) Product Archive bungkus satu pakej, melalui TestFlight jemput rakan untuk ujian dalaman; (4) ada kelapangan? Daftar akaun pembangun dan serahkan buku rekod perbelanjaan untuk dimuat naik benar-benar. Tiga langkah pertama boleh siap malam ini juga.
@@ -143,7 +149,21 @@ App tidak ranap semasa anda menguji tidak bermakna ia tidak akan ranap pada tele
   \item XCTest: ujian unit (CmdU) + ujian UI + ujian manual, sudah disediakan dalam templat
   \item Pemeteraian: akaun percuma pemeteraian automatik (diperbaharui setiap 7 hari); akaun berbayar diperlukan untuk pengedaran
   \item Pembungkusan: Generic iOS Device + Archive + Distribute; sijil wajib dibuat sandaran
-  \item Enam langkah muat naik: daftar bahan muat naik soal selidik privasi semakan terbit; ujian dalaman TestFlight dahulu
 \end{itemize}
 
+Enam langkah muat naik：
+
+\begin{enumerate}
+  \item daftar
+  \item bahan
+  \item muat naik
+  \item soal selidik privasi
+  \item semakan
+  \item terbit
+\end{enumerate}
+
+ujian dalaman TestFlight dahulu
+
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Jumpa ralat dalam bab ini?Laporkan di halaman ralat— laluan lapuk, fakta salah, ayat yang mengelirukan: semuanya dialtrexceka. Anda juga boleh menghubungi kami dalam kumpulan QQ 1074995524.\end{center}

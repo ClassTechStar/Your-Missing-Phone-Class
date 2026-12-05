@@ -22,45 +22,57 @@ Constraint (אילוצים) & להשלים תוך שבוע; תמיכה מיני�
 
 \begin{center}\small\color{gray}חמשת מרכיבי הדרישה של ספר החשבונות\end{center}
 
-ואז פרקו לצעדים קטנים שכל אחד מהם שימושי: (1) בניית שכבת נתונים ב-Room (שיהיה אפשר לשמור רשומה); (2) מסך רשימה (שיהיה אפשר לצפות בפירוט); (3) מסך הזנה (שיהיה אפשר להוסיף רשומה); (4) מחיקה ועריכה; (5) כרטיס סיכום חודשי. אחרי כל צעד, האפליקציה היא “דבר שאפשר ממש להשתמש בו”.
+ואז פרקו לצעדים קטנים שכל אחד מהם שימושי:
+
+\begin{enumerate}
+  \item בניית שכבת נתונים ב-Room (שיהיה אפשר לשמור רשומה);
+  \item מסך רשימה (שיהיה אפשר לצפות בפירוט);
+  \item מסך הזנה (שיהיה אפשר להוסיף רשומה);
+  \item מחיקה ועריכה;
+  \item כרטיס סיכום חודשי. אחרי כל צעד, האפליקציה היא "דבר שאפשר ממש להשתמש בו".
+\end{enumerate}
 
 \booksection{ב' שכבת הנתונים: לתת ל“רשומות” בית}
 
 קודם כול מגדירים איך נראית רשומה אחת – השדות צריכים להספיק, אבל בלי חמדנות:
 
+\begin{LTR}
 \begin{lstlisting}[language=Kotlin]
 @Entity(tableName = "records")
 data class Record(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val type: String,        // "income" הכנסה | "expense" הוצאה
-    val amount: Double,      // סכום (יואן)
-    val category: String,    // קטגוריה: אוכל, תחבורה, משכורת…
-    val note: String = "",   // הערה (רשות)
-    val date: String         // "2026-08-15"
+ @PrimaryKey(autoGenerate = true) val id: Long = 0,
+ val type: String, // "income" הכנסה | "expense" הוצאה
+ val amount: Double, // סכום (יואן)
+ val category: String, // קטגוריה: אוכל, תחבורה, משכורת…
+ val note: String = "", // הערה (רשות)
+ val date: String // "2026-08-15"
 )
 \end{lstlisting}
+\end{LTR}
 
 הוסיפו ב-Dao שתי שאילתות “לצורכי סטטיסטיקה” – זו הנשמה של ספר החשבונות:
 
+\begin{LTR}
 \begin{lstlisting}[language=Kotlin]
 @Dao
 interface RecordDao {
-    @Query("SELECT * FROM records ORDER BY date DESC, id DESC")
-    fun getAll(): Flow<List<Record>>
+ @Query("SELECT * FROM records ORDER BY date DESC, id DESC")
+ fun getAll(): Flow<List<Record>>
 
-    @Insert
-    suspend fun insert(record: Record)
+ @Insert
+ suspend fun insert(record: Record)
 
-    @Delete
-    suspend fun delete(record: Record)
+ @Delete
+ suspend fun delete(record: Record)
 
-    @Query("SELECT COALESCE(SUM(amount),0) FROM records WHERE type='income' AND date LIKE :month || '%'")
-    suspend fun monthIncome(month: String): Double   // month בפורמט "2026-08"
+ @Query("SELECT COALESCE(SUM(amount),0) FROM records WHERE type='income' AND date LIKE :month || '%'")
+ suspend fun monthIncome(month: String): Double // month בפורמט "2026-08"
 
-    @Query("SELECT COALESCE(SUM(amount),0) FROM records WHERE type='expense' AND date LIKE :month || '%'")
-    suspend fun monthExpense(month: String): Double
+ @Query("SELECT COALESCE(SUM(amount),0) FROM records WHERE type='expense' AND date LIKE :month || '%'")
+ suspend fun monthExpense(month: String): Double
 }
 \end{lstlisting}
+\end{LTR}
 
 \begin{tcbinfo}{טיפ: למה הסכום הוא Double?}
 אפליקציות פיננסיות קפדניות משתמשות ב-BigDecimal או ב-Int “שסופר באגורות” כדי להימנע משגיאות נקודה צפה (הבעיה הישנה של 0.1+0.2$\neq$0.3). לפרויקט תרגול Double מספיק; אם יום אחד תבנו מוצר פיננסי אמיתי, זכרו לעבור לספירה באגורות – זהו מוקש שדרכו בו אינספור מפתחים לפניכם.
@@ -79,26 +91,28 @@ Model (שכבת נתונים Room)
 
 \begin{center}\small\color{gray}איור 5: מבנה MVVM בשלוש שכבות – הנתונים זורמים בכיוון אחד, וכל שכבה נשארת בגבולותיה\end{center}
 
+\begin{LTR}
 \begin{lstlisting}[language=Kotlin]
 class RecordViewModel(private val dao: RecordDao) : ViewModel() {
 
-    // הופך את ה-Flow למצב שהממשק יכול לצפות בו
-    val records = dao.getAll()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), emptyList())
+ // הופך את ה-Flow למצב שהממשק יכול לצפות בו
+ val records = dao.getAll()
+ .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), emptyList())
 
-    // פעולות משתמש: קריאה לפונקציות suspend
-    fun addRecord(type: String, amount: Double, category: String, note: String, date: String) {
-        viewModelScope.launch {
-            dao.insert(Record(type = type, amount = amount,
-                category = category, note = note, date = date))
-        }
-    }
+ // פעולות משתמש: קריאה לפונקציות suspend
+ fun addRecord(type: String, amount: Double, category: String, note: String, date: String) {
+ viewModelScope.launch {
+ dao.insert(Record(type = type, amount = amount,
+ category = category, note = note, date = date))
+ }
+ }
 
-    fun deleteRecord(record: Record) {
-        viewModelScope.launch { dao.delete(record) }
-    }
+ fun deleteRecord(record: Record) {
+ viewModelScope.launch { dao.delete(record) }
+ }
 }
 \end{lstlisting}
+\end{LTR}
 
 במסך (Compose) משתמשים כך: val vm: RecordViewModel = viewModel(), ואז val list by vm.records.collectAsState() – ברגע שהנתונים משתנים הרשימה מתרעננת אוטומטית, בלי שתעשו דבר. זו העוצמה של השילוב בין MVVM + Flow + Compose.
 
@@ -106,39 +120,41 @@ class RecordViewModel(private val dao: RecordDao) : ViewModel() {
 
 במסך הרשימה משתמשים ב-LazyColumn (רשימה בטעינה עצלה) – גם עם הרבה מאוד נתונים, בלי קפאונים:
 
+\begin{LTR}
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun RecordListScreen(vm: RecordViewModel) {
-    val records by vm.records.collectAsState()
+ val records by vm.records.collectAsState()
 
-    Column {
-        // כרטיס הסיכום העליון (הכנסות - הוצאות = יתרה)
-        SummaryCard(records)
+ Column {
+ // כרטיס הסיכום העליון (הכנסות - הוצאות = יתרה)
+ SummaryCard(records)
 
-        // רשימת הרשומות
-        LazyColumn {
-            items(records, key = { it.id }) { record ->
-                RecordRow(record) { vm.deleteRecord(record) }
-            }
-        }
+ // רשימת הרשומות
+ LazyColumn {
+ items(records, key = { it.id }) { record ->
+ RecordRow(record) { vm.deleteRecord(record) }
+ }
+ }
 
-        // כפתור צף "רישום הוצאה"  פותח דיאלוג הזנה
-        FloatingActionButton(onClick = { showAddDialog = true }) {
-            Text("+")
-        }
-    }
+ // כפתור צף "רישום הוצאה"  פותח דיאלוג הזנה
+ FloatingActionButton(onClick = { showAddDialog = true }) {
+ Text("+")
+ }
+ }
 }
 
 @Composable
 fun RecordRow(record: Record, onDelete: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(12.dp)) {
-        Text(record.category, fontWeight = FontWeight.Bold)
-        Spacer(Modifier.weight(1f))
-        Text(if (record.type == "income") "+${record.amount}" else "-${record.amount}",
-             color = if (record.type == "income") Color(0xFF27AE60) else Color(0xFFC0392B))
-    }
+ Row(Modifier.fillMaxWidth().padding(12.dp)) {
+ Text(record.category, fontWeight = FontWeight.Bold)
+ Spacer(Modifier.weight(1f))
+ Text(if (record.type == "income") "+${record.amount}" else "-${record.amount}",
+ color = if (record.type == "income") Color(0xFF27AE60) else Color(0xFFC0392B))
+ }
 }
 \end{lstlisting}
+\end{LTR}
 
 להזנה הדרך הפשוטה ביותר היא AlertDialog (תיבת דו-שיח): כמה שדות קלט + מתג הכנסה/הוצאה + תפריט קטגוריות נפתח, ובלחיצה על אישור קוראים ל-vm.addRecord(...).
 
@@ -151,6 +167,7 @@ fun RecordRow(record: Record, onDelete: () -> Unit) {
 
 ספר חשבונות שיודע רק להוסיף ולא למחוק מתיישן אחרי שלושה ימים. הוסיפו שתי פעולות:
 
+\begin{LTR}
 \begin{lstlisting}[language=Kotlin]
 // מוסיפים שתי פונקציות ל-Dao:
 @Query("UPDATE records SET amount=:amount, category=:category, note=:note WHERE id=:id")
@@ -162,12 +179,11 @@ suspend fun deleteById(id: Long)
 // בממשק: לחיצה ארוכה על פריט פותחת תפריט "עריכה/מחיקה" (ב-Compose: DropdownMenu או AlertDialog)
 // לפני מחיקה עדיף דיאלוג אישור — "מחיקה בטעות" היא הדבר שמשתמשי אפליקציות הוצאות שונאים יותר מכול
 \end{lstlisting}
+\end{LTR}
 
 שני כללי ניסיון לפרטי האינטראקציה: למחיקה חובה אישור כפול (למנוע החלקת אצבע), ובעריכה כדאי למלא מראש את הערך המקורי (לתקן מילה אחת קל יותר מאשר להקליד הכול מחדש). אל תזלזלו בשני הפרטים האלה – תחושת המוצר בנויה בדיוק מפרטים כאלה.
 
 \booksection{ו' קבלת הפרויקט: בדיקה בשלוש שכבות + שני אתגרים למתקדמים}
-
-\booksection{ה' קבלת הפרויקט: בדיקה בשלוש שכבות + שני אתגרים למתקדמים}
 
 אחרי שהפרויקט מוכן, קבלו אותו לפי שלוש שכבות “תפקוד קצוות ארכיטקטורה”: האם אפשר לרשום, למחוק, והאם הנתונים נשארים אחרי פתיחה מחדש (תפקוד); האם הזנת 0 או מספר שלילי מפילה את האפליקציה, האם סיבוב מסך מאבד נתונים (קצוות); האם המסך והנתונים מעורבבים, האם יש ערכים מקובעים בקוד (ארכיטקטורה).
 
@@ -194,3 +210,5 @@ suspend fun deleteById(id: Long)
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}מצאתם שגיאה בפרק זה?דיווחו בדף התיקונים— נתיב לא מעודכן, עובדה שגויה, ניסוח לא ברור: הכל קבל. אפשר גם לכתוב בקבוצת QQ 1074995524.\end{center}

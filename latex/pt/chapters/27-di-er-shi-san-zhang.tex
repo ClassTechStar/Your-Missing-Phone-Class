@@ -1,6 +1,6 @@
-\bookchapter{Capítulo 23: Pensamento de programação e iniciação à automação}
+\bookchapter{Capítulo 23: Deixe o celular cuidar do trabalho repetitivo}
 
-\chapterintro{Nos dois capítulos anteriores, construímos uma “muralha de segurança” para o celular e também conhecemos seu “cérebro de IA” cada vez mais inteligente dentro dessas muralhas. Agora, vamos desbloquear uma das capacidades mais poderosas do celular: fazê-lo “pensar” como um programador e executar automaticamente as tarefas que você definir. Você pode dizer: “Mas eu não sei programar, o que isso tem a ver comigo?” Fique tranquilo — este capítulo não exige que você escreva uma única linha de código. Os celulares modernos já reduziram a barreira da “programação” a um nível de arrastar e soltar.}
+\chapterintro{Nos dois capítulos anteriores, construímos uma “muralha de segurança” para o celular e também conhecemos seu “cérebro de IA” cada vez mais inteligente dentro dessas muralhas. Agora, vamos desbloquear uma das capacidades mais poderosas do celular: fazê-lo “pensar” como um programador e executar automaticamente as tarefas que você definir. Você pode dizer: “Mas eu não sei programar. O que isso tem a ver comigo?” Fique tranquilo, este capítulo não exige que você escreva uma única linha de código. Os celulares modernos já reduziram a barreira da “programação” a um nível de arrastar e soltar.}
 
 \booksection{Afinal, o que é automação?}
 
@@ -16,7 +16,9 @@ Automação é essencialmente a cadeia lógica “se... então...”, o if-else 
   \item \textbf{Lógica intermediária}(opcional, mas poderosa): se a situação for A, faça X; caso contrário, faça Y. Por exemplo, "se for dia útil, toque podcast de notícias; se for fim de semana, toque música". Isso se chama ramificação condicional.
 \end{enumerate}
 
-\booksection{“Atalhos” do iOS — a ferramenta mágica de automação para usuários Apple}
+\begin{enumerate}
+  \item "Atalhos" do iOS — a ferramenta mágica de automação para usuários Apple
+\end{enumerate}
 
 O app “Atalhos” (Shortcuts) da Apple é um aplicativo nativo, não precisa baixar. Seu conceito central é montar várias operações como blocos de montar. Primeiro, alguns conceitos-chave:
 
@@ -64,7 +66,7 @@ Aqui estão alguns cenários clássicos e práticos do Tasker:
 \begin{itemize}
   \item \textbf{Ligar Wi-Fi automaticamente ao chegar em casa}: configurar gatilho como "conectar-se a uma torre de celular específica" (porque perto de casa você se conecta a torres fixas) tarefa "Ativar Wi-Fi". Sem usar GPS, sem gastar bateria — o celular liga o Wi-Fi automaticamente quando você entra no alcance do bairro.
   \item \textbf{Modo reunião}: gatilho "evento do calendário com 'reunião' no título" tarefa "Modo silencioso, desativar volume de mídia, responder automaticamente no WeChat (requer plugin)". Nunca mais se preocupe com o celular tocando durante uma reunião.
-  \item \textbf{Proteção ocular noturna}: gatilho "horário 22:00-06:00" tarefa "Ativar modo de proteção ocular, reduzir brilho para 20\%, colocar tela em preto e branco (modo escala de cinza)". A tela em preto e branco faz milagre contra o vício em vídeos curtos — quando a imagem fica cinza, você perde a vontade de rolar.
+  \item \textbf{Proteção ocular noturna}: gatilho "horário 22:00-06:00" tarefa "Ativar modo de proteção ocular, reduzir brilho para 20\%, colocar tela em preto e branco (modo escala de cinza)". A tela em preto e branco faz milagre contra o vício em vídeos curtos, quando a imagem fica cinza, você perde a vontade de rolar.
   \item \textbf{Auto podcast ao conectar fone de ouvido}: gatilho "fone de ouvido com fio conectado / fone Bluetooth conectado" tarefa "Abrir app Xiaoyuzhou e começar a tocar o episódio mais recente". Coloque o fone e já comece a ouvir, sem precisar desbloquear o celular e procurar o app.
 \end{itemize}
 
@@ -89,10 +91,10 @@ Isso tudo parece avançado, mas na verdade, se você dominar os dois conceitos b
 Fazer automação não é sempre um mar de rosas. Aqui estão algumas armadilhas que já passei para você não precisar passar:
 
 \begin{itemize}
-  \item \textbf{Gatilho por localização pode falhar}: o gatilho "Chegar/Sair do local" no iOS usa tecnologia de geofencing, e a precisão depende do sinal GPS e da otimização do sistema. Às vezes você já chegou em casa há 10 minutos e o gatilho ainda não disparou. Recomenda-se usar gatilho por conexão Wi-Fi ou torre de celular em vez de localização — mais confiável e econômico em bateria.
+  \item \textbf{Gatilho por localização pode falhar}: o gatilho "Chegar/Sair do local" no iOS usa tecnologia de geofencing, e a precisão depende do sinal GPS e da otimização do sistema. Às vezes você já chegou em casa há 10 minutos e o gatilho ainda não disparou. Recomenda-se usar gatilho por conexão Wi-Fi ou torre de celular em vez de localização: mais confiável e econômico em bateria.
   \item \textbf{As "Automações" dos Atalhos precisam de autorização}: no iOS, a maioria dos gatilhos na aba "Automação" precisa de confirmação manual para executar (mecanismo de segurança do iOS). Mas os gatilhos de conexão Wi-Fi, conexão Bluetooth e alarme parando podem ser executados de forma totalmente automática, sem confirmação.
   \item \textbf{Tasker precisa da permissão de acessibilidade}: muitas funções avançadas (como simular cliques) exigem o serviço de acessibilidade, o que faz o celular mostrar uma notificação persistente nas configurações. É um design de segurança do Android, não tem como remover.
-  \item \textbf{Não complique demais a automação}: ao começar, faça fluxos pequenos de "2-3 ações". Não tente criar um super fluxo de 20 passos de uma vez — você vai enlouquecer depurando.
+  \item \textbf{Não complique demais a automação}: ao começar, faça fluxos pequenos de "2-3 ações". Não tente criar um super fluxo de 20 passos de uma vez, você vai enlouquecer depurando.
 \end{itemize}
 
 \textbf{Dica: a postura correta para começar com automação}\par
@@ -100,7 +102,7 @@ Fazer automação não é sempre um mar de rosas. Aqui estão algumas armadilhas
 Primeiro, gaste 5 minutos pensando: quais são as 3 coisas que você mais repete no celular todo dia? Por exemplo, a rotina matinal, o hábito ao conectar fones Bluetooth, as configurações antes de sair de casa... Comece por essas pequenas tarefas de alta frequência e crie uma automação simples para cada uma. Mesmo que cada automação economize apenas 5 segundos, ao longo do tempo o acúmulo é significativo. E a satisfação depois de criar — vicia de verdade.
 
 \begin{tcbpractice}{Pratique: três desafios de automação para iniciantes}
-Escolha o mais adequado para você e complete — depois disso você já terá começado:
+Escolha o mais adequado para você e complete, depois disso você já terá começado:
 
 \begin{enumerate}
   \item \textbf{Desafio 1: Automação de bom dia}: iOS: no app Atalhos, Novo atalho Adicionar "Obter clima atual" "Ler texto" "Abrir app" selecionando NetEase Music. Depois você pode dizer "Bom dia" para a Siri para acionar. Android: no Tasker, Nova tarefa Adicionar "Obter clima" "Ler" "Abrir app" definir gatilho para todo dia às 7:00.
@@ -118,3 +120,16 @@ Escolha o mais adequado para você e complete — depois disso você já terá c
 \end{itemize}
 
 \end{tcbinfo}
+
+\begin{tcbsummary}{Resumo do capítulo}
+\begin{itemize}
+  \item Elementos da automação: gatilho + ação + lógica de decisão opcional
+  \item Atalhos do iOS: rotina de bom-dia num toque, economia automática, despesas registradas por leitura de código
+  \item Android: clicadores automáticos (macros de tela), Tasker (a automação mais poderosa), MacroDroid (amigável a iniciantes)
+  \item Armadilhas: gatilhos de localização imprecisos, iOS não roda em automático sem confirmação manual, Tasker exige permissão de acessibilidade
+  \item Mentalidade de automação: transforme tarefas repetitivas em condição ação, e o celular vira seu assistente pessoal
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}Encontrou um erro neste capítulo?Reporte na página de erratas— caminho desatualizado, facto incorreto, frase confusa: tudo bem-vindo. Também pode escrever no grupo QQ 1074995524.\end{center}

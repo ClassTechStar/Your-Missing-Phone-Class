@@ -1,6 +1,6 @@
 \bookchapter{第六十五章：プロジェクト1——わたしの家計簿（ローカル版）}
 
-\chapterintro{あなたの初めての「まともなプロジェクト」へようこそ。この家計簿はネットにはつながりませんが、中身は一通り揃っています：1件の記録ができ、履歴が見られて、月ごとに集計できて、削除·編集もできます。完成すれば、「データ ロジック 画面」の全工程をひととおり歩いたことになります。コードをいきなり写すのは急がないで——まずよく考えてから手を動かす。それが私たちのいつもの原則です。}
+\chapterintro{あなたの初めての「まともなプロジェクト」へようこそ。この家計簿はネットにはつながりませんが、中身は一通り揃っています：1件の記録ができ、履歴が見られて、月ごとに集計できて、削除·編集もできます。完成すれば、「データ ロジック 画面」の全工程をひととおり歩いたことになります。コードをいきなり写すのは急がないで，まずよく考えてから手を動かす。それが私たちのいつもの原則です。}
 
 \booksection{要件を考える：まず5つの質問}
 
@@ -24,31 +24,31 @@ Constraint（制約） & 1週間で完成。iOS 17以上をサポート（SwiftD
 
 \booksection{データ層：記録に「家」を用意する}
 
-まず1件の記録がどんな形かを定義します——フィールドは十分に、でも欲張らない：
+まず1件の記録がどんな形かを定義します，フィールドは十分に、でも欲張らない：
 
 \begin{lstlisting}[language=Swift]
 import SwiftData
 
 @Model
 class Record {
-    var type: String      // "income" 収入 | "expense" 支出
-    var amount: Double    // 金額（元）
-    var category: String  // カテゴリー：食費、交通、給料……
-    var note: String      // メモ（任意）
-    var date: Date        // 記帳日
+ var type: String // "income" 収入 | "expense" 支出
+ var amount: Double // 金額（元）
+ var category: String // カテゴリー：食費、交通、給料……
+ var note: String // メモ（任意）
+ var date: Date // 記帳日
 
-    init(type: String, amount: Double, category: String, note: String = "", date: Date = Date()) {
-        self.type = type
-        self.amount = amount
-        self.category = category
-        self.note = note
-        self.date = date
-    }
+ init(type: String, amount: Double, category: String, note: String = "", date: Date = Date()) {
+ self.type = type
+ self.amount = amount
+ self.category = category
+ self.note = note
+ self.date = date
+ }
 }
 \end{lstlisting}
 
 \begin{tcbinfo}{ワンポイント：金額はなぜDouble？}
-本格的な金融アプリは、浮動小数点の誤差（0.1＋0.2$\neq$0.3という昔からの問題）を避けるためにDecimal（正確な十進数）を使います。練習用プロジェクトならDoubleで十分です。いつか本物の金融商品を作るときは、Decimalか「分単位のInt」に切り替えるのを忘れずに——これは先人たちが何度も踏んできた落とし穴です。
+本格的な金融アプリは、浮動小数点の誤差（0.1＋0.2$\neq$0.3という昔からの問題）を避けるためにDecimal（正確な十進数）を使います。練習用プロジェクトならDoubleで十分です。いつか本物の金融商品を作るときは、Decimalか「分単位のInt」に切り替えるのを忘れずに，これは先人たちが何度も踏んできた落とし穴です。
 
 \end{tcbinfo}
 
@@ -62,83 +62,83 @@ ViewModel（@Observableのロジック中枢）
 
 Model（SwiftDataのデータ層）
 
-\begin{center}\small\color{gray}図4：MVVMの3層構造——データは一方向に流れ、各層は互いに踏み込まない\end{center}
+\begin{center}\small\color{gray}図4：MVVMの3層構造，データは一方向に流れ、各層は互いに踏み込まない\end{center}
 
 \begin{lstlisting}[language=Swift]
 import Observation
 
 @Observable
 class RecordViewModel {
-    var records: [Record] = []
-    private let context: ModelContext
+ var records: [Record] = []
+ private let context: ModelContext
 
-    init(context: ModelContext) { self.context = context }
+ init(context: ModelContext) { self.context = context }
 
-    func load() {
-        // SwiftDataの#Predicateで絞り込み + 並べ替え
-        let descriptor = FetchDescriptor<Record>(
-            sortBy: [SortDescriptor(\.date, order: .reverse)]
-        )
-        records = (try? context.fetch(descriptor)) ?? []
-    }
+ func load() {
+ // SwiftDataの#Predicateで絞り込み + 並べ替え
+ let descriptor = FetchDescriptor<Record>(
+ sortBy: [SortDescriptor(\.date, order: .reverse)]
+ )
+ records = (try? context.fetch(descriptor)) ?? []
+ }
 
-    func add(type: String, amount: Double, category: String, note: String) {
-        let r = Record(type: type, amount: amount, category: category, note: note)
-        context.insert(r)
-        try? context.save()
-        load()                       // 読み込み直す。画面が更新される
-    }
+ func add(type: String, amount: Double, category: String, note: String) {
+ let r = Record(type: type, amount: amount, category: category, note: note)
+ context.insert(r)
+ try? context.save()
+ load() // 読み込み直す。画面が更新される
+ }
 
-    func delete(_ record: Record) {
-        context.delete(record)
-        try? context.save()
-        load()
-    }
+ func delete(_ record: Record) {
+ context.delete(record)
+ try? context.save()
+ load()
+ }
 }
 \end{lstlisting}
 
-画面の中で@State private var vm = RecordViewModel(...)としておき、vm.recordsをそのままリストに描画——データが変わると、画面も自動で更新されます。
+画面の中で@State private var vm = RecordViewModel(...)としておき、vm.recordsをそのままリストに描画，データが変わると、画面も自動で更新されます。
 
 \booksection{画面：リストページ＋入力ポップアップ}
 
 \begin{lstlisting}[language=Swift]
 struct RecordListView: View {
-    @State private var vm: RecordViewModel
-    @State private var showAdd = false
+ @State private var vm: RecordViewModel
+ @State private var showAdd = false
 
-    var body: some View {
-        NavigationStack {
-            List {
-                Section("今月の残高") {          // 集計カード
-                    SummaryRow(records: vm.records)
-                }
-                Section("明細") {
-                    ForEach(vm.records) { r in
-                        RecordRow(record: r)
-                    }
-                    .onDelete { idx in
-                        idx.forEach { vm.delete(vm.records[$0]) }
-                    }
-                }
-            }
-            .navigationTitle("私の家計簿")
-            .toolbar {
-                Button { showAdd = true } label: {
-                    Image(systemName: "plus")
-                }
-            }
-            .sheet(isPresented: $showAdd) {
-                AddRecordView(vm: vm)          // 入力ダイアログ
-            }
-        }
-    }
+ var body: some View {
+ NavigationStack {
+ List {
+ Section("今月の残高") { // 集計カード
+ SummaryRow(records: vm.records)
+ }
+ Section("明細") {
+ ForEach(vm.records) { r in
+ RecordRow(record: r)
+ }
+ .onDelete { idx in
+ idx.forEach { vm.delete(vm.records[$0]) }
+ }
+ }
+ }
+ .navigationTitle("私の家計簿")
+ .toolbar {
+ Button { showAdd = true } label: {
+ Image(systemName: "plus")
+ }
+ }
+ .sheet(isPresented: $showAdd) {
+ AddRecordView(vm: vm) // 入力ダイアログ
+ }
+ }
+ }
 }
 \end{lstlisting}
 
 入力ポップアップのポイント：金額入力欄のキーボードは.keyboardType(.decimalPad)（数字キーボード）。収入／支出はセグメントコントロール（Picker）で、カテゴリはメニューで選択。「保存」を押したらvm.add(...)を呼び、dismiss()で閉じます。
 
 \begin{tcbwarn}{注意：入力チェックの手抜きは禁物}
-金額入力欄は必ずチェックしましょう：空の値、負の数、“abc”のような不正な入力はすべてはじく（Double(text)で判定し、失敗するとnilが返ります）。アプリがクラッシュするいちばんよくある原因のひとつが、「ユーザーの入力をお行儀のいい子だと思い込む」ことです。忘れずに：ユーザーが入力したものは、すべて敵として審査する。
+金額入力欄は必ずチェックしましょう：空の値、負の数、“abc”のような不正な入力はすべてはじく「Double(text)で判定し、失敗するとnilが返ります」。アプリがクラッシュするいちばんよくある原因のひとつが、「ユーザーの入力をお行儀のいい子だと思い込む」ことです。忘れずに：ユーザーが入力したものは、すべて敵として審査する。
 
 \end{tcbwarn}
 
@@ -152,17 +152,17 @@ struct RecordListView: View {
 
 \begin{lstlisting}[language=Swift]
 func monthSummary(_ records: [Record]) -> (income: Double, expense: Double) {
-    let cal = Calendar.current
-    let monthRecords = records.filter {
-        cal.isDate($0.date, equalTo: Date(), toGranularity: .month)
-    }
-    let income = monthRecords
-        .filter { $0.type == "income" }
-        .reduce(0) { $0 + $1.amount }
-    let expense = monthRecords
-        .filter { $0.type == "expense" }
-        .reduce(0) { $0 + $1.amount }
-    return (income, expense)
+ let cal = Calendar.current
+ let monthRecords = records.filter {
+ cal.isDate($0.date, equalTo: Date(), toGranularity: .month)
+ }
+ let income = monthRecords
+ .filter { $0.type == "income" }
+ .reduce(0) { $0 + $1.amount }
+ let expense = monthRecords
+ .filter { $0.type == "expense" }
+ .reduce(0) { $0 + $1.amount }
+ return (income, expense)
 }
 \end{lstlisting}
 
@@ -174,7 +174,7 @@ func monthSummary(_ records: [Record]) -> (income: Double, expense: Double) {
 
 \begin{enumerate}
   \item カテゴリ別集計：「統計」タブを追加して、Swift Chartsでカテゴリ別支出を円グラフ／棒グラフに——Apple公式のグラフライブラリで、数行のコードでグラフが描けます。
-  \item iCloud同期：SwiftDataのiCloud同期は、設定をいくつか入れるだけ——帳簿がiPhone／iPadの間で自動同期されて、一気に「高級感」が出ます。
+  \item iCloud同期：SwiftDataのiCloud同期は、設定をいくつか入れるだけ，帳簿がiPhone／iPadの間で自動同期されて、一気に「高級感」が出ます。
 \end{enumerate}
 
 \begin{tcbpractice}{やってみよう：今週中に完成させる}
@@ -192,3 +192,5 @@ func monthSummary(_ records: [Record]) -> (income: Double, expense: Double) {
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}この章に誤りがありましたら、勘誤ページへ（古いパス、違う事実、読みにくい表現、すべて歓迎）。QQ グループ 1074995524 でも報告できます。\end{center}

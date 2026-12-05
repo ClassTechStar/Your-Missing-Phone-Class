@@ -1,4 +1,4 @@
-\booksection{נספח לפרק 20: Termux — סביבת טרמינל לינוקס ניידת על מכשירי Android}
+\booksection{נספח לפרק 20:Termux — סביבת טרמינל לינוקס ניידת על מכשירי Android}
 
 \chapterintro{אם נראה לך שמצב מפתח עדיין לא מספיק “הארדקור”, ואתה רוצה לחוות שורת פקודה מלאה של לינוקס על הטלפון שלך, אז Termux מיועד בדיוק עבורך. הוא אינו דורש הרשאות root, ויכול להפוך טלפון Android רגיל לתחנת עבודת לינוקס ניידת, והוא כלי רב עוצמה למשתמשים מתקדמים החוקרים פיתוח ותפעול במובייל.}
 
@@ -29,7 +29,7 @@ Termux\textbf{Bash מובנה בלבד}Shell. ל-Zsh/fish, התקן ידנית:\
 \subsubsection*{שילוב מערכת והרחבה}
 
 \begin{itemize}
-  \item תומך בחיבור מקלדת בלוטות' וצגים חיצוניים, עם תמיכה מלאה בעכבר.
+  \item תומך בחיבור מקלדת בלוטות' וצגים חיצוניים, עם תמיכה מלאה בעכבר
   \item שלוש, מערכת אקולוגית של תוספים
   \item היישום המרכזי של Termux ניתן להרחבה דרך מספר יישומי תוספים אופציונליים, המספקים פונקציות ושילובים נוספים:
 \end{itemize}
@@ -43,11 +43,11 @@ Termux\textbf{Bash מובנה בלבד}Shell. ל-Zsh/fish, התקן ידנית:\
 \hline
 \textbf{Termux:API} & \textbf{חושף פונקציות Android API לתוכניות שורת פקודה} \tabularnewline
 \hline
-Termux: Boot & מאפשר הרצת סקריפטים בעת אתחול המכשיר \tabularnewline
-Termux: Float & מספק חלון טרמינל צף \tabularnewline
-Termux: Styling & מאפשר סכמות צבעים והתאמת גופנים לטרמינל \tabularnewline
-Termux: Tasker & משלב סקריפטים של Termux עם אפליקציית האוטומציה Tasker \tabularnewline
-Termux: Widget & מאפשר הרצת סקריפטים מווידג'ט במסך הבית \tabularnewline
+Termux:Boot & מאפשר הרצת סקריפטים בעת אתחול המכשיר \tabularnewline
+Termux:Float & מספק חלון טרמינל צף \tabularnewline
+Termux:Styling & מאפשר סכמות צבעים והתאמת גופנים לטרמינל \tabularnewline
+Termux:Tasker & משלב סקריפטים של Termux עם אפליקציית האוטומציה Tasker \tabularnewline
+Termux:Widget & מאפשר הרצת סקריפטים מווידג'ט במסך הבית \tabularnewline
 הערה חשובה & את Termux והתוספים שלו חובה להתקין מאותו מקור, מכיוון שהם חולקים את אותו sharedUserId. ערבוב התקנות ממקורות שונים (כמו F-Droid ו-GitHub) יגרום לשגיאות התקנה. \tabularnewline
 \hline
 \end{tabularx}
@@ -63,7 +63,7 @@ Termux: Widget & מאפשר הרצת סקריפטים מווידג'ט במסך �
 \subsubsection*{שלבי התקנה}
 
 \begin{enumerate}
-  \item \textbf{אתחול המערכת}: לאחר ההפעלה הראשונה המתן עד להשלמת "Installing bootstrap packages".
+  \item \textbf{אתחול המערכת}: לאחר ההפעלה הראשונה המתן עד להשלמת "Installing bootstrap packages"
   \item \textbf{קבלת הרשאות אחסון}: הרץ את
   \item \textbf{termux-setup-storage}לעדכון רשימת החבילות.\texttt{עדכון מקורות תוכנה}: הרץ את
   \item \textbf{pkg update \&\& pkg upgrade}לעדכון רשימת החבילות.\texttt{התקן את Python:}החלפת מקור מראה
@@ -74,7 +74,7 @@ Termux: Widget & מאפשר הרצת סקריפטים מווידג'ט במסך �
 \begin{itemize}
   \item \textbf{termux-change-repo}כדי להחליף מקור מראה דרך ממשק גרפי (מומלץ מקור המראה של אוניברסיטת Tsinghua).\texttt{הגדרת מקשי קיצור}: מקש הורדת עוצמת הקול מדמה Ctrl, מקש העלאת עוצמת הקול מדמה Esc, לשיפור יעילות הקלט.
   \item \textbf{עיצוב ממשק}: התקן Zsh + Oh My Zsh, הגדר ערכות נושא ותוספים.
-  \item \textbf{חמישה, תרחישי שימוש אופייניים}בדיקות פיתוח במובייל
+  \item \textbf{חמישה, תרחישי שימוש אופייניים}בדיקות פיתוח במובייל.
 \end{itemize}
 
 \booksubsection{חמישה, תרחישי שימוש אופייניים}
@@ -89,7 +89,7 @@ Termux: Widget & מאפשר הרצת סקריפטים מווידג'ט במסך �
 
 \subsubsection*{למידת פעולות לינוקס}
 
-Linux אמיתי, ללימוד Shell והרשאות (\texttt{chmod 755}הגדרת סיביות הרשאה rwxr-xr-x,\texttt{chown user: group}שינוי בעלות קובץ,\texttt{ls -\allowbreak l}הצגת owner/group/other 3 קבוצות 9 סיביות) ופקודות בסיסיות. זהו מודל ההרשאות הקלאסי של Unix/Linux (owner / group / other × קריאה / כתיבה / ביצוע), שונה לחלוטין מ-ACL של NTFS ב-Windows.
+Linux אמיתי, ללימוד Shell והרשאות (\texttt{chmod 755}הגדרת סיביות הרשאה rwxr-xr-x,\texttt{chown user:group}שינוי בעלות קובץ,\texttt{ls -\allowbreak l}הצגת owner/group/other 3 קבוצות 9 סיביות) ופקודות בסיסיות. זהו מודל ההרשאות הקלאסי של Unix/Linux (owner / group / other × קריאה / כתיבה / ביצוע), שונה לחלוטין מ-ACL של NTFS ב-Windows.
 
 \subsubsection*{בדיקות אבטחת רשת}
 
@@ -106,7 +106,7 @@ Termux מביא את חוויית טרמינל הלינוקס העוצמתית �
 
 \begin{tcbpractice}{הרץ את}
 \begin{enumerate}
-  \item pkg update \&\& pkg upgrade
+  \item pkg update \&\& pkg upgrade.
   \item הריצו\texttt{pkg update \&\& pkg upgrade}לעדכון חבילות התוכנה.
   \item התקינו את Python:\texttt{pkg install python}.
   \item הקלידו\texttt{python3 -\allowbreak c "print('Hello from Termux!')"}וחושו בהנאה שבהרצת קוד על הטלפון.
@@ -114,3 +114,5 @@ Termux מביא את חוויית טרמינל הלינוקס העוצמתית �
 \end{enumerate}
 
 \end{tcbpractice}
+
+\begin{center}\small\color{gray}מצאתם שגיאה בפרק זה?דיווחו בדף התיקונים— נתיב לא מעודכן, עובדה שגויה, ניסוח לא ברור: הכל קבל. אפשר גם לכתוב בקבוצת QQ 1074995524.\end{center}

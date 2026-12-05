@@ -1,10 +1,10 @@
 \bookchapter{Chapter 14: Password Managers}
 
-\chapterintro{In the digital age, your passwords are the keys to your front door. But with too many keys, all too complex—what then? A password manager is your “universal key butler”.}
+\chapterintro{In the digital age, your passwords are the keys to your front door. But with too many keys, all too complex, what then? A password manager is your “universal key butler”.}
 
 \booksection{I. Why Do You Need a Password Manager?}
 
-Modern people have dozens or even hundreds of online accounts on average. If every account uses the same password, one hacked website puts all accounts at risk. If every account uses a different complex password, they are impossible to remember.
+Modern people have dozens or even hundreds of online accounts on average. If every account uses the same password, one hacked website puts all accounts at risk. If every account uses a different complex password, then they are impossible for anyone to actually remember.
 
 A password manager solves this dilemma: you only need to remember one master password, and it remembers all the others for you.
 
@@ -23,11 +23,11 @@ Understanding the encryption principles behind password managers helps you judge
 
 \booksubsection{AES-256 Encryption}
 
-AES (Advanced Encryption Standard) is a symmetric encryption algorithm certified by the U.S. National Institute of Standards and Technology (NIST), widely used by banks, military, and government. “256” refers to the 256-bit key length — it would theoretically take longer than the age of the universe to brute-force. Mainstream password managers (1Password, Bitwarden, KeePass, etc.) all use AES-256 to encrypt your password vault.
+AES (Advanced Encryption Standard) is a symmetric encryption algorithm certified by the U.S. National Institute of Standards and Technology (NIST). It's widely used by banks, military, and government. “256” refers to the 256-bit key length, it would theoretically take longer than the age of the universe to brute-force. Mainstream password managers (1Password, Bitwarden, KeePass, etc.) all use AES-256 to encrypt your password vault.
 
 \booksubsection{Zero-Knowledge Architecture}
 
-“Zero-knowledge” doesn't mean the service provider stores nothing — it means that\textbf{encryption and decryption are both done locally on your device, and the server only stores encrypted ciphertext}. The specific process:
+“Zero-knowledge” doesn't mean the service provider stores nothing: it means that\textbf{encryption and decryption are both done locally on your device, and the server only stores encrypted ciphertext}. The specific process:
 
 \begin{enumerate}
   \item You enter your master password in the client.
@@ -36,20 +36,20 @@ AES (Advanced Encryption Standard) is a symmetric encryption algorithm certified
   \item On next login, the server sends back the ciphertext, and the client decrypts it again using your master password.
 \end{enumerate}
 
-Key Point:\textbf{The master password itself never leaves your device}, and the server doesn't have it either. So even if the service provider is hacked, the attacker only gets a pile of unbreakable ciphertext — unless they can guess your master password.
+Key Point:\textbf{The master password itself never leaves your device}, and the server doesn't have it either. So even if the service provider is hacked, the attacker only gets a pile of unbreakable ciphertext, unless they can guess your master password.
 
 \begin{tcbinfo}{Why does "zero-knowledge" mean the service provider can't see your passwords either?}
-Because the decryption key is derived from your master password, which exists only in your mind and is used only on your local device. The service provider's server has neither the master password nor the decryption key — only ciphertext. That's why legitimate providers like Bitwarden and 1Password explicitly state “we cannot see your passwords either” — it's not that they don't want to, it's that they technically can't.
+Because the decryption key is derived from your master password, which exists only in your mind and is used only on your local device. The service provider's server has neither the master password nor the decryption key — only ciphertext. That's why legitimate providers like Bitwarden and 1Password explicitly state “we cannot see your passwords either”, it's not that they don't want to, it's that they technically can't.
 
 \end{tcbinfo}
 
 \booksubsection{Key Derivation Functions: PBKDF2 and Argon2}
 
-The master password can't be used directly as an encryption key — it needs to be processed by a “key derivation function.” The purpose of this function is to\textbf{deliberately slow down computation}, making the cost of brute-force attacks prohibitively high.
+The master password can't be used directly as an encryption key, it needs to be processed by a “key derivation function.” The purpose of this function is to\textbf{deliberately slow down computation}, making the cost of brute-force attacks prohibitively high.
 
 \begin{itemize}
   \item \textbf{PBKDF2}: A well-established standard, widely used by iCloud Keychain, Bitwarden, LastPass, and others. Slows down cracking through repeated iteration (typically 100,000+ times) of hashing.
-  \item \textbf{Argon2}: The winner of the 2015 Password Hashing Competition, more modern than PBKDF2. In addition to "computational cost," it introduces "memory cost" — making it difficult for specialized hardware like GPUs/ASICs to accelerate cracking. Already supported by Bitwarden, KeePassXC, and others.
+  \item \textbf{Argon2}: The winner of the 2015 Password Hashing Competition, more modern than PBKDF2. In addition to "computational cost," it introduces "memory cost", making it difficult for specialized hardware like GPUs/ASICs to accelerate cracking. Already supported by Bitwarden, KeePassXC, and others.
 \end{itemize}
 
 Higher iteration counts are more secure but also slower to unlock. Legitimate providers publicly disclose their derivation algorithm and iteration counts for security community auditing.
@@ -59,7 +59,7 @@ Higher iteration counts are more secure but also slower to unlock. Legitimate pr
 In August 2022, the veteran password manager LastPass announced that its development environment was breached; in November of the same year, it further disclosed that hackers had taken backups of users' password vaults (encrypted ciphertext). Key lessons from the incident:
 
 \begin{itemize}
-  \item \textbf{Zero-Knowledge Architecture Held the Line}: Since the password vault was encrypted, hackers got the ciphertext but couldn't decrypt it — provided the user's master password was strong enough.
+  \item \textbf{Zero-Knowledge Architecture Held the Line}: Since the password vault was encrypted, hackers got the ciphertext but couldn't decrypt it: provided the user's master password was strong enough.
   \item \textbf{Users with Weak Master Passwords Are Most at Risk}: Hackers can brute-force weak master passwords offline, so users with weak or reused master passwords face real risk.
   \item \textbf{Metadata Was Also Leaked}: Although password contents were encrypted, metadata like site URLs and notes may not have been, revealing which services the user used.
 \end{itemize}
@@ -74,7 +74,7 @@ First, your master password must be long and unique (16+ characters recommended,
 \booksubsection{System Built-in:}
 
 \begin{itemize}
-  \item \textbf{iCloud Keychain}: The first choice for Apple ecosystem users. Seamlessly integrated with Safari and apps, free, secure. The downside is that cross-platform use is inconvenient.
+  \item \textbf{iCloud Keychain}: The first choice for Apple ecosystem users. Seamlessly integrated with Safari and apps. It's free, and secure. The downside is that cross-platform use is inconvenient.
   \item \textbf{Google Password Manager}: Convenient for Android users. Integrates with Chrome and the Android system, free.
   \item \textbf{Huawei Password Vault}: Built into HarmonyOS, suitable for Huawei users.
 \end{itemize}
@@ -99,7 +99,7 @@ Password managers generally display a “password strength” indicator bar (red
 \begin{itemize}
   \item \textbf{"123456"}: Extremely low entropy, cracked instantly.
   \item \textbf{"P@ssw0rd"}: Appears complex, but appears in all dictionary attack lists, so entropy is still low.
-  \item \textbf{"correct horse battery staple"}: Four random words, approximately 44 bits of entropy, far harder to crack than "P@ssw0rd."
+  \item \textbf{"correct horse battery staple"}: Four random words, approximately 44 bits of entropy, far harder to crack than "P@ssw0rd.".
   \item \textbf{16 random characters (including upper/lower case + digits + symbols)}: Approximately 100 bits of entropy, uncrackable by brute force with current computing power.
 \end{itemize}
 
@@ -111,7 +111,7 @@ Maintained by security researcher Troy Hunt,\href{https://haveibeenpwned.com}{ha
 
 \begin{enumerate}
   \item Enter your email to check if your account was exposed in a breach.
-  \item Use the Pwned Passwords feature to check if a password is in the known leaked database (password managers and browsers have this built in).
+  \item Use the Pwned Passwords feature to check if a password is in the known leaked database. Password managers and browsers have this built in.
 \end{enumerate}
 
 If a password appears in the leaked database,\textbf{no matter how complex it looks, you must change it immediately}— because dictionary attacks prioritize these known passwords.
@@ -142,7 +142,7 @@ Worried that entering your password on HaveIBeenPwned will cause another leak? N
 
 \booksection{VI. Passkey: The Future of Passwordless Login}
 
-In 2024-2026, password technology is undergoing a revolution —\textbf{Passkey}is poised to completely replace traditional passwords. Jointly promoted by Apple, Google, and Microsoft, endorsed by the FIDO Alliance and the World Wide Web Consortium (W3C), this is the biggest change in login methods in decades.
+In 2024-2026, password technology is undergoing a revolution\textbf{Passkey}is poised to completely replace traditional passwords. Jointly promoted by Apple, Google, and Microsoft, endorsed by the FIDO Alliance and the World Wide Web Consortium (W3C), this is the biggest change in login methods in decades.
 
 \booksubsection{What Is Passkey?}
 
@@ -180,7 +180,7 @@ Replay Attack & May be intercepted and replayed by man-in-the-middle & Each sign
 \end{itemize}
 
 \begin{tcbinfo}{Cross-Device Sync Is the Key Breakthrough}
-The biggest pain point of early Passkey was being “bound to a single device” — you had to recreate it when switching phones. Starting in 2023, Apple, Google, and Microsoft implemented cloud sync for Passkeys: iCloud Keychain syncs across Apple devices, Google Password Manager syncs across Android devices. Third parties like 1Password have enabled cross-ecosystem sync. This means Passkey is now practical enough to replace passwords.
+The biggest pain point of early Passkey was being “bound to a single device”, you had to recreate it when switching phones. Starting in 2023, Apple, Google, and Microsoft implemented cloud sync for Passkeys: iCloud Keychain syncs across Apple devices, Google Password Manager syncs across Android devices. Third parties like 1Password have enabled cross-ecosystem sync. This means Passkey is now practical enough to replace passwords.
 
 \end{tcbinfo}
 
@@ -189,19 +189,19 @@ The biggest pain point of early Passkey was being “bound to a single device”
 \textbf{iOS (iPhone) Path:}
 
 \begin{enumerate}
-  \item On the account security page of a Passkey-supporting website (such as Google, Microsoft, Amazon, eBay, PayPal), select "Add passkey."
+  \item On the account security page of a Passkey-supporting website (such as Google, Microsoft, Amazon, eBay, PayPal), select "Add passkey.".
   \item The system shows a Face ID / Touch ID verification window. Once verified, the Passkey is automatically generated and saved to iCloud Keychain.
-  \item Next time you log in to this website, enter your username and select "Sign in with iPhone" — just a Face ID scan and you're in.
+  \item Next time you log in to this website, enter your username and select "Sign in with iPhone": just a Face ID scan and you're in.
   \item Management: Settings Passwords find the corresponding website to see the Passkey entry.
 \end{enumerate}
 
 \textbf{Android Path:}
 
 \begin{enumerate}
-  \item On the account security page of a Passkey-supporting website, select "Add passkey."
+  \item On the account security page of a Passkey-supporting website, select "Add passkey.".
   \item Google Password Manager popup select your Google account screen lock verification (fingerprint/pattern/PIN).
   \item Passkey is automatically saved to Google Password Manager and synced across Android devices with the same account.
-  \item Next time you log in, select "Use Passkey" — just unlock your screen and you're in.
+  \item Next time you log in, select "Use Passkey": just unlock your screen and you're in.
   \item Management: Android Settings Passwords, passkeys \& autofill Password Manager google.com.
 \end{enumerate}
 
@@ -216,7 +216,7 @@ If you're on a Windows PC logging into a website that only has a Passkey on your
   \item iPhone shows a Face ID verification, and upon confirmation, the website login is completed on the PC.
 \end{enumerate}
 
-This process uses dual encrypted communication via Bluetooth + internet — the Passkey private key never leaves your iPhone.
+This process uses dual encrypted communication via Bluetooth + internet, the Passkey private key never leaves your iPhone.
 
 \begin{tcbpractice}{Try It Now: Experience Passwordless Login}
 \begin{enumerate}
@@ -229,13 +229,13 @@ This process uses dual encrypted communication via Bluetooth + internet — the 
 \end{tcbpractice}
 
 \begin{tcbwarn}{Transition Period Recommendations}
-Passkey hasn't completely replaced passwords — many websites are still in a “Passkey + password” coexistence phase. Recommendation: prioritize enabling Passkey for high-value accounts, but\textbf{don't immediately delete traditional passwords}, keep them as backup; continue using your password manager, since not all websites support Passkey. Treat Passkey as a “powerful supplement to password managers” rather than an “immediate replacement.”
+Passkey hasn't completely replaced passwords, many websites are still in a “Passkey + password” coexistence phase. Recommendation: prioritize enabling Passkey for high-value accounts, but\textbf{don't immediately delete traditional passwords}, keep them as backup; continue using your password manager, since not all websites support Passkey. Treat Passkey as a “powerful supplement to password managers” rather than an “immediate replacement.”
 
 \end{tcbwarn}
 
 \booksection{VII. Hardware Security Keys}
 
-If your security requirements exceed those of ordinary users — for example, if you hold significant cryptocurrency, are an executive/journalist/activist, or protect enterprise core accounts — hardware security keys are a more reliable choice than SMS verification codes.
+If your security requirements exceed those of ordinary users, for example, if you hold significant cryptocurrency, are an executive/journalist/activist, or protect enterprise core accounts — hardware security keys are a more reliable choice than SMS verification codes.
 
 \booksubsection{What Is a Hardware Security Key?}
 
@@ -254,7 +254,7 @@ A hardware key is a physical device (shaped like a USB drive) with an internal s
   \item \textbf{Phishing Resistance}: Like Passkey, hardware keys only respond to the real domain, so phishing sites can't trick them into providing verification codes.
   \item \textbf{SIM-Swap Resistance}: SMS verification codes can be intercepted via SIM-swap attacks, while hardware keys don't need a phone number.
   \item \textbf{Man-in-the-Middle Resistance}: The FIDO2 protocol includes a challenge value in each signature, preventing replay.
-  \item \textbf{Physical Isolation}: The private key remains inside the hardware chip forever — even if malware compromises your computer, it can't read it.
+  \item \textbf{Physical Isolation}: The private key remains inside the hardware chip forever: even if malware compromises your computer, it can't read it.
 \end{itemize}
 
 \booksubsection{Applicable Scenarios}
@@ -262,7 +262,7 @@ A hardware key is a physical device (shaped like a USB drive) with an internal s
 \begin{itemize}
   \item Cryptocurrency exchange accounts, wallet recovery.
   \item Enterprise SSO, remote work VPN, SSH server login.
-  \item Email, GitHub, social media and other "master accounts" — once compromised, all other accounts can be reset.
+  \item Email, GitHub, social media and other "master accounts", once compromised, all other accounts can be reset.
   \item Journalists, lawyers, executives, and other high-sensitivity individuals.
 \end{itemize}
 
@@ -271,7 +271,7 @@ A hardware key is a physical device (shaped like a USB drive) with an internal s
 Using a Google Account + YubiKey as an example:
 
 \begin{enumerate}
-  \item Purchase a YubiKey (recommended to buy two at once — one for daily use and one as backup, stored in different locations).
+  \item Purchase a YubiKey (recommended to buy two at once, one for daily use and one as backup, stored in different locations).
   \item Sign in to myaccount.google.com Security 2-Step Verification.
   \item Select "Add security key" insert the YubiKey into the USB-C port or tap it against your phone's NFC sensor.
   \item Follow the prompt to touch the YubiKey's metal contact to complete registration.
@@ -287,13 +287,13 @@ The biggest risk of hardware keys is “loss.” Recommendations: (1) Register t
 \end{tcbinfo}
 
 \begin{tcbwarn}{Be Careful with Purchase Channels}
-Always purchase from official stores or authorized dealers — don't buy used or keys from unknown sources, as pre-configured hardware could theoretically have been implanted with a backdoor. YubiKey firmware cannot be updated after manufacturing, but Yubico continuously publishes security advisories — follow their official website.
+Always purchase from official stores or authorized dealers, don't buy used or keys from unknown sources, as pre-configured hardware could theoretically have been implanted with a backdoor. YubiKey firmware cannot be updated after manufacturing, but Yubico continuously publishes security advisories — follow their official website.
 
 \end{tcbwarn}
 
 \booksection{VIII. Family/Team Password Sharing}
 
-In family scenarios, Netflix, home Wi-Fi, router admin, and smart lock passwords need to be shared among the whole family; in team scenarios, servers, databases, and social media accounts require multi-person collaboration.\textbf{Sending passwords via WeChat or writing them in shared documents are high-risk practices}— once chat history or document permissions are leaked, the passwords are leaked too.
+In family scenarios, Netflix, home Wi-Fi, router admin, and smart lock passwords need to be shared among the whole family; in team scenarios, servers, databases, and social media accounts require multi-person collaboration.\textbf{Sending passwords via WeChat or writing them in shared documents are high-risk practices}. Once chat history or document permissions are leaked, the passwords are leaked too.
 
 \booksubsection{1Password's “Shared Vaults”}
 
@@ -302,10 +302,10 @@ In family scenarios, Netflix, home Wi-Fi, router admin, and smart lock passwords
 \begin{itemize}
   \item \textbf{Personal Vault}: Only you can see it, for private accounts like banks and email.
   \item \textbf{Shared Vault}: Family or team members can all see it, for shared items like Netflix, home Wi-Fi, and shared credit cards.
-  \item \textbf{Permission Tiers}: The team version can set certain members to "view only" or "view but not edit."
+  \item \textbf{Permission Tiers}: The team version can set certain members to "view only" or "view but not edit.".
 \end{itemize}
 
-Family or team members don't need to share a master password — each logs in with their own account and can see the shared vault content they're authorized for. Password changes sync in real-time to all members.
+Family or team members don't need to share a master password, each logs in with their own account and can see the shared vault content they're authorized for. Password changes sync in real-time to all members.
 
 \booksubsection{Bitwarden's “Organizations” Feature}
 
@@ -314,14 +314,14 @@ Bitwarden's free version supports individual password sharing (via the “Send�
 \booksubsection{Family Scenarios: Secure Ways to Share Netflix, Wi-Fi, and Other Passwords}
 
 \begin{itemize}
-  \item \textbf{Netflix / Streaming Sites}: Store login passwords in 1Password Families' "Shared Vault" — family members log in individually without sharing in a group chat.
+  \item \textbf{Netflix / Streaming Sites}: Store login passwords in 1Password Families' "Shared Vault", family members log in individually without sharing in a group chat.
   \item \textbf{Home Wi-Fi Password}: iOS devices can share Wi-Fi passwords directly via AirDrop to visiting guests without reading it aloud; Android 12+ also has a "Nearby Share Wi-Fi" feature.
   \item \textbf{Smart Locks, Smart Appliances}: Use the manufacturer app's "Family Members" feature to create individual accounts for each person, rather than sharing one admin account.
   \item \textbf{Home Router Admin}: Store the admin password in a 1Password Shared Vault, and set up a separate SSID for guest Wi-Fi.
 \end{itemize}
 
 \begin{tcbinfo}{1Password Families Value for Money}
-1Password Families costs about \$4.99/month, supporting up to 5 family members, each with an independent personal vault + 4 shared vaults. That's less than \$1/person/month — currently the best family sharing experience. Bitwarden's family plan at \$10/year supports 6 people, offering better value but with a slightly less polished interface.
+1Password Families costs about \$4.99/month, supporting up to 5 family members, each with an independent personal vault + 4 shared vaults. That's less than \$1/person/month, currently the best family sharing experience. Bitwarden's family plan at \$10/year supports 6 people, offering better value but with a slightly less polished interface.
 
 \end{tcbinfo}
 
@@ -330,13 +330,13 @@ Bitwarden's free version supports individual password sharing (via the “Send�
 \begin{itemize}
   \item \textbf{1Password Teams / Business}: Can create multiple vaults by department and project team, with fine-grained permission control and auditable access logs.
   \item \textbf{Bitwarden Teams / Enterprise}: Open-source solution, self-hostable, enterprise version supports SSO integration and directory sync.
-  \item \textbf{Separation of Duties Principle}: Admin passwords should not be held by only one person — designate 2-3 "emergency contacts" to ensure business continuity when key personnel leave or take vacation.
+  \item \textbf{Separation of Duties Principle}: Admin passwords should not be held by only one person, designate 2-3 "emergency contacts" to ensure business continuity when key personnel leave or take vacation.
   \item \textbf{Offboarding Process}: Immediately revoke departing employees' password manager access, and rotate all high-sensitivity passwords they had access to if necessary.
 \end{itemize}
 
 \booksubsection{Emergency Access: In Case Something Happens to You}
 
-Imagine a scenario: you alone manage all the family's important accounts, but you're unexpectedly hospitalized or pass away, and your family can't log into the bank, email, or insurance accounts.\textbf{The “Emergency Access” feature}is designed exactly for this — authorize a trusted family member/friend to access your password vault when you can't respond.
+Imagine a scenario: you alone manage all the family's important accounts, but you're unexpectedly hospitalized or pass away, and your family can't log into the bank, email, or insurance accounts.\textbf{The “Emergency Access” feature}is designed exactly for this: authorize a trusted family member/friend to access your password vault when you can't respond.
 
 \textbf{Bitwarden Emergency Access Setup:}
 
@@ -351,14 +351,14 @@ Imagine a scenario: you alone manage all the family's important accounts, but yo
 \textbf{1Password Emergency Access:}
 
 \begin{enumerate}
-  \item 1Password doesn't call it "Emergency Access" directly, but it can be achieved through the "Family/Team Organization" feature — after adding family members to the family plan, place some entries in a "Shared Vault."
+  \item 1Password doesn't call it "Emergency Access" directly, but it can be achieved through the "Family/Team Organization" feature, after adding family members to the family plan, place some entries in a "Shared Vault.".
   \item For individual plan users, it's recommended to tell one highly trusted family member your master password, or write it in a sealed envelope stored in a safe.
-  \item 1Password also provides a "Recovery Code" — be sure to print and save it when enabling two-factor authentication.
+  \item 1Password also provides a "Recovery Code", be sure to print and save it when enabling two-factor authentication.
 \end{enumerate}
 
 \begin{tcbpractice}{Set Up Now: Leave a "Spare Key" for Your Family}
 \begin{enumerate}
-  \item Choose a trusted family member as your "emergency contact."
+  \item Choose a trusted family member as your "emergency contact.".
   \item Set up emergency access in your password manager (Bitwarden) or add them to a family shared vault (1Password).
   \item Write the master password + recovery code on paper, seal in an envelope, store in a home safe or inform a trusted family member.
   \item Review every six months to confirm the emergency contact is still appropriate.
@@ -369,10 +369,10 @@ Imagine a scenario: you alone manage all the family's important accounts, but yo
 \booksection{IX. Password Manager Best Practices}
 
 \begin{itemize}
-  \item \textbf{Set a Strong Master Password}: The master password is the last line of defense — make sure to set a long, complex password and memorize it firmly.
+  \item \textbf{Set a Strong Master Password}: The master password is the last line of defense, make sure to set a long, complex password and memorize it firmly.
   \item \textbf{Enable Two-Factor Authentication}: Turn on 2FA for your password manager account to add a layer of protection.
   \item \textbf{Regularly Check for Weak Passwords}: Most password managers have a "security audit" feature that helps you find weak and duplicate passwords.
-  \item \textbf{Don't Forget the Master Password}: The master password cannot be recovered — forgetting it means losing all passwords. It's recommended to write it down on paper and keep it in a safe place.
+  \item \textbf{Don't Forget the Master Password}: The master password cannot be recovered, forgetting it means losing all passwords. It's recommended to write it down on paper and keep it in a safe place.
   \item \textbf{Emergency Access}: Set up an emergency contact, so if you can't access your account, a trusted person can obtain your passwords.
 \end{itemize}
 
@@ -391,3 +391,24 @@ Password managers are convenient but come with risks: if your master password le
 \end{enumerate}
 
 \end{tcbpractice}
+
+\begin{tcbsummary}{Chapter summary}
+\begin{itemize}
+  \item A password manager means remembering only one master password
+  \item Bitwarden is open source and free, 1Password has the best experience
+  \item A master password must be long and complex, with two-factor authentication enabled
+  \item Run a password security audit regularly
+  \item Zero-knowledge architecture: even the provider cannot see your passwords; encryption happens locally
+  \item AES-256 + PBKDF2/Argon2 key derivation are the bedrock of password vault security
+  \item The LastPass 2022 incident is a warning: users with weak master passwords were at most risk
+  \item Password strength is about “entropy”: length + randomness beats complex symbols
+  \item HaveIBeenPwned checks leaks, 1Password Watchtower monitors breaches
+  \item Passkeys are built on FIDO2/WebAuthn: phishing-resistant, no password transmitted
+  \item Passkey cross-device sync: iCloud Keychain/Google Password Manager already support it
+  \item Hardware keys (YubiKey/Titan) resist phishing and SIM hijack - ideal for high-risk users
+  \item 1Password shared vaults + Bitwarden emergency access make family and team sharing safer
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}Found an error in this chapter?Report it on the errata page— outdated path, wrong fact, unclear wording, all welcome. You can also reach us on QQ group 1074995524.\end{center}

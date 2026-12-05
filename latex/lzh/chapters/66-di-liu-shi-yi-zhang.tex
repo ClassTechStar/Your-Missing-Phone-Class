@@ -1,22 +1,22 @@
 \bookchapter{第六十一章：Swift 速成——蘋果開發之第一語言}
 
-\chapterintro{此章吾儕正式學其語言。勿懼——Swift 素以「善待新手」著稱，且爾不必背語法之書：先掌握 20\% 之語法，即可看懂且寫出 80\% 日常之代碼。其餘者，且作項目且查之。記吾儕學習之則：看懂勝於強記，會用勝於精通。}
+\chapterintro{此章吾儕正式學其語言。勿懼：Swift 素以「善待新手」著稱，且爾不必背語法之書：先掌握 20\% 之語法，即可看懂且寫出 80\% 日常之代碼。其餘者，且作項目且查之。記吾儕學習之則：看懂勝於強記，會用勝於精通。}
 
 \booksection{一、變量與類型：為數據起名}
 
 程序者，「數據加邏輯」也。變量者，為數據起一名而儲之也。Swift 以 let 與 var 聲明之：
 
 \begin{lstlisting}[language=Swift]
-let name = "張三"        // let：常量（宜以為默認）
-var age = 18             // var：變量（後尚可改）
+let name = "張三" // let：常量（宜以為默認）
+var age = 18 // var：變量（後尚可改）
 
-age = 19                 // <i class="fas fa-check-circle mr-1"></i> var 可改
-// name = "李四"         // <i class="fas fa-times-circle mr-1"></i> let 不可改，編譯報錯
+age = 19 // var 可改
+// name = "李四" // let 不可改，編譯報錯
 
-let score: Int = 100     // 亦可明書其型
-let pi = 3.14            // 不書亦自推之
+let score: Int = 100 // 亦可明書其型
+let pi = 3.14 // 不書亦自推之
 
-print("汝好，\(name)")   // 字符串插值：反斜槓 + 括號
+print("汝好，\(name)") // 字符串插值：反斜槓 + 括號
 \end{lstlisting}
 
 常用類型一表記之：
@@ -38,29 +38,29 @@ Bool & 真/假 & true / false \tabularnewline
 \begin{center}\small\color{gray}Swift 常用基礎類型\end{center}
 
 \begin{tcbinfo}{小訣：let 優先之原則}
-Swift 社區之鐵律：默認用 let，確有所須方用 var。可用 let 之處而用 var，Xcode 將以黃字警爾。此習能助爾少卻一大類「變量遭意外之改」之 bug——代碼之變愈少，推理愈易。
+Swift 社區之鐵律：默認用 let，確有所須方用 var。可用 let 之處而用 var，Xcode 將以黃字警爾。此習能助爾少卻一大類「變量遭意外之改」之 bug：代碼之變愈少，推理愈易。
 
 \end{tcbinfo}
 
 \booksection{二、可選值（Optional）：Swift「防崩護身之符」}
 
-此 Swift 至要之概念，無出其右。一言以蔽之：一值或「不存」之時，Swift 強爾理之——自語言之層滅「空指針崩潰」此業中之惡夢。
+此 Swift 至要之概念，無出其右。一言以蔽之：一值或「不存」之時，Swift 強爾理之，自語言之層滅「空指針崩潰」此業中之惡夢。
 
 \begin{lstlisting}[language=Swift]
-var name: String = "張三"   // 普通之型：決不容為 nil
-// name = nil                // <i class="fas fa-times-circle mr-1"></i> 編譯之誤，徑阻之
+var name: String = "張三" // 普通之型：決不容為 nil
+// name = nil // 編譯之誤，徑阻之
 
-var nickname: String? = nil  // 加問號：許為 nil（可選值）
+var nickname: String? = nil // 加問號：許為 nil（可選值）
 nickname = "三兒"
 
 // 用可選值，必"解包"：
-if let n = nickname {        // if let：安全解包
-    print("汝好，\(n)")
+if let n = nickname { // if let：安全解包
+ print("汝好，\(n)")
 } else {
-    print("尚無暱稱")
+ print("尚無暱稱")
 }
 
-let len = nickname?.count ?? 0   // ?? 予默認值（空合運算符）
+let len = nickname?.count ?? 0 // ?? 予默認值（空合運算符）
 print(len)
 \end{lstlisting}
 
@@ -76,45 +76,45 @@ print(len)
 \begin{lstlisting}[language=Swift]
 // 函數：名字於前，參數與返回類型於後
 func greet(name: String) -> String {
-    return "汝好，\(name)！"
+ return "汝好，\(name)！"
 }
-print(greet(name: "張三"))     // 調用時要帶參數名
+print(greet(name: "張三")) // 調用時要帶參數名
 
 // 閉包：就地定義，輕快直接
 let numbers = [1, 2, 3, 4]
-let doubled = numbers.map { $0 * 2 }   // $0 = 當前元素
+let doubled = numbers.map { $0 * 2 } // $0 = 當前元素
 // [2, 4, 6, 8]
 
-let big = numbers.filter { $0 > 2 }    // 篩選
+let big = numbers.filter { $0 > 2 } // 篩選
 // [3, 4]
 \end{lstlisting}
 
-SwiftUI 之中閉包無所不在：按鈕 Button(「點我」) \{ ... \} 之後大括號即一閉包也。map、filter、sorted 此數「集合連招」請牢記之——來日 90\% 列表之處理皆其組合也。
+SwiftUI 之中閉包無所不在：按鈕 Button(「點我」) \{ ... \} 之後大括號即一閉包也。map、filter、sorted 此數「集合連招」請牢記之，來日 90\% 列表之處理皆其組合也。
 
 \booksection{四、結構體與協議：Swift「積木」之體系}
 
-Swift 官方之好甚明：先用結構體（struct），須繼承之時方用類（class）。結構體者「值類型」也——複製之時各自為之，天然少一類之 bug：
+Swift 官方之好甚明：先用結構體（struct），須繼承之時方用類（class）。結構體者「值類型」也，複製之時各自為之，天然少一類之 bug：
 
 \begin{lstlisting}[language=Swift]
 // 結構體：盛數據之盒
 struct Record {
-    var id = UUID()
-    var amount: Double
-    var category: String
-    var date: Date
+ var id = UUID()
+ var amount: Double
+ var category: String
+ var date: Date
 
-    // 結構體自帶"逐一成員構造器"：可徑建
+ // 結構體自帶"逐一成員構造器"：可徑建
 }
 let r = Record(amount: 25.5, category: "餐飲", date: Date())
 
 // 協議：約"必具何能"
 protocol Identifiable {
-    var id: UUID { get }
+ var id: UUID { get }
 }
-struct Record: Identifiable { ... }   // 遵守協議 = 承諾實現其要求
+struct Record: Identifiable { ... } // 遵守協議 = 承諾實現其要求
 \end{lstlisting}
 
-SwiftUI 之中幾乎皆 struct（View 即協議也）。此言今不解無妨，第 62 章將日日相見——Swift 之世界，先擁抱 struct 可也。
+SwiftUI 之中幾乎皆 struct（View 即協議也）。此言今不解無妨，第 62 章將日日相見，Swift 之世界，先擁抱 struct 可也。
 
 \booksection{五、貽零基者之語法速查卡}
 
@@ -153,3 +153,5 @@ SwiftUI 之中幾乎皆 struct（View 即協議也）。此言今不解無妨，
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}此章有誤乎？往勘誤頁言之（路徑過時、事實有訛、不能明言者，皆可言之），或入 QQ 群 1074995524。本頁路徑版本，見章首之錨。\end{center}

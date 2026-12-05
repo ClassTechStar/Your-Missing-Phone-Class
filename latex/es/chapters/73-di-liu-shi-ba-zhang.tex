@@ -1,6 +1,6 @@
 \bookchapter{Capítulo 68: El camino avanzado — permisos, notificaciones y arquitectura moderna}
 
-\chapterintro{Saber hacer una app es solo el comienzo. Este capítulo habla de los escalones que van de «saber hacer» a «hacerlo bien»: cómo pedir permisos con elegancia, cómo mandar notificaciones sin resultar pesado, cómo elevar un peldaño más la arquitectura y —en 2026— cómo escribir código iOS en compañía de la IA. Cada punto te lo vas a encontrar enseguida en proyectos reales.}
+\chapterintro{Saber hacer una app es solo el comienzo. Este capítulo habla de los escalones que van de «saber hacer» a «hacerlo bien»: cómo pedir permisos con elegancia, cómo mandar notificaciones sin resultar pesado, cómo elevar un peldaño más la arquitectura y —en 2026, cómo escribir código iOS en compañía de la IA. Cada punto te lo vas a encontrar enseguida en proyectos reales.}
 
 \booksection{Permisos: primero toca la puerta, luego entra}
 
@@ -15,15 +15,15 @@ import CoreLocation
 
 @Observable
 class LocationModel {
-    private let manager = CLLocationManager()
+ private let manager = CLLocationManager()
 
-    func request() {
-        switch manager.authorizationStatus {
-        case .notDetermined: manager.requestWhenInUseAuthorization()
-        case .denied, .restricted: /* guiar a Ajustes para activarlo */
-        default: /* concedido, adelante */
-        }
-    }
+ func request() {
+ switch manager.authorizationStatus {
+ case .notDetermined: manager.requestWhenInUseAuthorization()
+ case .denied, .restricted: /* guiar a Ajustes para activarlo */
+ default: /* concedido, adelante */
+ }
+ }
 }
 
 // 3. degradar con elegancia tras un rechazo: mostrar aviso y saltar a Ajustes
@@ -44,40 +44,42 @@ import UserNotifications
 
 // 1. pedir el permiso de notificaciones (una sola ventana emergente)
 UNUserNotificationCenter.current()
-    .requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
-        print(granted ? "Concedido" : "Denegado")
-    }
+ .requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
+ print(granted ? "Concedido" : "Denegado")
+ }
 
 // 2. programar un "recordatorio de gastos a las 20:00 cada día"
 func scheduleDailyReminder() {
-    let content = UNMutableNotificationContent()
-    content.title = "Recordatorio de gastos"
-    content.body = "Hoy aún no has anotado nada"
-    content.sound = .default
+ let content = UNMutableNotificationContent()
+ content.title = "Recordatorio de gastos"
+ content.body = "Hoy aún no has anotado nada"
+ content.sound = .default
 
-    var comps = DateComponents()
-    comps.hour = 20
-    let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: true)
+ var comps = DateComponents()
+ comps.hour = 20
+ let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: true)
 
-    let request = UNNotificationRequest(
-        identifier: "daily-reminder",
-        content: content,
-        trigger: trigger
-    )
-    UNUserNotificationCenter.current().add(request)
+ let request = UNNotificationRequest(
+ identifier: "daily-reminder",
+ content: content,
+ trigger: trigger
+ )
+ UNUserNotificationCenter.current().add(request)
 }
 \end{lstlisting}
 
 Ojo: el permiso de notificaciones de iOS también «solo se pide una vez» y el usuario puede apagarlo cuando quiera en los Ajustes del sistema; por eso importa el valor del contenido de cada notificación: abusar una sola vez puede costarte al usuario para siempre.
 
-\booksection{Arquitectura avanzada: MVVM en profundidad y testeabilidad}
+\begin{enumerate}
+  \item Arquitectura avanzada: MVVM en profundidad y testeabilidad
+\end{enumerate}
 
 Ya usaste MVVM en el capítulo 65; aquí van tres puntos avanzados:
 
 \begin{itemize}
   \item Abstracción con protocolos: haz que el ViewModel dependa de un protocol (protocolo) y no de una clase concreta: en las pruebas puedes inyectar «fuentes de datos falsas»; es la piedra angular de la testeabilidad;
   \item Responsabilidad única: cada ViewModel se ocupa de una sola cosa (el de cuentas no se mete con el tiempo); si crecen las funciones, divídelo;
-  \item No hagas sobreingeniería: en un proyecto pequeño de una persona, «clase @Observable + abstracción con protocolos» basta. Las arquitecturas pesadas como VIPER o Clean Architecture, cuando lleguen el equipo y la complejidad: las herramientas sirven a los objetivos, no para presumir.
+  \item No hagas sobreingeniería: en un proyecto pequeño de una persona, «clase @Observable + abstracción con protocolos» basta. Las arquitecturas pesadas como VIPER o Clean Architecture, cuando lleguen el equipo y la complejidad: las herramientas sirven a los objetivos, no para presumir
 \end{itemize}
 
 \begin{tcbinfo}{Consejo: el «dividendo del ecosistema» de SwiftUI}
@@ -104,7 +106,7 @@ Arreglar errores & Pegar el registro del cuelgue + el código relacionado, y la 
 
 \begin{center}\small\color{gray}Los cuatro escenarios del desarrollo de iOS asistido por IA\end{center}
 
-La metodología concreta —cómo dar instrucciones a la IA, cómo aceptar los resultados, cómo evitar tropiezos— está desarrollada en 11 capítulos completos de la séptima parte de este libro, «Práctica de programación con IA» (capítulos 37-47); se recomienda encarecidamente leerla a la par: la sintaxis de Swift, en esta parte; los trucos de colaborar con la IA, en la séptima.
+La metodología concreta: cómo dar instrucciones a la IA, cómo aceptar los resultados, cómo evitar tropiezos: está desarrollada en 11 capítulos completos de la séptima parte de este libro, «Práctica de programación con IA» (capítulos 37-47); se recomienda encarecidamente leerla a la par: la sintaxis de Swift, en esta parte; los trucos de colaborar con la IA, en la séptima.
 
 \begin{tcbpractice}{Manos a la obra: añade a la libreta «el trío»}
 \booksection{Claves de la concurrencia de Swift: @MainActor y Task}
@@ -118,20 +120,20 @@ El sistema de concurrencia de Swift 6 tiene dos reglas que un principiante debe 
 
 \begin{lstlisting}[language=Swift]
 struct WeatherScreen: View {
-    @State private var vm = WeatherViewModel()
+ @State private var vm = WeatherViewModel()
 
-    var body: some View {
-        Group {
-            switch vm.state {
-            case .loading: ProgressView()
-            case .success(let d): WeatherContent(data: d)
-            case .error(let m): Text(m)
-            }
-        }
-        .task {                       // arranca al aparecer, se cancela al desaparecer
-            await vm.search(city: "Madrid")
-        }
-    }
+ var body: some View {
+ Group {
+ switch vm.state {
+ case .loading: ProgressView()
+ case .success(let d): WeatherContent(data: d)
+ case .error(let m): Text(m)
+ }
+ }
+ .task { // arranca al aparecer, se cancela al desaparecer
+ await vm.search(city: "Madrid")
+ }
+ }
 }
 \end{lstlisting}
 
@@ -152,3 +154,5 @@ Detrás de estas dos reglas está el diseño de «seguridad frente a carreras de
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}¿Has encontrado un error en este capítulo?Repórtalo en la página de erratas— ruta obsoleta, dato incorrecto, frase confusa: todo bienvenido. También puedes escribir en el grupo QQ 1074995524.\end{center}

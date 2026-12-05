@@ -50,7 +50,7 @@ Restrictions fonctionnelles & Garantit le fonctionnement normal des fonctions d�
 \end{tabularx}
 \end{center}
 
-\booksection{II. Procédure détaillée de déverrouillage du BL (exemple Xiaomi)}
+II. Procédure détaillée de déverrouillage du BL (exemple Xiaomi)
 
 \begin{enumerate}
   \item \textbf{Demander la permission de déverrouillage}:Demandez le déverrouillage sur le site de l'outil de déverrouillage Xiaomi.
@@ -77,7 +77,7 @@ Le flashage consiste à installer un nouveau système d'exploitation sur le smar
   \item \textbf{Flasher une ROM tierce}:Comme LineageOS, Pixel Experience, etc., pour découvrir d'autres systèmes.
 \end{itemize}
 
-\booksection{V. Samsung Knox : le coût irréversible du déverrouillage du BL}
+V. Samsung Knox : le coût irréversible du déverrouillage du BL
 
 Contrairement aux autres fabricants Android, le mécanisme de déverrouillage du BL des smartphones Samsung possède une conception unique de « fusion » :\textbf{Pour les smartphones Samsung, le déverrouillage déclenche la fusion Knox, entraînant la perte permanente de certaines fonctions de sécurité (telles que Samsung Pay) ; toutes les données protégées sont effacées ; la garantie est affectée}. Plus précisément :
 
@@ -129,3 +129,15 @@ Avant le flashage, faites impérativement une sauvegarde complète, lisez attent
   \item Flasher un Recovery personnalisé (tel que TWRP).
   \item Flasher un gestionnaire de Root tel que Magisk via le Recovery pour patcher l'image boot et obtenir les permissions Root.
 \end{enumerate}
+
+\begin{tcbsummary}{À retenir}
+\begin{itemize}
+  \item Le Bootloader est le gardien du démarrage ; la vérification de signature empêche la falsification
+  \item Les politiques de déverrouillage BL varient selon les marques (Xiaomi l’autorise/Huawei le verrouille)
+  \item Options de root : Magisk/KernelSU/SuperSU
+  \item Trois types de flashage : ROM officielle/Recovery tiers/ROM tierce
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}Une erreur dans ce chapitre ?Signalez-la sur la page des errata— chemin obsolète, fait inexact, phrase confuse : tout est bienvenu. Vous pouvez aussi écrire dans le groupe QQ 1074995524.\end{center}

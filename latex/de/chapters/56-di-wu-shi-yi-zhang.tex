@@ -9,19 +9,19 @@ Die Kernidee von Compose in einem Satz: Oberfläche = Funktion. Alles, was auf d
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun Greeting(name: String) {
-    Text(text = "Hallo, $name!")     // ein "Text-Baustein"
+ Text(text = "Hallo, $name!") // ein "Text-Baustein"
 }
 
 // verschachtelte Komposition: große Blöcke umschließen kleine
 @Composable
 fun HomeScreen() {
-    Column {                          // vertikal gestapelt
-        Greeting(name = "Max")
-        Greeting(name = "Lena")
-        Button(onClick = { /* was beim Klick passieren soll */ }) {
-            Text("Klick mich")
-        }
-    }
+ Column { // vertikal gestapelt
+ Greeting(name = "Max")
+ Greeting(name = "Lena")
+ Button(onClick = { /* was beim Klick passieren soll */ }) {
+ Text("Klick mich")
+ }
+ }
 }
 \end{lstlisting}
 
@@ -49,18 +49,18 @@ Image & Bild anzeigen & painter (Bildressource) \tabularnewline
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun BasicWidgets() {
-    Column {
-        Text(text = "Das ist ein Text")
-        Button(onClick = { println("Geklickt!") }) {
-            Text("Schaltfläche")
-        }
-        var input by remember { mutableStateOf("") }
-        TextField(
-            value = input,
-            onValueChange = { input = it },
-            label = { Text("Etwas eingeben") }
-        )
-    }
+ Column {
+ Text(text = "Das ist ein Text")
+ Button(onClick = { println("Geklickt!") }) {
+ Text("Schaltfläche")
+ }
+ var input by remember { mutableStateOf("") }
+ TextField(
+ value = input,
+ onValueChange = { input = it },
+ label = { Text("Etwas eingeben") }
+ )
+ }
 }
 \end{lstlisting}
 
@@ -73,20 +73,20 @@ Die Bausteine sind da – aber wie anordnen? Merk dir drei “Schachteln”:
 \begin{itemize}
   \item Column: untereinander (wie in der Essensschlange);
   \item Row: nebeneinander (wie nebeneinander sitzen);
-  \item Box: übereinander (wie ein Stapel Spielkarten – gut für Badges und Overlays).
+  \item Box: übereinander (wie ein Stapel Spielkarten – gut für Badges und Overlays)
 \end{itemize}
 
 \begin{lstlisting}[language=Kotlin]
 Column {
-    Text("Erste Zeile")
-    Row {
-        Text("Links")
-        Text("Rechts")
-    }
-    Box {
-        Text("Unterste Ebene")
-        Text("überlagerndes Badge oben")
-    }
+ Text("Erste Zeile")
+ Row {
+ Text("Links")
+ Text("Rechts")
+ }
+ Box {
+ Text("Unterste Ebene")
+ Text("überlagerndes Badge oben")
+ }
 }
 \end{lstlisting}
 
@@ -94,12 +94,12 @@ Soll das Layout hübscher werden? Gib den Komponenten einen Modifier – er schm
 
 \begin{lstlisting}[language=Kotlin]
 Text(
-    text = "Schöner Text",
-    modifier = Modifier
-        .padding(16.dp)          // Abstand an allen Seiten
-        .fillMaxWidth()          // füllt die ganze Breite
-        .background(Color.Blue)  // Hintergrundfarbe
-        .clickable { /* Klick */ }// klickbar
+ text = "Schöner Text",
+ modifier = Modifier
+ .padding(16.dp) // Abstand an allen Seiten
+ .fillMaxWidth() // füllt die ganze Breite
+ .background(Color.Blue) // Hintergrundfarbe
+ .clickable { /* Klick */ }// klickbar
 )
 // verkettete Aufrufe: eins nach dem anderen; die Reihenfolge zählt (erst padding, dann Hintergrund; der Hintergrund ohne Rand)
 \end{lstlisting}
@@ -116,15 +116,15 @@ Eine statische Oberfläche ist langweilig. Damit nach einem Tipp auf den Button 
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun Counter() {
-    // remember + mutableStateOf: merkt sich diesen veränderlichen Wert
-    var count by remember { mutableStateOf(0) }
+ // remember + mutableStateOf: merkt sich diesen veränderlichen Wert
+ var count by remember { mutableStateOf(0) }
 
-    Column {
-        Text(text = "Du hast $count Mal geklickt")
-        Button(onClick = { count++ }) {   // ändert den Zustand
-            Text("Klick +1")                // die Oberfläche aktualisiert sich automatisch
-        }
-    }
+ Column {
+ Text(text = "Du hast $count Mal geklickt")
+ Button(onClick = { count++ }) { // ändert den Zustand
+ Text("Klick +1") // die Oberfläche aktualisiert sich automatisch
+ }
+ }
 }
 \end{lstlisting}
 
@@ -140,14 +140,16 @@ Zeichnet die Oberfläche neu (Recomposition)
 
 \begin{center}\small\color{gray}Abbildung 3: Composes unidirektionaler Datenfluss “Zustand Oberfläche”\end{center}
 
-\booksection{Theme und Dunkelmodus: einmal konfigurieren, überall wirksam}
+\begin{enumerate}
+  \item Theme und Dunkelmodus: einmal konfigurieren, überall wirksam
+\end{enumerate}
 
 Das MyFirstAppTheme \{ ... \} im Vorlagenprojekt ist das Theme. Es basiert auf dem Material-3-Designsystem und verwaltet Farben, Schriften und Formen zentral. Den Dunkelmodus zu unterstützen braucht nur drei Schritte:
 
 \begin{enumerate}
   \item Im Theme ein helles/dunkles Farbschema definieren (die Vorlage erzeugt das ColorScheme automatisch);
   \item Wechselt das System in den Dunkelmodus, erkennt das isSystemInDarkTheme() automatisch;
-  \item Die vom Theme bereitgestellten Farben verwenden (z. B. MaterialTheme.colorScheme.primary) statt fest kodierte Farbwerte.
+  \item Die vom Theme bereitgestellten Farben verwenden (z. B. MaterialTheme.colorScheme.primary) statt fest kodierte Farbwerte
 \end{enumerate}
 
 \begin{tcbinfo}{Tipp: Material 3 und dynamische Farben}
@@ -162,21 +164,21 @@ Drei “Cheats” für das Entwicklungserlebnis – wer sie benutzt hat, will si
 \begin{itemize}
   \item @Preview-Vorschau: Versieh eine Composable mit der Annotation @Preview, und Android Studio rendert die Oberfläche sofort rechts – Code ändern mit Sofortwirkung, ohne jedes Mal auf das Telefon zu installieren;
   \item Live Edit: Das Android Studio von 2026 kann Teile der Änderungen "heiß" auf Emulator/echtem Gerät aktualisieren – kleine Anpassungen wie eine Textfarbe erscheinen sekundenschnell auf dem Gerät;
-  \item Animations-APIs: Mit animateFloatAsState und AnimatedVisibility lassen sich mit ein paar Zeilen sanfte Übergänge bauen – der "Hochwertigkeits-Effekt" steckt oft genau in diesen paar Zeilen.
+  \item Animations-APIs: Mit animateFloatAsState und AnimatedVisibility lassen sich mit ein paar Zeilen sanfte Übergänge bauen – der "Hochwertigkeits-Effekt" steckt oft genau in diesen paar Zeilen
 \end{itemize}
 
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun AnimatedBox() {
-    var big by remember { mutableStateOf(false) }
-    // bei Wertänderung sanfter Übergang zum Zielwert
-    val size by animateDpAsState(if (big) 120.dp else 60.dp)
+ var big by remember { mutableStateOf(false) }
+ // bei Wertänderung sanfter Übergang zum Zielwert
+ val size by animateDpAsState(if (big) 120.dp else 60.dp)
 
-    Box(Modifier
-        .size(size)
-        .background(MaterialTheme.colorScheme.primary)
-        .clickable { big = !big }
-    )
+ Box(Modifier
+ .size(size)
+ .background(MaterialTheme.colorScheme.primary)
+ .clickable { big = !big }
+ )
 }
 \end{lstlisting}
 
@@ -201,3 +203,5 @@ Baue das Vorlagenprojekt in einen Stimmungsschalter um: ein Button, der bei jede
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Fehler in diesem Kapitel gefunden?Melden Sie ihn auf der Errata-Seite— veralteter Pfad, falsche Angabe, unklarer Satz: alles willkommen. Sie erreichen uns auch in der QQ-Gruppe 1074995524.\end{center}

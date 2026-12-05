@@ -1,6 +1,6 @@
 \bookchapter{Bab 62: Pembangunan Antara Muka — Pengenalan SwiftUI}
 
-\chapterintro{Antara muka ialah segala yang dilihat oleh pengguna. SwiftUI ialah rangka kerja antara muka jenis deklaratif yang dikeluarkan Apple pada 2019 — anda hanya perlu 'menyatakan' bentuk antara muka, dan sistem yang menguruskan pemaparan, penyesuaian mod gelap serta pelbagai saiz skrin secara automatik. Menjelang 2026, SwiftUI sudah menjadi arus perdana mutlak untuk projek baharu. Dalam bab ini, kita belajar 'melukis'.}
+\chapterintro{Antara muka ialah segala yang dilihat oleh pengguna. SwiftUI ialah rangka kerja antara muka jenis deklaratif yang dikeluarkan Apple pada 2019, anda hanya perlu 'menyatakan' bentuk antara muka, dan sistem yang menguruskan pemaparan, penyesuaian mod gelap serta pelbagai saiz skrin secara automatik. Menjelang 2026, SwiftUI sudah menjadi arus perdana mutlak untuk projek baharu. Dalam bab ini, kita belajar 'melukis'.}
 
 \booksection{Falsafah SwiftUI: deklaratif, bukan imperatif}
 
@@ -10,17 +10,17 @@ Pembangunan antara muka lama bersifat 'imperatif': anda memberitahu sistem 'cipt
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {      // body: menggambarkan "rupawan paparan"
-        VStack {               // disusun menegak
-            Text("Hai, dunia!")
-                .font(.largeTitle)      // modifier: tajuk besar
-            Button("Tekan saya") {
-                print("Ditekan")
-            }
-            .buttonStyle(.borderedProminent)  // butang pejal biru
-        }
-        .padding()
-    }
+ var body: some View { // body: menggambarkan "rupawan paparan"
+ VStack { // disusun menegak
+ Text("Hai, dunia!")
+ .font(.largeTitle) // modifier: tajuk besar
+ Button("Tekan saya") {
+ print("Ditekan")
+ }
+ .buttonStyle(.borderedProminent) // butang pejal biru
+ }
+ .padding()
+ }
 }
 \end{lstlisting}
 
@@ -43,68 +43,70 @@ Image & Paparkan imej & \texttt{Image(systemName: "star.\allowbreak fill")} \tab
 
 \begin{center}\small\color{gray}Empat view asas utama SwiftUI\end{center}
 
-Perhatikan Image(systemName:) — Apple menyediakan pustaka ikon terbina dalam SF Symbols (beribu-ribu ikon percuma); nama seperti “star.fill” terus memaparkan ikon bintang penuh. Inilah faedah tersembunyi pembangunan iOS: membina antara muka hampir tidak memerlukan carian bahan ikon.
+Perhatikan Image(systemName:), Apple menyediakan pustaka ikon terbina dalam SF Symbols (beribu-ribu ikon percuma); nama seperti “star.fill” terus memaparkan ikon bintang penuh. Inilah faedah tersembunyi pembangunan iOS: membina antara muka hampir tidak memerlukan carian bahan ikon.
 
 \booksection{Tiga alat susun atur: VStack, HStack, ZStack}
 
 \begin{itemize}
   \item VStack: disusun menegak (seperti beratur mengambil makanan);
   \item HStack: disusun mengufuk (seperti duduk bersebelahan);
-  \item ZStack: ditindihkan (seperti kad poker disusun bertindih — sesuai untuk lencana dan lapisan tonjolan).
+  \item ZStack: ditindihkan (seperti kad poker disusun bertindih, sesuai untuk lencana dan lapisan tonjolan)
 \end{itemize}
 
 \begin{lstlisting}[language=Swift]
 VStack(alignment: .leading, spacing: 12) {
-    HStack {
-        Text("Bil")
-        Spacer()                 // Ruang kenyal: tolak bahagian kanan sampai hujung
-        Text("-25.5 yuan").foregroundColor(.red)
-    }
-    Divider()                    // Garis pembahagi
-    Text("Nota: makan tengah hari")
+ HStack {
+ Text("Bil")
+ Spacer() // Ruang kenyal: tolak bahagian kanan sampai hujung
+ Text("-25.5 yuan").foregroundColor(.red)
+ }
+ Divider() // Garis pembahagi
+ Text("Nota: makan tengah hari")
 }
-.padding(16)                     // beri ruang sekeliling
+.padding(16) // beri ruang sekeliling
 .background(Color(.systemGray6)) // latar kelabu muda
-.cornerRadius(12)                // bucu bulat
+.cornerRadius(12) // bucu bulat
 
 // Susunan modifier berpengaruh: padding dahulu baru background, latar tidak merangkumi jarak padding
 \end{lstlisting}
 
 \begin{tcbwarn}{Perhatian: susunan modifier mempengaruhi hasil}
-padding(16).background(kelabu) dan background(kelabu).padding(16) memberi hasil berbeza — yang pertama 'beri ruang dahulu, barulah warnakan' (latar belakang tidak merangkumi ruang tepi), yang kedua 'warnakan dahulu, barulah beri ruang' (latar belakang merangkumi ruang tepi). 'Jalur putih pelik' yang paling kerap mengelirukan pemula berpunca dari sini. Jika tidak pasti, tukar sahaja susunannya dan pratonton akan terus memberi jawapan.
+padding(16).background(kelabu) dan background(kelabu).padding(16) memberi hasil berbeza, yang pertama 'beri ruang dahulu, barulah warnakan' (latar belakang tidak merangkumi ruang tepi), yang kedua 'warnakan dahulu, barulah beri ruang' (latar belakang merangkumi ruang tepi). 'Jalur putih pelik' yang paling kerap mengelirukan pemula berpunca dari sini. Jika tidak pasti, tukar sahaja susunannya dan pratonton akan terus memberi jawapan.
 
 \end{tcbwarn}
 
-\booksection{Negeri (state) dan pengikatan: membuat antara muka 'hidup'}
+\begin{enumerate}
+  \item Negeri (state) dan pengikatan: membuat antara muka 'hidup'
+\end{enumerate}
 
 Antara muka statik membosankan. Peraturan SwiftUI: antara muka sentiasa mencerminkan state dengan setia; state berubah, antara muka dilukis semula secara automatik.
 
 \begin{lstlisting}[language=Swift]
 struct CounterView: View {
-    @State private var count = 0   // @State: bila nilai ini berubah, lukis semula
+ @State private var count = 0 // @State: bila nilai ini berubah, lukis semula
 
-    var body: some View {
-        VStack {
-            Text("Anda menekan \(count) kali")
-            Button("Tekan saya +1") {
-                count += 1          // ubah state, paparan terus segar
-            }
-        }
-    }
+ var body: some View {
+ VStack {
+ Text("Anda menekan \(count) kali")
+ Button("Tekan saya +1") {
+ count += 1 // ubah state, paparan terus segar
+ }
+ }
+ }
 }
 \end{lstlisting}
 
-Medan input perlu “pengikatan dua hala” — simbol \$ menghantar “nilai dan kuasa mengubahnya” bersama-sama:
+Medan input perlu “pengikatan dua hala”: simbol \$ menghantar “nilai dan kuasa mengubahnya” bersama-sama:
 
 \begin{lstlisting}[language=Swift]
 struct InputView: View {
-    @State private var text = ""
+ @State private var text = ""
 
-    var body: some View {
-        TextField("Taip sesuatu", text: $text)  // ikatan dua hala dengan $
-            .textFieldStyle(.roundedBorder)
-        Text("Anda menaip: \(text)")   // terkini semasa menaip
-    }
+ var body: some View {
+ TextField("Taip sesuatu", text: $text) // ikatan dua hala dengan $
+ .textFieldStyle(.roundedBorder)
+ Text("Anda menaip: \(text)") // terkini semasa menaip
+ }
 }
 \end{lstlisting}
 
@@ -121,27 +123,27 @@ Lukis semula paparan automatik (body dikira semula)
 \booksection{Pratonton, tema dan animasi: 'tambahan luar' SwiftUI}
 
 \begin{itemize}
-  \item Makro \#Preview: tambah \#Preview \{ ContentView() \} di bahagian bawah fail, dan kanvas di sebelah kanan memaparkan hasil secara masa nyata — ubah kod, apa yang dilihat itulah yang diperoleh;
+  \item Makro \#Preview: tambah \#Preview \{ ContentView() \} di bahagian bawah fail, dan kanvas di sebelah kanan memaparkan hasil secara masa nyata, ubah kod, apa yang dilihat itulah yang diperoleh;
   \item Mod gelap percuma: gunakan warna sistem (Color(.systemGray6), .primary) dan bukannya warna tetap; mod gelap disesuaikan secara automatik tanpa satu baris tambahan;
-  \item Animasi selesai dalam satu baris: withAnimation \{ count += 1 \} atau tambah .animation(.default, value: count) pada view — peralihan menjadi lancar.
+  \item Animasi selesai dalam satu baris: withAnimation \{ count += 1 \} atau tambah .animation(.default, value: count) pada view: peralihan menjadi lancar
 \end{itemize}
 
 \begin{lstlisting}[language=Swift]
 struct AnimatedHeartView: View {
-    @State private var liked = false
+ @State private var liked = false
 
-    var body: some View {
-        Button {
-            withAnimation(.spring(duration: 0.4)) {
-                liked.toggle()
-            }
-        } label: {
-            Image(systemName: liked ? "heart.fill" : "heart")
-                .font(.system(size: 48))
-                .foregroundColor(liked ? .red : .gray)
-                .scaleEffect(liked ? 1.3 : 1.0)
-        }
-    }
+ var body: some View {
+ Button {
+ withAnimation(.spring(duration: 0.4)) {
+ liked.toggle()
+ }
+ } label: {
+ Image(systemName: liked ? "heart.fill" : "heart")
+ .font(.system(size: 48))
+ .foregroundColor(liked ? .red : .gray)
+ .scaleEffect(liked ? 1.3 : 1.0)
+ }
+ }
 }
 \end{lstlisting}
 
@@ -151,7 +153,9 @@ Masalah lazim pemula ialah 'antara muka belum betul, tetapi sibuk memikirkan ani
 \end{tcbinfo}
 
 \begin{tcbpractice}{Praktik: Bina 'butang mood'}
-\booksection{Rujukan pantas modifier lazim: satu halaman dalam tangan, antara muka tak jadi masalah}
+\begin{enumerate}
+  \item Rujukan pantas modifier lazim: satu halaman dalam tangan, antara muka tak jadi masalah
+\end{enumerate}
 
 \begin{center}
 \begin{tabularx}{\linewidth}{|X|X|}
@@ -164,7 +168,7 @@ Warna latar belakang & \texttt{.\allowbreak background(Color(.\allowbreak system
 Fon dan saiz fon & \texttt{.\allowbreak font(.\allowbreak title.\allowbreak bold())}/\texttt{.\allowbreak font(.\allowbreak system(size: 20))} \tabularnewline
 Warna latar depan (teks/ikon) & \texttt{.\allowbreak foregroundColor(.\allowbreak red)} \tabularnewline
 Rapatkan penuh lebar & \texttt{.\allowbreak frame(maxWidth: .\allowbreak infinity)} \tabularnewline
-Saiz tetap & \texttt{.\allowbreak frame(width: 100, height: 44)} \tabularnewline
+Saiz tetap & \texttt{.\allowbreak frame(width:100, height: 44)} \tabularnewline
 Penjajaran & \texttt{VStack(alignment: .\allowbreak leading)} \tabularnewline
 Kelegapan & \texttt{.\allowbreak opacity(0.\allowbreak 6)} \tabularnewline
 Bayang & \texttt{.\allowbreak shadow(radius: 5)} \tabularnewline
@@ -176,7 +180,7 @@ Jenis papan kekunci & \texttt{.\allowbreak keyboardType(.\allowbreak decimalPad)
 
 \begin{center}\small\color{gray}Rujukan pantas modifier lazim SwiftUI\end{center}
 
-Tidak apa-apa jika tidak dapat diingat — halaman ini memang untuk dirujuk. Yang paling kerap digunakan sebenarnya hanya empat yang pertama: padding, sudut bulat, latar belakang dan fon.
+Tidak apa-apa jika tidak dapat diingat, halaman ini memang untuk dirujuk. Yang paling kerap digunakan sebenarnya hanya empat yang pertama: padding, sudut bulat, latar belakang dan fon.
 
 Ubah projek templat menjadi penukar mood: satu butang yang apabila ditekan berkitar antara gembira sedih marah, teks dan warna latar berubah mengikutnya. Petunjuk: gunakan tatasusunan untuk menyimpan tiga set (teks + warna), @State untuk menyimpan indeks, dan (index + 1) \% 3 semasa ditekan. Selepas siap, hantar kepada rakan untuk dimainkan dan terimalah gelombang pertama 'wow, anda sudah boleh buat App'.
 
@@ -189,7 +193,9 @@ Ubah projek templat menjadi penukar mood: satu butang yang apabila ditekan berki
   \item Empat view asas: Text / Button / TextField / Image; pustaka ikon SF Symbols percuma dan lengkap
   \item Tiga alat susun atur: VStack menegak, HStack mengufuk, ZStack bertindih; Spacer ialah ruang fleksibel
   \item @State menghidupkan antara muka; \$ mengikat dua hala untuk disuapkan ke medan input
-  \item \#Preview — apa dilihat itulah yang diperoleh; warna sistem menyesuaikan mod gelap secara automatik; withAnimation memberi kesan animasi dalam satu baris
+  \item \#Preview, apa dilihat itulah yang diperoleh; warna sistem menyesuaikan mod gelap secara automatik; withAnimation memberi kesan animasi dalam satu baris
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Jumpa ralat dalam bab ini?Laporkan di halaman ralat— laluan lapuk, fakta salah, ayat yang mengelirukan: semuanya dialtrexceka. Anda juga boleh menghubungi kami dalam kumpulan QQ 1074995524.\end{center}

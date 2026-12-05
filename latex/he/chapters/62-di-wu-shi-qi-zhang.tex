@@ -6,24 +6,26 @@
 
 מצלמה, מיקום, אנשי קשר, התראות... על ה“אזורים הרגישים” האלה אנדרואיד דורשת שהאפליקציה תבקש מהמשתמש בזמן ריצה (החל מ-Android 6). הכללים: קודם מצהירים (ב-Manifest), אחר כך מבקשים (בקוד), וכשהמשתמש מסרב – יורדים באלגנטיות למצב חלופי. ב-Compose הדרך הקלה היא rememberPermissionState מהספרייה הרשמית Accompanist:
 
+\begin{LTR}
 \begin{lstlisting}[language=Kotlin]
 // מצהירים קודם ב-Manifest:
 // <uses-permission android:name="android.permission.CAMERA" />
 
 @Composable
 fun CameraButton() {
-    val permission = rememberPermissionState(
-        permission = android.Manifest.permission.CAMERA
-    )
-    Button(onClick = {
-        when {
-            permission.status.isGranted -> openCamera()
-            permission.status.shouldShowRationale -> showExplainDialog()
-            else -> permission.launchPermissionRequest()
-        }
-    }) { Text("לצלם") }
+ val permission = rememberPermissionState(
+ permission = android.Manifest.permission.CAMERA
+ )
+ Button(onClick = {
+ when {
+ permission.status.isGranted -> openCamera()
+ permission.status.shouldShowRationale -> showExplainDialog()
+ else -> permission.launchPermissionRequest()
+ }
+ }) { Text("לצלם") }
 }
 \end{lstlisting}
+\end{LTR}
 
 \begin{tcbwarn}{שימו לב: מה עושים כשנדחים לצמיתות?}
 אחרי שהמשתמש סימן “אל תשאל שוב”, ה-launchPermissionRequest לא יציג חלון בקשה יותר. במקרה זה יש להדריך את המשתמש להפעיל זאת בעצמו בהגדרות המערכת (מקפיצים לעמוד הגדרות האפליקציה עם Intent) ולהסביר במסך “למה ההרשאה הזאת משמשת”. גישה נחמדה מעלה מאוד את נכונות המשתמש לאשר – שווה לכתוב ברצינות את נוסח בקשת ההרשאה.
@@ -34,29 +36,31 @@ fun CameraButton() {
 
 ההתראות הן הערוץ שבו האפליקציה מגיעה למשתמש, וגם התכונה שהכי קל למשתמש “לחסום”. שלושה כללי משמעת להתראות: רק מה ששימושי, תמיד לאפשר כיבוי, ולא להפריע באמצע הלילה. השימוש הבסיסי:
 
+\begin{LTR}
 \begin{lstlisting}[language=Kotlin]
 // ב-Android 13+ צריך קודם לבקש את ההרשאה POST_NOTIFICATIONS (ראו את הסעיף הקודם)
 
 // 1. יצירת ערוץ התראות (חובה מ-Android 8+)
 val channel = NotificationChannel(
-    "reminder", "תזכורות", NotificationManager.IMPORTANCE_DEFAULT
+ "reminder", "תזכורות", NotificationManager.IMPORTANCE_DEFAULT
 )
 val manager = getSystemService(NotificationManager::class.java)
 manager.createNotificationChannel(channel)
 
 // 2. שליחת ההתראה
 val notification = NotificationCompat.Builder(this, "reminder")
-    .setSmallIcon(R.drawable.ic_notification)
-    .setContentTitle("תזכורת לרישום הוצאות")
-    .setContentText("עדיין לא רשמת כלום היום")
-    .setPriority(NotificationCompat.PRIORITY_DEFAULT)
-    .build()
+ .setSmallIcon(R.drawable.ic_notification)
+ .setContentTitle("תזכורת לרישום הוצאות")
+ .setContentText("עדיין לא רשמת כלום היום")
+ .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+ .build()
 if (ActivityCompat.checkSelfPermission(this,
-        Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+ Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 ) {
-    manager.notify(1, notification)
+ manager.notify(1, notification)
 }
 \end{lstlisting}
+\end{LTR}
 
 משימות מתוזמנות (למשל “תזכורת לרשום חשבונות כל יום ב-20:00”) עושים עם WorkManager – הוא “מנהל התזמונים” הרשמי המומלץ, מבטיח שהמשימה תרוץ בזמן המתאים וחוסך מכם התעסקות באופטימיזציית סוללה. לצרכים מסוג תזכורות ושעונים – זו הבחירה הבטוחה.
 
@@ -102,7 +106,7 @@ if (ActivityCompat.checkSelfPermission(this,
 \begin{itemize}
   \item פרמטרים יציבים: מוסיפים @Immutable למחלקות נתונים או משתמשים ב-derivedStateOf, כדי ששינויי מצב לא קשורים לא יגרמו לרקומפוזיציה נרחבת;
   \item אל תשכחו key: ‏items(list, key = \{ it.id \}) גורם לרשימה להתעדכן בהוספה או מחיקה רק בפריטים שהשתנו – בלי key, מחיקת פריט אחת עלולה לצייר מחדש את כל הרשימה;
-  \item מצב Compose ב-Layout Inspector: צפייה בזמן אמת במספר הרקומפוזיציות של כל Composable; ברגע אחד רואים מי מתרכב מחדש לעתים קרובות, ומייעלים לפי הנקודות החמות.
+  \item מצב Compose ב-Layout Inspector: צפייה בזמן אמת במספר הרקומפוזיציות של כל Composable; ברגע אחד רואים מי מתרכב מחדש לעתים קרובות, ומייעלים לפי הנקודות החמות
 \end{itemize}
 
 בנוסף, הפעילו את דוחות מהדר ה-Compose (Metrics) לקבלת דוח “אילו רכיבים אינם יציבים” – בדרך אל המתקדמים, נתונים אמינים תמיד יותר מתחושות.
@@ -122,3 +126,5 @@ if (ActivityCompat.checkSelfPermission(this,
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}מצאתם שגיאה בפרק זה?דיווחו בדף התיקונים— נתיב לא מעודכן, עובדה שגויה, ניסוח לא ברור: הכל קבל. אפשר גם לכתוב בקבוצת QQ 1074995524.\end{center}

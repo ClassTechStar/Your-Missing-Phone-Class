@@ -22,7 +22,17 @@ Constraint(제약) & 일주일 안에 완성, 최소 Android 8 지원, 출시하
 
 \begin{center}\small\color{gray}가계부 요구사항 5요소\end{center}
 
-그다음 “매 단계마다 쓸 수 있는” 작은 단계로 쪼개세요. (1) Room 데이터 계층 만들기(거래 한 건 저장), (2) 목록 화면(내역 보기), (3) 입력 화면(거래 추가), (4) 삭제와 편집, (5) 월별 요약 카드. 한 단계를 마칠 때마다 앱은 “쓸 수 있는 물건”이 돼요.
+그다음 “매 단계마다 쓸 수 있는” 작은 단계로 쪼개세요.
+
+\begin{enumerate}
+  \item Room 데이터 계층 만들기(거래 한 건 저장),
+  \item 목록 화면(내역 보기),
+  \item 입력 화면(거래 추가),
+  \item 삭제와 편집,
+  \item 월별 요약 카드.
+\end{enumerate}
+
+한 단계를 마칠 때마다 앱은 “쓸 수 있는 물건”이 돼요.
 
 \booksection{데이터 계층: “장부”에 집 주기}
 
@@ -31,12 +41,12 @@ Constraint(제약) & 일주일 안에 완성, 최소 Android 8 지원, 출시하
 \begin{lstlisting}[language=Kotlin]
 @Entity(tableName = "records")
 data class Record(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val type: String,        // "income" 수입 | "expense" 지출
-    val amount: Double,      // 금액(위안)
-    val category: String,    // 분류: 식사, 교통, 월급……
-    val note: String = "",   // 메모(선택)
-    val date: String         // "2026-08-15"
+ @PrimaryKey(autoGenerate = true) val id: Long = 0,
+ val type: String, // "income" 수입 | "expense" 지출
+ val amount: Double, // 금액(위안)
+ val category: String, // 분류: 식사, 교통, 월급……
+ val note: String = "", // 메모(선택)
+ val date: String // "2026-08-15"
 )
 \end{lstlisting}
 
@@ -45,20 +55,20 @@ Dao에 “통계용” 쿼리 두 개를 추가하세요. 이것이 가계부의
 \begin{lstlisting}[language=Kotlin]
 @Dao
 interface RecordDao {
-    @Query("SELECT * FROM records ORDER BY date DESC, id DESC")
-    fun getAll(): Flow<List<Record>>
+ @Query("SELECT * FROM records ORDER BY date DESC, id DESC")
+ fun getAll(): Flow<List<Record>>
 
-    @Insert
-    suspend fun insert(record: Record)
+ @Insert
+ suspend fun insert(record: Record)
 
-    @Delete
-    suspend fun delete(record: Record)
+ @Delete
+ suspend fun delete(record: Record)
 
-    @Query("SELECT COALESCE(SUM(amount),0) FROM records WHERE type='income' AND date LIKE :month || '%'")
-    suspend fun monthIncome(month: String): Double   // month는 "2026-08" 형태
+ @Query("SELECT COALESCE(SUM(amount),0) FROM records WHERE type='income' AND date LIKE :month || '%'")
+ suspend fun monthIncome(month: String): Double // month는 "2026-08" 형태
 
-    @Query("SELECT COALESCE(SUM(amount),0) FROM records WHERE type='expense' AND date LIKE :month || '%'")
-    suspend fun monthExpense(month: String): Double
+ @Query("SELECT COALESCE(SUM(amount),0) FROM records WHERE type='expense' AND date LIKE :month || '%'")
+ suspend fun monthExpense(month: String): Double
 }
 \end{lstlisting}
 
@@ -77,26 +87,26 @@ ViewModel(상태와 로직)
 
 Model(Room 데이터 계층)
 
-\begin{center}\small\color{gray}그림 5: MVVM 3계층 구조 — 데이터는 한 방향으로 흐르고, 계층끼리 서로 침범하지 않아요\end{center}
+\begin{center}\small\color{gray}그림 5: MVVM 3계층 구조, 데이터는 한 방향으로 흐르고, 계층끼리 서로 침범하지 않아요\end{center}
 
 \begin{lstlisting}[language=Kotlin]
 class RecordViewModel(private val dao: RecordDao) : ViewModel() {
 
-    // Flow를 화면에서 관찰 가능한 상태로 변환
-    val records = dao.getAll()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), emptyList())
+ // Flow를 화면에서 관찰 가능한 상태로 변환
+ val records = dao.getAll()
+ .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), emptyList())
 
-    // 사용자 조작: suspend 함수 호출
-    fun addRecord(type: String, amount: Double, category: String, note: String, date: String) {
-        viewModelScope.launch {
-            dao.insert(Record(type = type, amount = amount,
-                category = category, note = note, date = date))
-        }
-    }
+ // 사용자 조작: suspend 함수 호출
+ fun addRecord(type: String, amount: Double, category: String, note: String, date: String) {
+ viewModelScope.launch {
+ dao.insert(Record(type = type, amount = amount,
+ category = category, note = note, date = date))
+ }
+ }
 
-    fun deleteRecord(record: Record) {
-        viewModelScope.launch { dao.delete(record) }
-    }
+ fun deleteRecord(record: Record) {
+ viewModelScope.launch { dao.delete(record) }
+ }
 }
 \end{lstlisting}
 
@@ -109,34 +119,34 @@ class RecordViewModel(private val dao: RecordDao) : ViewModel() {
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun RecordListScreen(vm: RecordViewModel) {
-    val records by vm.records.collectAsState()
+ val records by vm.records.collectAsState()
 
-    Column {
-        // 상단 요약 카드(수입-지출=잔액)
-        SummaryCard(records)
+ Column {
+ // 상단 요약 카드(수입-지출=잔액)
+ SummaryCard(records)
 
-        // 내역 목록
-        LazyColumn {
-            items(records, key = { it.id }) { record ->
-                RecordRow(record) { vm.deleteRecord(record) }
-            }
-        }
+ // 내역 목록
+ LazyColumn {
+ items(records, key = { it.id }) { record ->
+ RecordRow(record) { vm.deleteRecord(record) }
+ }
+ }
 
-        // 떠 있는 "한 줄 기록" 버튼  입력 대화상자 표시
-        FloatingActionButton(onClick = { showAddDialog = true }) {
-            Text("+")
-        }
-    }
+ // 떠 있는 "한 줄 기록" 버튼  입력 대화상자 표시
+ FloatingActionButton(onClick = { showAddDialog = true }) {
+ Text("+")
+ }
+ }
 }
 
 @Composable
 fun RecordRow(record: Record, onDelete: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(12.dp)) {
-        Text(record.category, fontWeight = FontWeight.Bold)
-        Spacer(Modifier.weight(1f))
-        Text(if (record.type == "income") "+${record.amount}" else "-${record.amount}",
-             color = if (record.type == "income") Color(0xFF27AE60) else Color(0xFFC0392B))
-    }
+ Row(Modifier.fillMaxWidth().padding(12.dp)) {
+ Text(record.category, fontWeight = FontWeight.Bold)
+ Spacer(Modifier.weight(1f))
+ Text(if (record.type == "income") "+${record.amount}" else "-${record.amount}",
+ color = if (record.type == "income") Color(0xFF27AE60) else Color(0xFFC0392B))
+ }
 }
 \end{lstlisting}
 
@@ -167,8 +177,6 @@ suspend fun deleteById(id: Long)
 
 \booksection{검수: 3단계 점검 + 심화 도전 두 가지}
 
-\booksection{검수: 3단계 점검 + 심화 도전 두 가지}
-
 프로젝트를 다 만들었으면 “기능 경계 아키텍처” 세 단계로 검수하세요. 기록할 수 있나요, 삭제할 수 있나요, 앱을 다시 열어도 데이터가 남아 있나요(기능)? 금액에 0이나 음수를 넣으면 크래시되나요, 화면을 돌리면 데이터가 사라지나요(경계)? 화면과 데이터가 뒤섞여 있나요, 필드가 하드코딩돼 있나요(아키텍처)?
 
 기본 버전 검수를 통과했으면 스스로에게 “심화 코스” 두 가지를 추가해 보세요:
@@ -194,3 +202,5 @@ suspend fun deleteById(id: Long)
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}이 장에 오류가 있으면오류 신고 페이지로 알려 주세요(오래된 경로, 잘못된 사실, 이해하기 어려운 설명 — 모두 환영). QQ 그룹 1074995524 로도 됩니다.\end{center}

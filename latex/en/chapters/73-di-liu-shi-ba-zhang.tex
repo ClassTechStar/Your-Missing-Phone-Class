@@ -1,6 +1,6 @@
 \bookchapter{Chapter 68: The Road Ahead—Permissions, Notifications, and Modern Architecture}
 
-\chapterintro{Being able to build an app is only the start. This chapter is about the hurdles between “can build” and “builds well”: how to ask for permissions gracefully, how to send notifications without being annoying, how to lift your architecture another level, and—here in 2026—how to team up with AI to write iOS code. Every item is something you'll run into right away in a real project.}
+\chapterintro{Being able to build an app is only the start. This chapter is about the hurdles between “can build” and “builds well”: how to ask for permissions gracefully, how to send notifications without being annoying, how to lift your architecture another level, and, here in 2026, how to team up with AI to write iOS code. Every item is something you'll run into right away in a real project.}
 
 \booksection{Permissions: knock before you enter}
 
@@ -15,15 +15,15 @@ import CoreLocation
 
 @Observable
 class LocationModel {
-    private let manager = CLLocationManager()
+ private let manager = CLLocationManager()
 
-    func request() {
-        switch manager.authorizationStatus {
-        case .notDetermined: manager.requestWhenInUseAuthorization()
-        case .denied, .restricted: /* guide the user to Settings */
-        default: /* already granted, go ahead */
-        }
-    }
+ func request() {
+ switch manager.authorizationStatus {
+ case .notDetermined: manager.requestWhenInUseAuthorization()
+ case .denied, .restricted: /* guide the user to Settings */
+ default: /* already granted, go ahead */
+ }
+ }
 }
 
 // 3. Degrade gracefully after denial: show a hint + open Settings
@@ -31,7 +31,7 @@ class LocationModel {
 \end{lstlisting}
 
 \begin{tcbwarn}{Note: iOS permissions are "one-shot"}
-The iOS permission prompt appears only once—once the user declines, it never pops up again. So: time the request for “the exact moment the user is about to use the feature” (not a pile of prompts at launch), and write the copy so it explains the purpose. Post-denial guidance (“go to Settings and turn on location”) is standard equipment—don't leave users stuck in a dead end.
+The iOS permission prompt appears only once, once the user declines, it never pops up again. So: time the request for “the exact moment the user is about to use the feature” (not a pile of prompts at launch), and write the copy so it explains the purpose. Post-denial guidance (“go to Settings and turn on location”) is standard equipment, don't leave users stuck in a dead end.
 
 \end{tcbwarn}
 
@@ -44,44 +44,44 @@ import UserNotifications
 
 // 1. Request notification permission (one-time dialog)
 UNUserNotificationCenter.current()
-    .requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
-        print(granted ? "granted" : "denied")
-    }
+ .requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
+ print(granted ? "granted" : "denied")
+ }
 
 // 2. Schedule a "daily 20:00 expense reminder"
 func scheduleDailyReminder() {
-    let content = UNMutableNotificationContent()
-    content.title = "Expense reminder"
-    content.body = "You haven't recorded today's expenses yet"
-    content.sound = .default
+ let content = UNMutableNotificationContent()
+ content.title = "Expense reminder"
+ content.body = "You haven't recorded today's expenses yet"
+ content.sound = .default
 
-    var comps = DateComponents()
-    comps.hour = 20
-    let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: true)
+ var comps = DateComponents()
+ comps.hour = 20
+ let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: true)
 
-    let request = UNNotificationRequest(
-        identifier: "daily-reminder",
-        content: content,
-        trigger: trigger
-    )
-    UNUserNotificationCenter.current().add(request)
+ let request = UNNotificationRequest(
+ identifier: "daily-reminder",
+ content: content,
+ trigger: trigger
+ )
+ UNUserNotificationCenter.current().add(request)
 }
 \end{lstlisting}
 
-Note: the iOS notification permission is also “one prompt only,” and users can switch it off anytime in system settings—so the sense of value in each notification matters a lot. One spam blast can lose a user forever.
+Note: the iOS notification permission is also “one prompt only,” and users can switch it off anytime in system settings,so the sense of value in each notification matters a lot. One spam blast can lose a user forever.
 
 \booksection{Architecture, going deeper: MVVM and testability}
 
 Chapter 65 used MVVM; here are three advanced points to add:
 
 \begin{itemize}
-  \item Protocol abstraction: make the ViewModel depend on a protocol rather than a concrete class—then tests can inject a "fake data source." This is the cornerstone of testability;
+  \item Protocol abstraction: make the ViewModel depend on a protocol rather than a concrete class: then tests can inject a "fake data source." This is the cornerstone of testability;
   \item Single responsibility: one ViewModel handles one thing only (the expense-tracking one doesn't handle weather); when features grow, split it up;
-  \item Don't over-engineer: for a solo small project, "an @Observable class + protocol abstraction" is plenty. Heavy architectures like VIPER or Clean Architecture can wait until team size and complexity come knocking—tools serve the goal; they're not for showing off.
+  \item Don't over-engineer: for a solo small project, "an @Observable class + protocol abstraction" is plenty. Heavy architectures like VIPER or Clean Architecture can wait until team size and complexity come knocking—tools serve the goal; they're not for showing off
 \end{itemize}
 
 \begin{tcbinfo}{Tip: SwiftUI's "ecosystem dividend"}
-The iOS ecosystem has two more “only-here” advanced tricks: widgets (WidgetKit) let users see information without opening the app (put the expense tracker's “spending this month” on the home screen), and Shortcuts (App Intents) let users invoke your features through Siri or automations. Both have official frameworks and are cheap to learn, yet they massively boost the user experience—worth unlocking early on the road to mastery.
+The iOS ecosystem has two more “only-here” advanced tricks: widgets (WidgetKit) let users see information without opening the app. Put the expense tracker's “spending this month” on the home screen. Shortcuts (App Intents) let users invoke your features through Siri or automations. Both have official frameworks and are cheap to learn, yet they massively boost the user experience—worth unlocking early on the road to mastery.
 
 \end{tcbinfo}
 
@@ -104,7 +104,7 @@ Fixing bugs & Paste the crash log + relevant code, and AI locates and fixes it &
 
 \begin{center}\small\color{gray}Four scenarios for AI-assisted iOS development\end{center}
 
-For the full methodology—how to give AI instructions, how to review its work, how to avoid pitfalls—the complete 11 chapters are in Part 7 of this book, “Hands-On AI Coding” (Chapters 37–47), which I strongly recommend reading alongside this one: leave the Swift syntax to this part, and the art of working with AI to Part 7.
+For the full methodology, how to give AI instructions, how to review its work, how to avoid pitfalls, the complete 11 chapters are in Part 7 of this book, “Hands-On AI Coding” (Chapters 37–47), which I strongly recommend reading alongside this one: leave the Swift syntax to this part, and the art of working with AI to Part 7.
 
 \begin{tcbpractice}{Get hands-on: add the "power trio" to the expense tracker}
 \booksection{Swift concurrency essentials: @MainActor and Task}
@@ -113,29 +113,29 @@ Swift 6's concurrency system has two rules every beginner must understand:
 
 \begin{itemize}
   \item The UI can only be updated on the main thread: SwiftUI views are @MainActor by default, so bring network callbacks back to the main thread before changing state (await MainActor.run \{ ... \}, or mark the ViewModel @MainActor);
-  \item Manage async work with Task: the .task \{ \} modifier starts automatically when the view appears and cancels automatically when it disappears—that's the standard way to kick off async work in SwiftUI; don't scatter raw Tasks in body.
+  \item Manage async work with Task: the .task \{ \} modifier starts automatically when the view appears and cancels automatically when it disappears, that's the standard way to kick off async work in SwiftUI; don't scatter raw Tasks in body.
 \end{itemize}
 
 \begin{lstlisting}[language=Swift]
 struct WeatherScreen: View {
-    @State private var vm = WeatherViewModel()
+ @State private var vm = WeatherViewModel()
 
-    var body: some View {
-        Group {
-            switch vm.state {
-            case .loading: ProgressView()
-            case .success(let d): WeatherContent(data: d)
-            case .error(let m): Text(m)
-            }
-        }
-        .task {                       // starts when it appears, cancels when it disappears
-            await vm.search(city: "Beijing")
-        }
-    }
+ var body: some View {
+ Group {
+ switch vm.state {
+ case .loading: ProgressView()
+ case .success(let d): WeatherContent(data: d)
+ case .error(let m): Text(m)
+ }
+ }
+ .task { // starts when it appears, cancels when it disappears
+ await vm.search(city: "Beijing")
+ }
+ }
 }
 \end{lstlisting}
 
-Behind these two rules is Swift 6's “data-race safety” design—the compiler errors out the moment you get it wrong, instead of waiting for the app to crash to find out. The compiler's errors aren't nitpicking; they're taking a bullet for you.
+Behind these two rules is Swift 6's “data-race safety” design, the compiler errors out the moment you get it wrong, instead of waiting for the app to crash to find out. The compiler's errors aren't nitpicking; they're taking a bullet for you.
 
 (1) Add a “daily 8:00 PM expense reminder” to the tracker (notification permission + local notifications); (2) switch the ViewModel's data source to a protocol abstraction and write a unit test that injects fake data; (3) add a “spending this month” home-screen widget. Finish the trio and your project starts to look like a regular army.
 
@@ -152,3 +152,5 @@ Behind these two rules is Swift 6's “data-race safety” design—the compiler
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Found an error in this chapter?Report it on the errata page— outdated path, wrong fact, unclear wording, all welcome. You can also reach us on QQ group 1074995524.\end{center}

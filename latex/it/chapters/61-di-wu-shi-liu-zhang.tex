@@ -1,8 +1,10 @@
-\bookchapter{Capitolo 56: Rifinire e pubblicare — test, debug e lancio su Google Play}
+\bookchapter{Capitolo 56: La tua app è pronta, ora pubblicala}
 
 \chapterintro{L'app è fatta, e adesso? Questo capitolo risponde alle tre domande che portano da «funziona» a «è pronta da consegnare»: come fare debug in modo efficiente per trovare i bug, come scrivere test per evitare regressioni e come portare l'app su Google Play perché sia scaricabile in tutto il mondo. La pubblicazione non è un semplice rito: è la linea che separa un'opera da un prodotto.}
 
-\booksection{I tre strumenti del debug: Logcat, breakpoint e inspector della UI}
+\begin{enumerate}
+  \item I tre strumenti del debug: Logcat, breakpoint e inspector della UI
+\end{enumerate}
 
 \begin{center}
 \begin{tabularx}{\linewidth}{|X|X|X|}
@@ -19,7 +21,7 @@ Layout Inspector & Esaminare la struttura dell'interfaccia mentre gira & Menu To
 \begin{center}\small\color{gray}I tre strumenti del debug\end{center}
 
 \begin{tcbinfo}{Consiglio: come leggere un errore?}
-Dopo un crash, nel Logcat compare uno stacktrace rosso: cerca dal basso verso l'alto la prima riga che inizia col tuo nome di pacchetto (per esempio com.example.yourapp): quella è quasi sempre la scena del crimine. Guarda prima il «tipo di Exception» (puntatore nullo? conversione di tipo?) e poi la riga «at ... tuofile: riga». Con questo trucco risolvi l'80\% dei crash.
+Dopo un crash, nel Logcat compare uno stacktrace rosso: cerca dal basso verso l'alto la prima riga che inizia col tuo nome di pacchetto (per esempio com.example.yourapp): quella è quasi sempre la scena del crimine. Guarda prima il «tipo di Exception» (puntatore nullo? conversione di tipo?) e poi la riga «at ... tuofile:riga». Con questo trucco risolvi l'80\% dei crash.
 
 \end{tcbinfo}
 
@@ -44,22 +46,22 @@ Test manuali & La sensazione e l'esperienza di una persona vera & —— & Sempr
 \begin{lstlisting}[language=Kotlin]
 // Estrai la logica tipo "stringa importo in numero" in una funzione pura
 fun parseAmount(input: String): Double? {
-    val v = input.trim().toDoubleOrNull()
-    return if (v != null && v > 0) v else null
+ val v = input.trim().toDoubleOrNull()
+ return if (v != null && v > 0) v else null
 }
 
 // Lo testiamo (JUnit4)
 @Test
 fun emptyInputReturnsNull() {
-    assertEquals(null, parseAmount(""))
+ assertEquals(null, parseAmount(""))
 }
 @Test
 fun negativeReturnsNull() {
-    assertEquals(null, parseAmount("-5"))
+ assertEquals(null, parseAmount("-5"))
 }
 @Test
 fun normalValueParses() {
-    assertEquals(12.5, parseAmount("12.5"))
+ assertEquals(12.5, parseAmount("12.5"))
 }
 \end{lstlisting}
 
@@ -71,8 +73,8 @@ Android impone che ogni pacchetto di installazione sia firmato: è come il timbr
 
 \begin{enumerate}
   \item menu Build Generate Signed Bundle / APK;
-  \item crea il file keystore (il portachiavi delle chiavi) — imposta una password e conservala con cura;
-  \item scegli release e il formato AAB, e la build è completata.
+  \item crea il file keystore (il portachiavi delle chiavi), imposta una password e conservala con cura;
+  \item scegli release e il formato AAB, e la build è completata
 \end{enumerate}
 
 \textbf{Attenzione alla trappola: keystore perso = app persa}\par
@@ -98,24 +100,26 @@ Pubblicato
 \begin{itemize}
   \item Registrazione: tassa una tantum di 25 dollari, serve un account Google funzionante;
   \item Materiali: icona dell'app (512×512), screenshot (almeno 2), descrizione delle funzioni, link all'informativa sulla privacy (obbligatoria se raccogli dati);
-  \item Modulo sulla sicurezza dei dati: dichiara in buona fede quali dati raccogli — un registro delle spese che non va in rete può dichiarare «raccolta zero»;
-  \item Revisione: la prima pubblicazione di un account nuovo passa spesso per una revisione umana, da qualche ora a qualche giorno; se te la respingono, correggi secondo le osservazioni ricevute.
+  \item Modulo sulla sicurezza dei dati: dichiara in buona fede quali dati raccogli, un registro delle spese che non va in rete può dichiarare «raccolta zero»;
+  \item Revisione: la prima pubblicazione di un account nuovo passa spesso per una revisione umana, da qualche ora a qualche giorno; se te la respingono, correggi secondo le osservazioni ricevute
 \end{itemize}
 
-Nota per i lettori in Cina: Google Play richiede un ambiente di rete particolare, e la distribuzione nella Cina continentale passa in genere per gli store nazionali (Huawei, Xiaomi, Yingyongbao e altri). La procedura per gli store nazionali è simile, ma ognuno ha i suoi gusti in fatto di revisione — lo stesso AAB/APK si può distribuire su più store. Per fare pratica, basta portarne a termine uno per aver già vinto.
+Nota per i lettori in Cina: Google Play richiede un ambiente di rete particolare, e la distribuzione nella Cina continentale passa in genere per gli store nazionali (Huawei, Xiaomi, Yingyongbao e altri). La procedura per gli store nazionali è simile, ma ognuno ha i suoi gusti in fatto di revisione, lo stesso AAB/APK si può distribuire su più store. Per fare pratica, basta portarne a termine uno per aver già vinto.
 
-\booksection{Come preparare i materiali dello store: la prima impressione vale i download}
+\begin{enumerate}
+  \item Come preparare i materiali dello store: la prima impressione vale i download
+\end{enumerate}
 
 La pagina dello store è la vetrina che l'utente vede mentre «passeggia per i negozi». Tre materiali decidono la prima impressione:
 
 \begin{itemize}
   \item Icona: 512×512, non improvvisare con uno screenshot. Senza competenze di design, genera con uno strumento AI una semplice forma geometrica: è valida solo se, ridotta in miniatura sulla schermata home del telefono, resta riconoscibile a colpo d'occhio;
-  \item Screenshot: almeno 2, meglio 4-6, che mostrino le scene d'uso delle funzioni più importanti; a ognuno aggiungi una frase scritta in linguaggio umano («registra una voce in un secondo» vale dieci volte «una soluzione efficiente per la gestione delle spese»);
-  \item Descrizione: la prima frase deve chiarire «che cos'è + a chi serve»; evita di accumulare superlativi come «il più professionale, il più potente» — il posizionamento nella ricerca dello store dipende soprattutto da parole chiave e conversioni dei download: la sincerità rende più dell'esagerazione.
+  \item Screenshot: almeno 2, meglio 4-6, che mostrino le scene d'uso delle funzioni più importanti; a ognuno aggiungi una frase scritta in linguaggio umano, («registra una voce in un secondo» vale dieci volte «una soluzione efficiente per la gestione delle spese»);
+  \item Descrizione: la prima frase deve chiarire «che cos'è + a chi serve»; evita di accumulare superlativi come «il più professionale, il più potente»: il posizionamento nella ricerca dello store dipende soprattutto da parole chiave e conversioni dei download: la sincerità rende più dell'esagerazione
 \end{itemize}
 
 \begin{tcbinfo}{Consiglio: guarda come fanno gli altri}
-Prima di pubblicare, fai un giro tra le prime dieci app dello stesso genere nello store e confronta gli screenshot: che stile hanno le loro icone? Che punto di forza raccontano gli screenshot? Come sono scritti i titoli? Imitare non è copiare: studi lo schema e ci metti i tuoi contenuti — è la lezione più rapida per il lancio di qualunque prodotto.
+Prima di pubblicare, fai un giro tra le prime dieci app dello stesso genere nello store e confronta gli screenshot: che stile hanno le loro icone? Che punto di forza raccontano gli screenshot? Come sono scritti i titoli? Imitare non è copiare: studi lo schema e ci metti i tuoi contenuti, è la lezione più rapida per il lancio di qualunque prodotto.
 
 \end{tcbinfo}
 
@@ -126,10 +130,10 @@ Prima di pubblicare l'app, queste due cose meritano mezz'ora ciascuna:
 \booksubsection{Quattro controlli sulle prestazioni}
 
 \begin{enumerate}
-  \item Gli elenchi con LazyColumn: mai impaginare a forza una lista lunga con Column — il caricamento lazy è la prima lezione di prestazioni su Android;
-  \item Non forzare le immagini originali: usa la libreria grafica Coil per ridimensionarle e metterle in cache in automatico — una foto originale da 5 MB basta a ingorgare un telefono di fascia bassa;
+  \item Gli elenchi con LazyColumn: mai impaginare a forza una lista lunga con Column, il caricamento lazy è la prima lezione di prestazioni su Android;
+  \item Non forzare le immagini originali: usa la libreria grafica Coil per ridimensionarle e metterle in cache in automatico, una foto originale da 5 MB basta a ingorgare un telefono di fascia bassa;
   \item Evita i lavori pesanti sul thread principale: database, rete e file grossi vanno gestiti nelle coroutine;
-  \item Misura col Profiler: l'analizzatore di prestazioni integrato in Android Studio mostra memoria, CPU e consumo energetico — prima si misura, poi si ottimizza; niente sensazioni.
+  \item Misura col Profiler: l'analizzatore di prestazioni integrato in Android Studio mostra memoria, CPU e consumo energetico — prima si misura, poi si ottimizza; niente sensazioni
 \end{enumerate}
 
 \booksubsection{Report dei crash}
@@ -137,7 +141,7 @@ Prima di pubblicare l'app, queste due cose meritano mezz'ora ciascuna:
 Se non crasha nei tuoi test, non vuol dire che non crashi sul telefono degli utenti. Prima di pubblicare integra Firebase Crashlytics (ufficiale di Google, gratuito): poche righe di configurazione e, quando l'app crasha, lo stacktrace viene segnalato da solo; dalla console vedi «quale modello, quale versione, su quale riga». Pubblicare senza monitoraggio dei crash è come guidare a occhi chiusi.
 
 \begin{tcbpractice}{Mani in pasta: fai la «consegna» del registro delle spese}
-(1) Aggiungi 3 test di unità alla logica tipo parseAmount; (2) con il Logcat acchiappa con le tue mani un crash provocato apposta e aggiustalo; (3) genera un APK firmato in release e mandalo a un amico da installare (questo sì che è il rito dell'opera compiuta); (4) se hai fiato, registrati come sviluppatore e invia davvero il registro delle spese allo store. I primi tre punti si chiudono stasera.
+(1) Aggiungi 3 test di unità alla logica tipo parseAmount. (2) con il Logcat acchiappa con le tue mani un crash provocato apposta e aggiustalo. (3) genera un APK firmato in release e mandalo a un amico da installare (questo sì che è il rito dell'opera compiuta). (4) se hai fiato, registrati come sviluppatore e invia davvero il registro delle spese allo store. I primi tre punti si chiudono stasera.
 
 \end{tcbpractice}
 
@@ -151,3 +155,5 @@ Se non crasha nei tuoi test, non vuol dire che non crashi sul telefono degli ute
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Trovato un errore in questo capitolo?Segnalalo sulla pagina delle correzioni— percorso superato, fatto impreciso, frase poco chiara: tutto benvenuto. Puoi anche scrivere nel gruppo QQ 1074995524.\end{center}

@@ -26,20 +26,20 @@ SwiftUI 狀態之具，非惟 @State 一端。先觀此全景之圖，明「何�
 import Observation
 
 @Observable
-class CounterModel {                 // 視圖模型
-    var count = 0
-    func increment() { count += 1 }
+class CounterModel { // 視圖模型
+ var count = 0
+ func increment() { count += 1 }
 }
 
 struct CounterView: View {
-    @State private var model = CounterModel()   // 持有模型
+ @State private var model = CounterModel() // 持有模型
 
-    var body: some View {
-        VStack {
-            Text("汝點了 \(model.count) 次")
-            Button("點我") { model.increment() }
-        }
-    }
+ var body: some View {
+ VStack {
+ Text("汝點了 \(model.count) 次")
+ Button("點我") { model.increment() }
+ }
+ }
 }
 \end{lstlisting}
 
@@ -47,36 +47,36 @@ struct CounterView: View {
 
 \booksection{二、NavigationStack：頁面跳轉之「棧」}
 
-iOS 16 以降，多頁導航用 NavigationStack——若一疊盤，推一入一，返則逐一彈出：
+iOS 16 以降，多頁導航用 NavigationStack：若一疊盤，推一入一，返則逐一彈出：
 
 \begin{lstlisting}[language=Swift]
 struct HomeView: View {
-    var body: some View {
-        NavigationStack {
-            List {
-                NavigationLink("張三之賬本") {
-                    DetailView(name: "張三之賬本")   // 目標頁面
-                }
-                NavigationLink("李四之賬本") {
-                    DetailView(name: "李四之賬本")
-                }
-            }
-            .navigationTitle("賬本列表")   // 頂部大標題
-        }
-    }
+ var body: some View {
+ NavigationStack {
+ List {
+ NavigationLink("張三之賬本") {
+ DetailView(name: "張三之賬本") // 目標頁面
+ }
+ NavigationLink("李四之賬本") {
+ DetailView(name: "李四之賬本")
+ }
+ }
+ .navigationTitle("賬本列表") // 頂部大標題
+ }
+ }
 }
 
 struct DetailView: View {
-    let name: String
-    var body: some View {
-        Text("\(name) 之詳情頁")
-            .navigationTitle(name)
-            .navigationBarTitleDisplayMode(.inline)
-    }
+ let name: String
+ var body: some View {
+ Text("\(name) 之詳情頁")
+ .navigationTitle(name)
+ .navigationBarTitleDisplayMode(.inline)
+ }
 }
 \end{lstlisting}
 
-NavigationLink 即「可點之跳轉連結」；navigationTitle 自生導航欄之題與返鈕。欲程式化跳轉（如點「保存」而自返）者，用 @Environment(\textbackslash{}.dismiss) 以闔當前之頁——二法相濟，九成導航之需備矣。
+NavigationLink 即「可點之跳轉連結」；navigationTitle 自生導航欄之題與返鈕。欲程式化跳轉（如點「保存」而自返）者，用 @Environment(\textbackslash{}.dismiss) 以闔當前之頁，二法相濟，九成導航之需備矣。
 
 \booksection{三、彈窗與底部標籤：sheet 與 TabView}
 
@@ -85,27 +85,27 @@ NavigationLink 即「可點之跳轉連結」；navigationTitle 自生導航欄�
 \begin{lstlisting}[language=Swift]
 // 1. 底部彈出半屏/全屏（錄入表單最愛）
 struct HomeView: View {
-    @State private var showAdd = false
-    var body: some View {
-        Button("記一筆") { showAdd = true }
-            .sheet(isPresented: $showAdd) {
-                AddRecordView()     // 彈出之錄入頁
-            }
-    }
+ @State private var showAdd = false
+ var body: some View {
+ Button("記一筆") { showAdd = true }
+ .sheet(isPresented: $showAdd) {
+ AddRecordView() // 彈出之錄入頁
+ }
+ }
 }
 
 // 2. 底部標籤欄（App 之"骨架"）
 struct MainTabView: View {
-    var body: some View {
-        TabView {
-            RecordListView()
-                .tabItem { Label("賬本", systemImage: "book") }
-            StatsView()
-                .tabItem { Label("統計", systemImage: "chart.pie") }
-            SettingsView()
-                .tabItem { Label("設置", systemImage: "gear") }
-        }
-    }
+ var body: some View {
+ TabView {
+ RecordListView()
+ .tabItem { Label("賬本", systemImage: "book") }
+ StatsView()
+ .tabItem { Label("統計", systemImage: "chart.pie") }
+ SettingsView()
+ .tabItem { Label("設置", systemImage: "gear") }
+ }
+ }
 }
 \end{lstlisting}
 
@@ -116,26 +116,26 @@ struct MainTabView: View {
 
 \booksection{四、List：iOS 之「國民列表」}
 
-iOS 最常用而最具「蘋果味」之組件即 List——天生帶分割線、滑動而刪、點而高亮：
+iOS 最常用而最具「蘋果味」之組件即 List，天生帶分割線、滑動而刪、點而高亮：
 
 \begin{lstlisting}[language=Swift]
 struct RecordListView: View {
-    @State private var records = ["午餐 25.5", "地鐵 6.0", "薪俸 +8000"]
+ @State private var records = ["午餐 25.5", "地鐵 6.0", "薪俸 +8000"]
 
-    var body: some View {
-        List {
-            ForEach(records, id: \.self) { r in
-                Text(r)
-            }
-            .onDelete { indexSet in          // 左滑而刪
-                records.remove(atOffsets: indexSet)
-            }
-        }
-    }
+ var body: some View {
+ List {
+ ForEach(records, id: \.self) { r in
+ Text(r)
+ }
+ .onDelete { indexSet in // 左滑而刪
+ records.remove(atOffsets: indexSet)
+ }
+ }
+ }
 }
 \end{lstlisting}
 
-列表 + NavigationLink + sheet + TabView——合此四者，汝已能搭「賬本列表 點開詳情 點+彈錄入」完整 App 之骨架矣。次章記賬本之項，即如是搭成。
+列表 + NavigationLink + sheet + TabView，合此四者，汝已能搭「賬本列表 點開詳情 點+彈錄入」完整 App 之骨架矣。次章記賬本之項，即如是搭成。
 
 \begin{tcbpractice}{來動手：搭一「三頁骨架」}
 \booksection{五、程序生命之期：前台與後台}
@@ -145,27 +145,27 @@ struct RecordListView: View {
 \begin{lstlisting}[language=Swift]
 @main
 struct MyApp: App {
-    @Environment(\.scenePhase) private var phase
+ @Environment(\.scenePhase) private var phase
 
-    var body: some Scene {
-        WindowGroup {
-            ContentView()
-        }
-        .onChange(of: phase) { _, newPhase in
-            switch newPhase {
-            case .active:    print("返前臺，復刷新")
-            case .inactive:  print("過渡中（來電/切後臺瞬間）")
-            case .background: print("入後臺，存草稿")
-            @unknown default: break
-            }
-        }
-    }
+ var body: some Scene {
+ WindowGroup {
+ ContentView()
+ }
+ .onChange(of: phase) { _, newPhase in
+ switch newPhase {
+ case .active: print("返前臺，復刷新")
+ case .inactive: print("過渡中（來電/切後臺瞬間）")
+ case .background: print("入後臺，存草稿")
+ @unknown default: break
+ }
+ }
+ }
 }
 \end{lstlisting}
 
-典型之用：返前台則刷數據，入後台則存草稿。iOS 於後台之運行管束甚嚴——常 App 入後台不久即被懸置（凍結），勿冀於後台潛作重務；誠欲定時之務，用第 68 章本地通知，而非「後台常駐」。
+典型之用：返前台則刷數據，入後台則存草稿。iOS 於後台之運行管束甚嚴，常 App 入後台不久即被懸置（凍結），勿冀於後台潛作重務；誠欲定時之務，用第 68 章本地通知，而非「後台常駐」。
 
-作一假數據版記賬本之骨架：TabView 三標籤（賬本/統計/設置） 賬本頁以 List 陳假數據、點行跳詳情（NavigationStack） 右上「+」鈕彈錄入 sheet。不貯數據、不連網，純練骨架——骨架既成，第 65 章填以真數，如水到而渠成。
+作一假數據版記賬本之骨架：TabView 三標籤（賬本/統計/設置） 賬本頁以 List 陳假數據、點行跳詳情（NavigationStack） 右上「+」鈕彈錄入 sheet。不貯數據、不連網，純練骨架，骨架既成，第 65 章填以真數，如水到而渠成。
 
 \end{tcbpractice}
 
@@ -179,3 +179,5 @@ struct MyApp: App {
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}此章有誤乎？往勘誤頁言之（路徑過時、事實有訛、不能明言者，皆可言之），或入 QQ 群 1074995524。本頁路徑版本，見章首之錨。\end{center}

@@ -50,7 +50,7 @@ Restricciones de funciones & Garantiza que las funciones que dependen de un ento
 \end{tabularx}
 \end{center}
 
-\booksection{II. Proceso detallado de desbloqueo del BL (ejemplo con Xiaomi)}
+II. Proceso detallado de desbloqueo del BL (ejemplo con Xiaomi)
 
 \begin{enumerate}
   \item \textbf{Solicitar permiso de desbloqueo}: solicita el desbloqueo en la web de herramientas de desbloqueo de Xiaomi.
@@ -77,7 +77,7 @@ Flashear significa instalar un nuevo sistema operativo en el móvil. Tipos comun
   \item \textbf{Flashear ROM de terceros}: como LineageOS, Pixel Experience, etc., para experimentar diferentes sistemas.
 \end{itemize}
 
-\booksection{V. Samsung Knox: El coste irreversible del desbloqueo del bootloader}
+V. Samsung Knox: El coste irreversible del desbloqueo del bootloader
 
 A diferencia de otros fabricantes Android, el mecanismo de bloqueo del bootloader de Samsung tiene un diseño único de “fusible”:\textbf{Para los teléfonos Samsung, desbloquear el bootloader activa el fusible Knox, perdiendo permanentemente algunas funciones de seguridad (como Samsung Pay); se borran todos los datos protegidos; afecta a la garantía}. En concreto:
 
@@ -129,3 +129,15 @@ Antes de flashear haz un respaldo completo, lee cuidadosamente el tutoríal y co
   \item Flashear un Recovery personalizado (como TWRP).
   \item A través del Recovery, flashear Magisk u otro gestor de Root para parchear la imagen boot y obtener permisos de Root.
 \end{enumerate}
+
+\begin{tcbsummary}{En resumen}
+\begin{itemize}
+  \item El Bootloader es el guardián del arranque; la verificación de firma impide manipulaciones
+  \item Las políticas de desbloqueo BL varían por marca (Xiaomi lo permite/Huawei lo bloquea)
+  \item Opciones de root: Magisk/KernelSU/SuperSU
+  \item Tres tipos de flasheo: ROM oficial/Recovery de terceros/ROM de terceros
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}¿Has encontrado un error en este capítulo?Repórtalo en la página de erratas— ruta obsoleta, dato incorrecto, frase confusa: todo bienvenido. También puedes escribir en el grupo QQ 1074995524.\end{center}

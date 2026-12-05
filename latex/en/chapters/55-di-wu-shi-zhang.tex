@@ -1,23 +1,23 @@
 \bookchapter{Chapter 50: Kotlin Quick Start — Android's First Language}
 
-\chapterintro{This chapter is where we officially learn the language. Don't be nervous — Kotlin is famous for being beginner-friendly, and you don't need to memorize a syntax book: master 20\% of the syntax and you can read and write 80\% of everyday code. Look up the rest as you work on projects. Remember our learning principle: understanding beats memorizing, using beats mastering.}
+\chapterintro{This chapter is where we officially learn the language. Don't be nervous, Kotlin is famous for being beginner-friendly, and you don't need to memorize a syntax book: master 20\% of the syntax and you can read and write 80\% of everyday code. Look up the rest as you work on projects. Remember our learning principle: understanding beats memorizing, using beats mastering.}
 
 \booksection{I. Variables and Types: Giving Data a Name}
 
 A program is “data + logic.” A variable is just a name you give data so you can store it. Kotlin has two ways to declare one:
 
 \begin{lstlisting}[language=Kotlin]
-val name = "Alex"        // val: read-only variable (the recommended default)
-var age = 18             // var: mutable variable (can change later)
+val name = "Alex" // val: read-only variable (the recommended default)
+var age = 18 // var: mutable variable (can change later)
 
-age = 19                 // <i class="fas fa-check-circle mr-1"></i> var can change
-// name = "Sam"         // <i class="fas fa-times-circle mr-1"></i> val can't be changed — compile error
+age = 19 // var can change
+// name = "Sam" // val can't be changed — compile error
 
-val score: Int = 100     // you can also declare the type explicitly
-val pi = 3.14            // omitted, it's still inferred automatically
+val score: Int = 100 // you can also declare the type explicitly
+val pi = 3.14 // omitted, it's still inferred automatically
 \end{lstlisting}
 
-There are only a few common types — remember them with one table:
+There are only a few common types, remember them with one table:
 
 \begin{center}
 \begin{tabularx}{\linewidth}{|X|X|X|}
@@ -36,7 +36,7 @@ List< T> & A group of data & listOf(1, 2, 3) \tabularnewline
 \begin{center}\small\color{gray}Kotlin's Common Basic Types\end{center}
 
 \begin{tcbinfo}{Tip: The val-First Rule}
-An iron rule of the Kotlin community: use val by default and only use var when truly necessary. If you use var where val would work, the IDE will warn you with yellow text. This habit saves you a whole class of “variable got changed unexpectedly” bugs — the less your code changes, the easier it is to reason about.
+An iron rule of the Kotlin community: use val by default and only use var when truly necessary. If you use var where val would work, the IDE will warn you with yellow text. This habit saves you a whole class of “variable got changed unexpectedly” bugs, the less your code changes, the easier it is to reason about.
 
 \end{tcbinfo}
 
@@ -46,18 +46,18 @@ A function is a named piece of logic, like a button on a remote control — pres
 
 \begin{lstlisting}[language=Kotlin]
 fun greet(name: String): String {
-    return "Hello, $name!"     // the $ sign inserts the variable into the string
+ return "Hello, $name!" // the $ sign inserts the variable into the string
 }
 
-println(greet(Alex))        // prints: Hello, Alex!
+println(greet(Alex)) // prints: Hello, Alex!
 
 // single-line functions can be written as expressions
 fun add(a: Int, b: Int) = a + b
 
-println(add(3, 5))            // prints: 8
+println(add(3, 5)) // prints: 8
 \end{lstlisting}
 
-A few key points: parameters go in the parentheses (name first, type after, separated by a colon); the return type goes after the parentheses; and string templates like \$variableName are Kotlin's signature convenience — no more gluing “string + variable” together the way Java does.
+A few key points: parameters go in the parentheses (name first, type after, separated by a colon); the return type goes after the parentheses; and string templates like \$variableName are Kotlin's signature convenience, no more gluing “string + variable” together the way Java does.
 
 \booksection{III. Conditions and Loops: Teaching the Program to “Think”}
 
@@ -67,23 +67,23 @@ A program's intelligence comes from two things: knowing how to judge (if/when) a
 // Decisions: if / else
 val age = 17
 if (age >= 18) {
-    println("adult")
+ println("adult")
 } else {
-    println("minor")
+ println("minor")
 }
 
 // Multi-branch: when (a hundred times handier than switch)
 val score = 85
 val level = when {
-    score >= 90 -> "excellent"
-    score >= 60 -> "pass"
-    else -> "Keep it up!"
+ score >= 90 -> "excellent"
+ score >= 60 -> "pass"
+ else -> "Keep it up!"
 }
 
 // Repetition: a for loop
 val fruits = listOf("apple", "banana", "orange")
 for (fruit in fruits) {
-    println("I love $fruit")
+ println("I love $fruit")
 }
 \end{lstlisting}
 
@@ -91,49 +91,49 @@ when is Kotlin's most common way to write multi-branch logic, and you'll use it 
 
 \booksection{IV. Null Safety: Kotlin's “Life Saver”}
 
-The most famous bug of the Java era is the NullPointerException — the program touches something that “isn't there” and crashes on the spot. Statistics say it's the perennial number one on Android's crash leaderboard. Kotlin solved it at the language level: null values are not allowed by default.
+The most famous bug of the Java era is the NullPointerException, the program touches something that “isn't there” and crashes on the spot. Statistics say it's the perennial number one on Android's crash leaderboard. Kotlin solved it at the language level: null values are not allowed by default.
 
 \begin{lstlisting}[language=Kotlin]
-var name: String = Alex   // a regular type: never allowed to be null
-// name = null                // <i class="fas fa-times-circle mr-1"></i> compile error — it stops you right there
+var name: String = Alex // a regular type: never allowed to be null
+// name = null // compile error — it stops you right there
 
 var nickname: String? = null // add a question mark: null is allowed
 nickname = "Al"
 
 // When using nullable types, you must handle them safely:
-println(nickname?.length)    // safe call: returns null instead of crashing
-val len = nickname?.length ?: 0   // Elvis operator: default value when null
+println(nickname?.length) // safe call: returns null instead of crashing
+val len = nickname?.length ?: 0 // Elvis operator: default value when null
 println(len)
 \end{lstlisting}
 
 \begin{tcbwarn}{Note: Don't Confuse ? and ?}
-String? means “null is allowed,” while a ?: b means “if a is null, use b” (it looks like Elvis's hairstyle, hence the name Elvis operator). When you're starting out and the compiler complains about a “null-related error,” odds are you forgot to handle a nullable type — that's the language protecting you.
+String? means “null is allowed,” while a ?: b means “if a is null, use b” (it looks like Elvis's hairstyle, hence the name Elvis operator). When you're starting out and the compiler complains about a “null-related error,” odds are you forgot to handle a nullable type, that's the language protecting you.
 
 \end{tcbwarn}
 
 \booksection{V. Classes and Objects: Molds for Making “Parts”}
 
-A class is the “mold” for objects; objects are the “finished products” of a class. Everything in Android — screens, buttons, data — is an object. Kotlin has a magic tool called the data class, built specifically for “holding data,” where one line does what takes dozens in Java:
+A class is the “mold” for objects; objects are the “finished products” of a class. Everything in Android, screens, buttons, data, is an object. Kotlin has a magic tool called the data class, built specifically for “holding data,” where one line does what takes dozens in Java:
 
 \begin{lstlisting}[language=Kotlin]
 // Regular class: a mold
 class Dog(val name: String) {
-    fun bark() = println("$name says woof!")
+ fun bark() = println("$name says woof!")
 }
 
-val dog = Dog("Rex")      // create an instance
-dog.bark()                 // Rex says woof!
+val dog = Dog("Rex") // create an instance
+dog.bark() // Rex says woof!
 
 // data class: a box for data (with equals/copy built in)
 data class User(val id: Int, val name: String, val email: String)
 
 val me = User(1, Alex, "zhangsan@example.com")
-val twin = me.copy(name = "Alexandra")   // copy and change one field
+val twin = me.copy(name = "Alexandra") // copy and change one field
 \end{lstlisting}
 
 Later, when you build an expense tracker, each entry is a data class: data class Record(val amount: Double, val category: String, val date: String). See — you can already write the code structure of a real project.
 
-\booksection{VI. Lambdas and Higher-Order Functions: Kotlin's “Syntax Candy”}
+VI. Lambdas and Higher-Order Functions: Kotlin's “Syntax Candy”
 
 In Android code you'll see \{ ... \} every day — a “function without a name” called a lambda (anonymous function). Button's onClick = \{ count++ \} is a lambda — it bundles “what to do when clicked” into one package and hands it to the button.
 
@@ -143,7 +143,7 @@ fun double(x: Int) = x * 2
 val result = listOf(1, 2, 3).map(::double)
 
 // The lambda way: define it inline, quick and direct
-val result2 = listOf(1, 2, 3).map { it * 2 }   // it = the current element
+val result2 = listOf(1, 2, 3).map { it * 2 } // it = the current element
 
 // Filter + transform combo (extremely common in real projects)
 val bills = listOf(12.5, 88.0, 5.0, 200.0)
@@ -151,7 +151,7 @@ val bigBills = bills.filter { it > 50 }.sorted()
 // [88.0, 200.0] — "bills over 50, sorted"
 \end{lstlisting}
 
-Memorize a few high-frequency “collection combos”: filter, map, sorted, and sum. 90\% of the list handling in your future is a combination of these four moves. Kotlin's philosophy: if logic can be said in one sentence, never write five.
+Memorize a few high-frequency “collection combos”: filter, map, sorted, and sum. 90\% of the list handling in your future is a combination of these four moves. Kotlin's philosophy is simple. If logic can be said in one sentence, never write five.
 
 \booksection{VII. A Syntax Cheat Sheet for Absolute Beginners}
 
@@ -193,3 +193,5 @@ Open play.kotlinlang.org in your browser (Kotlin's official online playground), 
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Found an error in this chapter?Report it on the errata page— outdated path, wrong fact, unclear wording, all welcome. You can also reach us on QQ group 1074995524.\end{center}

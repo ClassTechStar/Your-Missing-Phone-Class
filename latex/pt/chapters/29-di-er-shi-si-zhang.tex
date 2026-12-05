@@ -16,7 +16,7 @@ O Bootloader é o primeiro programa executado quando o celular é ligado. Sua fu
 
 \booksubsection{Armazenamento e verificação em nível de hardware}
 
-O estado de bloqueio do Bootloader (Bloqueado/Desbloqueado) e a chave pública do fabricante geralmente são armazenados em áreas de hardware protegidas (como a partição devinfo da Qualcomm, eFuse ou partição RPMB), para evitar adulteração por software. A cada inicialização, o Bootloader lê o estado desta área segura e, com base nisso, decide se executa a verificação rigorosa de assinatura.
+O estado de bloqueio do Bootloader (Bloqueado/Desbloqueado) e a chave pública do fabricante geralmente são armazenados em áreas de hardware protegidas, (como a partição devinfo da Qualcomm, eFuse ou partição RPMB), para evitar adulteração por software. A cada inicialização, o Bootloader lê o estado desta área segura e, com base nisso, decide se executa a verificação rigorosa de assinatura.
 
 \booksubsection{Verificação de assinatura digital}
 
@@ -50,7 +50,7 @@ Restrições funcionais & Garante o funcionamento normal de funções que depend
 \end{tabularx}
 \end{center}
 
-\booksection{II. Processo detalhado de desbloqueio do Bootloader (exemplo Xiaomi)}
+II. Processo detalhado de desbloqueio do Bootloader (exemplo Xiaomi)
 
 \begin{enumerate}
   \item \textbf{Solicitar permissão de desbloqueio}: solicite o desbloqueio no site da ferramenta de desbloqueio Xiaomi.
@@ -77,7 +77,7 @@ Flashing de ROM refere-se a instalar um novo sistema operacional no celular. Tip
   \item \textbf{Flash de ROM de terceiros}: como LineageOS, Pixel Experience, etc., para experimentar sistemas diferentes.
 \end{itemize}
 
-\booksection{V. Samsung Knox: o custo irreversível do desbloqueio do Bootloader}
+V. Samsung Knox: o custo irreversível do desbloqueio do Bootloader
 
 Diferente de outros fabricantes Android, o mecanismo de desbloqueio do Bootloader da Samsung possui um design exclusivo de “fusível”:\textbf{para celulares Samsung, o desbloqueio aciona o fusível Knox, perdendo permanentemente algumas funções de segurança (como Samsung Pay); apaga todos os dados protegidos; afeta a garantia}. Especificamente:
 
@@ -129,3 +129,15 @@ Antes de fazer o flashing, faça um backup completo, leia atentamente os tutoria
   \item Instalar um Recovery personalizado (como TWRP).
   \item Através do Recovery, instalar um gerenciador de Root como Magisk para corrigir a imagem de boot e obter privilégios Root.
 \end{enumerate}
+
+\begin{tcbsummary}{Resumo do capítulo}
+\begin{itemize}
+  \item O Bootloader é o porteiro da inicialização; a verificação de assinatura impede adulteração
+  \item Políticas de desbloqueio BL variam por marca (Xiaomi permite/Huawei bloqueia)
+  \item Opções de root: Magisk/KernelSU/SuperSU
+  \item Três tipos de flash: ROM oficial/Recovery de terceiros/ROM de terceiros
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}Encontrou um erro neste capítulo?Reporte na página de erratas— caminho desatualizado, facto incorreto, frase confusa: tudo bem-vindo. Também pode escrever no grupo QQ 1074995524.\end{center}

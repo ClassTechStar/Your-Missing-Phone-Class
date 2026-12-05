@@ -12,7 +12,7 @@ Contoh: Anda menggunakan ponsel menonton video, ingin menonton di layar besar, c
 
 \booksubsection{HarmonyOS 4.3: Versi matang berbasis AOSP}
 
-HarmonyOS 4.3 adalah versi yang saat ini banyak di-deploy di ponsel Huawei. Perlu dijelaskan, HarmonyOS 4.3 kompatibel dengan code framework Android Open Source Project (AOSP), karena itu ia bisa kompatibel penuh dengan aplikasi Android—sebagian besar aplikasi yang Anda download dari Huawei AppGallery pada dasarnya masih aplikasi Android, berjalan melalui compatibility layer HarmonyOS. Tapi HarmonyOS 4.3 bukan sekadar shell Android, ia menambahkan banyak kemampuan distributed self-developed Huawei, Ark Engine, dan teknologi lain di atas AOSP.
+HarmonyOS 4.3 adalah versi yang saat ini banyak di-deploy di ponsel Huawei. Perlu dijelaskan, HarmonyOS 4.3 kompatibel dengan code framework Android Open Source Project (AOSP), karena itu ia bisa kompatibel penuh dengan aplikasi Android, sebagian besar aplikasi yang Anda download dari Huawei AppGallery pada dasarnya masih aplikasi Android, berjalan melalui compatibility layer HarmonyOS. Tapi HarmonyOS 4.3 bukan sekadar shell Android, ia menambahkan banyak kemampuan distributed self-developed Huawei, Ark Engine, dan teknologi lain di atas AOSP.
 
 \subsubsection*{Fitur inti:}
 
@@ -34,9 +34,11 @@ HarmonyOS 4.3 adalah versi yang saat ini banyak di-deploy di ponsel Huawei. Perl
   \item \textbf{Smart search}: Global search, bisa mencari aplikasi, file, pengaturan, webpage.
 \end{itemize}
 
-\booksubsection{HarmonyOS NEXT (HarmonyOS 6): Titik awal sejati sistem operasi self-developed Huawei}
+\begin{enumerate}
+  \item HarmonyOS NEXT (HarmonyOS 6): Titik awal sejati sistem operasi self-developed Huawei
+\end{enumerate}
 
-HarmonyOS NEXT (HarmonyOS NEXT 5.0) dan HarmonyOS 4.3 memiliki perbedaan mendasar—ia menggunakan microkernel HarmonyOS self-developed Huawei, tidak lagi bergantung pada kernel Linux dan kode AOSP, juga\textbf{tidak lagi langsung mendukung aplikasi Android}. Ini adalah langkah kunci HarmonyOS dari “bentuk transisi kompatibel Android” resmi menuju “sistem operasi sepenuhnya independen”.
+HarmonyOS NEXT (HarmonyOS NEXT 5.0) dan HarmonyOS 4.3 memiliki perbedaan mendasar, ia menggunakan microkernel HarmonyOS self-developed Huawei, tidak lagi bergantung pada kernel Linux dan kode AOSP, juga\textbf{tidak lagi langsung mendukung aplikasi Android}. Ini adalah langkah kunci HarmonyOS dari “bentuk transisi kompatibel Android” resmi menuju “sistem operasi sepenuhnya independen”.
 
 \subsubsection*{Perubahan besar:}
 
@@ -44,7 +46,7 @@ HarmonyOS NEXT (HarmonyOS NEXT 5.0) dan HarmonyOS 4.3 memiliki perbedaan mendasa
   \item \textbf{Kernel sepenuhnya self-developed}: HarmonyOS NEXT menggunakan kernel self-developed Huawei, tidak lagi mengandung kode AOSP apa pun. Sistem lebih ringkas, lebih aman, lebih efisien.
   \item \textbf{Tidak lagi mendukung aplikasi Android}: Ini perubahan terbesar. HarmonyOS NEXT hanya bisa menjalankan aplikasi native HarmonyOS, tidak bisa instal dan jalankan file APK. Sebelum upgrade harap konfirmasi aplikasi yang sering Anda gunakan sudah punya versi native HarmonyOS.
   \item \textbf{Ekosistem aplikasi native}: Huawei sedang mendorong pengembang untuk migrasi aplikasi ke platform native HarmonyOS. Saat ini aplikasi mainstream seperti WeChat, Alipay, Taobao sudah merilis versi native HarmonyOS, tapi sebagian aplikasi niche mungkin belum diadaptasi.
-  \item \textbf{Arsitektur keamanan Star Shield}: Sistem keamanan baru, perlindungan full-chain dari hardware ke software. Mendukung kontrol izin lebih granular, seperti "fuzzy location"—aplikasi hanya tahu Anda kira-kira di mana, tidak tahu lokasi presisi.
+  \item \textbf{Arsitektur keamanan Star Shield}: Sistem keamanan baru, perlindungan full-chain dari hardware ke software. Mendukung kontrol izin lebih granular, seperti "fuzzy location":aplikasi hanya tahu Anda kira-kira di mana, tidak tahu lokasi presisi.
   \item \textbf{Integrasi AI mendalam}: Kemampuan AI system-level, bukan hanya aplikasi tertentu yang punya AI. Misalnya AI subtitle bisa real-time translate video, AI cutout bisa smart recognize subject.
   \item \textbf{Cross-device seamless flow}: Kemampuan distributed lebih lanjut. State aplikasi bisa switch seamlessly antar perangkat, dokumen yang Anda edit di ponsel, saat berjalan ke komputer otomatis terbuka di komputer.
   \item \textbf{Meta service}: Layanan lightweight yang bisa digunakan tanpa instalasi. Misalnya scan QR code langsung membuka fungsi tertentu, tanpa download aplikasi dulu.
@@ -106,3 +108,15 @@ Sistem HarmonyOS terus update dan iterasi, versi berbeda mungkin ada beberapa pe
 \end{enumerate}
 
 \end{tcbpractice}
+
+\begin{tcbsummary}{Ringkasan bab}
+\begin{itemize}
+  \item HarmonyOS = sistem operasi terdistribusi, dirancang untuk banyak perangkat sejak awal
+  \item HarmonyOS 4.3 kompatibel dengan AOSP dan dapat menjalankan aplikasi Android
+  \item HarmonyOS NEXT sepenuhnya mandiri dan tak lagi mendukung aplikasi Android
+  \item Sebelum memperbarui, pastikan aplikasi andalanmu sudah punya versi native
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}Menemukan kesalahan di bab ini?Laporkan di halaman koreksi— jalur yang usang, fakta yang keliru, kalimat yang membingungkan: semuanya diterima. Anda juga bisa menghubungi kami di grup QQ 1074995524.\end{center}

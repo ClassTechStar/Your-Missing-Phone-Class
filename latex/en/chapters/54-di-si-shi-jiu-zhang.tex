@@ -8,13 +8,13 @@ Android Studio is Google's official integrated development environment (IDE). It
 
 \begin{enumerate}
   \item Open the official site developer.android.com/studio and download the latest stable version (as of August 2026, the release after Narwhal; Windows/Mac/Linux builds are all available);
-  \item Run the installer and click "Next" all the way through — the setup wizard automatically includes the Android SDK and emulator components;
+  \item Run the installer and click "Next" all the way through: the setup wizard automatically includes the Android SDK and emulator components;
   \item On first launch, download the SDK components as prompted (the default selections are fine; it may take a few minutes and a few GB of space);
-  \item When it's done you'll see the welcome screen — congratulations, the "kitchen" is set up.
+  \item When it's done you'll see the welcome screen, congratulations, the "kitchen" is set up
 \end{enumerate}
 
 \begin{tcbwarn}{Note: Know the Hardware Requirements}
-Android Studio is a memory hog: 16GB of RAM is recommended (8GB will run, but the emulator can lag), reserve at least 20GB of disk, and your CPU needs virtualization support (enable VT-x/AMD-V in the BIOS). If your computer really is old, use “real device debugging” instead of the emulator (covered in Section 4 of this chapter) — the experience is actually smoother.
+Android Studio is a memory hog: 16GB of RAM is recommended (8GB will run, but the emulator can lag), reserve at least 20GB of disk, and your CPU needs virtualization support (enable VT-x/AMD-V in the BIOS). If your computer really is old, use “real device debugging” instead of the emulator (covered in Section 4 of this chapter): the experience is actually smoother.
 
 \end{tcbwarn}
 
@@ -39,13 +39,13 @@ Minimum SDK & API 26(Android 8.0) & Minimum supported version; covers 95\%+ of d
 After you click Finish, Android Studio uses Gradle to automatically download dependencies and build the project (the first time takes a few minutes; every run after that is much faster). When the build finishes, you have a runnable app — even if it can only display one line: “Hello Android!”.
 
 \begin{tcbinfo}{Tip: The Ins and Outs of Package Names}
-The package name is like the app's “ID number” — it must be globally unique and can't be changed after publishing. For personal practice, com.example.xxx is fine; for a real product, switch to your own domain in reverse (like com.yourname.appname). Never publish with com.example — the store will reject it.
+The package name is like the app's “ID number”: it must be globally unique and can't be changed after publishing. For personal practice, com.example.xxx is fine; for a real product, switch to your own domain in reverse (like com.yourname.appname). Never publish with com.example, the store will reject it.
 
 \end{tcbinfo}
 
 \booksection{III. Running It: Emulator and Real Device}
 
-The code is written — now you need a “phone” to run it on. You have two choices:
+The code is written, now you need a “phone” to run it on. You have two choices:
 
 \booksubsection{The Emulator}
 
@@ -53,33 +53,33 @@ An emulator is a virtual Android phone inside your computer. In Android Studio, 
 
 \booksubsection{Real Device Debugging (More Recommended)}
 
-A real phone is always the truest test environment — swipe feel, real network, real sensors; the emulator can't match any of it. Debugging on a real Android phone is simple:
+A real phone is always the truest test environment, swipe feel, real network, real sensors; the emulator can't match any of it. Debugging on a real Android phone is simple:
 
 \begin{enumerate}
   \item On the phone, open [Settings] > [About phone] and tap "Build number" 7 times in a row to unlock "Developer options";
   \item In [Developer options], turn on USB debugging;
   \item Connect the phone to the computer with a data cable and choose "Allow USB debugging" in the popup;
-  \item Back in Android Studio, your phone appears in the device dropdown in the toolbar — click Run.
+  \item Back in Android Studio, your phone appears in the device dropdown in the toolbar: click Run
 \end{enumerate}
 
 \textbf{Watch Out: Don't Leave USB Debugging On}\par
 
-USB debugging is like opening a “back door” to your phone for computers. When charging in public or connecting to a computer you don't trust, be sure to turn USB debugging off so no one can read your data through it. Turn it off after each development session — make it a habit.
+USB debugging is like opening a “back door” to your phone for computers. When charging in public or connecting to a computer you don't trust, be sure to turn USB debugging off so no one can read your data through it. Turn it off after each development session: make it a habit.
 
 \booksection{IV. Project Structure Explained: What Each File Does}
 
-The file tree on the left can make your head spin the first time you open a project. Don't panic — in daily development, 90\% of your time is spent with just these few:
+The file tree on the left can make your head spin the first time you open a project. Don't panic, in daily development, 90\% of your time is spent with just these few:
 
 \begin{center}
-\includegraphics[width=0.92\linewidth]{figures/fig-di-si-shi-jiu-zhang-1}
+\includegraphics[width=0.92\linewidth]{figures/fig-di-si-shi-jiu-zhang-1.pdf}
 \\[2pt]\small Figure 2: Project structure every beginner must know (the mantra: only touch the app/ folder)
 \end{center}
 
 \begin{itemize}
   \item MainActivity.kt: the app's "front door." When a user taps the icon, this is the first thing to wake up. In the current template it's responsible for displaying "Hello Android!".
-  \item AndroidManifest.xml: the app's "household registry" — it declares what this app is called, which icon it uses, which screens it has, and which permissions it needs (camera, location, etc.).
-  \item The res/ folder: the resource warehouse, storing images, icons, strings, and colors. Keeping text in resource files instead of hard-coding it into code is a good habit in Android development (it makes switching languages or themes easy).
-  \item build.gradle.kts: the build recipe — it declares the minimum supported version and which libraries to depend on (like Compose).
+  \item AndroidManifest.xml: the app's "household registry": it declares what this app is called, which icon it uses, which screens it has, and which permissions it needs (camera, location, etc.).
+  \item The res/ folder: the resource warehouse, storing images, icons, strings, and colors. Keeping text in resource files instead of hard-coding it into code is a good habit in Android development. It makes switching languages or themes easy.
+  \item build.gradle.kts: the build recipe, it declares the minimum supported version and which libraries to depend on (like Compose).
 \end{itemize}
 
 \booksection{V. A First Try: Change “Hello” to Your Name}
@@ -88,20 +88,20 @@ Open MainActivity.kt and you'll see the code the Compose template generated. Fin
 
 \begin{lstlisting}[language=Kotlin]
 setContent {
-    MyFirstAppTheme {
-        Surface(modifier = Modifier.fillMaxSize()) {
-            // v change this to your own text
-            Text("Hello, Alex! This is my first app")
-        }
-    }
+ MyFirstAppTheme {
+ Surface(modifier = Modifier.fillMaxSize()) {
+ // v change this to your own text
+ Text("Hello, Alex! This is my first app")
+ }
+ }
 }
 \end{lstlisting}
 
-Congratulations — you've just completed a full “edit code compile install run” cycle. This cycle is your daily development routine from now on. Strike while the iron is hot and change something else: make the font bigger, try another color — the next chapter shows where these “magic powers” come from.
+Congratulations, you've just completed a full “edit code compile install run” cycle. This cycle is your daily development routine from now on. Strike while the iron is hot and change something else: make the font bigger, try another color, the next chapter shows where these “magic powers” come from.
 
-\booksection{VI. First Aid for Common Errors: The Beginner's “ER” for Your First Two Weeks}
+VI. First Aid for Common Errors: The Beginner's “ER” for Your First Two Weeks
 
-During environment setup and your first build, you'll most likely hit the three errors below. Don't panic — all of them have antidotes:
+During environment setup and your first build, you'll most likely hit the three errors below. Don't panic: all of them have antidotes:
 
 \begin{center}
 \begin{tabularx}{\linewidth}{|X|X|X|}
@@ -118,12 +118,12 @@ Emulator fails to start / black screen & Virtualization not enabled, or a corrup
 \begin{center}\small\color{gray}First-Aid Table for Beginner Environment Errors\end{center}
 
 \begin{tcbinfo}{Tip: How to Search Error Messages}
-The first line of an error message is the most valuable — copy it verbatim into a search engine and add the keyword “android studio”. Don't search vague questions like “why can't I set up my environment”; search specific errors like “Gradle sync failed: Could not resolve com.android.tools.build”. Precise questions get precise answers.
+The first line of an error message is the most valuable: copy it verbatim into a search engine and add the keyword “android studio”. Don't search vague questions like “why can't I set up my environment”; search specific errors like “Gradle sync failed: Could not resolve com.android.tools.build”. Precise questions get precise answers.
 
 \end{tcbinfo}
 
 \begin{tcbpractice}{Hands-On: Complete Your "Developer Ritual" Checklist}
-(1) Install Android Studio and get the emulator running; (2) run your app on a real phone once and take a screenshot to keep; (3) change the Hello text to your name; (4) zip up the project as a backup. Once these four steps are done, you can announce to your friends: I'm an Android developer now (screenshot as proof).
+(1) Install Android Studio and get the emulator running. (2) Run your app on a real phone once and take a screenshot to keep. (3) Change the Hello text to your name. (4) Zip up the project as a backup. Once these four steps are done, you can announce to your friends: I'm an Android developer now (screenshot as proof).
 
 \end{tcbpractice}
 
@@ -132,8 +132,10 @@ The first line of an error message is the most valuable — copy it verbatim int
   \item Android Studio = the official free IDE; recommended 16GB RAM + 20GB disk + virtualization enabled
   \item Three essentials for a new project: name, package name (globally unique, never publish com.example), minimum SDK (API 26 or higher)
   \item Two ways to run: the emulator (a virtual phone on your computer) and a real device (enable USB debugging, remember to turn it off after)
-  \item Project mantra: only touch the app/ folder — MainActivity.kt is the front door, the Manifest is the household registry, res/ is the resource warehouse
+  \item Project mantra: only touch the app/ folder, MainActivity.kt is the front door, the Manifest is the household registry, res/ is the resource warehouse
   \item The developer's daily loop = edit code Run check the result, over and over
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Found an error in this chapter?Report it on the errata page— outdated path, wrong fact, unclear wording, all welcome. You can also reach us on QQ group 1074995524.\end{center}

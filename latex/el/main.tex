@@ -1,4 +1,5 @@
 \documentclass[11pt,a4paper,openany]{book}
+\XeTeXgenerateactualtext=1
 \usepackage[UTF8, fontset=windows]{ctex}
 \usepackage{geometry}
 \geometry{a4paper,left=2.6cm,right=2.6cm,top=2.6cm,bottom=2.4cm}
@@ -13,7 +14,9 @@
 \usepackage{fancyhdr}
 \usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black]{hyperref}
 \usepackage{titlesec}
-\usepackage[greek]{babel}
+\usepackage{polyglossia}
+\setmainlanguage{greek}
+\setotherlanguage{english}
 
 \setlength{\emergencystretch}{3em}
 \tolerance=2000
@@ -75,8 +78,8 @@
 \date{}
 
 \hypersetup{pdftitle={Κυριαρχήστε το Κινητό V1.8 v1.8},
-  pdfauthor={ClassTechStar},pdfcreator={XeLaTeX + ctex},
-  pdfsubject={69 章 + 8 附录的智能手机使用指南},bookmarksnumbered=true}
+  pdfauthor={ClassTechStar},pdfcreator={XeLaTeX + ctex},  pdfencoding=unicode,pdflang={el},
+  pdfsubject={70 chapters · 8 appendices · 11 parts},bookmarksnumbered=true}
 \begin{document}
 \begin{titlepage}
 \centering
@@ -142,8 +145,8 @@
 \addcontentsline{toc}{part}{6. Τμήμα οράματος και συνδεδεμένων αυτοκινήτων (Κεφάλαια 33-34)}
 \input{chapters/38-di-san-shi-san-zhang.tex}
 \input{chapters/39-di-san-shi-si-zhang.tex}
-\part*{παιδιά(35 κεφάλαιο)}
-\addcontentsline{toc}{part}{παιδιά(35 κεφάλαιο)}
+\part*{Ειδικό θέμα: Παιδιά και κινητό (Κεφάλαια 35-36)}
+\addcontentsline{toc}{part}{Ειδικό θέμα: Παιδιά και κινητό (Κεφάλαια 35-36)}
 \input{chapters/40-di-san-shi-wu-zhang.tex}
 \input{chapters/41-di-san-shi-liu-zhang.tex}
 \part*{7. Τμήμα πρακτικού προγραμματισμού με AI (Κεφάλαια 37-47)}

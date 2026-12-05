@@ -26,20 +26,20 @@
 import Observation
 
 @Observable
-class CounterModel {                 // วิวโมเดล
-    var count = 0
-    func increment() { count += 1 }
+class CounterModel { // วิวโมเดล
+ var count = 0
+ func increment() { count += 1 }
 }
 
 struct CounterView: View {
-    @State private var model = CounterModel()   // ถือโมเดลไว้
+ @State private var model = CounterModel() // ถือโมเดลไว้
 
-    var body: some View {
-        VStack {
-            Text("คุณแตะไป \(model.count) ครั้ง")
-            Button("แตะฉัน") { model.increment() }
-        }
-    }
+ var body: some View {
+ VStack {
+ Text("คุณแตะไป \(model.count) ครั้ง")
+ Button("แตะฉัน") { model.increment() }
+ }
+ }
 }
 \end{lstlisting}
 
@@ -47,36 +47,36 @@ struct CounterView: View {
 
 \booksection{NavigationStack: 'กองจาน'ของการเปลี่ยนหน้า}
 
-ตั้งแต่ iOS 16 เป็นต้นไป การนำทางหลายหน้าใช้ NavigationStack — เหมือนกองจาน ดันใส่ทีละใบ ย้อนกลับก็เด้งออกทีละใบ:
+ตั้งแต่ iOS 16 เป็นต้นไป การนำทางหลายหน้าใช้ NavigationStack, เหมือนกองจาน ดันใส่ทีละใบ ย้อนกลับก็เด้งออกทีละใบ:
 
 \begin{lstlisting}[language=Swift]
 struct HomeView: View {
-    var body: some View {
-        NavigationStack {
-            List {
-                NavigationLink("สมุดของซานผวน") {
-                    DetailView(name: "สมุดของซานผวน")   // หน้าปลายทาง
-                }
-                NavigationLink("สมุดของลี่ซือ") {
-                    DetailView(name: "สมุดของลี่ซือ")
-                }
-            }
-            .navigationTitle("รายชื่อสมุดบัญชี")   // หัวเรื่องใหญ่ด้านบน
-        }
-    }
+ var body: some View {
+ NavigationStack {
+ List {
+ NavigationLink("สมุดของซานผวน") {
+ DetailView(name: "สมุดของซานผวน") // หน้าปลายทาง
+ }
+ NavigationLink("สมุดของลี่ซือ") {
+ DetailView(name: "สมุดของลี่ซือ")
+ }
+ }
+ .navigationTitle("รายชื่อสมุดบัญชี") // หัวเรื่องใหญ่ด้านบน
+ }
+ }
 }
 
 struct DetailView: View {
-    let name: String
-    var body: some View {
-        Text("หน้ารายละเอียดของ \(name)")
-            .navigationTitle(name)
-            .navigationBarTitleDisplayMode(.inline)
-    }
+ let name: String
+ var body: some View {
+ Text("หน้ารายละเอียดของ \(name)")
+ .navigationTitle(name)
+ .navigationBarTitleDisplayMode(.inline)
+ }
 }
 \end{lstlisting}
 
-NavigationLink ก็คือ'ลิงก์เปลี่ยนหน้าที่แตะได้' ส่วน navigationTitle สร้างชื่อบนแถบนำทางและปุ่มย้อนกลับให้อัตโนมัติ ถ้าอยากเปลี่ยนหน้าด้วยโค้ด (เช่นกด'บันทึก'แล้วกลับหน้าเดิมอัตโนมัติ) ให้ใช้ @Environment(\textbackslash{}.dismiss) ปิดหน้าปัจจุบัน — สองเทคนิคนี้คู่กัน ก็ครอบคลุมความต้องการด้านนำทางถึง 90\%
+NavigationLink ก็คือ'ลิงก์เปลี่ยนหน้าที่แตะได้' ส่วน navigationTitle สร้างชื่อบนแถบนำทางและปุ่มย้อนกลับให้อัตโนมัติ ถ้าอยากเปลี่ยนหน้าด้วยโค้ด (เช่นกด'บันทึก'แล้วกลับหน้าเดิมอัตโนมัติ) ให้ใช้ @Environment(\textbackslash{}.dismiss) ปิดหน้าปัจจุบัน, สองเทคนิคนี้คู่กัน ก็ครอบคลุมความต้องการด้านนำทางถึง 90\%
 
 \booksection{ป๊อปอัปและแท็บด้านล่าง: sheet กับ TabView}
 
@@ -85,27 +85,27 @@ NavigationLink ก็คือ'ลิงก์เปลี่ยนหน้า�
 \begin{lstlisting}[language=Swift]
 // 1. ป๊อปครึ่งจอ/เต็มจอจากด้านล่าง (ฟอร์มบันทึกชอบใช้)
 struct HomeView: View {
-    @State private var showAdd = false
-    var body: some View {
-        Button("จดรายการ") { showAdd = true }
-            .sheet(isPresented: $showAdd) {
-                AddRecordView()     // หน้าบันทึกที่ป๊อปขึ้นมา
-            }
-    }
+ @State private var showAdd = false
+ var body: some View {
+ Button("จดรายการ") { showAdd = true }
+ .sheet(isPresented: $showAdd) {
+ AddRecordView() // หน้าบันทึกที่ป๊อปขึ้นมา
+ }
+ }
 }
 
 // 2. แถบแท็บด้านล่าง ("โครง" ของแอป)
 struct MainTabView: View {
-    var body: some View {
-        TabView {
-            RecordListView()
-                .tabItem { Label("สมุดบัญชี", systemImage: "book") }
-            StatsView()
-                .tabItem { Label("สถิติ", systemImage: "chart.pie") }
-            SettingsView()
-                .tabItem { Label("ตั้งค่า", systemImage: "gear") }
-        }
-    }
+ var body: some View {
+ TabView {
+ RecordListView()
+ .tabItem { Label("สมุดบัญชี", systemImage: "book") }
+ StatsView()
+ .tabItem { Label("สถิติ", systemImage: "chart.pie") }
+ SettingsView()
+ .tabItem { Label("ตั้งค่า", systemImage: "gear") }
+ }
+ }
 }
 \end{lstlisting}
 
@@ -116,26 +116,26 @@ struct MainTabView: View {
 
 \booksection{List: 'ลิสต์แบบฉบับ iOS'}
 
-คอมโพเนนต์ที่ใช้บ่อยที่สุดและมี'กลิ่นอาย Apple'ที่สุดบน iOS ก็คือ List — เส้นแบ่งรายการ ปัดเพื่อลบ ไฮไลต์เมื่อแตะ มาให้ตั้งแต่แกะกล่อง:
+คอมโพเนนต์ที่ใช้บ่อยที่สุดและมี'กลิ่นอาย Apple'ที่สุดบน iOS ก็คือ List, เส้นแบ่งรายการ ปัดเพื่อลบ ไฮไลต์เมื่อแตะ มาให้ตั้งแต่แกะกล่อง:
 
 \begin{lstlisting}[language=Swift]
 struct RecordListView: View {
-    @State private var records = ["มื้อกลางวัน 25.5", "รถไฟใต้ดิน 6.0", "เงินเดือน +8000"]
+ @State private var records = ["มื้อกลางวัน 25.5", "รถไฟใต้ดิน 6.0", "เงินเดือน +8000"]
 
-    var body: some View {
-        List {
-            ForEach(records, id: \.self) { r in
-                Text(r)
-            }
-            .onDelete { indexSet in          // ปัดซ้ายเพื่อลบ
-                records.remove(atOffsets: indexSet)
-            }
-        }
-    }
+ var body: some View {
+ List {
+ ForEach(records, id: \.self) { r in
+ Text(r)
+ }
+ .onDelete { indexSet in // ปัดซ้ายเพื่อลบ
+ records.remove(atOffsets: indexSet)
+ }
+ }
+ }
 }
 \end{lstlisting}
 
-รายการ + NavigationLink + sheet + TabView — เอาสี่อย่างนี้มาประกอบกัน คุณก็สร้างโครงแอปที่สมบูรณ์แบบ'ลิสต์สมุดบัญชี แตะดูรายละเอียด กด + แล้วฟอร์มบันทึกเด้งขึ้นมา'ได้แล้ว โปรเจกต์สมุดบัญชีในบทหน้าก็สร้างด้วยวิธีนี้แหละ
+รายการ + NavigationLink + sheet + TabView, เอาสี่อย่างนี้มาประกอบกัน คุณก็สร้างโครงแอปที่สมบูรณ์แบบ'ลิสต์สมุดบัญชี แตะดูรายละเอียด กด + แล้วฟอร์มบันทึกเด้งขึ้นมา'ได้แล้ว โปรเจกต์สมุดบัญชีในบทหน้าก็สร้างด้วยวิธีนี้แหละ
 
 \begin{tcbpractice}{ลงมือทำ: สร้าง'โครงสามหน้า'}
 \booksection{วงจรชีวิตของแอป: ฟอร์กราวด์กับแบ็กกราวด์}
@@ -145,27 +145,27 @@ struct RecordListView: View {
 \begin{lstlisting}[language=Swift]
 @main
 struct MyApp: App {
-    @Environment(\.scenePhase) private var phase
+ @Environment(\.scenePhase) private var phase
 
-    var body: some Scene {
-        WindowGroup {
-            ContentView()
-        }
-        .onChange(of: phase) { _, newPhase in
-            switch newPhase {
-            case .active:    print("กลับมาพื้นหน้า กู้การรีเฟรชต่อ")
-            case .inactive:  print("อยู่ระหว่างเปลี่ยน (สายเข้า/พึ่งสลับไปพื้นหลัง)")
-            case .background: print("ลงพื้นหลัง บันทึกฉบับร่าง")
-            @unknown default: break
-            }
-        }
-    }
+ var body: some Scene {
+ WindowGroup {
+ ContentView()
+ }
+ .onChange(of: phase) { _, newPhase in
+ switch newPhase {
+ case .active: print("กลับมาพื้นหน้า กู้การรีเฟรชต่อ")
+ case .inactive: print("อยู่ระหว่างเปลี่ยน (สายเข้า/พึ่งสลับไปพื้นหลัง)")
+ case .background: print("ลงพื้นหลัง บันทึกฉบับร่าง")
+ @unknown default: break
+ }
+ }
+ }
 }
 \end{lstlisting}
 
-การใช้งานทั่วไป: กลับมาที่ฟอร์กราวด์ก็รีเฟรชข้อมูล ลงแบ็กกราวด์ก็บันทึกฉบับร่าง iOS ควบคุมการรันพื้นหลังเข้มงวดมาก — แอปทั่วไปพอเข้าแบ็กกราวด์จะถูกระงับ (แช่แข็ง) ในเวลาไม่นาน อย่าหวังให้แอปแอบทำงานหนักเบื้องหลัง ถ้าจำเป็นต้องทำงานตามเวลาจริง ๆ ให้ใช้การแจ้งเตือนในเครื่องจากบทที่ 68 ไม่ใช่การ'อาศัยอยู่เบื้องหลังถาวร'
+การใช้งานทั่วไป: กลับมาที่ฟอร์กราวด์ก็รีเฟรชข้อมูล ลงแบ็กกราวด์ก็บันทึกฉบับร่าง iOS ควบคุมการรันพื้นหลังเข้มงวดมาก, แอปทั่วไปพอเข้าแบ็กกราวด์จะถูกระงับ (แช่แข็ง) ในเวลาไม่นาน อย่าหวังให้แอปแอบทำงานหนักเบื้องหลัง ถ้าจำเป็นต้องทำงานตามเวลาจริง ๆ ให้ใช้การแจ้งเตือนในเครื่องจากบทที่ 68 ไม่ใช่การ'อาศัยอยู่เบื้องหลังถาวร'
 
-สร้างโครงสมุดบัญชีเวอร์ชันข้อมูลปลอม: TabView สามแท็บ (สมุดบัญชี/สถิติ/ตั้งค่า) หน้าสมุดบัญชีใช้ List แสดงข้อมูลปลอม แตะแถวแล้วเปลี่ยนไปหน้ารายละเอียด (NavigationStack) ปุ่ม + มุมขวาบนเด้ง sheet บันทึกรายการขึ้นมา ไม่เก็บข้อมูล ไม่ต่อเน็ต เอาไว้ฝึกสร้างโครงล้วน ๆ — ทำโครงนี้ได้ พอถึงบทที่ 65 ใส่ข้อมูลจริงลงไปก็ลื่นไหลเป็นธรรมชาติ
+สร้างโครงสมุดบัญชีเวอร์ชันข้อมูลปลอม: TabView สามแท็บ (สมุดบัญชี/สถิติ/ตั้งค่า) หน้าสมุดบัญชีใช้ List แสดงข้อมูลปลอม แตะแถวแล้วเปลี่ยนไปหน้ารายละเอียด (NavigationStack) ปุ่ม + มุมขวาบนเด้ง sheet บันทึกรายการขึ้นมา ไม่เก็บข้อมูล ไม่ต่อเน็ต เอาไว้ฝึกสร้างโครงล้วน ๆ, ทำโครงนี้ได้ พอถึงบทที่ 65 ใส่ข้อมูลจริงลงไปก็ลื่นไหลเป็นธรรมชาติ
 
 \end{tcbpractice}
 
@@ -179,3 +179,5 @@ struct MyApp: App {
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}พบข้อผิดพลาดในบทนี้หรือไม่?แจ้งได้ที่หน้าแก้ไข— เส้นทางล้าสมัย ข้อเท็จจริงไม่ถูกต้อง ถ้อยคำกำกวม: ทั้งหมดยินดีรับ. แจ้งผ่านกลุ่ม QQ 1074995524 ก็ได้.\end{center}

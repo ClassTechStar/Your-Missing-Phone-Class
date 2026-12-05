@@ -1,4 +1,4 @@
-\bookchapter{제56장: 갈고닦기와 출시 — 테스트, 디버깅, Google Play 출시}
+\bookchapter{제56장: 앱을 만들었다면, 이제 출시까지}
 
 \chapterintro{앱을 만들었는데, 그다음은요? 이번 장은 “돌아가는 수준”에서 “인도할 수 있는 수준”으로 가는 세 가지를 다뤄요. 어떻게 효율적으로 디버깅해 버그를 찾는지, 어떻게 테스트를 작성해 회귀를 막는지, 어떻게 앱을 Google Play에 올려 전 세계가 다운로드하게 만드는지죠. 출시는 단순한 의식이 아니에요. 작품을 제품으로 바꾸는 기점이에요.}
 
@@ -19,7 +19,7 @@ Layout Inspector & 실행 중인 화면 구조 보기 & 메뉴 Tools Layout Insp
 \begin{center}\small\color{gray}디버깅 3대 필살기\end{center}
 
 \begin{tcbinfo}{팁: 오류 메시지는 어떻게 읽나요?}
-크래시가 나면 Logcat에 빨간색 스택 트레이스(Stacktrace)가 떠요. 아래에서 위로 올라가며 내 패키지 이름으로 시작하는 첫 줄(예: com.example.yourapp)을 찾으세요. 그 줄이 대체로 사건 현장이에요. 먼저 “Exception 종류”(null 포인터? 타입 변환?)를 보고, 이어서 “at ... 내 파일:줄 번호”를 보세요. 이 한 방으로 크래시의 80\%를 해결할 수 있어요.
+크래시가 나면 Logcat에 빨간색 스택 트레이스(Stacktrace)가 떠요. 아래에서 위로 올라가며 내 패키지 이름으로 시작하는 첫 줄(예: com.example.yourapp)을 찾으세요. 그 줄이 대체로 사건 현장이에요. 먼저 “Exception 종류”(null 포인터? 타입 변환?)를 보고, 이어서 “at ... 내 파일: 줄 번호”를 보세요. 이 한 방으로 크래시의 80\%를 해결할 수 있어요.
 
 \end{tcbinfo}
 
@@ -44,22 +44,22 @@ Layout Inspector & 실행 중인 화면 구조 보기 & 메뉴 Tools Layout Insp
 \begin{lstlisting}[language=Kotlin]
 // "금액 문자열을 숫자로" 같은 로직은 순수 함수로 분리
 fun parseAmount(input: String): Double? {
-    val v = input.trim().toDoubleOrNull()
-    return if (v != null && v > 0) v else null
+ val v = input.trim().toDoubleOrNull()
+ return if (v != null && v > 0) v else null
 }
 
 // 테스트(JUnit4)
 @Test
 fun emptyInputReturnsNull() {
-    assertEquals(null, parseAmount(""))
+ assertEquals(null, parseAmount(""))
 }
 @Test
 fun negativeReturnsNull() {
-    assertEquals(null, parseAmount("-5"))
+ assertEquals(null, parseAmount("-5"))
 }
 @Test
 fun normalValueParses() {
-    assertEquals(12.5, parseAmount("12.5"))
+ assertEquals(12.5, parseAmount("12.5"))
 }
 \end{lstlisting}
 
@@ -72,7 +72,7 @@ fun normalValueParses() {
 \begin{enumerate}
   \item 메뉴 Build Generate Signed Bundle / APK;
   \item keystore 파일(키 저장소) 생성 — 비밀번호를 설정하고 안전하게 보관;
-  \item release + AAB 형식을 선택하고 빌드 완료.
+  \item release + AAB 형식을 선택하고 빌드 완료
 \end{enumerate}
 
 \textbf{주의: keystore를 잃어버리면 = 앱을 잃어버려요}\par
@@ -98,8 +98,8 @@ AAB 업로드
 \begin{itemize}
   \item 가입: 일회성 등록비 25달러, 쓸 수 있는 Google 계정 필요;
   \item 소재: 앱 아이콘(512×512), 스크린샷(2장 이상), 기능 설명, 개인정보 처리방침 링크(데이터 수집 시 필수);
-  \item 데이터 보안 양식: 어떤 데이터를 수집하는지 사실대로 신고 — 네트워크 없는 가계부라면 "수집 없음"도 가능;
-  \item 심사: 새 계정의 첫 출시는 흔히 사람이 심사하고, 몇 시간에서 며칠까지 걸려요. 반려되면 지적 사항대로 고치세요.
+  \item 데이터 보안 양식: 어떤 데이터를 수집하는지 사실대로 신고: 네트워크 없는 가계부라면 "수집 없음"도 가능;
+  \item 심사: 새 계정의 첫 출시는 흔히 사람이 심사하고, 몇 시간에서 며칠까지 걸려요. 반려되면 지적 사항대로 고치세요
 \end{itemize}
 
 중국 본토 사용자 주의: Google Play는 특별한 네트워크 환경이 필요하고, 중국 본토 배포는 보통 현지 스토어(화웨이, 샤오미, 잉융바오 등)로 이루어져요. 현지 스토어 출시 절차도 비슷하지만 스토어마다 심사 기준이 달라요. 같은 AAB/APK로 여러 스토어에 배포할 수 있어요. 연습 삼아 일단 한 곳이라도 통과하면 이긴 거예요.
@@ -111,7 +111,8 @@ AAB 업로드
 \begin{itemize}
   \item 아이콘: 512×512, 스크린샷으로 대충 때우지 마세요. 디자인 감각이 없다면 AI 도구로 간결한 기하학 도형을 하나 만들고, 휴대폰 홈 화면에서 줄어든 크기로도 한눈에 알아볼 수 있어야 합격이에요;
   \item 스크린샷: 최소 2장, 가능하면 4-6장으로 핵심 기능 장면을 보여 주세요. 매 장마다 사람 말투 문구 한 줄을 붙이고요("1초 만에 한 건 기록"이 "효율적인 가계부 솔루션"보다 열 배 좋아요);
-  \item 설명: 첫 문장에서 "이것이 무엇인지 + 누구에게 쓰는 것인지"를 분명히 하세요. "가장 전문적, 최강" 같은 말을 쌓아 두지 말고요. 스토어 검색 가중치는 주로 키워드와 다운로드 전환을 보니까 솔직함이 과장보다 효과적이에요.
+  \item 설명: 첫 문장에서 "이것이 무엇인지 + 누구에게 쓰는 것인지"를 분명히 하세요. "가장 전문적, 최강" 같은 말을 쌓아 두지 말고요.
+  \item 스토어 검색 가중치는 주로 키워드와 다운로드 전환을 보니까 솔직함이 과장보다 효과적이에요
 \end{itemize}
 
 \begin{tcbinfo}{팁: 경쟁 앱을 비교해 보기}
@@ -129,7 +130,7 @@ AAB 업로드
   \item 리스트는 LazyColumn: 긴 목록을 절대 Column으로 억지로 나열하지 마세요. 지연 로딩이 안드로이드 성능의 첫 번째 교훈이에요;
   \item 이미지는 원본을 그대로 밀어 넣지 마세요: Coil 이미지 라이브러리로 자동 축소와 캐싱을 하세요. 5MB짜리 원본 한 장이면 저사양 기기를 아예 멈추게 할 수 있어요;
   \item 메인 스레드에서 무거운 일 피하기: 데이터베이스, 네트워크, 큰 파일은 모두 코루틴에서 처리;
-  \item Profiler로 측정하기: Android Studio에 내장된 성능 분석기로 메모리, CPU, 배터리 사용량을 볼 수 있어요. 먼저 측정하고 나서 최적화하세요. 감각에 의존하지 말고요.
+  \item Profiler로 측정하기: Android Studio에 내장된 성능 분석기로 메모리, CPU, 배터리 사용량을 볼 수 있어요. 먼저 측정하고 나서 최적화하세요. 감각에 의존하지 말고요
 \end{enumerate}
 
 \booksubsection{크래시 리포트}
@@ -147,7 +148,19 @@ AAB 업로드
   \item 크래시 읽기: 스택의 아래에서 위로 내 패키지 이름이 처음 나오는 줄 찾기
   \item 테스트 3계층: 단위(초 단위, 이것부터 배우기)/계측/수동
   \item 출시에는 반드시 서명: keystore와 비밀번호를 백업해 두세요. 잃어버리면 앱 신원이 바뀌어 버려요
-  \item 출시 6단계: 가입 소재 AAB 업로드 데이터 보안 양식 심사 출시
 \end{itemize}
 
+출시 6단계：
+
+\begin{enumerate}
+  \item 가입
+  \item 소재
+  \item AAB 업로드
+  \item 데이터 보안 양식
+  \item 심사
+  \item 출시
+\end{enumerate}
+
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}이 장에 오류가 있으면오류 신고 페이지로 알려 주세요(오래된 경로, 잘못된 사실, 이해하기 어려운 설명 — 모두 환영). QQ 그룹 1074995524 로도 됩니다.\end{center}

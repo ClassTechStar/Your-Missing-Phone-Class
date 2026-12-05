@@ -165,7 +165,7 @@ lokale Bereitstellung & ja & ja & ja & nein & nein \tabularnewline
 Ein wichtiger Trend: Das Gefühl einer „Generationenlücke“ zwischen chinesischen Modellen und GPT/Claude ist verschwunden. Bei logischer Inferenz und Mathematik-Wettbewerben liegen die chinesischen Flaggschiffe zu GPT-5 meist nur im einstelligen Punktabstand. Beim systematischen Architekturdenken und komplexer Ingenieurs-Inferenz bleibt Claude vorn – es liefert Architekturvorschläge mit mehr „Feingefühl“, während chinesische Modelle gelegentlich „lehrbuchhaft“ wirken. Bei chinesischen Szenarien, Kostenkontrolle und regelkonformer Bereitstellung haben sie aber klar die Oberhand.
 
 \begin{center}
-\includegraphics[width=0.92\linewidth]{figures/fig-di-si-shi-er-zhang-1}
+\includegraphics[width=0.92\linewidth]{figures/fig-di-si-shi-er-zhang-1.pdf}
 \\[2pt]\small Abbildung 4: Preis- und Leistungsvergleich der fünf Modelle (niedrigerer Preis ist besser, höhere Punktzahl ist besser)
 \end{center}
 
@@ -212,7 +212,9 @@ Diese Methode ist kein Dogma – viele Szenarien brauchen eine Kombination mehre
 
 \end{tcbinfo}
 
-\booksection{Erste Schritte mit der API: große Modelle von null anbinden}
+\begin{enumerate}
+  \item Erste Schritte mit der API: große Modelle von null anbinden
+\end{enumerate}
 
 Viele KI-Coding-Tutorials zeigen nur die Chat-Oberfläche. Aber echtes „KI-Programmieren“ – deine App ruft ein großes Modell auf – läuft über eine API. Eine API (Application Programming Interface, Programmierschnittstelle) ist ein Kommunikationsprotokoll zwischen Programmen. Über die API kann dein Code die Fähigkeiten eines großen Modells aufrufen, als riefe er eine Funktion auf.
 
@@ -265,17 +267,17 @@ import os
 
 # 1. Client erstellen (API-Key aus der Umgebungsvariable)
 client = OpenAI(
-    api_key=os.environ.get("DEEPSEEK_API_KEY"),
-    base_url="https://api.deepseek.com"
+ api_key=os.environ.get("DEEPSEEK_API_KEY"),
+ base_url="https://api.deepseek.com"
 )
 
 # 2. Anfrage senden
 response = client.chat.completions.create(
-    model="deepseek-chat",  # Modell angeben
-    messages=[
-        {"role": "system", "content": "Du bist ein Python-Programmierassistent."},
-        {"role": "user", "content": "Schreibe eine Quicksort-Funktion."}
-    ]
+ model="deepseek-chat", # Modell angeben
+ messages=[
+ {"role": "system", "content": "Du bist ein Python-Programmierassistent."},
+ {"role": "user", "content": "Schreibe eine Quicksort-Funktion."}
+ ]
 )
 
 # 3. Antwort abholen
@@ -294,29 +296,29 @@ Hier die Code-Unterschiede beim Wechsel auf andere Modelle – beachte, dass nur
 \begin{lstlisting}[language=Python]
 # DeepSeek
 client = OpenAI(
-    api_key=os.environ.get("DEEPSEEK_API_KEY"),
-    base_url="https://api.deepseek.com"
+ api_key=os.environ.get("DEEPSEEK_API_KEY"),
+ base_url="https://api.deepseek.com"
 )
 # model="deepseek-chat"
 
 # Qwen (Bailian-Plattform)
 client = OpenAI(
-    api_key=os.environ.get("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
+ api_key=os.environ.get("DASHSCOPE_API_KEY"),
+ base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
 )
 # model="qwen-plus"
 
 # Zhipu GLM
 client = OpenAI(
-    api_key=os.environ.get("GLM_API_KEY"),
-    base_url="https://open.bigmodel.cn/api/paas/v4"
+ api_key=os.environ.get("GLM_API_KEY"),
+ base_url="https://open.bigmodel.cn/api/paas/v4"
 )
 # model="glm-4"
 
 # OpenAI GPT
 client = OpenAI(
-    api_key=os.environ.get("OPENAI_API_KEY"),
-    # Standard-base_url reicht
+ api_key=os.environ.get("OPENAI_API_KEY"),
+ # Standard-base_url reicht
 )
 # model="gpt-5.6-terra"
 \end{lstlisting}
@@ -328,17 +330,17 @@ In echten Anwendungen willst du meist nicht warten, bis die KI alles fertig gesc
 \begin{lstlisting}[language=Python]
 # Streaming: Ausgabe Stück für Stück
 stream = client.chat.completions.create(
-    model="deepseek-chat",
-    messages=[
-        {"role": "user", "content": "Schreibe ein Tutorial zu Bubblesort in Python"}
-    ],
-    stream=True  # Streaming einschalten
+ model="deepseek-chat",
+ messages=[
+ {"role": "user", "content": "Schreibe ein Tutorial zu Bubblesort in Python"}
+ ],
+ stream=True # Streaming einschalten
 )
 
 # blockweise empfangen und ausgeben
 for chunk in stream:
-    if chunk.choices[0].delta.content is not None:
-        print(chunk.choices[0].delta.content, end="", flush=True)
+ if chunk.choices[0].delta.content is not None:
+ print(chunk.choices[0].delta.content, end="", flush=True)
 # die Ausgabe erscheint Buchstabe für Buchstabe wie bei einer Schreibmaschine
 \end{lstlisting}
 
@@ -452,69 +454,69 @@ from openai import OpenAI
 
 # 1. Konfiguration (API-Key aus der Umgebungsvariable, nie hart kodiert)
 client = OpenAI(
-    api_key=os.environ.get("DEEPSEEK_API_KEY"),
-    base_url="https://api.deepseek.com"
+ api_key=os.environ.get("DEEPSEEK_API_KEY"),
+ base_url="https://api.deepseek.com"
 )
 
 def summarize(text: str, max_length: int = 200) -> dict:
-    """Erzeugt eine Textzusammenfassung
+ """Erzeugt eine Textzusammenfassung
 
-    Args:
-        text: zu zusammenfassender Originaltext
-        max_length: maximale Länge der Zusammenfassung (Token)
+ Args:
+ text: zu zusammenfassender Originaltext
+ max_length: maximale Länge der Zusammenfassung (Token)
 
-    Returns:
-        dict: enthält Zusammenfassung und Token-Verbrauch
-    """
-    try:
-        response = client.chat.completions.create(
-            model="deepseek-chat",
-            messages=[
-                {
-                    "role": "system",
-                    "content": "Du bist ein Zusammenfassungsgenerator."
-                               "Fasse den Text des Nutzers klar und knapp zusammen."
-                               "Die Zusammenfassung hat höchstens 3 Sätze."
-                },
-                {
-                    "role": "user",
-                    "content": f"Fasse den folgenden Text zusammen:\n\n{text}"
-                }
-            ],
-            max_tokens=max_length,  # begrenzt die Ausgabelänge
-            temperature=0.3  # niedrige Temperatur = stabiler
-        )
+ Returns:
+ dict: enthält Zusammenfassung und Token-Verbrauch
+ """
+ try:
+ response = client.chat.completions.create(
+ model="deepseek-chat",
+ messages=[
+ {
+ "role": "system",
+ "content": "Du bist ein Zusammenfassungsgenerator."
+ "Fasse den Text des Nutzers klar und knapp zusammen."
+ "Die Zusammenfassung hat höchstens 3 Sätze."
+ },
+ {
+ "role": "user",
+ "content": f"Fasse den folgenden Text zusammen:\n\n{text}"
+ }
+ ],
+ max_tokens=max_length, # begrenzt die Ausgabelänge
+ temperature=0.3 # niedrige Temperatur = stabiler
+ )
 
-        return {
-            "success": True,
-            "summary": response.choices[0].message.content,
-            "input_tokens": response.usage.prompt_tokens,
-            "output_tokens": response.usage.completion_tokens,
-            "total_tokens": response.usage.total_tokens
-        }
+ return {
+ "success": True,
+ "summary": response.choices[0].message.content,
+ "input_tokens": response.usage.prompt_tokens,
+ "output_tokens": response.usage.completion_tokens,
+ "total_tokens": response.usage.total_tokens
+ }
 
-    except Exception as e:
-        return {
-            "success": False,
-            "error": str(e)
-        }
+ except Exception as e:
+ return {
+ "success": False,
+ "error": str(e)
+ }
 
 # 2. Anwendungsbeispiel
 if __name__ == "__main__":
-    long_text = """
-    (langen Text hier einfügen ...)
-    """
+ long_text = """
+ (langen Text hier einfügen ...)
+ """
 
-    result = summarize(long_text)
+ result = summarize(long_text)
 
-    if result["success"]:
-        print(f"Zusammenfassung: {result['summary']}")
-        print(f"Verbrauchte Token: {result['total_tokens']}")
-        # Kostenschätzung: DeepSeek V4 Flash
-        cost = result['total_tokens'] * 0.000004  # $\approx$ 0,4 Cent je 1000 Token
-        print(f"Geschätzte Kosten: {cost:.4f} Yuan")
-    else:
-        print(f"Fehler: {result['error']}")
+ if result["success"]:
+ print(f"Zusammenfassung: {result['summary']}")
+ print(f"Verbrauchte Token: {result['total_tokens']}")
+ # Kostenschätzung: DeepSeek V4 Flash
+ cost = result['total_tokens'] * 0.000004 # $\approx$ 0,4 Cent je 1000 Token
+ print(f"Geschätzte Kosten: {cost:.4f} Yuan")
+ else:
+ print(f"Fehler: {result['error']}")
 \end{lstlisting}
 
 Dieser Code verkörpert mehrere Best Practices für API-Aufrufe: Der API-Key wird über Umgebungsvariablen gelesen und niemals in den Code geschrieben; die Funktion hat klare Dokumentation und Typhinweise; mit max\_tokens ist die Ausgabelänge begrenzt; temperature steht auf einem niedrigen Wert (0,3) für stabilere Ausgaben; es gibt eine vollständige Fehlerbehandlung; und der Token-Verbrauch wird fürs Kosten-Tracking zurückgegeben. Wenn du die KI diesen Code schreiben lässt, kannst du ihr genau diese Anforderungen nennen – sie ist durchaus in der Lage, das umzusetzen.
@@ -538,3 +540,5 @@ Registriere dich auf einer Plattform für chinesische Modelle (empfohlen: DeepSe
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Fehler in diesem Kapitel gefunden?Melden Sie ihn auf der Errata-Seite— veralteter Pfad, falsche Angabe, unklarer Satz: alles willkommen. Sie erreichen uns auch in der QQ-Gruppe 1074995524.\end{center}

@@ -1,4 +1,4 @@
-\bookchapter{第一章：敬禮，吾之私用電腦}
+\bookchapter{第一章：先識此機}
 
 \chapterintro{汝之手機，實則汝囊中最私人之超級計算機。其較昔日送人類登月之計算機強無數倍，卻靜臥汝之掌心。今日，且來善識此“沉默之巨人”。}
 
@@ -24,12 +24,12 @@ CPU乃SoC中最核心之組件，司處理絕大多數計算任務。手機CPU�
   \item \textbf{小核/能效核}：功耗最低，處理輕量級後臺任務。待機、聽音樂、接收消息等，幾乎不費電。
 \end{itemize}
 
-三等級之核心協同工作：系統調度器依任務負載自動分配——輕量任務交小核省電，重活交大核猛幹，幹畢復切回小核。此即何以手機既能流暢打遊戲，又能待機一整日。
+三等級之核心協同工作：系統調度器依任務負載自動分配，輕量任務交小核省電，重活交大核猛幹，幹畢復切回小核。此即何以手機既能流暢打遊戲，又能待機一整日。
 
 \textbf{各品牌架構特點}：
 
 \begin{itemize}
-  \item \textbf{高通驍龍8 Elite}：採Oryon自研CPU架構（源自Nuvia收購），2個超級核（4.32GHz）+ 6個性能核（3.53GHz），皆基於臺積電第二代3nm製程。徹底別ARM公版架構，單核與多核性能皆實現跨越式提升。GPU爲Adreno 830，採切片架構，圖形性能提升40\%，Hexagon NPU算力約45 TOPS，AI推理性能提升45\%。（注：三星Galaxy定製版頻率更高，超級核可達4.47GHz。）
+  \item \textbf{高通驍龍8 Elite}：採Oryon自研CPU架構（源自Nuvia收購），2個超級核（4.32GHz）+ 6個性能核（3.53GHz），皆基於臺積電第二代3nm製程。徹底別ARM公版架構，單核與多核性能皆實現跨越式提升。GPU爲Adreno 830，採切片架構，圖形性能提升40\%，Hexagon NPU算力約45 TOPS，AI推理性能提升45\%。（注：三星Galaxy定製版頻率更高，超級核可達4.47GHz。）。
   \item \textbf{聯發科天璣9400}：1個超大核（Cortex-X925，3.62GHz）+ 3個性能核（Cortex-X4，3.3GHz）+ 4個能效核（Cortex-A720，2.4GHz），全大核架構延續，臺積電第二代3nm製程。GPU爲Immortalis-G925（12核），峯值性能提升41\%，光線追蹤性能提升40\%。AI處理器爲第八代NPU 890，支持端側大模型運行、端側LoRA訓練與端側視頻生成。
   \item \textbf{蘋果A18 Pro}：2個性能核（約4.04GHz）+ 4個能效核（約2.4GHz），臺積電第二代3nm製程。6核GPU支持硬件級光線追蹤，16核NPU（約35 TOPS）爲端側AI與Apple Intelligence提供強大算力。蘋果自研架構於單核性能與能效比上依然領先，統一內存架構爲AI推理提供高帶寬優勢。
   \item \textbf{華爲麒麟9020}：搭載於Mate 70系列，採自研泰山CPU架構，NPU與ISP能力持續增強，支持5.5G與衛星通信，代表國產芯片之最新突破。
@@ -126,9 +126,18 @@ HDR（High Dynamic Range）使屏幕同時展現更亮之亮部與更暗之暗�
 
 \begin{itemize}
   \item \textbf{算法原理}：手機於按下快門時，實拍多張不同曝光之照片（欠曝保留亮部細節、過曝保留暗部細節、正常曝光保留中間調），而後將之合爲一張高動態範圍之照片。
-  \item \textbf{處理流程}：多幀捕獲 對齊補償（防手抖） 曝光融合/色調映射 色彩校正 輸出最終照片。
-  \item \textbf{效果優化}：今手機已能做"實時HDR"——取景器中所見畫面即HDR處理後之效果，所見即所得。蘋果之Smart HDR與安卓之自動HDR皆甚成熟。
 \end{itemize}
+
+\textbf{處理流程}：
+
+\begin{enumerate}
+  \item 多幀捕獲
+  \item 對齊補償（防手抖）
+  \item 曝光融合/色調映射
+  \item 色彩校正
+  \item 輸出最終照片
+  \item \textbf{效果優化}：今手機已能做"實時HDR"，取景器中所見畫面即HDR處理後之效果，所見即所得。蘋果之Smart HDR與安卓之自動HDR皆甚成熟。
+\end{enumerate}
 
 \booksubsection{電池與充電：能量之源}
 
@@ -169,7 +178,7 @@ HDR（High Dynamic Range）使屏幕同時展現更亮之亮部與更暗之暗�
 
 \begin{itemize}
   \item \textbf{OIS（光學防抖）}：通過物理移動鏡頭或傳感器以抵消手抖。鏡頭內部有微型陀螺儀檢測抖動方向與幅度，而後驅動馬達反向移動鏡片組。優點乃不損失畫質，缺點乃成本高、佔用空間。
-  \item \textbf{EIS（電子防抖）}：通過軟件算法裁切與偏移畫面以抵消抖動。手機錄製稍大之畫面範圍，而後依陀螺儀數據裁切出穩定之區域。優點乃不需額外硬件，缺點乃將裁切畫面（視野變小），暗光下或模糊。
+  \item \textbf{EIS（電子防抖）}：通過軟件算法裁切與偏移畫面以抵消抖動。手機錄製稍大之畫面範圍。而後依陀螺儀數據裁切出穩定之區域。優點乃不需額外硬件，缺點乃將裁切畫面（視野變小），暗光下或模糊。
   \item \textbf{實際選擇}：拍照優先觀OIS，錄像兩者結合效果最佳。今多數旗艦手機支持"Sensor-Shift"傳感器位移防抖，較傳統鏡頭防抖效果更佳。
 \end{itemize}
 
@@ -231,7 +240,7 @@ HDR（High Dynamic Range）使屏幕同時展現更亮之亮部與更暗之暗�
 硬件乃身體，操作系統乃靈魂。三大系統各有特色：
 
 \begin{itemize}
-  \item \textbf{安卓}：猶如開源社區，手機廠商可深度定製，選擇多。汝可換主題、裝第三方應用商店、折騰各種玩法。然亦因開放，碎片化嚴重，不同品牌體驗差異大。
+  \item \textbf{安卓}：猶如開源社區。手機廠商可深度定製，選擇多。汝可換主題、裝第三方應用商店、折騰各種玩法。然亦因開放，碎片化嚴重，不同品牌體驗差異大。
   \item \textbf{iOS}：猶如精心打理之花園，蘋果軟硬件一手抓，體驗統一流暢。應用質量高，隱私保護好，然自由度低，多數事須按蘋果之規矩來。
   \item \textbf{鴻蒙}：華爲之新物種，主打分佈式能力，可使不同設備無縫協同。後吾等將專講。
 \end{itemize}
@@ -284,7 +293,7 @@ HDR（High Dynamic Range）使屏幕同時展現更亮之亮部與更暗之暗�
 \booksubsection{主流品牌產品系列：}
 
 \begin{itemize}
-  \item \textbf{蘋果}：iPhone（標準版）/ iPhone Plus（大屏版）/ iPhone Pro（專業版）/ iPhone Pro Max（大屏專業版）/ iPhone SE（平價版）/ iPhone 16e（平價AI版，搭載A18芯片與蘋果自研C1基帶）。2026年iPhone 17系列全面搭載A19 Pro芯片，AI能力進一步提升。
+  \item \textbf{蘋果}：iPhone（標準版）/ iPhone Plus（大屏版）/ iPhone Pro（專業版）/ iPhone Pro Max（大屏專業版）/ iPhone SE（平價版）/ iPhone 16e（平價AI版，搭載A18芯片與蘋果自研C1基帶）。2026年iPhone 17系列全面搭載A19 Pro芯片，AI能力進一步提升
   \item \textbf{華爲}：Mate系列（商務旗艦）/ P/Pura系列（影像旗艦）/ Mate X系列（摺疊旗艦）/ nova系列（年輕中端）/ 暢享系列（入門）
   \item \textbf{小米}：小米數字系列（旗艦）/ 小米MIX（探索旗艦/摺疊）/ Redmi K系列（性能旗艦）/ Redmi Note系列（中端）/ Redmi數字系列（入門）
   \item \textbf{OPPO}：Find X系列（旗艦）/ Reno系列（中端）/ A系列（入門）/ 一加數字系列（性能旗艦）
@@ -365,3 +374,17 @@ HDR（High Dynamic Range）使屏幕同時展現更亮之亮部與更暗之暗�
 實操一番：了解硬件配置
 
 \end{tcbpractice}
+
+\begin{tcbsummary}{本章小結}
+\begin{itemize}
+  \item SoC = CPU + GPU + NPU + ISP + 基帶諸模之合
+  \item CPU 大小核協而並作：性能續航，兩者得兼
+  \item 屏 OLED/LCD、刷率、HDR 之異
+  \item 影像之樞：感光之徑，愈於像素之數
+  \item 接口之進：Micro USB Lightning USB-C 歸一
+  \item 5G-A 致「通感一體」之新能
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}此章有誤乎？往勘誤頁言之（路徑過時、事實有訛、不能明言者，皆可言之），或入 QQ 群 1074995524。本頁路徑版本，見章首之錨。\end{center}

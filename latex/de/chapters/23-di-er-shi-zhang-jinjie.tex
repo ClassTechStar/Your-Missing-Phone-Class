@@ -1,4 +1,4 @@
-\booksection{Kapitel 20: Entwicklermodus und erweiterte Berechtigungen}
+\booksection{Kapitel 20:Entwicklermodus und erweiterte Berechtigungen}
 
 \chapterintro{Touch-Operationen anzeigen}
 
@@ -41,7 +41,7 @@ Eine
 
 \end{tcbwarn}
 
-\booksubsection{II. OEM-Entsperrung: Der „Flash-Schalter“ in den Entwickleroptionen}
+II. OEM-Entsperrung: Der „Flash-Schalter“ in den Entwickleroptionen
 
 In den Entwickleroptionen gibt es einen unauffaelligen, aber wichtigen Schalter – „OEM-Entsperrung“ (manche Marken nennen ihn „OEM-Entsperrung zulassen” oder „Geraet entsperren“). Dieser Schalter selbst entsperrt nicht den Bootloader, sondern ist eine „vorlaeufige Berechtigung”: Erst wenn er aktiviert ist, erlaubt der Hersteller das Entsperren des BL per fastboot-Befehl oder markeneigenem Tool.
 
@@ -57,7 +57,7 @@ Fruehe Android-Versionen hatten diesen Schalter nicht; Malware konnte bei entspr
 
 \end{tcbinfo}
 
-\booksubsection{III. BL-Schloss (Bootloader-Sperre): Die erste Tuer zum Flashen}
+III. BL-Schloss (Bootloader-Sperre): Die erste Tuer zum Flashen
 
 OPPO/vivo
 
@@ -72,15 +72,15 @@ OPPO/vivo
 \subsubsection*{Vorteile von Root:}
 
 \begin{itemize}
-  \item \textbf{Xiaomi}Apps mit fortgeschrittenen Funktionen nutzen (wie Titanium Backup, Greenify).
-  \item \textbf{Ultra}Third-Party-Recovery und Custom-ROMs installieren.
+  \item \textbf{Xiaomi}Apps mit fortgeschrittenen Funktionen nutzen (wie Titanium Backup, Greenify)
+  \item \textbf{Ultra}Third-Party-Recovery und Custom-ROMs installieren
   \item \textbf{Risiken von Root:}Garantieverlust
   \item \textbf{: Die meisten Hersteller geben auf gerootete Smartphones keine Garantie.}Sicherheitsrisiko
   \item \textbf{Samsung}Systeminstabilität
   \item \textbf{Niedriger Stromverbrauch}Bank-Apps funktionieren nicht
 \end{itemize}
 
-\booksubsection{IV. Nuetzliche ADB-Befehle: Das Smartphone vom PC aus steuern}
+IV. Nuetzliche ADB-Befehle: Das Smartphone vom PC aus steuern
 
 ADB steht fuer Android Debug Bridge und ist ein von Google bereitgestelltes Befehlszeilen-Tool, das die Kommunikation zwischen PC und Android-Smartphone ueber USB oder Wi-Fi ermoeglicht. Es benoetigt kein Root; es reicht, wenn am Handy „USB-Debugging“ aktiviert ist. Man kann es sich als „Fernbedienung vorstellen, mit der der PC dem Handy Befehle gibt” – Flashen, Apps installieren, Dateien uebertragen, Logs auslesen: Alles geht ueber ADB.
 
@@ -140,7 +140,7 @@ Root-Berechtigung entspricht dem Superuser unter Linux (volle Kontrolle ueber da
 
 \begin{itemize}
   \item Ernsthafte Warnung
-  \item Root-Operationen sind riskant und können das Smartphone „bricken" (es lässt sich nicht mehr einschalten). Wenn du Anfänger bist, solltest du dich zuerst ausführlich informieren und ein vollständiges Backup haben. Lies vor der Operation das Tutorial sorgfältig und bestätige dein Modell und die Systemversion.
+  \item Root-Operationen sind riskant und können das Smartphone „bricken" (es lässt sich nicht mehr einschalten). Wenn du Anfänger bist, solltest du dich zuerst ausführlich informieren und ein vollständiges Backup haben. Lies vor der Operation das Tutorial sorgfältig und bestätige dein Modell und die Systemversion
   \item IV. Empfehlungen für normale Nutzer
   \item Entwicklermodus
 \end{itemize}
@@ -159,7 +159,7 @@ Root-Berechtigung entspricht dem Superuser unter Linux (volle Kontrolle ueber da
 
 Prüfe, ob sich das Smartphone schneller anfühlt.
 
-\booksubsection{VI. SafetyNet- und Play Integrity-Zertifizierung: Warum Banking-Apps nach Root nicht mehr funktionieren}
+VI. SafetyNet- und Play Integrity-Zertifizierung: Warum Banking-Apps nach Root nicht mehr funktionieren
 
 Viele Root-Nutzer kennen diesen Schockmoment: Nach dem Rooten begeistert eine ganze Reihe Modulen installiert, dann die Banking-App geoeffnet – „Ihr Geraet ist nicht sicher und kann nicht verwendet werden“; Google Pay geht auch nicht, sogar Netflix verweigert die HD-Wiedergabe. Dahinter stehen zwei Google-Zertifizierungssysteme fuer Geraeteintegritaet: das aeltere SafetyNet und die neuere Play Integrity API.
 
@@ -214,9 +214,21 @@ Google aktualisiert die Erkennungsregeln regelmaessig, und App-Hersteller ziehen
 \begin{enumerate}
   \item Sicherheits- und Netzwerkfunktionen
   \item SSH-Remote-Verbindung
-  \item : Unterstützt SSH-Client- und -Server-Funktionen, kann andere Geräte remote verbinden oder das Smartphone zum SSH-Host machen.
+  \item : Unterstützt SSH-Client- und -Server-Funktionen, kann andere Geräte remote verbinden oder das Smartphone zum SSH-Host machen
   \item Verschlüsselungs-Tools
-  \item : Bietet OpenSSL und andere Verschlüsselungs-Tools, unterstützt Datenverschlüsselung und sichere Kommunikation.
+  \item : Bietet OpenSSL und andere Verschlüsselungs-Tools, unterstützt Datenverschlüsselung und sichere Kommunikation
 \end{enumerate}
 
 \end{tcbpractice}
+
+\begin{tcbsummary}{Merksatz}
+\begin{itemize}
+  \item Entwicklermodus: siebenmal auf die Build-Nummer tippen zum Einschalten
+  \item BL-Sperre: Herstellerschutz; nur vorsichtig entsperren
+  \item Root: das Risiko überwiegt den Nutzen; für normale Nutzer nicht empfohlen
+  \item Magisk braucht weiterhin den entsperrten BL, kann den Root-Status aber verbergen
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}Fehler in diesem Kapitel gefunden?Melden Sie ihn auf der Errata-Seite— veralteter Pfad, falsche Angabe, unklarer Satz: alles willkommen. Sie erreichen uns auch in der QQ-Gruppe 1074995524.\end{center}

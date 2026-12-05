@@ -1,22 +1,22 @@
 \bookchapter{第六十一章：Swift 快速上手——蘋果開發的第一語言}
 
-\chapterintro{這一章咱們正式學語言。別緊張——Swift 是出了名的“對新手友好”，而且你不需要背語法書：先掌握 20\% 的語法，就能看懂和寫出 80\% 的日常程式碼。剩下的邊做專案邊查。記住咱們的學習原則：看懂 > 記住，會用 > 精通。}
+\chapterintro{這一章咱們正式學語言。別緊張，Swift 是出了名的“對新手友好”，而且你不需要背語法書：先掌握 20\% 的語法，就能看懂和寫出 80\% 的日常程式碼。剩下的邊做專案邊查。記住咱們的學習原則：看懂 > 記住，會用 > 精通。}
 
 \booksection{一、變數與型別：給資料起名字}
 
 程式就是“資料 + 邏輯”。變數，就是給資料起個名字存起來。Swift 用 let 和 var 宣告：
 
 \begin{lstlisting}[language=Swift]
-let name = "張三"        // let：常量（推薦預設用這個）
-var age = 18             // var：變數（以後還能改）
+let name = "張三" // let：常量（推薦預設用這個）
+var age = 18 // var：變數（以後還能改）
 
-age = 19                 // <i class="fas fa-check-circle mr-1"></i> var 可以改
-// name = "李四"         // <i class="fas fa-times-circle mr-1"></i> let 不能改，編譯報錯
+age = 19 // var 可以改
+// name = "李四" // let 不能改，編譯報錯
 
-let score: Int = 100     // 也可以顯式寫明型別
-let pi = 3.14            // 不寫也能自動推斷
+let score: Int = 100 // 也可以顯式寫明型別
+let pi = 3.14 // 不寫也能自動推斷
 
-print("你好，\(name)")   // 字串插值：反斜槓 + 括號
+print("你好，\(name)") // 字串插值：反斜槓 + 括號
 \end{lstlisting}
 
 常用型別一張表記住：
@@ -47,25 +47,25 @@ Swift 社群的鐵律：預設用 let，確有必要再用 var。能用 let 的�
 這是 Swift 最重要的概念，沒有之一。一句話：一個值可能“不存在”時，Swift 強迫你處理它——從語言層面消滅了“空指標崩潰”這個行業噩夢。
 
 \begin{lstlisting}[language=Swift]
-var name: String = "張三"   // 普通型別：絕不允許是 nil
-// name = nil                // <i class="fas fa-times-circle mr-1"></i> 編譯錯誤，直接攔住
+var name: String = "張三" // 普通型別：絕不允許是 nil
+// name = nil // 編譯錯誤，直接攔住
 
-var nickname: String? = nil  // 加個問號：允許為 nil（可選值）
+var nickname: String? = nil // 加個問號：允許為 nil（可選值）
 nickname = "三兒"
 
 // 使用可選值，必須"解包"：
-if let n = nickname {        // if let：安全解包
-    print("你好，\(n)")
+if let n = nickname { // if let：安全解包
+ print("你好，\(n)")
 } else {
-    print("還沒有暱稱")
+ print("還沒有暱稱")
 }
 
-let len = nickname?.count ?? 0   // ?? 給預設值（空合運算子）
+let len = nickname?.count ?? 0 // ?? 給預設值（空合運算子）
 print(len)
 \end{lstlisting}
 
 \begin{tcbwarn}{注意：! 是"高危操作"}
-程式碼裡寫 nickname!（強制解包）等於對編譯器喊“我保證它不是 nil”——一旦猜錯，App 當場崩潰。新手期原則：儘量用 if let / ?? ，不用 !。Xcode 補全程式碼時偶爾會順手加 !，記得改掉它。
+程式碼裡寫 nickname!（強制解包）等於對編譯器喊“我保證它不是 nil”：一旦猜錯，App 當場崩潰。新手期原則：儘量用 if let / ?? ，不用 !。Xcode 補全程式碼時偶爾會順手加 !，記得改掉它。
 
 \end{tcbwarn}
 
@@ -76,45 +76,45 @@ print(len)
 \begin{lstlisting}[language=Swift]
 // 函式：名字在前，引數和返回型別在後
 func greet(name: String) -> String {
-    return "你好，\(name)！"
+ return "你好，\(name)！"
 }
-print(greet(name: "張三"))     // 呼叫時要帶引數名
+print(greet(name: "張三")) // 呼叫時要帶引數名
 
 // 閉包：就地定義，輕快直接
 let numbers = [1, 2, 3, 4]
-let doubled = numbers.map { $0 * 2 }   // $0 = 當前元素
+let doubled = numbers.map { $0 * 2 } // $0 = 當前元素
 // [2, 4, 6, 8]
 
-let big = numbers.filter { $0 > 2 }    // 篩選
+let big = numbers.filter { $0 > 2 } // 篩選
 // [3, 4]
 \end{lstlisting}
 
-SwiftUI 裡閉包無處不在：按鈕的 Button(“點我”) \{ ... \} 後面的大括號就是一個閉包。map、filter、sorted 這幾個“集合連招”請記牢——未來 90\% 的列表處理都是它們的組合。
+SwiftUI 裡閉包無處不在：按鈕的 Button(“點我”) \{ ... \} 後面的大括號就是一個閉包。map、filter、sorted 這幾個“集合連招”請記牢，未來 90\% 的列表處理都是它們的組合。
 
 \booksection{四、結構體與協議：Swift 的“樂高”體系}
 
-Swift 的官方偏好很明確：優先用結構體（struct），需要繼承時才用類（class）。結構體是“值型別”——複製時各過各的，天然少一類 bug：
+Swift 的官方偏好很明確：優先用結構體（struct），需要繼承時才用類（class）。結構體是“值型別”，複製時各過各的，天然少一類 bug：
 
 \begin{lstlisting}[language=Swift]
 // 結構體：裝資料的盒子
 struct Record {
-    var id = UUID()
-    var amount: Double
-    var category: String
-    var date: Date
+ var id = UUID()
+ var amount: Double
+ var category: String
+ var date: Date
 
-    // 結構體自帶"成員逐一構造器"：直接就能建立
+ // 結構體自帶"成員逐一構造器"：直接就能建立
 }
 let r = Record(amount: 25.5, category: "餐飲", date: Date())
 
 // 協議：約定"必須具備哪些能力"
 protocol Identifiable {
-    var id: UUID { get }
+ var id: UUID { get }
 }
-struct Record: Identifiable { ... }   // 遵守協議 = 承諾實現其要求
+struct Record: Identifiable { ... } // 遵守協議 = 承諾實現其要求
 \end{lstlisting}
 
-SwiftUI 裡幾乎一切都是 struct（View 就是協議）。這句現在不懂沒關係，第 62 章會天天見面——在 Swift 的世界裡，先擁抱 struct。
+SwiftUI 裡幾乎一切都是 struct（View 就是協議）。這句現在不懂沒關係，第 62 章會天天見面，在 Swift 的世界裡，先擁抱 struct。
 
 \booksection{五、寫給零基礎的語法速查卡}
 
@@ -153,3 +153,5 @@ SwiftUI 裡幾乎一切都是 struct（View 就是協議）。這句現在不懂
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}發現這一章有錯？到勘誤頁回報（路徑過時、事實有誤、說不清，都歡迎提），或加 QQ 群 1074995524。本頁路徑版本見章首錨點。\end{center}

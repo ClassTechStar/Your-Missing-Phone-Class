@@ -1,6 +1,6 @@
 \bookchapter{第六十八章：ステップアップへの道——権限、通知、モダンなアーキテクチャ}
 
-\chapterintro{App が作れるようになるのは、まだ始まりにすぎません。この章では「作れる」から「うまく作る」までのいくつかのハードル——権限をスマートに要求する方法、嫌われない通知の出し方、アーキテクチャをもう一段引き上げる方法、そして2026年において AI と組んで iOS コードを書く方法——を取り上げます。どれも、実際のプロジェクトですぐに出会う話ばかりです。}
+\chapterintro{App が作れるようになるのは、まだ始まりにすぎません。この章では「作れる」から「うまく作る」までのいくつかのハードル：権限をスマートに要求する方法、嫌われない通知の出し方、アーキテクチャをもう一段引き上げる方法、そして2026年において AI と組んで iOS コードを書く方法，を取り上げます。どれも、実際のプロジェクトですぐに出会う話ばかりです。}
 
 \booksection{権限：まずノック、それから入る}
 
@@ -15,15 +15,15 @@ import CoreLocation
 
 @Observable
 class LocationModel {
-    private let manager = CLLocationManager()
+ private let manager = CLLocationManager()
 
-    func request() {
-        switch manager.authorizationStatus {
-        case .notDetermined: manager.requestWhenInUseAuthorization()
-        case .denied, .restricted: /* 設定画面へ誘導 */
-        default: /* 許可済み、始めよう */
-        }
-    }
+ func request() {
+ switch manager.authorizationStatus {
+ case .notDetermined: manager.requestWhenInUseAuthorization()
+ case .denied, .restricted: /* 設定画面へ誘導 */
+ default: /* 許可済み、始めよう */
+ }
+ }
 }
 
 // 3. 拒否されたときの優雅な代替：案内を表示 + 設定へ誘導
@@ -31,7 +31,7 @@ class LocationModel {
 \end{lstlisting}
 
 \begin{tcbwarn}{注意：iOS の権限は「一度きり」}
-iOS の権限ダイアログは1度しか表示されません——ユーザーが拒否したら二度と出ません。だからこそ、要求のタイミングは「ユーザーがまさに使おうとしている瞬間」を選び（起動直後にいきなり何個も出さない）、文言では用途を説明しましょう。拒否されたあとの画面での案内（「設定で位置情報をオンにしよう」）は必須の配慮です。ユーザーを行き止まりに追い込まないこと。
+iOS の権限ダイアログは1度しか表示されません：ユーザーが拒否したら二度と出ません。だからこそ、要求のタイミングは「ユーザーがまさに使おうとして、いる瞬間」を選び（起動直後にいきなり何個も出さない）、文言では用途を説明しましょう。拒否されたあとの画面での案内（「設定で位置情報をオンにしよう」）は必須の配慮です。ユーザーを行き止まりに追い込まないこと。
 
 \end{tcbwarn}
 
@@ -44,44 +44,44 @@ import UserNotifications
 
 // 1. 通知の権限を申請（ポップアップは1回）
 UNUserNotificationCenter.current()
-    .requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
-        print(granted ? "許可された" : "拒否された")
-    }
+ .requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
+ print(granted ? "許可された" : "拒否された")
+ }
 
 // 2. 「毎日20:00に記帳リマインダー」を予約
 func scheduleDailyReminder() {
-    let content = UNMutableNotificationContent()
-    content.title = "記帳リマインダー"
-    content.body = "今日はまだ記帳していないよ"
-    content.sound = .default
+ let content = UNMutableNotificationContent()
+ content.title = "記帳リマインダー"
+ content.body = "今日はまだ記帳していないよ"
+ content.sound = .default
 
-    var comps = DateComponents()
-    comps.hour = 20
-    let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: true)
+ var comps = DateComponents()
+ comps.hour = 20
+ let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: true)
 
-    let request = UNNotificationRequest(
-        identifier: "daily-reminder",
-        content: content,
-        trigger: trigger
-    )
-    UNUserNotificationCenter.current().add(request)
+ let request = UNNotificationRequest(
+ identifier: "daily-reminder",
+ content: content,
+ trigger: trigger
+ )
+ UNUserNotificationCenter.current().add(request)
 }
 \end{lstlisting}
 
-注意：iOS の通知権限も同じく「一度きり」で、ユーザーはシステム設定でいつでもオフにできます——だからこそ、通知の中身の「価値」がとても重要です。一度でも乱発すれば、ユーザーを永遠に失いかねません。
+注意：iOS の通知権限も同じく「一度きり」で、ユーザーはシステム設定でいつでもオフにできます，だからこそ、通知の中身の「価値」がとても重要です。一度でも乱発すれば、ユーザーを永遠に失いかねません。
 
 \booksection{アーキテクチャのステップアップ：MVVM の深掘りとテスト容易性}
 
 第六十五章で MVVM を使いました。ここで、レベルアップのためのポイントを3つ補足します。
 
 \begin{itemize}
-  \item プロトコル抽象化：ViewModel を具体的なクラスではなくプロトコルに依存させます——テストのときに「偽のデータソース」を注入でき、テスト容易性の土台になります。
+  \item プロトコル抽象化：ViewModel を具体的なクラスではなくプロトコルに依存させます，テストのときに「偽のデータソース」を注入でき、テスト容易性の土台になります。
   \item 単一責任：1つの ViewModel は1つのことだけを担当する（家計簿担当は天気を扱わない）。機能が増えたら分割する。
-  \item 設計しすぎない：一人の小さなプロジェクトなら「@Observable クラス + プロトコル抽象化」で十分です。VIPER や Clean Architecture のような重いアーキテクチャは、チームや複雑さが訪れてから考えましょう——ツールは目的に仕えるものであって、見せびらかすためのものではありません。
+  \item 設計しすぎない：一人の小さなプロジェクトなら「@Observable クラス + プロトコル抽象化」で十分です。VIPER や Clean Architecture のような重いアーキテクチャは、チームや複雑さが訪れてから考えましょう，ツールは目的に仕えるものであって、見せびらかすためのものではありません。
 \end{itemize}
 
 \begin{tcbinfo}{ワンポイント：SwiftUI の「エコシステムの恩恵」}
-iOS エコシステムには、ここでしか使えないレベルアップの技がもう2つあります。ウィジェット（WidgetKit）は App を開かなくても情報を確認できるようにします（家計簿アプリの「今月の支出」をホーム画面に置くイメージ）。ショートカット（App Intents）は、ユーザーが Siri やオートメーションからあなたの機能を呼び出せるようにします。どちらも公式フレームワークが用意され、導入コストは高くないのに、ユーザー体験への追い風は絶大です——ステップアップの道では優先的に解禁したい能力です。
+iOS エコシステムには、ここでしか使えないレベルアップの技がもう2つあります。ウィジェット（WidgetKit）は App を開かなくても情報を確認で、きるようにします（家計簿アプリの「今月の支出」をホーム画面に置くイメージ）。ショートカット（App Intents）は、ユーザーが Siri やオートメーションからあなたの機能を呼び出せるようにします。どちらも公式フレームワークが用意され、導入コストは高くないのに、ユーザー体験への追い風は絶大です——ステップアップの道では優先的に解禁したい能力です。
 
 \end{tcbinfo}
 
@@ -104,7 +104,7 @@ iOS エコシステムには、ここでしか使えないレベルアップの�
 
 \begin{center}\small\color{gray}AI 支援 iOS 開発の4つの場面\end{center}
 
-具体的な方法論——AI への指示の出し方、成果物の受け取り方、落とし穴の避け方——は、本書の第7部『AIプログラミング実践編』（第37〜47章）に全11章ぶん収録しています。あわせて読むことを強くおすすめします。Swift の文法はこの部で、AI との協働のコツは第7部で、という分担です。
+具体的な方法論，AI への指示の出し方、成果物の受け取り方、落とし穴の避け方——は、本書の第7部『AIプログラミング実践編』（第37〜47章）に全11章ぶん収録しています。あわせて読むことを強くおすすめします。Swift の文法はこの部で、AI との協働のコツは第7部で、という分担です。
 
 \begin{tcbpractice}{やってみよう：家計簿アプリに「3点セット」を追加する}
 \booksection{Swift の並行処理の要点：@MainActor と Task}
@@ -118,24 +118,24 @@ Swift 6 の並行処理の仕組みには、初心者が必ず知っておくべ
 
 \begin{lstlisting}[language=Swift]
 struct WeatherScreen: View {
-    @State private var vm = WeatherViewModel()
+ @State private var vm = WeatherViewModel()
 
-    var body: some View {
-        Group {
-            switch vm.state {
-            case .loading: ProgressView()
-            case .success(let d): WeatherContent(data: d)
-            case .error(let m): Text(m)
-            }
-        }
-        .task {                       // 現れたら開始、消えたら取消
-            await vm.search(city: "北京")
-        }
-    }
+ var body: some View {
+ Group {
+ switch vm.state {
+ case .loading: ProgressView()
+ case .success(let d): WeatherContent(data: d)
+ case .error(let m): Text(m)
+ }
+ }
+ .task { // 現れたら開始、消えたら取消
+ await vm.search(city: "北京")
+ }
+ }
 }
 \end{lstlisting}
 
-この2つのルールの背景には、Swift 6 の「データ競合安全」設計があります——間違えたとき、App がクラッシュするのを待たずにコンパイラがその場でエラーを出してくれます。コンパイラのエラーは嫌がらせではなく、あなたに代わって弾丸を受けてくれているのです。
+この2つのルールの背景には、Swift 6 の「データ競合安全」設計があります，間違えたとき、App がクラッシュするのを待たずにコンパイラがその場でエラーを出してくれます。コンパイラのエラーは嫌がらせではなく、あなたに代わって弾丸を受けてくれているのです。
 
 (1) 家計簿アプリに「毎日20:00の記帳リマインダー」を追加する（通知権限 + ローカル通知）。(2) ViewModel のデータソースをプロトコル抽象化に替え、偽データを注入するユニットテストを1つ書く。(3)「今月の支出」のホーム画面ウィジェットを追加する。3点セットが完成すれば、あなたのプロジェクトは「正規軍」の風格を帯びてきます。
 
@@ -152,3 +152,5 @@ struct WeatherScreen: View {
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}この章に誤りがありましたら、勘誤ページへ（古いパス、違う事実、読みにくい表現、すべて歓迎）。QQ グループ 1074995524 でも報告できます。\end{center}

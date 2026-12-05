@@ -23,7 +23,9 @@ ContentProvider & Comparte datos entre apps & El archivador público: por ejempl
 
 En la etapa de principiante pasarás el 95 \% del tiempo con la Activity; Service y BroadcastReceiver entran en juego al reproducir música o al lanzar notificaciones; ContentProvider es el menos usado (el sistema ya tiene bien envueltos los datos habituales). Y una cosa más: los cuatro componentes deben “empadronarse” en AndroidManifest.xml; si no consta el padrón, el sistema no los encuentra.
 
-\booksection{El ciclo de vida de la Activity: el primer “mapa del tesoro” del desarrollo Android}
+\begin{enumerate}
+  \item El ciclo de vida de la Activity: el primer "mapa del tesoro" del desarrollo Android
+\end{enumerate}
 
 Una app del móvil puede interrumpirse en cualquier momento: suena una llamada, el usuario se va un rato a WeChat, el sistema te mata por falta de memoria... La vida de una Activity es un viaje en bucle por este mapa:
 
@@ -64,19 +66,21 @@ onDestroy & Antes de ser destruida & La última limpieza \tabularnewline
 
 La caída más clásica del principiante: giras la pantalla y desaparece todo lo escrito en el campo de texto. Motivo: al girar, la Activity se destruye y se reconstruye por defecto (pasa por onDestroy onCreate). Remedio: guardar el estado con rememberSaveable (el relevo de remember en Compose), que recupera los valores solo al reconstruir. Lo usaremos una y otra vez en los capítulos 6 y 7.
 
-\booksection{Intent: el “billete” para circular dentro y fuera de la app}
+\begin{enumerate}
+  \item Intent: el "billete" para circular dentro y fuera de la app
+\end{enumerate}
 
 El Intent (intención) es el “billete” con el que se comunican los componentes. Para saltar de una pantalla a otra, o abrir el navegador o la cámara, toca “comprar billete y subir”:
 
 \begin{lstlisting}[language=Kotlin]
 // forma 1: Intent explícito — se indica claramente a qué página ir
 val intent = Intent(this, DetailActivity::class.java)
-intent.putExtra("name", "Luis")     // lleva "equipaje" en el coche (los datos)
+intent.putExtra("name", "Luis") // lleva "equipaje" en el coche (los datos)
 startActivity(intent)
 
 // forma 2: Intent implícito — solo dices qué hacer y el sistema busca quién lo hace
 val web = Intent(Intent.ACTION_VIEW, Uri.parse("https://developer.android.com"))
-startActivity(web)   // el sistema abrirá el navegador (o te dejará elegir)
+startActivity(web) // el sistema abrirá el navegador (o te dejará elegir)
 \end{lstlisting}
 
 Cada modalidad tiene su terreno: el explícito sirve para saltos entre pantallas de tu propia app; el implícito, para usar capacidades del sistema o de otras apps (abrir webs, llamar por teléfono, compartir). En proyectos con Compose, coge el Context en el Composable con LocalContext.current y ya puedes hacer startActivity.
@@ -89,16 +93,16 @@ Las apps de verdad tienen varias pantallas. El esquema de navegación recomendad
 val navController = rememberNavController()
 
 NavHost(navController, startDestination = "home") {
-    composable("home") { HomeScreen(navController) }
-    composable("detail/{name}") { entry ->
-        val name = entry.arguments?.getString("name")
-        DetailScreen(name ?: "Desconocido")
-    }
+ composable("home") { HomeScreen(navController) }
+ composable("detail/{name}") { entry ->
+ val name = entry.arguments?.getString("name")
+ DetailScreen(name ?: "Desconocido")
+ }
 }
 
 // para navegar desde la pantalla:
-navController.navigate("detail/Luis")     // con parámetro
-navController.popBackStack()              // volver a la página anterior
+navController.navigate("detail/Luis") // con parámetro
+navController.popBackStack() // volver a la página anterior
 \end{lstlisting}
 
 \begin{tcbinfo}{Consejo: ¿y cuando las pantallas son muchas?}
@@ -106,7 +110,9 @@ Cuando el proyecto crezca, reúne todas las rutas de pantallas en un único arch
 
 \end{tcbinfo}
 
-\booksection{De regalo, conocer: qué es un Fragment (y por qué este libro no lo enseña)}
+\begin{enumerate}
+  \item De regalo, conocer: qué es un Fragment (y por qué este libro no lo enseña)
+\end{enumerate}
 
 Rastreando tutoriales viejos te toparás seguro con el Fragment: un “fragmento de interfaz reutilizable” dentro de la Activity, protagonista absoluto de las arquitecturas multipantalla antiguas. Pero en la era de Compose basta con funciones Composable + rutas de Navigation, y Google ya le ha bajado el protagonismo. Por eso este libro no lo mete en su línea principal.
 
@@ -127,3 +133,5 @@ Retoca el contador del capítulo 51: (1) sustituye remember por rememberSaveable
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}¿Has encontrado un error en este capítulo?Repórtalo en la página de erratas— ruta obsoleta, dato incorrecto, frase confusa: todo bienvenido. También puedes escribir en el grupo QQ 1074995524.\end{center}

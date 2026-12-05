@@ -23,7 +23,9 @@ ContentProvider & Daten app-übergreifend teilen & Der öffentliche Aktenschrank
 
 Als Einsteiger verbringst du 95 \% deiner Zeit mit der Activity; Service und BroadcastReceiver brauchst du für Musikwiedergabe und Push-Nachrichten; ContentProvider nutzt du am seltensten (das System kapselt die gebräuchlichen Daten bereits). Und beachte: Alle vier Komponenten müssen sich im AndroidManifest.xml “anmelden” – ohne Registrierung findet das System sie nicht.
 
-\booksection{Der Activity-Lebenszyklus: die erste “Schatzkarte” der Android-Entwicklung}
+\begin{enumerate}
+  \item Der Activity-Lebenszyklus: die erste "Schatzkarte" der Android-Entwicklung
+\end{enumerate}
 
 Eine App auf dem Telefon kann jederzeit unterbrochen werden: Ein Anruf kommt, der Nutzer wechselt kurz zu WeChat, das System beendet dich wegen Speichermangels … Das Leben einer Activity ist eine Rundreise auf dieser Karte:
 
@@ -64,19 +66,21 @@ onDestroy & Unmittelbar vor dem Entfernen & Die letzten Aufräumarbeiten \tabula
 
 Der klassischste Stolperstein: Man dreht den Bildschirm, und der ganze Text im Eingabefeld ist weg. Grund: Eine Bildschirmdrehung zerstört die Activity standardmäßig und baut sie neu auf (durchlaufen von onDestroy onCreate). Lösung: Den Zustand mit rememberSaveable sichern (in Compose der Ersatz für remember) – es holt die Werte beim Neuaufbau automatisch zurück. In den Kapiteln 6 und 7 wirst du es immer wieder brauchen.
 
-\booksection{Intent: das “Ticket” für den Verkehr in der App und nach außen}
+\begin{enumerate}
+  \item Intent: das "Ticket" für den Verkehr in der App und nach außen
+\end{enumerate}
 
 Der Intent (die “Absicht”) ist das “Fahrticket” für die Kommunikation zwischen Komponenten. Ob du von einer Seite zur anderen springen, den Browser öffnen oder die Kamera aufrufen willst – immer musst du “ein Ticket lösen und einsteigen”:
 
 \begin{lstlisting}[language=Kotlin]
 // Variante 1: expliziter Intent – klar angegeben, zu welcher Seite
 val intent = Intent(this, DetailActivity::class.java)
-intent.putExtra("name", "Max")     // nimmt "Gepäck" mit (die Daten)
+intent.putExtra("name", "Max") // nimmt "Gepäck" mit (die Daten)
 startActivity(intent)
 
 // Variante 2: impliziter Intent – du sagst nur, was zu tun ist; das System sucht, wer es tut
 val web = Intent(Intent.ACTION_VIEW, Uri.parse("https://developer.android.com"))
-startActivity(web)   // das System öffnet den Browser (oder lässt dich wählen)
+startActivity(web) // das System öffnet den Browser (oder lässt dich wählen)
 \end{lstlisting}
 
 Beide Varianten haben ihren Zweck: Explizit für Seitensprünge innerhalb der eigenen App; implizit, um Fähigkeiten des Systems oder anderer Apps zu nutzen (Webseite öffnen, anrufen, teilen). In Compose-Projekten holst du in einer Composable mit LocalContext.current den Context und kannst dann startActivity aufrufen.
@@ -89,16 +93,16 @@ Echte Apps haben mehrere Seiten. Die offiziell empfohlene Navigationslösung fü
 val navController = rememberNavController()
 
 NavHost(navController, startDestination = "home") {
-    composable("home") { HomeScreen(navController) }
-    composable("detail/{name}") { entry ->
-        val name = entry.arguments?.getString("name")
-        DetailScreen(name ?: "Unbekannt")
-    }
+ composable("home") { HomeScreen(navController) }
+ composable("detail/{name}") { entry ->
+ val name = entry.arguments?.getString("name")
+ DetailScreen(name ?: "Unbekannt")
+ }
 }
 
 // um innerhalb der Ansicht zu navigieren:
-navController.navigate("detail/Max")     // mit Parameter
-navController.popBackStack()              // zurück zur vorherigen Seite
+navController.navigate("detail/Max") // mit Parameter
+navController.popBackStack() // zurück zur vorherigen Seite
 \end{lstlisting}
 
 \begin{tcbinfo}{Tipp: Und wenn es zu viele Seiten werden?}
@@ -106,7 +110,9 @@ Sobald das Projekt wächst, schreib alle Seitenrouten gebündelt in eine Datei (
 
 \end{tcbinfo}
 
-\booksection{Nebenbei erklärt: Was ist ein Fragment (und warum lehrt dieses Buch es nicht)}
+\begin{enumerate}
+  \item Nebenbei erklärt: Was ist ein Fragment (und warum lehrt dieses Buch es nicht)
+\end{enumerate}
 
 In alten Tutorials wirst du unweigerlich auf Fragment stoßen – einen “wiederverwendbaren Oberflächen-Schnipsel” innerhalb einer Activity, in der alten Mehrseiten-Architektur der absolute Star. Im Compose-Zeitalter reichen aber Composable-Funktionen + Navigation-Routen für Seiten, und auch offiziell ist Fragment zurückgestuft worden. Deshalb taucht es in diesem Buch nicht im Hauptweg auf.
 
@@ -127,3 +133,5 @@ Bau den Zähler aus Kapitel 51 um: (1) Ersetze remember durch rememberSaveable u
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Fehler in diesem Kapitel gefunden?Melden Sie ihn auf der Errata-Seite— veralteter Pfad, falsche Angabe, unklarer Satz: alles willkommen. Sie erreichen uns auch in der QQ-Gruppe 1074995524.\end{center}

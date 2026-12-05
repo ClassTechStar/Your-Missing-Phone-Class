@@ -10,6 +10,8 @@
 import html as html_mod
 import json
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
 from . import htmlparse as H
@@ -216,7 +218,7 @@ def _render_list(node, indent=0):
 
 
 
-def _mono_paragraph(node):
+def _mono_paragraph(node, ctx=None):
     """<p class="font-mono">：按 <br> 拆行的等宽代码块。"""
     lines, buf = [], []
     for c in node.children:
@@ -231,7 +233,10 @@ def _mono_paragraph(node):
     code = '\n'.join(l for l in lines if l)
     if not code:
         return []
-    return '\n'.join([r'\begin{lstlisting}', code, r'\end{lstlisting}'])
+    body = '\n'.join([r'\begin{lstlisting}', code, r'\end{lstlisting}'])
+    if ctx and ctx.get('rtl'):
+        return '\\begin{LTR}\n' + body + '\n\\end{LTR}'
+    return body
 
 
 def _table(node):
@@ -300,7 +305,11 @@ def _code_block(node, ctx):
     opts = ''
     if lang:
         opts = f'[language={lang}]'
-    return '\n'.join([r'\begin{lstlisting}' + opts, code, r'\end{lstlisting}'])
+    body = '\n'.join([r'\begin{lstlisting}' + opts, code, r'\end{lstlisting}'])
+    # bidi 下 listings 的逐字读取会失败（Incomplete \iffalse），代码块必须包进 LTR
+    if ctx.get('rtl'):
+        return '\\begin{LTR}\n' + body + '\n\\end{LTR}'
+    return body
 
 
 def _callout(node, ctx, env):
@@ -346,7 +355,7 @@ def blocks(node, ctx) -> list:
             return []
         text = pair_quotes(text)
         if 'font-mono' in classes:
-            return [_mono_paragraph(node)]
+            return [_mono_paragraph(node, ctx)]
         if 'chapter-intro' in classes:
             return [r'\chapterintro{' + text + '}']
         if 'font-semibold' in classes:
@@ -422,19 +431,24 @@ def _figure(node, ctx):
     outdir = ctx['figures_dir']
     outdir.mkdir(parents=True, exist_ok=True)
     pdf = outdir / f'{name}.pdf'
-    if not pdf.exists() and ctx['svg_converter']:
-        ok = ctx['svg_converter'](H.render(svg), pdf)
-    else:
-        ok = pdf.exists()
+    png = outdir / f'{name}.png'
+    if not pdf.exists() and not png.exists() and ctx['svg_converter']:
+        ctx['svg_converter'](H.render(svg), pdf)
+    # XeTeX 读不了 reportlab 直接生成的 PDF（报 Unable to load picture）。
+    # 先用 pdftocairo 重写（保留矢量），不行再退回 pdftoppm 转 PNG。
+    pdf_ok = pdf.is_file() and _normalize_pdf(pdf)
+    if not pdf_ok and pdf.is_file() and not png.exists():
+        _pdf_to_png(pdf, png)
     caption = ''
     for p in node.find_all('p'):
         t = inline_text_of_children(p).strip()
         if t:
             caption = t
             break
-    if ok:
+    target = pdf if pdf_ok else (png if png.is_file() else (pdf if pdf.is_file() else None))
+    if target:
         lines = [r'\begin{center}',
-                 r'\includegraphics[width=0.92\linewidth]{figures/' + name + '}']
+                 r'\includegraphics[width=0.92\linewidth]{figures/' + target.name + '}']
         if caption:
             lines.append(r'\\[2pt]\small ' + caption)
         lines.append(r'\end{center}')
@@ -442,6 +456,42 @@ def _figure(node, ctx):
     if caption:
         return [r'\begin{center}\small 【图示：' + caption + r'，详见在线版】\end{center}']
     return []
+
+
+def _normalize_pdf(pdf: Path) -> bool:
+    """用 pdftocairo 重写 PDF，修复 XeTeX 无法加载 reportlab 产物的问题。"""
+    exe = shutil.which('pdftocairo')
+    if not exe:
+        return False
+    tmp = pdf.with_name(pdf.stem + '.fix.pdf')
+    try:
+        r = subprocess.run([exe, '-pdf', str(pdf), str(tmp)],
+                           capture_output=True, timeout=120)
+        if r.returncode == 0 and tmp.is_file() and tmp.stat().st_size > 0:
+            tmp.replace(pdf)
+            return True
+    except Exception:
+        pass
+    if tmp.exists():
+        try:
+            tmp.unlink()
+        except Exception:
+            pass
+    return False
+
+
+def _pdf_to_png(pdf: Path, png: Path) -> bool:
+    """用 pdftoppm 把插图 PDF 转 PNG（XeTeX 对 reportlab PDF 兼容性差）。"""
+    exe = shutil.which('pdftoppm')
+    if not exe:
+        return False
+    try:
+        r = subprocess.run([exe, '-png', '-r', '180', '-singlefile',
+                            str(pdf), str(png.with_suffix(''))],
+                           capture_output=True, timeout=120)
+        return r.returncode == 0 and png.is_file() and png.stat().st_size > 0
+    except Exception:
+        return False
 
 
 def make_svg_converter():
@@ -562,7 +612,8 @@ def build(root: Path, out_dir: Path = None, lang: str = 'zh-CN',
                     part_titles[n.get('id')] = t
 
     ctx = {'figure_seq': 0, 'chapter_id': 'x', 'kind': 'chapter', 'top': r'\chapter',
-           'figures_dir': out / 'figures', 'svg_converter': make_svg_converter()}
+           'figures_dir': out / 'figures', 'svg_converter': make_svg_converter(),
+           'rtl': lang in ('ar', 'he')}
 
     order = []
     for ch in book['chapters']:
@@ -582,7 +633,13 @@ def build(root: Path, out_dir: Path = None, lang: str = 'zh-CN',
     parts = {p['id']: p for p in book['parts']}
     lines = []
     lines.append(r'\documentclass[11pt,a4paper,openany]{book}')
-    lines.append(r'\usepackage[UTF8, fontset=windows]{ctex}')
+    # 文本层：让 PDF 里的每个字符都带 ActualText，pypdf/pdftotext 复制不再粘连
+    lines.append(r'\XeTeXgenerateactualtext=1')
+    if lang in ('ar', 'he'):
+        # RTL 语言不走 ctex/xeCJK：CJK 字符钩子会与 bidi 的括号重排冲突
+        lines.append(r'\usepackage{fontspec}')
+    else:
+        lines.append(r'\usepackage[UTF8, fontset=windows]{ctex}')
     lines.append(r'\usepackage{geometry}')
     lines.append(r'\geometry{a4paper,left=2.6cm,right=2.6cm,top=2.6cm,bottom=2.4cm}')
     lines.append(r'\usepackage{xcolor}')
@@ -596,18 +653,43 @@ def build(root: Path, out_dir: Path = None, lang: str = 'zh-CN',
     lines.append(r'\usepackage{fancyhdr}')
     lines.append(r'\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black]{hyperref}')
     lines.append(r'\usepackage{titlesec}')
-    babel = LANG_BABEL.get(lang)
-    if babel:
-        lines.append(r'\usepackage[' + babel + r']{babel}')
+    # 语言与断词：RTL（ar/he）与长复合词语言（de/ru/el）用 polyglossia，
+    # 由 bidi 接管段落方向并载入 hyph-utf8 断词模式；其余语言沿用 babel。
+    if lang in ('ar', 'he', 'de', 'ru', 'el'):
+        main_lang = {'ar': 'arabic', 'he': 'hebrew', 'de': 'german',
+                     'ru': 'russian', 'el': 'greek'}[lang]
+        lines.append(r'\usepackage{polyglossia}')
+        lines.append(r'\setmainlanguage{' + main_lang + r'}')
+        lines.append(r'\setotherlanguage{english}')
+        # bidi 的 \@tabular 补丁会引用新版 array 才有的命令；旧 array 下补一个空实现
+        lines.append(r'\providecommand\UseMathForPositioningText{}')
+        # 阿拉伯/希伯来/泰文需要自带字形的正文西文字体（Windows 常见字体兜底）
+        script_font = {'ar': 'Arial', 'he': 'Arial'}.get(lang)
+        if script_font:
+            lang_cmd = 'arabic' if lang == 'ar' else 'hebrew'
+            lines.append(r'\IfFontExistsTF{' + script_font + r'}'
+                         r'{\setmainfont{' + script_font + r'}'
+                         '\\newfontfamily\\' + lang_cmd + 'fonttt{' + script_font + '}'
+                         '\\newfontfamily\\' + lang_cmd + 'fontsf{' + script_font + '}}{}')
+    else:
+        babel = LANG_BABEL.get(lang)
+        if babel:
+            lines.append(r'\usepackage[' + babel + r']{babel}')
+    if lang == 'th':
+        lines.append(r'\IfFontExistsTF{Leelawadee UI}'
+                     r'{\setmainfont{Leelawadee UI}}{}')
+        lines.append(r'\XeTeXlinebreaklocale "th"')
+        lines.append(r'\XeTeXlinebreakskip=0pt plus 0.5pt')
     lines.append('')
     # 非中文语言的断行韧性：允许行距放宽换取消溢出（de/ru 长复合词等）
     lines.append(r'\setlength{\emergencystretch}{3em}')
     lines.append(r'\tolerance=2000')
     lines.append('')
     # 版式
-    lines.append(r'\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}')
-    lines.append(r'\setCJKsansfont{SimHei}')
-    lines.append(r'\setCJKmonofont{SimSun}')
+    if lang not in ('ar', 'he'):
+        lines.append(r'\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}')
+        lines.append(r'\setCJKsansfont{SimHei}')
+        lines.append(r'\setCJKmonofont{SimSun}')
     lines.append(r'\setlength{\parindent}{2em}')
     lines.append(r'\setlength{\parskip}{3pt}')
     lines.append(r'\renewcommand{\baselinestretch}{1.25}')
@@ -667,9 +749,15 @@ def build(root: Path, out_dir: Path = None, lang: str = 'zh-CN',
     lines.append(r'\author{ClassTechStar}')
     lines.append(r'\date{}')
     lines.append('')
+    # 统计口径来自 book.json，不再写死「69 章 + 8 附录」
+    n_ch = sum(1 for c in book['chapters'] if c.get('kind', 'chapter') == 'chapter')
+    n_ap = sum(1 for c in book['chapters'] if c.get('kind') == 'appendix')
+    n_parts = len(book['parts'])
+    subject = f'{n_ch} chapters · {n_ap} appendices · {n_parts} parts'
     lines.append(r'\hypersetup{pdftitle={' + esc(title) + ' ' + version + r'},')
-    lines.append(r'  pdfauthor={ClassTechStar},pdfcreator={XeLaTeX + ctex},')
-    lines.append(r'  pdfsubject={69 章 + 8 附录的智能手机使用指南},bookmarksnumbered=true}')
+    lines.append(r'  pdfauthor={ClassTechStar},pdfcreator={XeLaTeX + ctex},'
+                 r'  pdfencoding=unicode,pdflang={' + lang + r'},')
+    lines.append(r'  pdfsubject={' + subject + r'},bookmarksnumbered=true}')
     lines.append(r'\begin{document}')
     if lang in LANG_SHORTHANDS_OFF:
         lines.append(r'\shorthandoff{' + LANG_SHORTHANDS_OFF[lang] + '}')
@@ -682,7 +770,7 @@ def build(root: Path, out_dir: Path = None, lang: str = 'zh-CN',
         lines.append(r'{\Large ' + version + r'\par}')
     if lang == 'zh-CN':
         lines.append(r'\vspace{3em}')
-        lines.append(r'{\large 69 章 + 8 附录 \quad 从零基础到 App 开发者\par}')
+        lines.append(r'{\large ' + f'{n_ch} 章 + {n_ap} 附录' + r' \quad 从零基础到 App 开发者\par}')
     lines.append(r'\vfill')
     lines.append(r'{\large ClassTechStar\par}')
     lines.append(r'\end{titlepage}')

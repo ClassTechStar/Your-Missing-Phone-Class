@@ -33,7 +33,7 @@ Xcode es el entorno de desarrollo integrado oficial de Apple, y es gratis. Se in
 \begin{enumerate}
   \item Abre el App Store en el Mac, busca "Xcode" y pulsa instalar; ojo, pesa varios GB, así que elige una franja con buena conexión;
   \item Al abrirlo por primera vez tras la instalación, acepta el acuerdo y deja que se instalen los componentes (se hace solo);
-  \item En el menú Xcode Settings Locations, comprueba que Command Line Tools esté seleccionado; las herramientas de línea de comandos son requisito de muchos scripts y herramientas de terceros.
+  \item En el menú Xcode Settings Locations, comprueba que Command Line Tools esté seleccionado; las herramientas de línea de comandos son requisito de muchos scripts y herramientas de terceros
 \end{enumerate}
 
 \begin{tcbwarn}{Atención: el juego de emparejar versión y sistema}
@@ -68,7 +68,7 @@ Al pulsar Create, Xcode genera un proyecto que corre directamente. Elige un simu
 A la izquierda está el navegador del proyecto; como principiante solo necesitas conocer estos:
 
 \begin{center}
-\includegraphics[width=0.92\linewidth]{figures/fig-di-liu-shi-zhang-1}
+\includegraphics[width=0.92\linewidth]{figures/fig-di-liu-shi-zhang-1.pdf}
 \\[2pt]\small Figura 2: la estructura de un proyecto Xcode que todo principiante debe conocer
 \end{center}
 
@@ -76,12 +76,12 @@ A la izquierda está el navegador del proyecto; como principiante solo necesitas
   \item MyFirstAppApp.swift: el punto de entrada del programa; en SwiftUI tiene solo unas líneas: "arranca y muestra la pantalla principal";
   \item ContentView.swift: la vista de la pantalla principal; todo lo que ves ahora vive aquí;
   \item Assets.xcassets: el almacén de recursos; iconos, imágenes y colores van aquí;
-  \item Ajustes del Target: entra con el icono azul del proyecto a la izquierda; ahí están el número de versión, la versión mínima de iOS y la firma. El nombre visible de la App y el icono también se configuran aquí.
+  \item Ajustes del Target: entra con el icono azul del proyecto a la izquierda; ahí están el número de versión, la versión mínima de iOS y la firma. El nombre visible de la App y el icono también se configuran aquí
 \end{itemize}
 
-\booksection{Depurar en un dispositivo real: instalar la App en tu iPhone}
-
-\booksection{Trucos de eficiencia en Xcode: los cinco “power-ups” de atajos para principiantes}
+\begin{enumerate}
+  \item Trucos de eficiencia en Xcode: los cinco "power-ups" de atajos para principiantes
+\end{enumerate}
 
 Dominando estos parecerás “muy profesional”:
 
@@ -103,7 +103,9 @@ Comentar o quitar comentarios & Cmd/ & Activar o desactivar código al vuelo mie
 
 Dos regalos ocultos más: varios simuladores a la vez (ejecutar iPhone e iPad al mismo tiempo para comparar diseños) y la biblioteca de fragmentos de código (arrastra esas líneas que usas mucho al panel Snippets de la derecha y la próxima vez insértalas con un clic); usa primero las herramientas de eficiencia y la soltura llega sola.
 
-\booksection{Depurar en un dispositivo real: instalar la App en tu iPhone}
+\begin{enumerate}
+  \item Depurar en un dispositivo real: instalar la App en tu iPhone
+\end{enumerate}
 
 El simulador está bien, pero el dispositivo real es la meta. Con un Apple ID gratuito también puedes depurar en un móvil real:
 
@@ -111,15 +113,13 @@ El simulador está bien, pero el dispositivo real es la meta. Con un Apple ID gr
   \item Conecta el iPhone con el cable de datos (o depura por Wi-Fi en la misma red);
   \item En la lista de dispositivos de la parte superior de Xcode elige tu móvil; la primera vez pedirá iniciar sesión con tu Apple ID y configurará la firma automáticamente;
   \item En el iPhone: [Ajustes] [General] [VPN y gestión de dispositivos] confía en tu certificado de desarrollador;
-  \item Pulsa > y la App se instala en el dispositivo real.
+  \item Pulsa > y la App se instala en el dispositivo real
 \end{enumerate}
 
 \begin{tcbwarn}{Atención: la "limitación de siete días" de la cuenta gratuita}
 Las Apps firmadas con un Apple ID gratuito caducan a los 7 días (basta volver a ejecutar una vez para renovarlas). Es el mecanismo de Apple contra el abuso, y para aprender sobra; la cuenta de desarrollador de pago (99 USD al año) no tiene esta limitación, como se detalla en el capítulo 67.
 
 \end{tcbwarn}
-
-\booksection{Primera prueba + primeros auxilios para errores comunes}
 
 \booksection{Primera prueba + primeros auxilios para errores comunes}
 
@@ -155,3 +155,5 @@ Xcode descarga lento o no se instala & Inestabilidad de red del App Store & Camb
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}¿Has encontrado un error en este capítulo?Repórtalo en la página de erratas— ruta obsoleta, dato incorrecto, frase confusa: todo bienvenido. También puedes escribir en el grupo QQ 1074995524.\end{center}

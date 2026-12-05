@@ -2,13 +2,13 @@
 
 \chapterintro{À l'ère numérique, le mot de passe est la clé de votre maison. Mais trop de clés, trop complexes, que faire ? Le gestionnaire de mots de passe est votre « concierge universel des clés ».}
 
-\booksection{I. Pourquoi avez-vous besoin d'un gestionnaire de mots de passe ?}
+I. Pourquoi avez-vous besoin d'un gestionnaire de mots de passe ?
 
 Une personne moderne a en moyenne des dizaines, voire des centaines de comptes en ligne. Si vous utilisez le même mot de passe pour chaque compte, dès qu'un site est piraté, tous vos comptes sont en danger. Si vous utilisez un mot de passe complexe différent pour chaque compte, impossible de tous les retenir.
 
 Le gestionnaire de mots de passe résout ce dilemme : vous n'avez qu'à retenir un seul mot de passe maître, il retient tous les autres pour vous.
 
-\booksection{II. Principe de fonctionnement du gestionnaire de mots de passe}
+II. Principe de fonctionnement du gestionnaire de mots de passe
 
 \begin{enumerate}
   \item \textbf{Stockage chiffré}: tous les mots de passe sont stockés avec un chiffrement haute intensité, seul vous pouvez les déchiffrer.
@@ -36,20 +36,20 @@ AES (Advanced Encryption Standard) est un algorithme de chiffrement symétrique 
   \item Lors de la prochaine connexion, le serveur renvoie le texte chiffré et le client le déchiffre à nouveau avec le mot de passe principal.
 \end{enumerate}
 
-Point clé :\textbf{Le mot de passe principal ne quitte jamais votre appareil}, et n'est pas non plus sur le serveur. Donc même si le prestataire est piraté, le pirate n'obtient qu'un ensemble de textes chiffrés indéchiffrables — à moins qu'il ne devine votre mot de passe principal.
+Point clé :\textbf{Le mot de passe principal ne quitte jamais votre appareil}, et n'est pas non plus sur le serveur. Donc même si le prestataire est piraté, le pirate n'obtient qu'un ensemble de textes chiffrés indéchiffrables, à moins qu'il ne devine votre mot de passe principal.
 
 \begin{tcbinfo}{Pourquoi « zéro connaissance » signifie-t-il que le prestataire ne peut pas voir vos mots de passe ?}
-Parce que la clé de déchiffrement est dérivée de votre mot de passe principal, et que celui-ci n'existe que dans votre tête et n'est utilisé que sur votre appareil local. Le serveur du prestataire ne contient ni le mot de passe principal ni la clé de déchiffrement, seulement le texte chiffré. C'est pourquoi les prestataires sérieux comme Bitwarden et 1Password déclarent explicitement « nous ne pouvons pas non plus voir vos mots de passe » — ce n'est pas qu'ils ne le veulent pas, c'est techniquement impossible.
+Parce que la clé de déchiffrement est dérivée de votre mot de passe principal, et que celui-ci n'existe que dans votre tête et n'est utilisé que sur votre appareil local. Le serveur du prestataire ne contient ni le mot de passe principal ni la clé de déchiffrement, seulement le texte chiffré. C'est pourquoi les prestataires sérieux comme Bitwarden et 1Password déclarent explicitement « nous ne pouvons pas non plus voir vos mots de passe », ce n'est pas qu'ils ne le veulent pas, c'est techniquement impossible.
 
 \end{tcbinfo}
 
 \booksubsection{Fonction de dérivation de clé : PBKDF2 et Argon2}
 
-Le mot de passe principal ne peut pas être directement utilisé comme clé de chiffrement — il doit être traité par une « fonction de dérivation de clé ». Le rôle de cette fonction est de\textbf{ralentir volontairement le calcul}, afin de rendre le coût d'une attaque par force brute prohibitif.
+Le mot de passe principal ne peut pas être directement utilisé comme clé de chiffrement: il doit être traité par une « fonction de dérivation de clé ». Le rôle de cette fonction est de\textbf{ralentir volontairement le calcul}, afin de rendre le coût d'une attaque par force brute prohibitif.
 
 \begin{itemize}
   \item \textbf{PBKDF2}: Standard établi, largement utilisé par le trousseau iCloud, Bitwarden, LastPass, etc. Ralentit le cassage par itérations hachées répétées (généralement plus de 100 000 fois).
-  \item \textbf{Argon2}: Champion du concours de hachage de mots de passe 2015, plus moderne que PBKDF2. Outre la « consommation de calcul », il introduit une « consommation de mémoire » — rendant difficile l'accélération du cassage par du matériel spécialisé comme GPU/ASIC. Bitwarden, KeePassXC, etc. le prennent déjà en charge.
+  \item \textbf{Argon2}: Champion du concours de hachage de mots de passe 2015, plus moderne que PBKDF2. Outre la « consommation de calcul », il introduit une « consommation de mémoire », rendant difficile l'accélération du cassage par du matériel spécialisé comme GPU/ASIC. Bitwarden, KeePassXC, etc. le prennent déjà en charge.
 \end{itemize}
 
 Plus le nombre d'itérations est élevé, plus c'est sécurisé, mais plus le déverrouillage est lent. Les prestataires sérieux publient l'algorithme de dérivation et le nombre d'itérations utilisés, pour permettre l'audit par la communauté de sécurité.
@@ -142,7 +142,7 @@ Inquiet de saisir votre mot de passe sur HaveIBeenPwned et de provoquer une nouv
 
 \booksection{VI. Passkey : l'avenir de la connexion sans mot de passe}
 
-En 2024-2026, la technologie des mots de passe traverse une révolution —\textbf{Passkey (clé d'accès)}devrait éliminer complètement les mots de passe traditionnels. Promu conjointement par Apple, Google et Microsoft, avec le soutien de la FIDO Alliance et du W3C, c'est le plus grand changement de méthode de connexion depuis des décennies.
+En 2024-2026, la technologie des mots de passe traverse une révolution\textbf{Passkey (clé d'accès)}devrait éliminer complètement les mots de passe traditionnels. Promu conjointement par Apple, Google et Microsoft, avec le soutien de la FIDO Alliance et du W3C, c'est le plus grand changement de méthode de connexion depuis des décennies.
 
 \booksubsection{Qu'est-ce qu'un Passkey ?}
 
@@ -180,7 +180,7 @@ Attaque par rejeu & Peut être interceptée et rejouée par un homme du milieu &
 \end{itemize}
 
 \begin{tcbinfo}{La synchronisation multi-appareils est une percée clé}
-La plus grande difficulté des premiers Passkey était d'être « liés à un seul appareil » — il fallait les recréer en changeant de smartphone. À partir de 2023, Apple, Google et Microsoft ont mis en œuvre la synchronisation cloud des Passkey : le trousseau iCloud synchronise entre appareils Apple, Google Password Manager entre appareils Android. 1Password et d'autres tiers ont ouvert la synchronisation inter-écosystèmes. Cela signifie que Passkey est désormais assez mature pour remplacer les mots de passe.
+La plus grande difficulté des premiers Passkey était d'être « liés à un seul appareil », il fallait les recréer en changeant de smartphone. À partir de 2023, Apple, Google et Microsoft ont mis en œuvre la synchronisation cloud des Passkey : le trousseau iCloud synchronise entre appareils Apple, Google Password Manager entre appareils Android. 1Password et d'autres tiers ont ouvert la synchronisation inter-écosystèmes. Cela signifie que Passkey est désormais assez mature pour remplacer les mots de passe.
 
 \end{tcbinfo}
 
@@ -229,13 +229,13 @@ Ce processus utilise une communication doublement chiffrée par Bluetooth + Inte
 \end{tcbpractice}
 
 \begin{tcbwarn}{Recommandations pour la période de transition}
-Passkey n'a pas complètement remplacé les mots de passe — de nombreux sites sont encore au stade « Passkey + mot de passe » coexistant. Recommandation : activez Passkey en priorité pour les comptes à haute valeur, mais\textbf{ne supprimez pas immédiatement les mots de passe traditionnels}, gardez-les comme secours ; continuez à utiliser un gestionnaire de mots de passe, car tous les sites ne prennent pas en charge Passkey. Considérez Passkey comme un « puissant complément au gestionnaire de mots de passe » et non comme un « remplacement immédiat ».
+Passkey n'a pas complètement remplacé les mots de passe, de nombreux sites sont encore au stade « Passkey + mot de passe » coexistant. Recommandation : activez Passkey en priorité pour les comptes à haute valeur, mais\textbf{ne supprimez pas immédiatement les mots de passe traditionnels}, gardez-les comme secours ; continuez à utiliser un gestionnaire de mots de passe, car tous les sites ne prennent pas en charge Passkey. Considérez Passkey comme un « puissant complément au gestionnaire de mots de passe » et non comme un « remplacement immédiat ».
 
 \end{tcbwarn}
 
 \booksection{VII. Clés de sécurité matérielles}
 
-Si vos exigences de sécurité sont supérieures à celles de l'utilisateur ordinaire — par exemple, détention d'une grande quantité de cryptomonnaies, statut de cadre/journaliste/activiste, ou protection de comptes d'entreprise critiques — une clé de sécurité matérielle est un choix plus fiable que le code SMS.
+Si vos exigences de sécurité sont supérieures à celles de l'utilisateur ordinaire: par exemple, détention d'une grande quantité de cryptomonnaies, statut de cadre/journaliste/activiste, ou protection de comptes d'entreprise critiques: une clé de sécurité matérielle est un choix plus fiable que le code SMS.
 
 \booksubsection{Qu'est-ce qu'une clé de sécurité matérielle ?}
 
@@ -262,7 +262,7 @@ Une clé matérielle est un dispositif physique (ressemblant à une clé USB), d
 \begin{itemize}
   \item Comptes d'échanges de cryptomonnaies, récupération de portefeuille.
   \item SSO d'entreprise, VPN de télétravail, connexion SSH à des serveurs.
-  \item E-mail, GitHub, réseaux sociaux et autres « comptes principaux » — une fois compromis, ils permettent de réinitialiser tous les autres comptes.
+  \item E-mail, GitHub, réseaux sociaux et autres « comptes principaux », une fois compromis, ils permettent de réinitialiser tous les autres comptes.
   \item Personnes très sensibles : journalistes, avocats, cadres dirigeants, etc.
 \end{itemize}
 
@@ -287,7 +287,7 @@ Le plus grand risque d'une clé matérielle est la « perte ». Recommandations 
 \end{tcbinfo}
 
 \begin{tcbwarn}{Prudence sur le canal d'achat}
-Achetez impérativement auprès de la boutique officielle ou d'un revendeur autorisé, n'achetez pas de clés d'occasion ou d'origine inconnue — en théorie, du matériel préconfiguré peut avoir été compromis. Le firmware du YubiKey ne peut pas être mis à jour après l'usine, mais Yubico publie continuellement des bulletins de sécurité, suivez son site officiel.
+Achetez impérativement auprès de la boutique officielle ou d'un revendeur autorisé, n'achetez pas de clés d'occasion ou d'origine inconnue, en théorie, du matériel préconfiguré peut avoir été compromis. Le firmware du YubiKey ne peut pas être mis à jour après l'usine, mais Yubico publie continuellement des bulletins de sécurité, suivez son site officiel.
 
 \end{tcbwarn}
 
@@ -330,13 +330,13 @@ La version gratuite de Bitwarden prend en charge le partage de mots de passe per
 \begin{itemize}
   \item \textbf{1Password Teams / Business}: Possibilité de créer plusieurs coffres-forts par département ou groupe de projet, contrôle fin des permissions, auditabilité de toutes les actions d'accès.
   \item \textbf{Bitwarden Teams / Enterprise}: Solution open source, auto-hébergeable, la version entreprise prend en charge l'intégration SSO et la synchronisation d'annuaire.
-  \item \textbf{Principe de séparation des responsabilités}: Le mot de passe administrateur ne doit pas être détenu par une seule personne — désignez 2-3 « contacts d'urgence » pour garantir la continuité en cas de départ ou de congé du personnel clé.
+  \item \textbf{Principe de séparation des responsabilités}: Le mot de passe administrateur ne doit pas être détenu par une seule personne, désignez 2-3 « contacts d'urgence » pour garantir la continuité en cas de départ ou de congé du personnel clé.
   \item \textbf{Procédure de départ}: En cas de départ d'un employé, révoquez immédiatement son accès au gestionnaire de mots de passe et, si nécessaire, faites tourner tous les mots de passe hautement sensibles auxquels il a eu accès.
 \end{itemize}
 
 \booksubsection{Accès d'urgence (Emergency Access) : au cas où il vous arrive quelque chose}
 
-Imaginez un scénario : vous gérez seul tous les comptes familiaux importants, mais vous êtes hospitalisé d'urgence ou décédez, et votre famille ne peut pas se connecter aux comptes bancaires, e-mail et d'assurance.\textbf{La fonction « Accès d'urgence »}est précisément conçue pour cela — autoriser un membre de la famille ou un ami de confiance à accéder à votre coffre-fort de mots de passe lorsque vous ne pouvez pas répondre.
+Imaginez un scénario : vous gérez seul tous les comptes familiaux importants, mais vous êtes hospitalisé d'urgence ou décédez, et votre famille ne peut pas se connecter aux comptes bancaires, e-mail et d'assurance.\textbf{La fonction « Accès d'urgence »}est précisément conçue pour cela, autoriser un membre de la famille ou un ami de confiance à accéder à votre coffre-fort de mots de passe lorsque vous ne pouvez pas répondre.
 
 \textbf{Configuration de l'accès d'urgence Bitwarden :}
 
@@ -351,7 +351,7 @@ Imaginez un scénario : vous gérez seul tous les comptes familiaux importants, 
 \textbf{Accès d'urgence 1Password :}
 
 \begin{enumerate}
-  \item 1Password ne l'appelle pas directement « accès d'urgence », mais cela peut être réalisé via la fonction « organisation familiale/équipe » — après avoir ajouté les membres de la famille à la version familiale, placez certaines entrées dans le « coffre-fort partagé ».
+  \item 1Password ne l'appelle pas directement « accès d'urgence », mais cela peut être réalisé via la fonction « organisation familiale/équipe », après avoir ajouté les membres de la famille à la version familiale, placez certaines entrées dans le « coffre-fort partagé ».
   \item Pour les utilisateurs de la version personnelle, il est recommandé de communiquer le mot de passe principal à un membre de la famille hautement digne de confiance, ou de le consigner dans une enveloppe scellée conservée dans un coffre-fort.
   \item 1Password fournit également un « code de récupération », à imprimer et conserver impérativement lors de l'activation de l'authentification à deux facteurs.
 \end{enumerate}
@@ -366,7 +366,7 @@ Imaginez un scénario : vous gérez seul tous les comptes familiaux importants, 
 
 \end{tcbpractice}
 
-\booksection{IX. Bonnes pratiques d'utilisation du gestionnaire de mots de passe}
+IX. Bonnes pratiques d'utilisation du gestionnaire de mots de passe
 
 \begin{itemize}
   \item \textbf{Définir un mot de passe maître fort}: le mot de passe maître est la dernière ligne de défense, définissez un mot de passe long et complexe, et mémorisez-le bien.
@@ -391,3 +391,24 @@ Le gestionnaire de mots de passe est pratique, mais comporte des risques : si le
 \end{enumerate}
 
 \end{tcbpractice}
+
+\begin{tcbsummary}{À retenir}
+\begin{itemize}
+  \item Avec un gestionnaire de mots de passe, un seul mot de passe maître à retenir
+  \item Bitwarden est open source et gratuit, 1Password offre la meilleure expérience
+  \item Le mot de passe maître doit être long et complexe, avec le 2FA activé
+  \item Auditez régulièrement la sécurité de vos mots de passe
+  \item Architecture à connaissance zéro : même le fournisseur ne voit pas vos mots de passe ; le chiffrement se fait en local
+  \item AES-256 + dérivation PBKDF2/Argon2 sont la pierre angulaire de la sécurité d’un coffre à mots de passe
+  \item La leçon de l’incident LastPass 2022 : les plus exposés sont les utilisateurs à mot de passe maître faible
+  \item La force du mot de passe est « l’entropie » : longueur + caractère aléatoire valent mieux que les symboles savants
+  \item HaveIBeenPwned vérifie les fuites, 1Password Watchtower surveille les incidents
+  \item Les Passkey reposent sur FIDO2/WebAuthn : immunisées contre le phishing, aucun mot de passe transmis
+  \item Synchronisation des Passkey entre appareils : trousseau iCloud/Google Password Manager la prennent déjà en charge
+  \item Les clés matérielles (YubiKey/Titan) résistent au phishing et au détournement de SIM : idéales pour les profils très exposés
+  \item Coffres partagés 1Password + accès d’urgence Bitwarden rendent le partage en famille et en équipe plus sûr
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}Une erreur dans ce chapitre ?Signalez-la sur la page des errata— chemin obsolète, fait inexact, phrase confuse : tout est bienvenu. Vous pouvez aussi écrire dans le groupe QQ 1074995524.\end{center}

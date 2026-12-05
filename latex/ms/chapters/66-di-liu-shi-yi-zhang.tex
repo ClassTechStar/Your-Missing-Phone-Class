@@ -1,22 +1,22 @@
 \bookchapter{Bab 61: Pengenalan pantas Swift — bahasa utama pembangunan Apple}
 
-\chapterintro{Dalam bab ini kita belajar bahasa secara rasmi. Jangan bimbang — Swift terkenal “mesra pemula”, dan anda tidak perlu menghafal buku tatabahasa: kuasai dahulu 20\% tatabahasanya, dan anda sudah boleh memahami serta menulis 80\% kod harian. Sisanya dirujuk sambil membuat projek. Ingat prinsip pembelajaran kita: memahami > menghafal, boleh guna > mahir.}
+\chapterintro{Dalam bab ini kita belajar bahasa secara rasmi. Jangan bimbang: Swift terkenal “mesra pemula”, dan anda tidak perlu menghafal buku tatabahasa: kuasai dahulu 20\% tatabahasanya, dan anda sudah boleh memahami serta menulis 80\% kod harian. Sisanya dirujuk sambil membuat projek. Ingat prinsip pembelajaran kita: memahami > menghafal, boleh guna > mahir.}
 
 \booksection{Pemboleh ubah dan jenis: memberi nama kepada data}
 
 Program ialah “data + logik”. Pemboleh ubah ialah memberi nama kepada data dan menyimpannya. Swift mengisytiharkan dengan let dan var:
 
 \begin{lstlisting}[language=Swift]
-let name = "Zhang San"        // let: pemalar (digalakkan sebagai lalai)
-var age = 18             // var: pemboleh ubah (boleh diubah kemudian)
+let name = "Zhang San" // let: pemalar (digalakkan sebagai lalai)
+var age = 18 // var: pemboleh ubah (boleh diubah kemudian)
 
-age = 19                 // <i class="fas fa-check-circle mr-1"></i> var boleh diubah
-// name = "Li Si"         // <i class="fas fa-times-circle mr-1"></i> let tidak boleh diubah, ralat semasa kompilasi
+age = 19 // var boleh diubah
+// name = "Li Si" // let tidak boleh diubah, ralat semasa kompilasi
 
-let score: Int = 100     // juga boleh tulis jenisnya secara jelas
-let pi = 3.14            // tidak ditulis pun boleh dikesan automatik
+let score: Int = 100 // juga boleh tulis jenisnya secara jelas
+let pi = 3.14 // tidak ditulis pun boleh dikesan automatik
 
-print("Hai, \(name)")   // interpolasi rentetan: tanda kembar + kurungan
+print("Hai, \(name)") // interpolasi rentetan: tanda kembar + kurungan
 \end{lstlisting}
 
 Ingat jenis-jenis biasa melalui satu jadual:
@@ -38,7 +38,7 @@ Bool & Benar/Salah & true / false \tabularnewline
 \begin{center}\small\color{gray}Jenis asas biasa Swift\end{center}
 
 \begin{tcbinfo}{Petua: prinsip utamakan let}
-Peraturan besi komuniti Swift: secara lalai gunakan let, gunakan var hanya jika benar-benar perlu. Jika anda menggunakan var di tempat yang boleh menggunakan let, Xcode akan memberi amaran berwarna kuning. Kebiasaan ini membantu anda mengelakkan satu kategori besar bug “pemboleh ubah diubah tanpa sengaja” — semakin sedikit perubahan dalam kod, semakin mudah ia ditadbir.
+Peraturan besi komuniti Swift: secara lalai gunakan let, gunakan var hanya jika benar-benar perlu. Jika anda menggunakan var di tempat yang boleh menggunakan let, Xcode akan memberi amaran berwarna kuning. Kebiasaan ini membantu anda mengelakkan satu kategori besar bug “pemboleh ubah diubah tanpa sengaja”, semakin sedikit perubahan dalam kod, semakin mudah ia ditadbir.
 
 \end{tcbinfo}
 
@@ -47,74 +47,76 @@ Peraturan besi komuniti Swift: secara lalai gunakan let, gunakan var hanya jika 
 Ini konsep paling penting dalam Swift, tiada tandingan. Ringkasnya: apabila sesuatu nilai mungkin “tiada”, Swift memaksa anda mengendalikannya — membasmi “ranapan penunjuk kosong”, mimpi ngeri industri ini, pada peringkat bahasa.
 
 \begin{lstlisting}[language=Swift]
-var name: String = "Zhang San"   // Jenis biasa: langsung tidak boleh nil
-// name = nil                // <i class="fas fa-times-circle mr-1"></i> Ditahan terus oleh pengkompil
+var name: String = "Zhang San" // Jenis biasa: langsung tidak boleh nil
+// name = nil // Ditahan terus oleh pengkompil
 
-var nickname: String? = nil  // beri tanda soal: membenarkan nil (optional)
+var nickname: String? = nil // beri tanda soal: membenarkan nil (optional)
 nickname = "San Er"
 
 // Guna optional mesti "buka bungkusnya" dahulu:
-if let n = nickname {        // if let: buka bungkus dengan selamat
-    print("Hai, \(n)")
+if let n = nickname { // if let: buka bungkus dengan selamat
+ print("Hai, \(n)")
 } else {
-    print("Belum ada nama panggilan")
+ print("Belum ada nama panggilan")
 }
 
-let len = nickname?.count ?? 0   // ?? memberi nilai lalai (nil coalescing)
+let len = nickname?.count ?? 0 // ?? memberi nilai lalai (nil coalescing)
 print(len)
 \end{lstlisting}
 
 \begin{tcbwarn}{Perhatian: ! ialah "tindakan berisiko tinggi"}
-Menulis nickname! (pembungkusan paksa) dalam kod sama seperti menjerit kepada pengkompil “saya jamin ia bukan nil” — sekali tersalah teka, aplikasi terus ranap. Prinsip zaman pemula: gunakan if let / ?? sebanyak mungkin, jangan guna !. Semasa Xcode melengkapkan kod, kadangkala ia menambah ! tanpa sengaja; ingat untuk membuangnya.
+Menulis nickname! (pembungkusan paksa) dalam kod sama seperti menjerit kepada pengkompil “saya jamin ia bukan nil”, sekali tersalah teka, aplikasi terus ranap. Prinsip zaman pemula: gunakan if let / ?? sebanyak mungkin, jangan guna !. Semasa Xcode melengkapkan kod, kadangkala ia menambah ! tanpa sengaja; ingat untuk membuangnya.
 
 \end{tcbwarn}
 
-\booksection{Fungsi dan penutupan (closure): membungkus logik menjadi “butang”}
+\begin{enumerate}
+  \item Fungsi dan penutupan (closure): membungkus logik menjadi "butang"
+\end{enumerate}
 
 Fungsi ialah sepotong logik yang bernama, seperti butang pada alat kawalan jauh. Penutupan (Closure) pula ialah “fungsi tanpa nama”, boleh diserahkan kepada orang lain pada bila-bila masa:
 
 \begin{lstlisting}[language=Swift]
 // Fungsi: nama di hadapan, parameter dan jenis pemulangan di belakang
 func greet(name: String) -> String {
-    return "Hai, \(name)!"
+ return "Hai, \(name)!"
 }
-print(greet(name: "Zhang San"))     // Semasa memanggil mesti nyatakan nama parameter
+print(greet(name: "Zhang San")) // Semasa memanggil mesti nyatakan nama parameter
 
 // Closure: takrif terus di situ, ringkas
 let numbers = [1, 2, 3, 4]
-let doubled = numbers.map { $0 * 2 }   // $0 = elemen semasa
+let doubled = numbers.map { $0 * 2 } // $0 = elemen semasa
 // [2, 4, 6, 8]
 
-let big = numbers.filter { $0 > 2 }    // Tapisan
+let big = numbers.filter { $0 > 2 } // Tapisan
 // [3, 4]
 \end{lstlisting}
 
-Dalam SwiftUI, penutupan ada di mana-mana: kurungan kerinting selepas Button(“Tekan saya”) \{ ... \} ialah sebuah penutupan. Hafalkan “kombinasi koleksi” seperti map, filter dan sorted — 90\% pemprosesan senarai pada masa hadapan ialah gabungan ketiga-tiganya.
+Dalam SwiftUI, penutupan ada di mana-mana: kurungan kerinting selepas Button(“Tekan saya”) \{ ... \} ialah sebuah penutupan. Hafalkan “kombinasi koleksi” seperti map, filter dan sorted, 90\% pemprosesan senarai pada masa hadapan ialah gabungan ketiga-tiganya.
 
 \booksection{Struct dan protokol: sistem “Lego” Swift}
 
-Keutamaan rasmi Swift jelas: utamakan struct, gunakan class hanya apabila perlu pewarisan. Struct ialah “jenis nilai” — apabila disalin, masing-masing bergerak sendiri; secara semula jadi mengurangkan satu kategori bug:
+Keutamaan rasmi Swift jelas: utamakan struct, gunakan class hanya apabila perlu pewarisan. Struct ialah “jenis nilai”: apabila disalin, masing-masing bergerak sendiri; secara semula jadi mengurangkan satu kategori bug:
 
 \begin{lstlisting}[language=Swift]
 // Struct: kotak penyimpan data
 struct Record {
-    var id = UUID()
-    var amount: Double
-    var category: String
-    var date: Date
+ var id = UUID()
+ var amount: Double
+ var category: String
+ var date: Date
 
-    // Struct ada "memberwise initializer" sendiri: terus boleh dicipta
+ // Struct ada "memberwise initializer" sendiri: terus boleh dicipta
 }
 let r = Record(amount: 25.5, category: "Makanan", date: Date())
 
 // Protocol: persetujuan "keupayaan apa yang wajib ada"
 protocol Identifiable {
-    var id: UUID { get }
+ var id: UUID { get }
 }
-struct Record: Identifiable { ... }   // Mematuhi protocol = berjanji melaksanakan tuntutannya
+struct Record: Identifiable { ... } // Mematuhi protocol = berjanji melaksanakan tuntutannya
 \end{lstlisting}
 
-Dalam SwiftUI, hampir semuanya ialah struct (View ialah protokol). Jika belum faham ayat ini sekarang, tidak mengapa — Bab 62 akan bertemu dengannya setiap hari. Dalam dunia Swift, peluk struct dahulu.
+Dalam SwiftUI, hampir semuanya ialah struct (View ialah protokol). Jika belum faham ayat ini sekarang, tidak mengapa: Bab 62 akan bertemu dengannya setiap hari. Dalam dunia Swift, peluk struct dahulu.
 
 \booksection{Kad rujukan pantas tatabahasa untuk yang tiada asas}
 
@@ -153,3 +155,5 @@ Ada Mac? Buka Xcode Playground; tiada Mac? Guna Swift Playgrounds di iPad atau t
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Jumpa ralat dalam bab ini?Laporkan di halaman ralat— laluan lapuk, fakta salah, ayat yang mengelirukan: semuanya dialtrexceka. Anda juga boleh menghubungi kami dalam kumpulan QQ 1074995524.\end{center}

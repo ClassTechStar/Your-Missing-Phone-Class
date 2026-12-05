@@ -83,7 +83,7 @@ Q5: נתקעתם עם הודעת שגיאה – מה עושים?
 \texttt{.\allowbreak /\allowbreak gradlew test} & הרצת כל בדיקות היחידה \tabularnewline
 \texttt{.\allowbreak /\allowbreak gradlew lint} & בדיקה סטטית: איתור באגים פוטנציאליים וקוד לא תקני \tabularnewline
 \texttt{.\allowbreak /\allowbreak gradlew clean} & ניקוי תוצרי הבנייה (הגרסה המהודרת של "הפעלה מחדש") \tabularnewline
-\texttt{.\allowbreak /\allowbreak gradlew :app: dependencies} & הצגת עץ התלויות (כלי קסם לאיתור התנגשויות בין גרסאות) \tabularnewline
+\texttt{.\allowbreak /\allowbreak gradlew :app:dependencies} & הצגת עץ התלויות (כלי קסם לאיתור התנגשויות בין גרסאות) \tabularnewline
 \hline
 \end{tabularx}
 \end{center}
@@ -91,15 +91,13 @@ Q5: נתקעתם עם הודעת שגיאה – מה עושים?
 \begin{center}\small\color{gray}מדריך מהיר לפקודות Gradle הנפוצות\end{center}
 
 \begin{tcbinfo}{טיפ: אם הבנייה משתבשת, התחילו ב-clean}
-תופעות על-טבעיות מהסוג “אתמול זה עבד והיום פתאום לא” נובעות בשישה מתוך עשרה מקרים ממטמון בנייה שהשתבש. ./gradlew clean ואז בנייה מחדש מרפאים רוב ענק של בעיות מסתוריות. אם זה עדיין לא עוזר — הפעילו מחדש את Android Studio, ומוטב לשלב זאת עם File Invalidate Caches.
+תופעות על-טבעיות מהסוג “אתמול זה עבד והיום פתאום לא” נובעות בשישה מתוך עשרה מקרים ממטמון בנייה שהשתבש. ./gradlew clean ואז בנייה מחדש מרפאים רוב ענק של בעיות מסתוריות. אם זה עדיין לא עוזר, הפעילו מחדש את Android Studio, ומוטב לשלב זאת עם File Invalidate Caches.
 
 \end{tcbinfo}
 
 \booksection{סיכום: מהאפליקציה הראשונה ועד האפליקציה מספר N}
 
-\booksection{סיכום: מהאפליקציה הראשונה ועד האפליקציה מספר N}
-
-מבט לאחור: התחלתם מ“לא יודעים מה זה Activity”, התקנתם את הסביבה, למדתם Kotlin, ציירתם ממשק עם Compose, חיברתם את האפליקציה למסד נתונים ולרשת, ועד בדיקות, אריזה ועלייה לחנות — בדרך הזאת סיימתם כבר את הקטע הקשה ביותר של המסע מאפס לאחד.
+מבט לאחור: התחלתם מ“לא יודעים מה זה Activity”, התקנתם את הסביבה, למדתם Kotlin, ציירתם ממשק עם Compose, חיברתם את האפליקציה למסד נתונים ולרשת, ועד בדיקות, אריזה ועלייה לחנות, בדרך הזאת סיימתם כבר את הקטע הקשה ביותר של המסע מאפס לאחד.
 
 עולם הטכנולוגיה משתנה במהירות: פריימוורקים מתעדכנים, כלים מתחלפים, וה-AI לוקח על עצמו יותר ויותר מהעבודה של “הקשה על מקשים”. אבל דבר אחד לא מתיישן: היכולת לפרק רעיון מעורפל לשלבים ברורים ולממש אותו צעד אחר צעד. הכלים הם מגבר, החשיבה היא היסוד. מגבר אפשר להחליף, יסוד לא זז.
 
@@ -115,3 +113,5 @@ Q5: נתקעתם עם הודעת שגיאה – מה עושים?
   \item AndroidX Release Notes. (2026). Room / DataStore / Navigation / WorkManager releases.
   \item Square. (2026). Retrofit Documentation. github.com/square/retrofit.
 \end{enumerate}
+
+\begin{center}\small\color{gray}מצאתם שגיאה בפרק זה?דיווחו בדף התיקונים— נתיב לא מעודכן, עובדה שגויה, ניסוח לא ברור: הכל קבל. אפשר גם לכתוב בקבוצת QQ 1074995524.\end{center}

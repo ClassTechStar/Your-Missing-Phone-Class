@@ -10,17 +10,17 @@
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {      // body：狀"界面之形"
-        VStack {               // 豎而列之
-            Text("汝好，世界！")
-                .font(.largeTitle)      // 修飾符：大標題
-            Button("點我") {
-                print("被點擊了")
-            }
-            .buttonStyle(.borderedProminent)  // 藍色實心按鈕
-        }
-        .padding()
-    }
+ var body: some View { // body：狀"界面之形"
+ VStack { // 豎而列之
+ Text("汝好，世界！")
+ .font(.largeTitle) // 修飾符：大標題
+ Button("點我") {
+ print("被點擊了")
+ }
+ .buttonStyle(.borderedProminent) // 藍色實心按鈕
+ }
+ .padding()
+ }
 }
 \end{lstlisting}
 
@@ -48,30 +48,30 @@ Image & 顯示圖片 & \texttt{Image(systemName: "star.\allowbreak fill")} \tabu
 \booksection{三、佈局三件套：VStack、HStack、ZStack}
 
 \begin{itemize}
-  \item VStack：縱而列之（若列隊取餐）；
-  \item HStack：橫而列之（若並肩而坐）；
+  \item VStack：縱而列之（若列隊取餐）。
+  \item HStack：橫而列之（若並肩而坐）。
   \item ZStack：疊而置之（若撲克之牌相壘，宜作角標、遮罩）。
 \end{itemize}
 
 \begin{lstlisting}[language=Swift]
 VStack(alignment: .leading, spacing: 12) {
-    HStack {
-        Text("賬單")
-        Spacer()                 // 彈性之空：推右至盡
-        Text("-25.5 元").foregroundColor(.red)
-    }
-    Divider()                    // 分割線
-    Text("備註：午餐")
+ HStack {
+ Text("賬單")
+ Spacer() // 彈性之空：推右至盡
+ Text("-25.5 元").foregroundColor(.red)
+ }
+ Divider() // 分割線
+ Text("備註：午餐")
 }
-.padding(16)                     // 四周留白
+.padding(16) // 四周留白
 .background(Color(.systemGray6)) // 淺灰底
-.cornerRadius(12)                // 圓角
+.cornerRadius(12) // 圓角
 
 // 修飾符之序有義：先 padding 後 background，背景不含邊距
 \end{lstlisting}
 
 \begin{tcbwarn}{按：修飾符次序有講究}
-padding(16).background(灰) 與 background(灰).padding(16)，其效迥異——前者先留白而後塗色（背景不含邊距），後者先塗色而後留白（背景兼含邊距）。新手所見怪異之白邊，多源於此。倘有疑，互易其序，預覽立示其答。
+padding(16).background(灰) 與 background(灰).padding(16)，其效迥異：前者先留白而後塗色（背景不含邊距），後者先塗色而後留白（背景兼含邊距）。新手所見怪異之白邊，多源於此。倘有疑，互易其序，預覽立示其答。
 
 \end{tcbwarn}
 
@@ -81,30 +81,30 @@ padding(16).background(灰) 與 background(灰).padding(16)，其效迥異——
 
 \begin{lstlisting}[language=Swift]
 struct CounterView: View {
-    @State private var count = 0   // @State：此值變則重畫
+ @State private var count = 0 // @State：此值變則重畫
 
-    var body: some View {
-        VStack {
-            Text("汝點了 \(count) 次")
-            Button("點我 +1") {
-                count += 1          // 改狀態，界面自動刷新
-            }
-        }
-    }
+ var body: some View {
+ VStack {
+ Text("汝點了 \(count) 次")
+ Button("點我 +1") {
+ count += 1 // 改狀態，界面自動刷新
+ }
+ }
+ }
 }
 \end{lstlisting}
 
-輸入框須用「雙向綁定」——\$ 符號將「值與修改之權」一併傳入：
+輸入框須用「雙向綁定」，\$ 符號將「值與修改之權」一併傳入：
 
 \begin{lstlisting}[language=Swift]
 struct InputView: View {
-    @State private var text = ""
+ @State private var text = ""
 
-    var body: some View {
-        TextField("輸入若干", text: $text)  // $ 雙向綁定
-            .textFieldStyle(.roundedBorder)
-        Text("汝輸入了：\(text)")   // 輸入則實時更新
-    }
+ var body: some View {
+ TextField("輸入若干", text: $text) // $ 雙向綁定
+ .textFieldStyle(.roundedBorder)
+ Text("汝輸入了：\(text)") // 輸入則實時更新
+ }
 }
 \end{lstlisting}
 
@@ -121,27 +121,27 @@ SwiftUI 感知到變化
 \booksection{五、預覽、主題與動畫：SwiftUI 之「外掛」}
 
 \begin{itemize}
-  \item \#Preview 宏：於檔案之末加 \#Preview \{ ContentView() \}，右側畫布即時渲染——改碼所見即所得；
-  \item 深色模式免費：用系統顏色（Color(.systemGray6)、.primary）而非寫死之色，深色模式自能相配，不多書一行；
+  \item \#Preview 宏：於檔案之末加 \#Preview \{ ContentView() \}，右側畫布即時渲染：改碼所見即所得。
+  \item 深色模式免費：用系統顏色（Color(.systemGray6)、.primary）而非寫死之色，深色模式自能相配，不多書一行。
   \item 動畫一行可成：withAnimation \{ count += 1 \}，或予視圖加 .animation(.default, value: count)——過渡絲滑。
 \end{itemize}
 
 \begin{lstlisting}[language=Swift]
 struct AnimatedHeartView: View {
-    @State private var liked = false
+ @State private var liked = false
 
-    var body: some View {
-        Button {
-            withAnimation(.spring(duration: 0.4)) {
-                liked.toggle()
-            }
-        } label: {
-            Image(systemName: liked ? "heart.fill" : "heart")
-                .font(.system(size: 48))
-                .foregroundColor(liked ? .red : .gray)
-                .scaleEffect(liked ? 1.3 : 1.0)
-        }
-    }
+ var body: some View {
+ Button {
+ withAnimation(.spring(duration: 0.4)) {
+ liked.toggle()
+ }
+ } label: {
+ Image(systemName: liked ? "heart.fill" : "heart")
+ .font(.system(size: 48))
+ .foregroundColor(liked ? .red : .gray)
+ .scaleEffect(liked ? 1.3 : 1.0)
+ }
+ }
 }
 \end{lstlisting}
 
@@ -164,7 +164,7 @@ struct AnimatedHeartView: View {
 字體與字號 & \texttt{.\allowbreak font(.\allowbreak title.\allowbreak bold())}/\texttt{.\allowbreak font(.\allowbreak system(size: 20))} \tabularnewline
 前景色（文字/圖標） & \texttt{.\allowbreak foregroundColor(.\allowbreak red)} \tabularnewline
 撐滿寬度 & \texttt{.\allowbreak frame(maxWidth: .\allowbreak infinity)} \tabularnewline
-固定尺寸 & \texttt{.\allowbreak frame(width: 100, height: 44)} \tabularnewline
+固定尺寸 & \texttt{.\allowbreak frame(width:100, height: 44)} \tabularnewline
 對齊之法 & \texttt{VStack(alignment: .\allowbreak leading)} \tabularnewline
 透明度 & \texttt{.\allowbreak opacity(0.\allowbreak 6)} \tabularnewline
 陰影 & \texttt{.\allowbreak shadow(radius: 5)} \tabularnewline
@@ -176,7 +176,7 @@ struct AnimatedHeartView: View {
 
 \begin{center}\small\color{gray}SwiftUI 常用修飾符速查\end{center}
 
-記之不住亦無妨——此頁正為查檢而設。用之最多者，實惟前四：padding、圓角、背景、字體。
+記之不住亦無妨，此頁正為查檢而設。用之最多者，實惟前四：padding、圓角、背景、字體。
 
 改模板之項為心情輪換器：一按鈕，點之則於 開心 難過 生氣 之間循環遞換，文字與背景之色隨之而變。提示：以陣列貯三組（文字+顏色），@State 貯其下標，點時用 (index + 1) \% 3。成則示諸友朋，可得第一聲「哇，汝能作 App 矣」之歎。
 
@@ -193,3 +193,5 @@ struct AnimatedHeartView: View {
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}此章有誤乎？往勘誤頁言之（路徑過時、事實有訛、不能明言者，皆可言之），或入 QQ 群 1074995524。本頁路徑版本，見章首之錨。\end{center}

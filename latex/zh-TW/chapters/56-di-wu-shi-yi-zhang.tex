@@ -9,19 +9,19 @@ Compose 的核心思想一句話：介面 = 函式。每個能顯示在螢幕上
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun Greeting(name: String) {
-    Text(text = "你好，$name！")     // 一個"文字積木"
+ Text(text = "你好，$name！") // 一個"文字積木"
 }
 
 // 巢狀組合：大積木套小積木
 @Composable
 fun HomeScreen() {
-    Column {                          // 豎著排列
-        Greeting(name = "張三")
-        Greeting(name = "李四")
-        Button(onClick = { /* 點選做什麼 */ }) {
-            Text("點我")
-        }
-    }
+ Column { // 豎著排列
+ Greeting(name = "張三")
+ Greeting(name = "李四")
+ Button(onClick = { /* 點選做什麼 */ }) {
+ Text("點我")
+ }
+ }
 }
 \end{lstlisting}
 
@@ -49,18 +49,18 @@ Image & 顯示圖片 & painter（圖片資源） \tabularnewline
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun BasicWidgets() {
-    Column {
-        Text(text = "這是一段文字")
-        Button(onClick = { println("被點選了") }) {
-            Text("按鈕")
-        }
-        var input by remember { mutableStateOf("") }
-        TextField(
-            value = input,
-            onValueChange = { input = it },
-            label = { Text("輸入點什麼") }
-        )
-    }
+ Column {
+ Text(text = "這是一段文字")
+ Button(onClick = { println("被點選了") }) {
+ Text("按鈕")
+ }
+ var input by remember { mutableStateOf("") }
+ TextField(
+ value = input,
+ onValueChange = { input = it },
+ label = { Text("輸入點什麼") }
+ )
+ }
 }
 \end{lstlisting}
 
@@ -71,41 +71,41 @@ fun BasicWidgets() {
 元件有了，怎麼擺放？記住三個“盒子”：
 
 \begin{itemize}
-  \item Column：豎著排（像排隊打飯）；
-  \item Row：橫著排（像並排坐）；
+  \item Column：豎著排（像排隊打飯）。
+  \item Row：橫著排（像並排坐）。
   \item Box：疊著放（像撲克牌摞一起，適合做角標、遮罩）。
 \end{itemize}
 
 \begin{lstlisting}[language=Kotlin]
 Column {
-    Text("第一行")
-    Row {
-        Text("左邊")
-        Text("右邊")
-    }
-    Box {
-        Text("底層")
-        Text("疊在上面的角標")
-    }
+ Text("第一行")
+ Row {
+ Text("左邊")
+ Text("右邊")
+ }
+ Box {
+ Text("底層")
+ Text("疊在上面的角標")
+ }
 }
 \end{lstlisting}
 
-想讓佈局更好看？給元件加 Modifier（修飾符）——它就像給積木“上妝”：
+想讓佈局更好看？給元件加 Modifier（修飾符），它就像給積木“上妝”：
 
 \begin{lstlisting}[language=Kotlin]
 Text(
-    text = "好看的文字",
-    modifier = Modifier
-        .padding(16.dp)          // 四周留白
-        .fillMaxWidth()          // 撐滿寬度
-        .background(Color.Blue)  // 背景色
-        .clickable { /* 點選 */ }// 可點選
+ text = "好看的文字",
+ modifier = Modifier
+ .padding(16.dp) // 四周留白
+ .fillMaxWidth() // 撐滿寬度
+ .background(Color.Blue) // 背景色
+ .clickable { /* 點選 */ }// 可點選
 )
 // 鏈式呼叫：一個接一個，順序有意義（先 padding 再背景，背景不含邊距）
 \end{lstlisting}
 
 \begin{tcbwarn}{注意：Modifier 的順序有講究}
-padding(16.dp).background(Blue) 和 background(Blue).padding(16.dp) 效果不同——前者是“先留白再塗色”（背景不含邊距），後者是“先塗色再留白”（背景包含邊距）。新手最容易在這上面畫錯“奇怪的白邊”。不確定時，調換順序試試，預覽立刻告訴你答案。
+padding(16.dp).background(Blue) 和 background(Blue).padding(16.dp) 效果不同，前者是“先留白再塗色”（背景不含邊距），後者是“先塗色再留白”（背景包含邊距）。新手最容易在這上面畫錯“奇怪的白邊”。不確定時，調換順序試試，預覽立刻告訴你答案。
 
 \end{tcbwarn}
 
@@ -116,15 +116,15 @@ padding(16.dp).background(Blue) 和 background(Blue).padding(16.dp) 效果不同
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun Counter() {
-    // remember + mutableStateOf：記住這個會變化的值
-    var count by remember { mutableStateOf(0) }
+ // remember + mutableStateOf：記住這個會變化的值
+ var count by remember { mutableStateOf(0) }
 
-    Column {
-        Text(text = "你點了 $count 次")
-        Button(onClick = { count++ }) {   // 改狀態
-            Text("點我 +1")                // 介面自動重新整理
-        }
-    }
+ Column {
+ Text(text = "你點了 $count 次")
+ Button(onClick = { count++ }) { // 改狀態
+ Text("點我 +1") // 介面自動重新整理
+ }
+ }
 }
 \end{lstlisting}
 
@@ -145,8 +145,8 @@ Compose 感知到變化
 模板專案裡的 MyFirstAppTheme \{ ... \} 就是主題。它基於 Material 3 設計規範，幫你把顏色、字型、形狀統一管理。支援深色模式只需三步：
 
 \begin{enumerate}
-  \item 在主題裡定義好淺色/深色兩套配色（模板已自動生成 ColorScheme）；
-  \item 系統切到深色模式時，isSystemInDarkTheme() 自動判斷；
+  \item 在主題裡定義好淺色/深色兩套配色（模板已自動生成 ColorScheme）。
+  \item 系統切到深色模式時，isSystemInDarkTheme() 自動判斷。
   \item 用主題提供的顏色（如 MaterialTheme.colorScheme.primary）而不是寫死顏色值。
 \end{enumerate}
 
@@ -160,28 +160,28 @@ Android 12 起的“Material You”能讓 App 從你的桌布裡提取顏色。C
 Compose 三個開發體驗上的“外掛”，用上就回不去：
 
 \begin{itemize}
-  \item @Preview 預覽：給 Composable 加 @Preview 註解，Android Studio 右側立刻渲染出介面——改程式碼所見即所得，不用每次裝到手機上；
-  \item 實時編輯（Live Edit）：2026 年的 Android Studio 支援在模擬器/真機上"熱更新"部分改動，改文字顏色之類的小調整，裝置上秒變；
-  \item 動畫 API：animateFloatAsState、AnimatedVisibility 幾行程式碼就能讓元素平滑過渡——"進階感"往往就差這幾十行。
+  \item @Preview 預覽：給 Composable 加 @Preview 註解，Android Studio 右側立刻渲染出介面：改程式碼所見即所得，不用每次裝到手機上。
+  \item 實時編輯（Live Edit）：2026 年的 Android Studio 支援在模擬器/真機上"熱更新"部分改動，改文字顏色之類的小調整，裝置上秒變。
+  \item 動畫 API：animateFloatAsState、AnimatedVisibility 幾行程式碼就能讓元素平滑過渡，"進階感"往往就差這幾十行。
 \end{itemize}
 
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun AnimatedBox() {
-    var big by remember { mutableStateOf(false) }
-    // 值變化時自動平滑過渡到目標值
-    val size by animateDpAsState(if (big) 120.dp else 60.dp)
+ var big by remember { mutableStateOf(false) }
+ // 值變化時自動平滑過渡到目標值
+ val size by animateDpAsState(if (big) 120.dp else 60.dp)
 
-    Box(Modifier
-        .size(size)
-        .background(MaterialTheme.colorScheme.primary)
-        .clickable { big = !big }
-    )
+ Box(Modifier
+ .size(size)
+ .background(MaterialTheme.colorScheme.primary)
+ .clickable { big = !big }
+ )
 }
 \end{lstlisting}
 
 \begin{tcbinfo}{小貼士：先功能後動畫}
-新手常犯的毛病是“介面還沒做對，就開始糾結動畫”。先讓功能跑通，最後再統一加動效——這也是“簡單至上”原則：動畫是錦上添花，功能是雪中送炭。
+新手常犯的毛病是“介面還沒做對，就開始糾結動畫”。先讓功能跑通，最後再統一加動效：這也是“簡單至上”原則：動畫是錦上添花，功能是雪中送炭。
 
 \end{tcbinfo}
 
@@ -201,3 +201,5 @@ fun AnimatedBox() {
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}發現這一章有錯？到勘誤頁回報（路徑過時、事實有誤、說不清，都歡迎提），或加 QQ 群 1074995524。本頁路徑版本見章首錨點。\end{center}

@@ -1,8 +1,10 @@
-\bookchapter{Capítulo 56: Pulir y publicar: pruebas, depuración y salida a Google Play}
+\bookchapter{Capítulo 56: Tu App está lista, ahora publícala}
 
 \chapterintro{Ya tienes la App, ¿y ahora qué? Este capítulo responde a las tres tareas que separan “que funcione” de “que esté lista para entregar”: cómo depurar con eficacia para encontrar bugs, cómo escribir pruebas que eviten regresiones y cómo subir la App a Google Play para que todo el mundo la descargue. Publicarla no es solo un acto ceremonial: es la línea que separa una obra de un producto.}
 
-\booksection{Las tres herramientas de depuración: Logcat, puntos de interrupción e inspector de UI}
+\begin{enumerate}
+  \item Las tres herramientas de depuración: Logcat, puntos de interrupción e inspector de UI
+\end{enumerate}
 
 \begin{center}
 \begin{tabularx}{\linewidth}{|X|X|X|}
@@ -19,7 +21,7 @@ Layout Inspector & Ver la estructura de la interfaz en ejecución & Menú Tools 
 \begin{center}\small\color{gray}Las tres herramientas de depuración\end{center}
 
 \begin{tcbinfo}{Consejo: ¿cómo leer un error?}
-Tras un cierre inesperado, en Logcat aparece un stacktrace en rojo. Busca de abajo hacia arriba la primera línea que empiece por el nombre de tu paquete (por ejemplo, com.example.yourapp); esa línea es casi siempre la escena del crimen. Mira primero el “tipo de Exception” (¿puntero nulo?, ¿conversión de tipos?) y luego el “at ... tuarchivo: línea”. Este truco resuelve el 80\% de los cierres inesperados.
+Tras un cierre inesperado, en Logcat aparece un stacktrace en rojo. Busca de abajo hacia arriba la primera línea que empiece por el nombre de tu paquete (por ejemplo, com.example.yourapp); esa línea es casi siempre la escena del crimen. Mira primero el “tipo de Exception” (¿puntero nulo?, ¿conversión de tipos?) y luego el “at ... tuarchivo:línea”. Este truco resuelve el 80\% de los cierres inesperados.
 
 \end{tcbinfo}
 
@@ -44,22 +46,22 @@ Pruebas manuales & Percepción y experiencia de una persona real & —— & Siem
 \begin{lstlisting}[language=Kotlin]
 // extrae a una función pura la lógica de "convertir el texto del importe en número"
 fun parseAmount(input: String): Double? {
-    val v = input.trim().toDoubleOrNull()
-    return if (v != null && v > 0) v else null
+ val v = input.trim().toDoubleOrNull()
+ return if (v != null && v > 0) v else null
 }
 
 // pruébala (JUnit4)
 @Test
 fun emptyInputReturnsNull() {
-    assertEquals(null, parseAmount(""))
+ assertEquals(null, parseAmount(""))
 }
 @Test
 fun negativeReturnsNull() {
-    assertEquals(null, parseAmount("-5"))
+ assertEquals(null, parseAmount("-5"))
 }
 @Test
 fun normalValueParses() {
-    assertEquals(12.5, parseAmount("12.5"))
+ assertEquals(12.5, parseAmount("12.5"))
 }
 \end{lstlisting}
 
@@ -72,7 +74,7 @@ Android exige que todos los paquetes de instalación estén firmados: es como un
 \begin{enumerate}
   \item Menú Build Generate Signed Bundle / APK;
   \item Crea el archivo keystore (almacén de claves): define una contraseña y guárdala bien;
-  \item Elige release y el formato AAB, y la compilación queda lista.
+  \item Elige release y el formato AAB, y la compilación queda lista
 \end{enumerate}
 
 \textbf{Advertencia: perder el keystore = perder la App}\par
@@ -99,19 +101,21 @@ Publicar
   \item Registro: una cuota única de 25 USD y una cuenta de Google que funcione;
   \item Material: icono de la app (512×512), capturas de pantalla (al menos 2), descripción de funciones y enlace a la política de privacidad (obligatorio si recopilas datos);
   \item Formulario de seguridad de datos: declara con honestidad qué datos recopilas; una app de gastos sin conexión puede declarar "cero recopilación";
-  \item Revisión: la primera publicación de una cuenta nueva suele pasar por revisión humana, que tarda de horas a días; si la rechazan, corrige según los comentarios.
+  \item Revisión: la primera publicación de una cuenta nueva suele pasar por revisión humana, que tarda de horas a días; si la rechazan, corrige según los comentarios
 \end{itemize}
 
 Nota para usuarios de China: Google Play requiere un entorno de red especial y la distribución en China continental suele hacerse a través de tiendas nacionales (Huawei, Xiaomi, MyApp de Tencent, etc.). El proceso para publicar en esas tiendas es parecido, pero cada una tiene sus propios criterios de revisión; el mismo AAB/APK puede distribuirse en varias tiendas. Para practicar, con lograr publicar en una ya ganas.
 
-\booksection{Cómo crear el material de la tienda: la primera impresión son las descargas}
+\begin{enumerate}
+  \item Cómo crear el material de la tienda: la primera impresión son las descargas
+\end{enumerate}
 
 La página de la tienda es el escaparate que ven los usuarios al pasear por ella. Tres elementos deciden la primera impresión:
 
 \begin{itemize}
   \item Icono: 512×512; no uses una captura de pantalla como parche. Si no tienes ojo de diseñador, genera con una herramienta de IA una figura geométrica sencilla; solo vale si se reconoce de un vistazo incluso en tamaño reducido en la pantalla de inicio del móvil;
   \item Capturas: al menos 2, mejor entre 4 y 6, mostrando las funciones más importantes; acompaña cada una con una frase en lenguaje humano ("registra un gasto en un segundo" es diez veces mejor que "una solución eficiente de contabilidad");
-  \item Descripción: la primera frase debe dejar claro "qué es + para quién es"; no acumules calificativos como "el más profesional, el más potente": el posicionamiento en la búsqueda de la tienda depende sobre todo de las palabras clave y de la conversión de descargas; la sinceridad funciona mejor que la exageración.
+  \item Descripción: la primera frase debe dejar claro "qué es + para quién es"; no acumules calificativos como "el más profesional, el más potente": el posicionamiento en la búsqueda de la tienda depende sobre todo de las palabras clave y de la conversión de descargas; la sinceridad funciona mejor que la exageración
 \end{itemize}
 
 \begin{tcbinfo}{Consejo: compara con los de tu mismo gremio}
@@ -119,7 +123,9 @@ Antes de publicar, date una vuelta por las diez primeras apps parecidas a la tuy
 
 \end{tcbinfo}
 
-\booksection{Lista breve de optimización de rendimiento y reporte de errores}
+\begin{enumerate}
+  \item Lista breve de optimización de rendimiento y reporte de errores
+\end{enumerate}
 
 Antes de publicar tu App, estas dos tareas merecen media hora cada una:
 
@@ -129,7 +135,7 @@ Antes de publicar tu App, estas dos tareas merecen media hora cada una:
   \item Usa LazyColumn para las listas: jamás montes una lista larga con Column; la carga diferida es la primera lección de rendimiento en Android;
   \item No metas las imágenes en resolución original: usa la librería Coil para reescalar y cachear automáticamente; una imagen original de 5 MB basta para atascar un móvil de gama baja;
   \item Evita el trabajo pesado en el hilo principal: base de datos, red y archivos grandes van dentro de corrutinas;
-  \item Mide con el Profiler: el analizador de rendimiento incluido en Android Studio muestra memoria, CPU y consumo de batería. Primero mide, después optimiza; no vayas por intuición.
+  \item Mide con el Profiler: el analizador de rendimiento incluido en Android Studio muestra memoria, CPU y consumo de batería. Primero mide, después optimiza; no vayas por intuición
 \end{enumerate}
 
 \booksubsection{Reporte de errores}
@@ -151,3 +157,5 @@ Que no se caiga en tus pruebas no significa que no se caiga en el móvil del usu
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}¿Has encontrado un error en este capítulo?Repórtalo en la página de erratas— ruta obsoleta, dato incorrecto, frase confusa: todo bienvenido. También puedes escribir en el grupo QQ 1074995524.\end{center}

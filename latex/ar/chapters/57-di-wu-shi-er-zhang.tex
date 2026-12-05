@@ -68,16 +68,18 @@ onDestroy & قبل التدمير & التنظيف النهائي \tabularnewlin
 
 الـ Intent (القصد) هو “تذكرة السفر” للتواصل بين المكونات. للانتقال من صفحة إلى أخرى، أو فتح المتصفح، أو تشغيل الكاميرا، عليك “شراء التذكرة ثم الصعود”:
 
+\begin{LTR}
 \begin{lstlisting}[language=Kotlin]
 // الطريقة الأولى: Intent صريح — تحدد بوضوح إلى أي شاشة تذهب
 val intent = Intent(this, DetailActivity::class.java)
-intent.putExtra("name", "أحمد")     // يحمل "أمتعة" في السيارة (البيانات)
+intent.putExtra("name", "أحمد") // يحمل "أمتعة" في السيارة (البيانات)
 startActivity(intent)
 
 // الطريقة الثانية: Intent ضمني — تقول فقط ما المطلوب والنظام يجد من ينفذه
 val web = Intent(Intent.ACTION_VIEW, Uri.parse("https://developer.android.com"))
-startActivity(web)   // سيفتح النظام المتصفح (أو سيتيح لك الاختيار)
+startActivity(web) // سيفتح النظام المتصفح (أو سيتيح لك الاختيار)
 \end{lstlisting}
+\end{LTR}
 
 لكل من الطريقتين استخدامها: الصريحة للتنقل بين صفحات تطبيقك نفسه؛ والضمنية لاستدعاء قدرات النظام أو تطبيقات أخرى (فتح صفحة ويب، إجراء مكالمة، مشاركة). في مشاريع Compose، احصل على Context عبر LocalContext.current داخل الدالة القابلة للتركيب ثم استدعِ startActivity.
 
@@ -85,21 +87,23 @@ startActivity(web)   // سيفتح النظام المتصفح (أو سيتيح 
 
 التطبيقات الحقيقية متعددة الصفحات. الحل الرسمي الموصى به في Compose هو Navigation Compose (مكتبة androidx.navigation):
 
+\begin{LTR}
 \begin{lstlisting}[language=Kotlin]
 val navController = rememberNavController()
 
 NavHost(navController, startDestination = "home") {
-    composable("home") { HomeScreen(navController) }
-    composable("detail/{name}") { entry ->
-        val name = entry.arguments?.getString("name")
-        DetailScreen(name ?: "غير معروف")
-    }
+ composable("home") { HomeScreen(navController) }
+ composable("detail/{name}") { entry ->
+ val name = entry.arguments?.getString("name")
+ DetailScreen(name ?: "غير معروف")
+ }
 }
 
 // للتنقل من داخل الشاشة:
-navController.navigate("detail/أحمد")     // مع وسيط
-navController.popBackStack()              // العودة إلى الشاشة السابقة
+navController.navigate("detail/أحمد") // مع وسيط
+navController.popBackStack() // العودة إلى الشاشة السابقة
 \end{lstlisting}
+\end{LTR}
 
 \begin{tcbinfo}{نصيحة: ماذا تفعل عندما تكثر الصفحات؟}
 عندما يكبر المشروع اجمع كل مسارات الصفحات في ملف واحد (مثل AppNavGraph.kt) لإدارتها بشكل موحد، ولا تترك منطق “الانتقال إلى أين” مبعثرًا بين الصفحات. هذه أول خطوة من “يعمل” إلى “قابل للصيانة”.
@@ -108,7 +112,7 @@ navController.popBackStack()              // العودة إلى الشاشة ا
 
 \booksection{خامسًا: تعارف عرضي: ما هو Fragment (ولماذا لم يشرحه الكتاب)}
 
-عند تصفح الدروس القديمة ستقابل حتمًا Fragment — إنه “مقطع واجهة قابل لإعادة الاستخدام” داخل Activity، وكان بطلًا لا منازع له في بنية الصفحات المتعددة القديمة. لكن في عصر Compose يكفي استخدام دوال Composable مع مسارات Navigation مباشرة، وقد خفّضت جوجل رسميًا مكانة Fragment. لذلك لم يضعه هذا الكتاب في المسار الرئيسي.
+عند تصفح الدروس القديمة ستقابل حتمًا Fragment, إنه “مقطع واجهة قابل لإعادة الاستخدام” داخل Activity، وكان بطلًا لا منازع له في بنية الصفحات المتعددة القديمة. لكن في عصر Compose يكفي استخدام دوال Composable مع مسارات Navigation مباشرة، وقد خفّضت جوجل رسميًا مكانة Fragment. لذلك لم يضعه هذا الكتاب في المسار الرئيسي.
 
 نصيحتي لك: لا تستخدم Fragment طوعًا في المشاريع الجديدة؛ واكتفِ عند قراءة الكود القديم أو مواجهته في مقابلة عمل بمعرفة أنه “مقطع واجهة مدمج داخل Activity”. واختر دائمًا مصادر التعلم الصادرة بعد 2023 — فـ“التقاوين القديمة” لتقنيات Android تتحدث أسرع مما تتصور.
 
@@ -127,3 +131,5 @@ navController.popBackStack()              // العودة إلى الشاشة ا
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}وجدت خطأً في هذا الفصل؟أبلغ عنه في صفحة الأخطاء— مسار قديم، معلومة غير دقيقة، صياغة غامضة: كلها مقبولة. يمكنك الكتابة أيضًا في مجموعة QQ 1074995524.\end{center}

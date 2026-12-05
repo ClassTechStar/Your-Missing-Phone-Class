@@ -71,12 +71,12 @@ Intent（インテント）は、コンポーネント同士がやりとりす�
 \begin{lstlisting}[language=Kotlin]
 // 方法その1：明示的Intent——行き先のページをはっきり指定
 val intent = Intent(this, DetailActivity::class.java)
-intent.putExtra("name", "たろう")     // 車に「荷物」を積むイメージ（データ）
+intent.putExtra("name", "たろう") // 車に「荷物」を積むイメージ（データ）
 startActivity(intent)
 
 // 方法その2：暗黙的Intent——何をしたいかだけ言う。実行役はシステムが探す
 val web = Intent(Intent.ACTION_VIEW, Uri.parse("https://developer.android.com"))
-startActivity(web)   // システムがブラウザを開く/または選択させる
+startActivity(web) // システムがブラウザを開く/または選択させる
 \end{lstlisting}
 
 2つの方式にはそれぞれ役割があります。明示的Intentは自分のアプリ内の画面遷移に、暗黙的Intentはシステムや他アプリの機能を呼び出すとき（Webページを開く、電話をかける、共有するなど）に使います。Composeプロジェクトでは、Composableの中で LocalContext.current でContextを取れば startActivity が使えます。
@@ -89,16 +89,16 @@ startActivity(web)   // システムがブラウザを開く/または選択さ�
 val navController = rememberNavController()
 
 NavHost(navController, startDestination = "home") {
-    composable("home") { HomeScreen(navController) }
-    composable("detail/{name}") { entry ->
-        val name = entry.arguments?.getString("name")
-        DetailScreen(name ?: "不明")
-    }
+ composable("home") { HomeScreen(navController) }
+ composable("detail/{name}") { entry ->
+ val name = entry.arguments?.getString("name")
+ DetailScreen(name ?: "不明")
+ }
 }
 
 // ページ内で遷移：
-navController.navigate("detail/たろう")     // 引数付き
-navController.popBackStack()              // 前のページへ戻る
+navController.navigate("detail/たろう") // 引数付き
+navController.popBackStack() // 前のページへ戻る
 \end{lstlisting}
 
 \begin{tcbinfo}{ワンポイント：画面が増えてきたら？}
@@ -113,17 +113,29 @@ navController.popBackStack()              // 前のページへ戻る
 アドバイス：新しいプロジェクトでFragmentを進んで使う必要はありません。ただし古いコードを読むときや、面接で聞かれたときには「Activityに組み込む画面の部品」だと分かっていれば十分です。学習リソースは常に2023年以降のものを優先しましょう。Androidの技術スタックの「古い常識」は、想像以上に速く役目を終えていきます。
 
 \begin{tcbpractice}{やってみよう：カウンターに「記憶」をつける}
-第五十一章のカウンターを改造してみましょう。(1) remember を rememberSaveable に替え、画面を回転しても数字が残ることを確認する。(2)「このアプリについて」ボタンを追加し、Navigationで2つ目の画面へ遷移してバージョン番号を表示する。(3) 両方の画面の onCreate/onPause にログ出力（Log.d）を入れ、Logcatでライフサイクルが呼ばれる順番を観察する。この3つができれば、ライフサイクルはもう机上の知識ではありません。
+第五十一章のカウンターを改造してみましょう。(1) remember を rememberSaveable に替え、画面を回転しても数字が残ることを確認する。(2)「このアプリについて」ボタンを追加し、Navigationで2つ目の画面へ遷移してバージョン番号を表示する。(3) 両方の画面の onCreate/onPause にログ出力（Log.d）を入れ。Logcatでライフサイクルが呼ばれる順番を観察する。この3つができれば、ライフサイクルはもう机上の知識ではありません。
 
 \end{tcbpractice}
 
 \begin{tcbsummary}{本章のまとめ}
 \begin{itemize}
   \item 4大コンポーネント：Activity（顔）·Service（バックグラウンド）·BroadcastReceiver（スピーカー）·ContentProvider（資料棚）
-  \item ライフサイクルの6つのコールバック：onCreate onStart onResume onPause onStop onDestroy
+\end{itemize}
+
+ライフサイクルの6つのコールバック：
+
+\begin{enumerate}
+  \item onCreate
+  \item onStart
+  \item onResume
+  \item onPause
+  \item onStop
+  \item onDestroy
   \item 画面回転でActivityは破棄·再生成される：rememberSaveableで状態を守る
   \item Intentは「切符」：明示的は自アプリの画面遷移、暗黙的はシステム機能の呼び出し
   \item 複数画面はNavigation Composeで：NavHost＋composableルート
-\end{itemize}
+\end{enumerate}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}この章に誤りがありましたら、勘誤ページへ（古いパス、違う事実、読みにくい表現、すべて歓迎）。QQ グループ 1074995524 でも報告できます。\end{center}

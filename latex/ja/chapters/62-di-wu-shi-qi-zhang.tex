@@ -12,16 +12,16 @@
 
 @Composable
 fun CameraButton() {
-    val permission = rememberPermissionState(
-        permission = android.Manifest.permission.CAMERA
-    )
-    Button(onClick = {
-        when {
-            permission.status.isGranted -> openCamera()
-            permission.status.shouldShowRationale -> showExplainDialog()
-            else -> permission.launchPermissionRequest()
-        }
-    }) { Text("撮影") }
+ val permission = rememberPermissionState(
+ permission = android.Manifest.permission.CAMERA
+ )
+ Button(onClick = {
+ when {
+ permission.status.isGranted -> openCamera()
+ permission.status.shouldShowRationale -> showExplainDialog()
+ else -> permission.launchPermissionRequest()
+ }
+ }) { Text("撮影") }
 }
 \end{lstlisting}
 
@@ -39,22 +39,22 @@ fun CameraButton() {
 
 // 1. 通知チャンネルを作成（Android 8+で必須）
 val channel = NotificationChannel(
-    "reminder", "リマインダー", NotificationManager.IMPORTANCE_DEFAULT
+ "reminder", "リマインダー", NotificationManager.IMPORTANCE_DEFAULT
 )
 val manager = getSystemService(NotificationManager::class.java)
 manager.createNotificationChannel(channel)
 
 // 2. 通知を送る
 val notification = NotificationCompat.Builder(this, "reminder")
-    .setSmallIcon(R.drawable.ic_notification)
-    .setContentTitle("記帳リマインダー")
-    .setContentText("今日はまだ記帳していないよ")
-    .setPriority(NotificationCompat.PRIORITY_DEFAULT)
-    .build()
+ .setSmallIcon(R.drawable.ic_notification)
+ .setContentTitle("記帳リマインダー")
+ .setContentText("今日はまだ記帳していないよ")
+ .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+ .build()
 if (ActivityCompat.checkSelfPermission(this,
-        Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+ Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 ) {
-    manager.notify(1, notification)
+ manager.notify(1, notification)
 }
 \end{lstlisting}
 
@@ -66,7 +66,7 @@ if (ActivityCompat.checkSelfPermission(this,
 
 \begin{itemize}
   \item オブジェクトの生成が乱れる：各画面が自分でデータベースをnewし、APIをnewする——Hilt（依存性注入フレームワーク）で一元管理して、「誰が何を欲しければ、口を開けば渡してくれる」ようにする。
-  \item コードが山になる：単一モジュールのプロジェクトは、直すたびに遅くなる——マルチモジュール（app / core / feature-xxx）に分割して、機能ごとに独立して開発·テストする。
+  \item コードが山になる：単一モジュールのプロジェクトは、直すたびに遅くなる：マルチモジュール（app / core / feature-xxx）に分割して、機能ごとに独立して開発·テストする。
 \end{itemize}
 
 \begin{tcbinfo}{ワンポイント：設計しすぎない}
@@ -93,7 +93,7 @@ Hiltもモジュール化も良い道具ですが、個人プロジェクトな�
 
 \begin{center}\small\color{gray}AI支援Android開発の4つの場面\end{center}
 
-具体的な方法論——AIへの指示の出し方、検収のやり方、落とし穴の避け方——は、本書第7部『AIプログラミング実戦編』（第37〜47章）に全11章でまとまっています。あわせて読むことを強くおすすめします。Androidの文法は本編で、AIとの協働のコツは第7部で、と分担してください。
+具体的な方法論，AIへの指示の出し方、検収のやり方、落とし穴の避け方，は、本書第7部『AIプログラミング実戦編』（第37〜47章）に全11章でまとまっています。あわせて読むことを強くおすすめします。Androidの文法は本編で、AIとの協働のコツは第7部で、と分担してください。
 
 \booksection{Composeの性能最適化とデバッグツール}
 
@@ -117,8 +117,10 @@ Composeは書いていて気持ちいいものの、「再構成のしすぎ」�
   \item センシティブな権限：Manifestで宣言＋実行時に申請＋拒否されたら上品に誘導
   \item 通知の3規律：役に立つものだけ、切れる、攻めない。チャネル＋権限のどちらも必須
   \item 定期タスクはWorkManager。車輪の再発明をしない
-  \item オブジェクトはHilt、コードはモジュール化——個人プロジェクトでは急いで導入しない
+  \item オブジェクトはHilt、コードはモジュール化，個人プロジェクトでは急いで導入しない
   \item AI支援の4場面：コード作成、調べ物、テスト作成、バグ修正。方法論は第7部（第37〜47章）を参照
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}この章に誤りがありましたら、勘誤ページへ（古いパス、違う事実、読みにくい表現、すべて歓迎）。QQ グループ 1074995524 でも報告できます。\end{center}

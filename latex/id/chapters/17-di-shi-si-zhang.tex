@@ -23,7 +23,7 @@ Memahami prinsip enkripsi password manager membantu Anda menilai apakah suatu la
 
 \booksubsection{Enkripsi AES-256}
 
-AES (Advanced Encryption Standard) adalah algoritma enkripsi simetris yang diakui oleh NIST (National Institute of Standards and Technology) Amerika Serikat, banyak digunakan oleh bank, militer, dan pemerintah. “256” berarti panjang key 256 bit — secara teori butuh waktu melebihi usia alam semesta untuk brute force. Password manager mainstream (1Password, Bitwarden, KeePass, dll.) semua memakai AES-256 untuk mengenkripsi vault password Anda.
+AES (Advanced Encryption Standard) adalah algoritma enkripsi simetris yang ,diakui oleh NIST (National Institute of Standards and Technology) Amerika Serikat, banyak digunakan oleh bank, militer, dan pemerintah. “256” berarti panjang key 256 bit — secara teori butuh waktu melebihi usia alam semesta untuk brute force. Password manager mainstream (1Password, Bitwarden, KeePass, dll.) semua memakai AES-256 untuk mengenkripsi vault password Anda.
 
 \booksubsection{Arsitektur Zero-Knowledge}
 
@@ -36,20 +36,20 @@ AES (Advanced Encryption Standard) adalah algoritma enkripsi simetris yang diaku
   \item Saat login berikutnya, server mengirim ciphertext, klien lagi-lagi dekripsi dengan master password.
 \end{enumerate}
 
-Poin kunci:\textbf{Master password itu sendiri tidak pernah meninggalkan perangkat Anda}, di server juga tidak ada. Jadi bahkan jika penyedia layanan diretas, hacker hanya mendapatkan setumpuk ciphertext yang tidak bisa didekripsi — kecuali mereka bisa menebak master password Anda.
+Poin kunci:\textbf{Master password itu sendiri tidak pernah meninggalkan perangkat Anda}, di server juga tidak ada. Jadi bahkan jika penyedia layanan diretas, hacker hanya mendapatkan setumpuk ciphertext yang tidak bisa didekripsi, kecuali mereka bisa menebak master password Anda.
 
 \begin{tcbinfo}{Mengapa "zero-knowledge" berarti penyedia layanan juga tidak bisa melihat password Anda?}
-Karena decryption key di-derive dari master password Anda, dan master password hanya ada di pikiran Anda, hanya digunakan di perangkat lokal Anda. Server penyedia layanan tidak punya master password, tidak punya decryption key, hanya ciphertext. Inilah sebabnya penyedia layanan resmi seperti Bitwarden, 1Password secara eksplisit menyatakan “kami juga tidak bisa melihat password Anda” — bukan tidak mau lihat, tapi secara teknis tidak bisa.
+Karena decryption key di-derive dari master password Anda, dan master password hanya ada di pikiran Anda, hanya digunakan di perangkat lokal Anda. Server penyedia layanan tidak punya master password, tidak punya decryption key, hanya ciphertext. Inilah sebabnya penyedia layanan resmi seperti Bitwarden, 1Password secara eksplisit menyatakan “kami juga tidak bisa melihat password Anda”, bukan tidak mau lihat, tapi secara teknis tidak bisa.
 
 \end{tcbinfo}
 
 \booksubsection{Key Derivation Function: PBKDF2 dan Argon2}
 
-Master password tidak bisa langsung dipakai sebagai encryption key — perlu diproses melalui “key derivation function”. Fungsi ini bertugas\textbf{Sengaja memperlambat komputasi}, membuat biaya brute force hacker menjadi tidak feasibel.
+Master password tidak bisa langsung dipakai sebagai encryption key: perlu diproses melalui “key derivation function”. Fungsi ini bertugas\textbf{Sengaja memperlambat komputasi}, membuat biaya brute force hacker menjadi tidak feasibel.
 
 \begin{itemize}
   \item \textbf{PBKDF2}: Standar lama, digunakan luas oleh iCloud Keychain, Bitwarden, LastPass, dll. Melalui iterasi berulang (biasanya 100.000+ kali) hash untuk memperlambat cracking.
-  \item \textbf{Argon2}: Juara Password Hashing Competition 2015, lebih modern dari PBKDF2. Selain "konsumsi compute" juga memperkenalkan "konsumsi memori" — membuat hardware khusus seperti GPU/ASIC juga sulit mempercepat cracking. Bitwarden, KeePassXC, dll. sudah mendukung.
+  \item \textbf{Argon2}: Juara Password Hashing Competition 2015, lebih modern dari PBKDF2. Selain "konsumsi compute" juga memperkenalkan "konsumsi memori" — ,membuat hardware khusus seperti GPU/ASIC juga sulit mempercepat cracking. Bitwarden, KeePassXC, dll. sudah mendukung.
 \end{itemize}
 
 Semakin tinggi jumlah iterasi semakin aman, tapi kecepatan unlock juga melambat. Penyedia layanan resmi akan mempublikasikan algoritma derivation dan jumlah iterasi yang digunakan, untuk memudahkan audit komunitas keamanan.
@@ -65,7 +65,7 @@ Agustus 2022, password manager lama LastPass mengumumkan environment development
 \end{itemize}
 
 \begin{tcbwarn}{Yang dipelajari dari insiden LastPass}
-Pertama, master password harus panjang dan unik (disarankan 16+ karakter, termasuk huruf besar/kecil, angka, simbol); kedua, prioritaskan penyedia layanan yang mendukung Argon2id dengan iterasi tinggi; ketiga, untuk akun high-value (bank, email) pastikan aktifkan verifikasi dua faktor independen, jangan hanya andalkan password manager.
+Pertama, master password harus panjang dan unik (disarankan 16+ karakter, termasuk huruf besar/kecil, angka, simbol); kedua, prioritaskan penyedia layanan yang mendukung Argon2id dengan iterasi tinggi; ketiga. untuk akun high-value (bank, email) pastikan aktifkan verifikasi dua faktor independen, jangan hanya andalkan password manager.
 
 \end{tcbwarn}
 
@@ -111,7 +111,7 @@ Dipelihara oleh security researcher Troy Hunt\href{https://haveibeenpwned.com}{h
 
 \begin{enumerate}
   \item Masukkan email, cek apakah akun Anda terekspos dalam suatu kebocoran.
-  \item Pakai fitur Pwned Passwords untuk query apakah suatu password ada di database kebocoran yang diketahui (password manager dan browser sudah built-in query ini).
+  \item Pakai fitur Pwned Passwords untuk query apakah suatu password ada di database ,kebocoran yang diketahui (password manager dan browser sudah built-in query ini).
 \end{enumerate}
 
 Jika suatu password muncul di database kebocoran,\textbf{meskipun terlihat sekompleks apa pun harus segera diganti}— karena dictionary attack akan prioritas mencoba password yang diketahui ini.
@@ -142,7 +142,7 @@ Khawatir input password di HaveIBeenPwned akan bocor lagi? Tidak perlu khawatir.
 
 \booksection{Passkey: Masa Depan Login Tanpa Password}
 
-2024-2026, teknologi password sedang mengalami revolusi —\textbf{Passkey}diharapkan bisa sepenuhnya menggantikan password tradisional. Apple, Google, Microsoft tiga platform besar mendorong bersama, didukung oleh FIDO Alliance dan W3C, ini adalah perubahan terbesar dalam cara login selama puluhan tahun.
+2024-2026, teknologi password sedang mengalami revolusi\textbf{Passkey}diharapkan bisa sepenuhnya menggantikan password tradisional. Apple, Google, Microsoft tiga platform besar mendorong bersama, didukung oleh FIDO Alliance dan W3C, ini adalah perubahan terbesar dalam cara login selama puluhan tahun.
 
 \booksubsection{Apa itu Passkey?}
 
@@ -180,7 +180,7 @@ Replay Attack & Mungkin diintercept dan di-replay man-in-the-middle & Setiap tan
 \end{itemize}
 
 \begin{tcbinfo}{Sinkronisasi cross-device adalah terobosan kunci}
-Pain point terbesar Passkey awal adalah “terikat satu perangkat” — ganti ponsel harus buat ulang. Sejak 2023 Apple, Google, Microsoft mengimplementasikan sinkronisasi cloud Passkey: iCloud Keychain sync antar perangkat Apple, Google Password Manager sync antar perangkat Android. 1Password dan pihak ketiga lain membuka sinkronisasi cross-ecosystem. Artinya Passkey sudah memiliki praktikalitas untuk menggantikan password.
+Pain point terbesar Passkey awal adalah “terikat satu perangkat”, ganti ponsel harus buat ulang. Sejak 2023 Apple, Google, Microsoft mengimplementasikan sinkronisasi cloud Passkey: iCloud Keychain sync antar perangkat Apple, Google Password Manager sync antar perangkat Android. 1Password dan pihak ketiga lain membuka sinkronisasi cross-ecosystem. Artinya Passkey sudah memiliki praktikalitas untuk menggantikan password.
 
 \end{tcbinfo}
 
@@ -229,13 +229,13 @@ Proses ini melalui komunikasi double encryption Bluetooth + internet, private ke
 \end{tcbpractice}
 
 \begin{tcbwarn}{Saran Masa Transisi}
-Passkey belum sepenuhnya menggantikan password — banyak situs masih dalam tahap “Passkey + password” berdampingan. Saran: akun high-value prioritaskan aktifkan Passkey, tapi\textbf{jangan langsung hapus password tradisional}, simpan sebagai cadangan; bersamaan terus gunakan password manager, karena tidak semua situs mendukung Passkey. Anggap Passkey sebagai “suplemen kuat password manager” bukan “pengganti langsung”.
+Passkey belum sepenuhnya menggantikan password, banyak situs masih dalam tahap “Passkey + password” berdampingan. Saran: akun high-value prioritaskan aktifkan Passkey, tapi\textbf{jangan langsung hapus password tradisional}, simpan sebagai cadangan; bersamaan terus gunakan password manager, karena tidak semua situs mendukung Passkey. Anggap Passkey sebagai “suplemen kuat password manager” bukan “pengganti langsung”.
 
 \end{tcbwarn}
 
 \booksection{Hardware Security Key}
 
-Jika requirement keamanan Anda lebih tinggi dari pengguna biasa — misalnya memegang banyak cryptocurrency, adalah eksekutif/jurnalis/aktivis, atau melindungi akun inti perusahaan — hardware security key adalah pilihan yang lebih andal dibanding SMS verification code.
+Jika requirement keamanan Anda lebih tinggi dari pengguna biasa, misalnya memegang banyak cryptocurrency, adalah eksekutif/jurnalis/aktivis, atau melindungi akun inti perusahaan, hardware security key adalah pilihan yang lebih andal dibanding SMS verification code.
 
 \booksubsection{Apa itu Hardware Security Key?}
 
@@ -293,7 +293,7 @@ Pastikan beli dari toko resmi atau agen resmi, jangan beli key bekas atau sumber
 
 \booksection{Sharing Password Keluarga/Tim}
 
-Dalam skenario keluarga, Netflix, Wi-Fi rumah, backend router, password smart lock perlu dipakai bersama keluarga; dalam skenario tim, server, database, akun media sosial perlu kolaborasi multipihak.\textbf{Mengirim password via WeChat atau menulis di shared document adalah praktik berisiko tinggi}— sekali riwayat chat atau permission document bocor, password juga bocor.
+Dalam skenario keluarga, Netflix, Wi-Fi rumah, backend router, password smart lock perlu dipakai bersama keluarga; dalam skenario tim, server, database. akun media sosial perlu kolaborasi multipihak.\textbf{Mengirim password via WeChat atau menulis di shared document adalah ,praktik berisiko tinggi}— sekali riwayat chat atau permission document bocor, password juga bocor.
 
 \booksubsection{“Shared Vault” 1Password}
 
@@ -330,13 +330,13 @@ Versi gratis Bitwarden mendukung sharing password personal (via fitur “Send”
 \begin{itemize}
   \item \textbf{1Password Teams / Business}: Bisa membuat multiple vault per departemen, project team, permission control fine-grained, semua perilaku akses bisa diaudit.
   \item \textbf{Bitwarden Teams / Enterprise}: Solusi open-source, bisa self-hosted, versi enterprise mendukung SSO integration, directory sync.
-  \item \textbf{Prinsip Separation of Duties}: Password admin tidak boleh hanya dipegang satu orang — setel 2-3 "emergency contact", pastikan saat personil kunci resign/cuti bisnis tidak terputus.
+  \item \textbf{Prinsip Separation of Duties}: Password admin tidak boleh hanya dipegang satu orang, setel 2-3 "emergency contact", pastikan saat personil kunci resign/cuti bisnis tidak terputus.
   \item \textbf{Proses Resign}: Saat karyawan resign segera cabut akses password manager-nya, jika perlu rotasi semua password sensitif tinggi yang perlu disentuhnya.
 \end{itemize}
 
 \booksubsection{Emergency Access: Jika Terjadi Sesuatu pada Anda}
 
-Bayangkan skenario: Anda mengelola sendiri semua akun penting keluarga, tapi tiba-tiba dirawat di rumah sakit atau meninggal, keluarga tidak bisa login ke bank, email, akun asuransi.\textbf{Fitur “Emergency Access”}dirancang untuk hal ini — otorisasi seorang keluarga/teman terpercaya, untuk mendapatkan vault password Anda saat Anda tidak bisa merespons.
+Bayangkan skenario: Anda mengelola sendiri semua akun penting keluarga, tapi tiba-tiba dirawat di rumah sakit atau meninggal, keluarga tidak bisa login ke bank, email, akun asuransi.\textbf{Fitur “Emergency Access”}dirancang untuk hal ini, otorisasi seorang keluarga/teman terpercaya, untuk mendapatkan vault password Anda saat Anda tidak bisa merespons.
 
 \textbf{Setting Emergency Access Bitwarden:}
 
@@ -387,7 +387,28 @@ Coba Sekarang: Mulai Menggunakan Password Manager
   \item Impor kata sandi yang ada (jika ada) atau mulai tambah kata sandi baru.
   \item Install ekstensi browser atau aplikasi ponsel, rasakan fitur auto-fill.
   \item Periksa laporan security audit, temukan kata sandi yang perlu diperbaiki.
-  \item III. Bagian Lanjutan (Bab 15-20)
+  \item III. Bagian Lanjutan (Bab 15-20).
 \end{enumerate}
 
 \end{tcbpractice}
+
+\begin{tcbsummary}{Ringkasan bab}
+\begin{itemize}
+  \item Dengan pengelola sandi cukup ingat satu sandi utama
+  \item Bitwarden sumber terbuka dan gratis, 1Password pengalamannya terbaik
+  \item Sandi utama harus panjang dan kompleks, dengan 2FA aktif
+  \item Lakukan audit keamanan sandi secara berkala
+  \item Arsitektur pengetahuan-nol: bahkan penyedianya pun tak melihat sandimu; enkripsi terjadi di lokal
+  \item AES-256 + derivasi kunci PBKDF2/Argon2 adalah batu fondasi keamanan brankas sandi
+  \item Pelajaran dari kasus LastPass 2022: yang paling berbahaya adalah pengguna dengan sandi utama lemah
+  \item Kekuatan sandi ada pada "entropi": panjang + keacakan mengalahkan simbol rumit
+  \item HaveIBeenPwned memeriksa kebocoran, 1Password Watchtower memantau insiden
+  \item Passkey dibangun di atas FIDO2/WebAuthn: tahan phishing, tanpa sandi yang dikirim
+  \item Sinkronisasi Passkey lintas perangkat: iCloud Keychain/Google Password Manager sudah mendukungnya
+  \item Kunci fisik (YubiKey/Titan) tahan phishing dan pembajakan SIM - ideal bagi yang paling terpapar risiko
+  \item Lemari besi bersama 1Password + akses darurat Bitwarden membuat berbagi dalam keluarga dan tim lebih aman
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}Menemukan kesalahan di bab ini?Laporkan di halaman koreksi— jalur yang usang, fakta yang keliru, kalimat yang membingungkan: semuanya diterima. Anda juga bisa menghubungi kami di grup QQ 1074995524.\end{center}

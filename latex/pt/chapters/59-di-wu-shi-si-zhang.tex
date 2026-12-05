@@ -22,48 +22,48 @@ Constraint (restrições) & Concluir em uma semana; suportar no mínimo o Androi
 
 \begin{center}\small\color{gray}Os cinco elementos de requisito do controle de gastos\end{center}
 
-Depois, divida em passos pequenos em que 'cada etapa já serve para algo': (1) criar a camada de dados com Room (conseguir salvar um lançamento); (2) tela de lista (conseguir ver o extrato); (3) tela de entrada (conseguir adicionar); (4) excluir e editar; (5) cartão de resumo mensal. Ao fim de cada passo, o App já é uma 'coisa utilizável'.
+Depois, divida em passos pequenos em que 'cada etapa já serve para algo': (1) criar a camada de dados com Room (conseguir salvar um lançamento). (2) tela de lista (conseguir ver o extrato). (3) tela de entrada (conseguir adicionar). (4) excluir e editar. (5) cartão de resumo mensal. Ao fim de cada passo, o App já é uma 'coisa utilizável'.
 
 \booksection{Camada de dados: dando aos 'lançamentos' um lar}
 
-Primeiro defina como é um lançamento — campos suficientes, mas sem gula:
+Primeiro defina como é um lançamento, campos suficientes, mas sem gula:
 
 \begin{lstlisting}[language=Kotlin]
 @Entity(tableName = "records")
 data class Record(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val type: String,        // "income" receita | "expense" despesa
-    val amount: Double,      // valor (em yuan)
-    val category: String,    // categoria: alimentação, transporte, salário…
-    val note: String = "",   // observação (opcional)
-    val date: String         // "2026-08-15"
+ @PrimaryKey(autoGenerate = true) val id: Long = 0,
+ val type: String, // "income" receita | "expense" despesa
+ val amount: Double, // valor (em yuan)
+ val category: String, // categoria: alimentação, transporte, salário…
+ val note: String = "", // observação (opcional)
+ val date: String // "2026-08-15"
 )
 \end{lstlisting}
 
-No Dao, acrescente duas consultas 'de estatística' — elas são a alma do controle de gastos:
+No Dao, acrescente duas consultas 'de estatística', elas são a alma do controle de gastos:
 
 \begin{lstlisting}[language=Kotlin]
 @Dao
 interface RecordDao {
-    @Query("SELECT * FROM records ORDER BY date DESC, id DESC")
-    fun getAll(): Flow<List<Record>>
+ @Query("SELECT * FROM records ORDER BY date DESC, id DESC")
+ fun getAll(): Flow<List<Record>>
 
-    @Insert
-    suspend fun insert(record: Record)
+ @Insert
+ suspend fun insert(record: Record)
 
-    @Delete
-    suspend fun delete(record: Record)
+ @Delete
+ suspend fun delete(record: Record)
 
-    @Query("SELECT COALESCE(SUM(amount),0) FROM records WHERE type='income' AND date LIKE :month || '%'")
-    suspend fun monthIncome(month: String): Double   // month no formato "2026-08"
+ @Query("SELECT COALESCE(SUM(amount),0) FROM records WHERE type='income' AND date LIKE :month || '%'")
+ suspend fun monthIncome(month: String): Double // month no formato "2026-08"
 
-    @Query("SELECT COALESCE(SUM(amount),0) FROM records WHERE type='expense' AND date LIKE :month || '%'")
-    suspend fun monthExpense(month: String): Double
+ @Query("SELECT COALESCE(SUM(amount),0) FROM records WHERE type='expense' AND date LIKE :month || '%'")
+ suspend fun monthExpense(month: String): Double
 }
 \end{lstlisting}
 
 \begin{tcbinfo}{Dica: por que usar Double para o valor?}
-Apps financeiros rigorosos usam BigDecimal ou 'Int em centavos' para evitar erros de ponto flutuante (o velho problema de 0,1+0,2$\neq$0,3). Para um projeto de estudo, Double basta; se um dia você fizer um produto financeiro de verdade, lembre de trocar para centavos como unidade — é uma armadilha que inúmeros antecessores pisaram.
+Apps financeiros rigorosos usam BigDecimal ou 'Int em centavos' para evitar erros de ponto flutuante (o velho problema de 0,1+0,2$\neq$0,3). Para um projeto de estudo, Double basta; se um dia você fizer um produto financeiro de verdade, lembre de trocar para centavos como unidade: é uma armadilha que inúmeros antecessores pisaram.
 
 \end{tcbinfo}
 
@@ -77,66 +77,66 @@ ViewModel (estado e lógica)
 
 Model (camada de dados Room)
 
-\begin{center}\small\color{gray}Figura 5: A estrutura de três camadas do MVVM — os dados fluem em um único sentido e cada camada não invade a outra\end{center}
+\begin{center}\small\color{gray}Figura 5: A estrutura de três camadas do MVVM, os dados fluem em um único sentido e cada camada não invade a outra\end{center}
 
 \begin{lstlisting}[language=Kotlin]
 class RecordViewModel(private val dao: RecordDao) : ViewModel() {
 
-    // Converte o Flow em estado observável pela tela
-    val records = dao.getAll()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), emptyList())
+ // Converte o Flow em estado observável pela tela
+ val records = dao.getAll()
+ .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), emptyList())
 
-    // Ações do usuário: chamar funções suspend
-    fun addRecord(type: String, amount: Double, category: String, note: String, date: String) {
-        viewModelScope.launch {
-            dao.insert(Record(type = type, amount = amount,
-                category = category, note = note, date = date))
-        }
-    }
+ // Ações do usuário: chamar funções suspend
+ fun addRecord(type: String, amount: Double, category: String, note: String, date: String) {
+ viewModelScope.launch {
+ dao.insert(Record(type = type, amount = amount,
+ category = category, note = note, date = date))
+ }
+ }
 
-    fun deleteRecord(record: Record) {
-        viewModelScope.launch { dao.delete(record) }
-    }
+ fun deleteRecord(record: Record) {
+ viewModelScope.launch { dao.delete(record) }
+ }
 }
 \end{lstlisting}
 
-Na interface (Compose), use assim: val vm: RecordViewModel = viewModel() e depois val list by vm.records.collectAsState() — assim que os dados mudam, a lista se atualiza sozinha e você não precisa fazer nada. Esse é o poder da união de MVVM + Flow + Compose.
+Na interface (Compose), use assim: val vm: RecordViewModel = viewModel() e depois val list by vm.records.collectAsState(), assim que os dados mudam, a lista se atualiza sozinha e você não precisa fazer nada. Esse é o poder da união de MVVM + Flow + Compose.
 
 \booksection{Interface: tela de lista + tela de entrada}
 
-Na tela de lista, use LazyColumn (lista de carregamento preguiçoso) — nem com muitos dados ela engasga:
+Na tela de lista, use LazyColumn (lista de carregamento preguiçoso), nem com muitos dados ela engasga:
 
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun RecordListScreen(vm: RecordViewModel) {
-    val records by vm.records.collectAsState()
+ val records by vm.records.collectAsState()
 
-    Column {
-        // card de resumo no topo (receitas - despesas = saldo)
-        SummaryCard(records)
+ Column {
+ // card de resumo no topo (receitas - despesas = saldo)
+ SummaryCard(records)
 
-        // lista de lançamentos
-        LazyColumn {
-            items(records, key = { it.id }) { record ->
-                RecordRow(record) { vm.deleteRecord(record) }
-            }
-        }
+ // lista de lançamentos
+ LazyColumn {
+ items(records, key = { it.id }) { record ->
+ RecordRow(record) { vm.deleteRecord(record) }
+ }
+ }
 
-        // botão flutuante "nova entrada"  abre o diálogo de entrada
-        FloatingActionButton(onClick = { showAddDialog = true }) {
-            Text("+")
-        }
-    }
+ // botão flutuante "nova entrada"  abre o diálogo de entrada
+ FloatingActionButton(onClick = { showAddDialog = true }) {
+ Text("+")
+ }
+ }
 }
 
 @Composable
 fun RecordRow(record: Record, onDelete: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(12.dp)) {
-        Text(record.category, fontWeight = FontWeight.Bold)
-        Spacer(Modifier.weight(1f))
-        Text(if (record.type == "income") "+${record.amount}" else "-${record.amount}",
-             color = if (record.type == "income") Color(0xFF27AE60) else Color(0xFFC0392B))
-    }
+ Row(Modifier.fillMaxWidth().padding(12.dp)) {
+ Text(record.category, fontWeight = FontWeight.Bold)
+ Spacer(Modifier.weight(1f))
+ Text(if (record.type == "income") "+${record.amount}" else "-${record.amount}",
+ color = if (record.type == "income") Color(0xFF27AE60) else Color(0xFFC0392B))
+ }
 }
 \end{lstlisting}
 
@@ -163,11 +163,11 @@ suspend fun deleteById(id: Long)
 // É melhor mostrar confirmação antes de excluir — exclusão acidental é o que usuários de apps de despesas mais odeiam
 \end{lstlisting}
 
-Duas lições sobre detalhes de interação: excluir exige confirmação dupla (para evitar dedos escorregadios) e editar deve preencher previamente o valor original (corrigir uma letra é mais fácil que digitar tudo de novo). Não menospreze esses detalhes — é deles que nasce a sensação de produto.
+Duas lições sobre detalhes de interação: excluir exige confirmação dupla, (para evitar dedos escorregadios) e editar deve preencher previamente o valor original (corrigir uma letra é mais fácil que digitar tudo de novo). Não menospreze esses detalhes, é deles que nasce a sensação de produto.
 
-\booksection{Aceitação: três níveis de checagem + dois desafios avançados}
-
-\booksection{Aceitação: três níveis de checagem + dois desafios avançados}
+\begin{enumerate}
+  \item Aceitação: três níveis de checagem + dois desafios avançados
+\end{enumerate}
 
 Projeto terminado, faça a aceitação em três níveis 'função limite arquitetura': dá para registrar? dá para excluir? ao reabrir o App, os dados continuam lá (função); digitar 0 ou negativo no valor derruba o App? girar a tela perde dados? (limites); interface e dados estão misturados? campos estão hardcoded? (arquitetura).
 
@@ -175,11 +175,11 @@ Depois de passar na aceitação da versão básica, sirva-se de dois 'pratos ava
 
 \begin{enumerate}
   \item Filtro por mês: adicione no topo um seletor de mês (por exemplo, 2026-08 v) e a lista mostra só o extrato do mês;
-  \item Gráfico de pizza por categoria: use o Canvas do Compose ou uma biblioteca de gráficos leve para desenhar 'para onde foi o dinheiro' numa pizza — com isso pronto, o controle de gastos ganha cara de 'produto'.
+  \item Gráfico de pizza por categoria: use o Canvas do Compose ou uma biblioteca de gráficos leve para desenhar 'para onde foi o dinheiro' numa pizza, com isso pronto, o controle de gastos ganha cara de 'produto'.
 \end{enumerate}
 
 \begin{tcbpractice}{Mãos à obra: termine-o nesta semana}
-Trabalhe na ordem 'camada de dados ViewModel tela de lista tela de entrada cartão de resumo', um passo por dia. Se travar, jogue a mensagem de erro tal como está no buscador ou na IA (lembra da Parte 7, 'Prática de Programação com IA'? Ao descrever o problema, deixe claros 'comportamento esperado, comportamento real e passos para reproduzir'). Depois de pronto, use-o para registrar seus gastos por uma semana — usar um App que você mesmo fez dá uma sensação de conquista que empurra você a seguir em frente.
+Trabalhe na ordem 'camada de dados ViewModel tela de lista tela de entrada cartão de resumo'. Um passo por dia. Se travar, jogue a mensagem de erro tal como está no buscador ou na IA (lembra da Parte 7, 'Prática de Programação com IA'? Ao descrever o problema, deixe claros 'comportamento esperado, comportamento real e passos para reproduzir'). Depois de pronto, use-o para registrar seus gastos por uma semana, usar um App que você mesmo fez dá uma sensação de conquista que empurra você a seguir em frente.
 
 \end{tcbpractice}
 
@@ -194,3 +194,5 @@ Trabalhe na ordem 'camada de dados ViewModel tela de lista tela de entrada cart�
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Encontrou um erro neste capítulo?Reporte na página de erratas— caminho desatualizado, facto incorreto, frase confusa: tudo bem-vindo. Também pode escrever no grupo QQ 1074995524.\end{center}

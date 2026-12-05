@@ -1,6 +1,6 @@
 \bookchapter{Capítulo 51: Desenvolvimento de interface — introdução ao Jetpack Compose}
 
-\chapterintro{A interface é tudo o que o usuário vê. Antes do Compose, as interfaces Android eram escritas em XML — trabalhosas como um exercício de preencher lacunas; em 2021, o Google lançou o Jetpack Compose: a interface é “desenhada” direto em código Kotlin, o que você vê é o que você tem, e mudar uma linha atualiza a pré-visualização na hora. Em 2026, o Compose é o padrão absoluto dos projetos novos. Neste capítulo, vamos aprender a “desenhar”.}
+\chapterintro{A interface é tudo o que o usuário vê. Antes do Compose, as interfaces Android eram escritas em XML, trabalhosas como um exercício de preencher lacunas; em 2021, o Google lançou o Jetpack Compose: a interface é “desenhada” direto em código Kotlin, o que você vê é o que você tem, e mudar uma linha atualiza a pré-visualização na hora. Em 2026, o Compose é o padrão absoluto dos projetos novos. Neste capítulo, vamos aprender a “desenhar”.}
 
 \booksection{A ideia do Compose: a interface é uma função}
 
@@ -9,25 +9,27 @@ A ideia central do Compose em uma frase: interface = função. Cada coisa que ap
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun Greeting(name: String) {
-    Text(text = "Olá, $name!")     // um "bloco de texto"
+ Text(text = "Olá, $name!") // um "bloco de texto"
 }
 
 // Composição aninhada: blocos grandes com blocos pequenos
 @Composable
 fun HomeScreen() {
-    Column {                          // empilhado na vertical
-        Greeting(name = João)
-        Greeting(name = Maria)
-        Button(onClick = { /* o que fazer ao clicar */ }) {
-            Text("Toque aqui")
-        }
-    }
+ Column { // empilhado na vertical
+ Greeting(name = João)
+ Greeting(name = Maria)
+ Button(onClick = { /* o que fazer ao clicar */ }) {
+ Text("Toque aqui")
+ }
+ }
 }
 \end{lstlisting}
 
-Repare no “chapéu” @Composable — ele diz ao compilador: “isto é um bloco de interface”. Os blocos podem ser encaixados sem limite; esse é todo o segredo do Compose.
+Repare no “chapéu” @Composable, ele diz ao compilador: “isto é um bloco de interface”. Os blocos podem ser encaixados sem limite; esse é todo o segredo do Compose.
 
-\booksection{Componentes básicos: texto, botão, campo de entrada e imagem}
+\begin{enumerate}
+  \item Componentes básicos: texto, botão, campo de entrada e imagem
+\end{enumerate}
 
 Os componentes do Compose são “blocos de montar”; os quatro mais comuns:
 
@@ -49,22 +51,22 @@ Image & Mostrar imagem & painter (recurso de imagem) \tabularnewline
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun BasicWidgets() {
-    Column {
-        Text(text = "Isto é um texto")
-        Button(onClick = { println("clicado") }) {
-            Text("Botão")
-        }
-        var input by remember { mutableStateOf("") }
-        TextField(
-            value = input,
-            onValueChange = { input = it },
-            label = { Text("Digite algo") }
-        )
-    }
+ Column {
+ Text(text = "Isto é um texto")
+ Button(onClick = { println("clicado") }) {
+ Text("Botão")
+ }
+ var input by remember { mutableStateOf("") }
+ TextField(
+ value = input,
+ onValueChange = { input = it },
+ label = { Text("Digite algo") }
+ )
+ }
 }
 \end{lstlisting}
 
-No trecho do campo de entrada aparece remember \{ mutableStateOf(“”) \} — é aí que mora a mágica do “estado” do Compose, detalhada na quinta seção deste capítulo. Por ora, apenas tome contato.
+No trecho do campo de entrada aparece remember \{ mutableStateOf(“”) \}, é aí que mora a mágica do “estado” do Compose, detalhada na quinta seção deste capítulo. Por ora, apenas tome contato.
 
 \booksection{O trio de layouts: Column, Row e Box}
 
@@ -73,39 +75,39 @@ Com os componentes em mãos, como organizá-los na tela? Guarde três “caixas�
 \begin{itemize}
   \item Column: empilha na vertical (como fila de refeitório);
   \item Row: alinha na horizontal (como pessoas sentadas lado a lado);
-  \item Box: sobrepõe (como cartas de baralho empilhadas; ótimo para selos de canto e máscaras).
+  \item Box: sobrepõe (como cartas de baralho empilhadas; ótimo para selos de canto e máscaras)
 \end{itemize}
 
 \begin{lstlisting}[language=Kotlin]
 Column {
-    Text("Primeira linha")
-    Row {
-        Text("Esquerda")
-        Text("Direita")
-    }
-    Box {
-        Text("Camada de baixo")
-        Text("Distintivo sobreposto")
-    }
+ Text("Primeira linha")
+ Row {
+ Text("Esquerda")
+ Text("Direita")
+ }
+ Box {
+ Text("Camada de baixo")
+ Text("Distintivo sobreposto")
+ }
 }
 \end{lstlisting}
 
-Quer deixar o layout mais bonito? Adicione Modifier aos componentes — é como maquiar os blocos de montar:
+Quer deixar o layout mais bonito? Adicione Modifier aos componentes, é como maquiar os blocos de montar:
 
 \begin{lstlisting}[language=Kotlin]
 Text(
-    text = "Texto bonito",
-    modifier = Modifier
-        .padding(16.dp)          // espaço nas bordas
-        .fillMaxWidth()          // preencher a largura
-        .background(Color.Blue)  // cor de fundo
-        .clickable { /* clique */ }// clicável
+ text = "Texto bonito",
+ modifier = Modifier
+ .padding(16.dp) // espaço nas bordas
+ .fillMaxWidth() // preencher a largura
+ .background(Color.Blue) // cor de fundo
+ .clickable { /* clique */ }// clicável
 )
 // Chamadas em cadeia: uma após a outra, a ordem importa (padding primeiro, depois o fundo — o fundo não inclui o espaço)
 \end{lstlisting}
 
 \begin{tcbwarn}{Atenção: a ordem do Modifier faz diferença}
-padding(16.dp).background(Blue) e background(Blue).padding(16.dp) produzem efeitos diferentes — o primeiro é “espaçar antes de pintar” (o fundo não inclui a margem), o segundo é “pintar antes de espaçar” (o fundo inclui a margem). É aqui que o iniciante mais desenha aquelas “bordas brancas estranhas”. Na dúvida, troque a ordem e teste: a pré-visualização responde na hora.
+padding(16.dp).background(Blue) e background(Blue).padding(16.dp) produzem efeitos diferentes, o primeiro é “espaçar antes de pintar” (o fundo não inclui a margem), o segundo é “pintar antes de espaçar” (o fundo inclui a margem). É aqui que o iniciante mais desenha aquelas “bordas brancas estranhas”. Na dúvida, troque a ordem e teste: a pré-visualização responde na hora.
 
 \end{tcbwarn}
 
@@ -116,15 +118,15 @@ Interface estática é sem graça. Para o contador somar +1 ao clicar no botão 
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun Counter() {
-    // remember + mutableStateOf: lembra esse valor que muda
-    var count by remember { mutableStateOf(0) }
+ // remember + mutableStateOf: lembra esse valor que muda
+ var count by remember { mutableStateOf(0) }
 
-    Column {
-        Text(text = "Você tocou $count vezes")
-        Button(onClick = { count++ }) {   // muda o estado
-            Text("Toque +1")                // a tela atualiza sozinha
-        }
-    }
+ Column {
+ Text(text = "Você tocou $count vezes")
+ Button(onClick = { count++ }) { // muda o estado
+ Text("Toque +1") // a tela atualiza sozinha
+ }
+ }
 }
 \end{lstlisting}
 
@@ -147,41 +149,43 @@ O MyFirstAppTheme \{ ... \} do projeto modelo é o tema. Baseado nas diretrizes 
 \begin{enumerate}
   \item Defina no tema as duas paletas, clara e escura (o modelo já gera o ColorScheme automaticamente);
   \item Quando o sistema entra no modo escuro, isSystemInDarkTheme() detecta automaticamente;
-  \item Use as cores fornecidas pelo tema (como MaterialTheme.colorScheme.primary) em vez de fixar valores de cor no código.
+  \item Use as cores fornecidas pelo tema (como MaterialTheme.colorScheme.primary) em vez de fixar valores de cor no código
 \end{enumerate}
 
 \begin{tcbinfo}{Dica: cores dinâmicas do Material 3}
-Desde o Android 12, o “Material You” permite que o app extraia cores do seu papel de parede. O modelo do Compose já traz suporte por padrão (dynamicColor). O seu app “troca de roupa sozinho” no celular de cada usuário — esse é o romantismo do Android moderno.
+Desde o Android 12, o “Material You” permite que o app extraia cores do seu papel de parede. O modelo do Compose já traz suporte por padrão (dynamicColor). O seu app “troca de roupa sozinho” no celular de cada usuário, esse é o romantismo do Android moderno.
 
 \end{tcbinfo}
 
-\booksection{Pré-visualização, animações e edição em tempo real: os “cheats” do Compose}
+\begin{enumerate}
+  \item Pré-visualização, animações e edição em tempo real: os "cheats" do Compose
+\end{enumerate}
 
 São três “cheats” de experiência de desenvolvimento no Compose; depois de usá-los, não há volta:
 
 \begin{itemize}
   \item Pré-visualização com @Preview: adicione a anotação @Preview ao Composable e o Android Studio renderiza a interface na hora, no painel direito — você edita o código vendo o resultado, sem instalar no celular a cada mudança;
   \item Edição em tempo real (Live Edit): o Android Studio de 2026 suporta "atualização a quente" de certas mudanças no emulador/aparelho real; ajustes pequenos, como mudar a cor de um texto, aparecem no dispositivo em segundos;
-  \item APIs de animação: animateFloatAsState e AnimatedVisibility fazem elementos transitarem com suavidade em poucas linhas de código — a "aparência premium" muitas vezes está a exatamente essas poucas linhas de distância.
+  \item APIs de animação: animateFloatAsState e AnimatedVisibility fazem elementos transitarem com suavidade em poucas linhas de código: a "aparência premium" muitas vezes está a exatamente essas poucas linhas de distância
 \end{itemize}
 
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun AnimatedBox() {
-    var big by remember { mutableStateOf(false) }
-    // quando o valor muda, transita suavemente até o alvo
-    val size by animateDpAsState(if (big) 120.dp else 60.dp)
+ var big by remember { mutableStateOf(false) }
+ // quando o valor muda, transita suavemente até o alvo
+ val size by animateDpAsState(if (big) 120.dp else 60.dp)
 
-    Box(Modifier
-        .size(size)
-        .background(MaterialTheme.colorScheme.primary)
-        .clickable { big = !big }
-    )
+ Box(Modifier
+ .size(size)
+ .background(MaterialTheme.colorScheme.primary)
+ .clickable { big = !big }
+ )
 }
 \end{lstlisting}
 
 \begin{tcbinfo}{Dica: primeiro a função, depois a animação}
-O deslize típico do iniciante é “a interface ainda nem está certa e já se anda brigando com animação”. Faça a funcionalidade funcionar primeiro e só depois acrescente os efeitos, de uma vez — é também o princípio do “simplicidade em primeiro lugar”: animação é enfeite; funcionalidade é socorro.
+O deslize típico do iniciante é “a interface ainda nem está certa e já se anda brigando com animação”. Faça a funcionalidade funcionar primeiro e só depois acrescente os efeitos, de uma vez: é também o princípio do “simplicidade em primeiro lugar”: animação é enfeite; funcionalidade é socorro.
 
 \end{tcbinfo}
 
@@ -195,9 +199,11 @@ Transforme o projeto modelo em um seletor de humor: um único botão que, a cada
   \item A mentalidade do Compose: interface = funções @Composable, aninhadas como blocos de montar
   \item Os quatro componentes básicos: Text / Button / TextField / Image
   \item O trio de layouts: Column empilha na vertical, Row alinha na horizontal, Box sobrepõe camadas
-  \item O Modifier encadeado, como quem 'se maquia': padding, fillMaxWidth, background, clickable — a ordem faz diferença
+  \item O Modifier encadeado, como quem 'se maquia': padding, fillMaxWidth, background, clickable, a ordem faz diferença
   \item O estado é a alma: remember + mutableStateOf; mude os dados e a interface se redesenha sozinha
   \item Tema com Material 3 + cores dinâmicas; o modo escuro se configura uma vez e vale no App inteiro
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Encontrou um erro neste capítulo?Reporte na página de erratas— caminho desatualizado, facto incorreto, frase confusa: tudo bem-vindo. Também pode escrever no grupo QQ 1074995524.\end{center}

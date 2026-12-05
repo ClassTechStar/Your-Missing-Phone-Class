@@ -10,7 +10,7 @@ Android Studio ist die offizielle integrierte Entwicklungsumgebung (IDE) von Goo
   \item Öffne die offizielle Website developer.android.com/studio und lade die neueste stabile Version herunter (im August 2026 die Version nach Narwhal; für Windows/Mac/Linux verfügbar);
   \item Starte das Installationspaket und klicke dich mit "Weiter" durch – der Assistent bringt Android SDK und Emulator-Komponenten automatisch mit;
   \item Beim ersten Start lädst du nach Aufforderung die SDK-Komponenten herunter (die Standardauswahl passt; das kann ein paar Minuten und einige GB Speicher brauchen);
-  \item Danach siehst du die Willkommensseite – Glückwunsch, die "Küche" steht.
+  \item Danach siehst du die Willkommensseite – Glückwunsch, die "Küche" steht
 \end{enumerate}
 
 \begin{tcbwarn}{Achtung: Die Hardware-Anforderungen im Blick behalten}
@@ -59,7 +59,7 @@ Ein echtes Gerät ist und bleibt die realistischste Testumgebung – Wischgefüh
   \item Öffne auf dem Telefon [Einstellungen] [Über das Telefon] und tippe 7-mal hintereinander auf "Buildnummer", um die "Entwickleroptionen" freizuschalten;
   \item Aktiviere in den [Entwickleroptionen] USB-Debugging;
   \item Verbinde das Telefon per Datenkabel mit dem Computer und tippe im Pop-up des Telefons "USB-Debugging erlauben" an;
-  \item Zurück in Android Studio erscheint dein Telefon in der Geräte-Dropdownliste der Symbolleiste – klicke auf Run.
+  \item Zurück in Android Studio erscheint dein Telefon in der Geräte-Dropdownliste der Symbolleiste – klicke auf Run
 \end{enumerate}
 
 \textbf{Stolperfalle: USB-Debugging nicht dauerhaft aktiviert lassen}\par
@@ -71,7 +71,7 @@ USB-Debugging ist wie eine “Hintertür” für den Computer. Wenn du in der Ö
 Beim ersten Öffnen des Projekts kann dich der Dateibaum links schwindelig machen. Keine Panik – im Alltag verbringst du 90 \% deiner Zeit nur mit den folgenden paar Dateien:
 
 \begin{center}
-\includegraphics[width=0.92\linewidth]{figures/fig-di-si-shi-jiu-zhang-1}
+\includegraphics[width=0.92\linewidth]{figures/fig-di-si-shi-jiu-zhang-1.pdf}
 \\[2pt]\small Abbildung 2: Die Projektstruktur, die Einsteiger kennen müssen (Merkregel: nur den Ordner app/ anfassen)
 \end{center}
 
@@ -88,18 +88,20 @@ Beim ersten Öffnen des Projekts kann dich der Dateibaum links schwindelig mache
 
 \begin{lstlisting}[language=Kotlin]
 setContent {
-    MyFirstAppTheme {
-        Surface(modifier = Modifier.fillMaxSize()) {
-            // v hier deinen eigenen Text einsetzen
-            Text("Hallo Max! Das ist meine erste App")
-        }
-    }
+ MyFirstAppTheme {
+ Surface(modifier = Modifier.fillMaxSize()) {
+ // v hier deinen eigenen Text einsetzen
+ Text("Hallo Max! Das ist meine erste App")
+ }
+ }
 }
 \end{lstlisting}
 
 Glückwunsch – du hast soeben einen vollständigen Zyklus “Code ändern kompilieren installieren ausführen” hinter dich gebracht. Dieser Zyklus ist der Entwickleralltag der kommenden Tage. Mach gleich weiter: Ändere noch etwas anderes – vergrößere die Schrift, wechsle die Farbe. Im nächsten Kapitel lernst du, woher diese “Magie” kommt.
 
-\booksection{Erste Hilfe bei häufigen Fehlermeldungen: die “Notaufnahme” für die ersten zwei Wochen}
+\begin{enumerate}
+  \item Erste Hilfe bei häufigen Fehlermeldungen: die "Notaufnahme" für die ersten zwei Wochen
+\end{enumerate}
 
 Beim Aufsetzen der Umgebung und beim ersten Build wirst du mit hoher Wahrscheinlichkeit auf die folgenden drei Fehler stoßen. Keine Panik – für alle gibt es ein Gegenmittel:
 
@@ -137,3 +139,5 @@ Die erste Zeile einer Fehlermeldung ist am wertvollsten – kopiere sie wortwör
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Fehler in diesem Kapitel gefunden?Melden Sie ihn auf der Errata-Seite— veralteter Pfad, falsche Angabe, unklarer Satz: alles willkommen. Sie erreichen uns auch in der QQ-Gruppe 1074995524.\end{center}

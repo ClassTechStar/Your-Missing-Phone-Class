@@ -1,4 +1,4 @@
-\bookchapter{第一章：你好，我嘅私人電腦}
+\bookchapter{第一章：先認識吓呢部機}
 
 \chapterintro{你嘅手機，其實係你口袋裏最私人嘅超級電腦。佢比當年將人類送上月球嘅電腦強大無數倍，卻安靜咁躺喺你嘅掌心。今日，我哋就嚟好好認識呢位「沉默嘅巨人」。}
 
@@ -24,12 +24,12 @@ CPU係SoC中最核心嘅組件，負責處理絕大多數計算任務。手機CP
   \item \textbf{小核/能效核}：功耗最低，處理輕量級後台任務。待機、聽音樂、接收消息等，幾乎唔費電。
 \end{itemize}
 
-三個等級嘅核心協同工作：系統調度器根據任務負載自動分配——輕量任務交畀小核慳電，重活交畀大核猛做，做完再切返小核。呢個就係點解手機既識流暢打遊戲，又識待機成日。
+三個等級嘅核心協同工作：系統調度器根據任務負載自動分配：輕量任務交畀小核慳電，重活交畀大核猛做，做完再切返小核。呢個就係點解手機既識流暢打遊戲，又識待機成日。
 
 \textbf{各品牌架構特點}：
 
 \begin{itemize}
-  \item \textbf{高通驍龍8 Elite}：採用Oryon自研CPU架構（源自Nuvia收購），2個超級核（4.32GHz）+ 6個性能核（3.53GHz），全部基於台積電第二代3nm製程。徹底告別ARM公版架構，單核同多核性能均實現跨越式提升。GPU為Adreno 830，採用切片架構，圖形性能提升40\%，Hexagon NPU算力約45 TOPS，AI推理性能提升45\%。（註：三星Galaxy定製版頻率更高，超級核可達4.47GHz。）
+  \item \textbf{高通驍龍8 Elite}：採用Oryon自研CPU架構（源自Nuvia收購），2個超級核（4.32GHz）+ 6個性能核（3.53GHz），全部基於台積電第二代3nm製程。徹底告別ARM公版架構，單核同多核性能均實現跨越式提升。GPU為Adreno 830，採用切片架構，圖形性能提升40\%，Hexagon NPU算力約45 TOPS，AI推理性能提升45\%。（註：三星Galaxy定製版頻率更高，超級核可達4.47GHz。）。
   \item \textbf{聯發科天璣9400}：1個超大核（Cortex-X925，3.62GHz）+ 3個性能核（Cortex-X4，3.3GHz）+ 4個能效核（Cortex-A720，2.4GHz），全大核架構延續，台積電第二代3nm製程。GPU為Immortalis-G925（12核），峯值性能提升41\%，光線追蹤性能提升40\%。AI處理器為第八代NPU 890，支援端側大模型運行、端側LoRA訓練同端側影片生成。
   \item \textbf{蘋果A18 Pro}：2個性能核（約4.04GHz）+ 4個能效核（約2.4GHz），台積電第二代3nm製程。6核GPU支援硬件級光線追蹤，16核NPU（約35 TOPS）為端側AI同Apple Intelligence提供強大算力。蘋果自研架構喺單核性能同能效比上依然領先，統一記憶體架構為AI推理提供高帶寬優勢。
   \item \textbf{華為麒麟9020}：搭載於Mate 70系列，採用自研泰山CPU架構，NPU同ISP能力持續增強，支援5.5G同衞星通信，代表國產晶片嘅最新突破。
@@ -126,9 +126,18 @@ HDR（High Dynamic Range）等螢幕同時展現更亮嘅亮部同更暗嘅暗�
 
 \begin{itemize}
   \item \textbf{算法原理}：手機喺撳低快門時，實際拍攝咗多張唔同曝光嘅相（欠曝保留亮部細節、過曝保留暗部細節、正常曝光保留中間調），然後將佢哋合成為一張高動態範圍嘅相。
-  \item \textbf{處理流程}：多幀捕獲 對齊補償（防手震） 曝光融合/色調映射 色彩校正 輸出最終相。
-  \item \textbf{效果優化}：而家手機已經做到「實時HDR」——取景器裏睇到嘅畫面就係HDR處理後嘅效果，所見即所得。蘋果嘅Smart HDR同安卓嘅自動HDR都非常成熟。
 \end{itemize}
+
+\textbf{處理流程}：
+
+\begin{enumerate}
+  \item 多幀捕獲
+  \item 對齊補償（防手震）
+  \item 曝光融合/色調映射
+  \item 色彩校正
+  \item 輸出最終相
+  \item \textbf{效果優化}：而家手機已經做到「實時HDR」：取景器裏睇到嘅畫面就係HDR處理後嘅效果，所見即所得。蘋果嘅Smart HDR同安卓嘅自動HDR都非常成熟。
+\end{enumerate}
 
 \booksubsection{電池同充電：能量之源}
 
@@ -169,7 +178,7 @@ HDR（High Dynamic Range）等螢幕同時展現更亮嘅亮部同更暗嘅暗�
 
 \begin{itemize}
   \item \textbf{OIS（光學防震）}：通過物理移動鏡頭或傳感器嚟抵消手震。鏡頭內部有微型陀螺儀檢測震動方向同幅度，然後驅動馬達反向移動鏡片組。優點係唔損失畫質，缺點係成本高、佔用空間。
-  \item \textbf{EIS（電子防震）}：通過軟件算法裁切同偏移畫面嚟抵消震動。手機錄製稍大嘅畫面範圍，然後根據陀螺儀數據裁切出穩定嘅區域。優點係唔需要額外硬件，缺點係會裁切畫面（視野變細），暗光下可能模糊。
+  \item \textbf{EIS（電子防震）}：通過軟件算法裁切同偏移畫面嚟抵消震動。手機錄製稍大嘅畫面範圍，然後根據陀螺儀數據裁切出穩定嘅區域。優點係唔需要額外硬件。缺點係會裁切畫面（視野變細），暗光下可能模糊。
   \item \textbf{實際選擇}：影相優先睇OIS，錄像兩者結合效果最好。而家好多旗艦手機支援「Sensor-Shift」傳感器位移防震，比傳統鏡頭防震效果更好。
 \end{itemize}
 
@@ -231,7 +240,7 @@ HDR（High Dynamic Range）等螢幕同時展現更亮嘅亮部同更暗嘅暗�
 硬件係身體，作業系統係靈魂。三大系統各有特色：
 
 \begin{itemize}
-  \item \textbf{安卓}：似開源社區，手機廠商可以深度定製，選擇多。你可以換主題、裝第三方應用商店、折騰各種玩法。但都因為開放，碎片化嚴重，唔同品牌體驗差異大。
+  \item \textbf{安卓}：似開源社區。手機廠商可以深度定製，選擇多。你可以換主題、裝第三方應用商店、折騰各種玩法。但都因為開放，碎片化嚴重，唔同品牌體驗差異大。
   \item \textbf{iOS}：似精心打理嘅花園，蘋果軟硬件一手抓，體驗統一流暢。應用質量高，私隱保護好，但自由度低，好多事要按蘋果嘅規矩嚟。
   \item \textbf{鴻蒙}：華為嘅新物種，主打分佈式能力，可以等唔同設備無縫協同。後面我哋會專門講。
 \end{itemize}
@@ -284,7 +293,7 @@ HDR（High Dynamic Range）等螢幕同時展現更亮嘅亮部同更暗嘅暗�
 \booksubsection{主流品牌產品系列：}
 
 \begin{itemize}
-  \item \textbf{蘋果}：iPhone（標準版）/ iPhone Plus（大螢幕版）/ iPhone Pro（專業版）/ iPhone Pro Max（大螢幕專業版）/ iPhone SE（平價版）/ iPhone 16e（平價AI版，搭載A18晶片同蘋果自研C1基帶）。2026年iPhone 17系列全面搭載A19 Pro晶片，AI能力進一步提升。
+  \item \textbf{蘋果}：iPhone（標準版）/ iPhone Plus（大螢幕版）/ iPhone Pro（專業版）/ iPhone Pro Max（大螢幕專業版）/ iPhone SE（平價版）/ iPhone 16e（平價AI版，搭載A18晶片同蘋果自研C1基帶）。2026年iPhone 17系列全面搭載A19 Pro晶片，AI能力進一步提升
   \item \textbf{華為}：Mate系列（商務旗艦）/ P/Pura系列（影像旗艦）/ Mate X系列（摺疊旗艦）/ nova系列（年輕中端）/ 暢享系列（入門）
   \item \textbf{小米}：小米數字系列（旗艦）/ 小米MIX（探索旗艦/摺疊）/ Redmi K系列（性能旗艦）/ Redmi Note系列（中端）/ Redmi數字系列（入門）
   \item \textbf{OPPO}：Find X系列（旗艦）/ Reno系列（中端）/ A系列（入門）/ 一加數字系列（性能旗艦）
@@ -365,3 +374,17 @@ HDR（High Dynamic Range）等螢幕同時展現更亮嘅亮部同更暗嘅暗�
 喺 [設定] 入面，睇下可唔可以揾到處理器型號、記憶體（RAM）同機身存儲（ROM）嘅具體大小。對你手機嘅能力有個數。安卓用戶可以下載「安兔兔」或「DevCheck」查看詳細硬件資訊。
 
 \end{tcbpractice}
+
+\begin{tcbsummary}{本章小結}
+\begin{itemize}
+  \item SoC = CPU + GPU + NPU + ISP + 基帶等模組嘅集成
+  \item CPU 大小核協同工作：性能同續航兼顧
+  \item 螢幕 OLED/LCD、刷新率、HDR 嘅差異
+  \item 影像系統核心：感光元件尺寸 > 像素數
+  \item 插口演進：Micro USB Lightning USB-C 統一
+  \item 5G-A 帶嚟「通感一體」新能力
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}呢一章有錯？去勘誤頁講（路徑過時、事實唔啱、講唔明，都歡迎講），或者加 QQ 群 1074995524。本頁路徑版本見章首錨點。\end{center}

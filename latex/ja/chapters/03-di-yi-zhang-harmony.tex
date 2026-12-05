@@ -12,7 +12,7 @@ HarmonyOSの核心理念は「万物互聯」。従来のオペレーティン�
 
 \booksubsection{二、HarmonyOS 4.3：AOSPベースの成熟バージョン}
 
-HarmonyOS 4.3は現在Huaweiスマートフォンに広くデプロイされているバージョンだ。説明が必要なのは、HarmonyOS 4.3はAndroidオープンソースプロジェクト（AOSP）のコードフレームワークと互換性があるため、Androidアプリを完全に互換実行できる——Huaweiアプリマーケットでダウンロードする大部分のアプリは本質的に依然としてAndroidアプリで、HarmonyOSの互換レイヤーを通じて実行されている。しかしHarmonyOS 4.3は単なるAndroidの皮ではなく、AOSPをベースにHuawei自社開発の分散能力、方舟エンジンなどの技術を大量に追加している。
+HarmonyOS 4.3は現在Huaweiスマートフォンに広くデプロイされているバージョンだ。説明が必要なのは、HarmonyOS 4.3はAndroidオープンソースプロジェクト（AOSP）のコードフレームワークと互換性があるため、Androidアプリを完全に互換実行できる，Huaweiアプリマーケットでダウンロードする大部分のアプリは本質的に依然としてAndroidアプリで、HarmonyOSの互換レイヤーを通じて実行されている。しかしHarmonyOS 4.3は単なるAndroidの皮ではなく、AOSPをベースにHuawei自社開発の分散能力、方舟エンジンなどの技術を大量に追加している。
 
 \subsubsection*{コア特性：}
 
@@ -36,7 +36,7 @@ HarmonyOS 4.3は現在Huaweiスマートフォンに広くデプロイされて�
 
 \booksubsection{三、HarmonyOS NEXT（HarmonyOS 6）：Huawei自主オペレーティングシステムの真の起点}
 
-HarmonyOS NEXT（HarmonyOS NEXT 5.0）はHarmonyOS 4.3とは根本的に異なる——Huawei自社開発のHarmonyOSマイクロカーネルを採用し、LinuxカーネルとAOSPコードに依存せず、\textbf{Androidアプリを直接サポートしない}。これはHarmonyOSが「Android互換の過渡形態」から「完全に独立したオペレーティングシステム」へ正式に移行する重要な一歩だ。
+HarmonyOS NEXT（HarmonyOS NEXT 5.0）はHarmonyOS 4.3とは根本的に異なる，Huawei自社開発のHarmonyOSマイクロカーネルを採用し、LinuxカーネルとAOSPコードに依存せず、\textbf{Androidアプリを直接サポートしない}。これはHarmonyOSが「Android互換の過渡形態」から「完、全に独立したオペレーティングシステム」へ正式に移行する重要な一歩だ。
 
 \subsubsection*{重大な変革：}
 
@@ -44,7 +44,7 @@ HarmonyOS NEXT（HarmonyOS NEXT 5.0）はHarmonyOS 4.3とは根本的に異な�
   \item \textbf{完全自主カーネル}：HarmonyOS NEXTはHuawei自社開発のカーネルを使用し、AOSPコードを一切含まない。システムはより簡素で、より安全で、より効率的。
   \item \textbf{Androidアプリ非サポート}：これが最大の変化。HarmonyOS NEXTはネイティブHarmonyOSアプリしか実行できず、APKファイルのインストールと実行は不可。アップグレード前に常用アプリにHarmonyOSネイティブ版があるか確認すること。
   \item \textbf{ネイティブアプリエコシステム}：Huaweiは開発者がアプリをHarmonyOSネイティブプラットフォームに移行することを全力で推進。現在WeChat、Alipay、Taobaoなどの主流アプリはHarmonyOSネイティブ版をリリース済みだが、一部のニッチアプリはまだ適応されていない可能性がある。
-  \item \textbf{星盾セキュリティアーキテクチャ}：全く新しいセキュリティ体系で、ハードウェアからソフトウェアまでの全リンク保護。より細粒度の権限制御をサポート、例えば「あいまい測位」——アプリはあなたの大体の位置しか分からず、正確な位置は分からない。
+  \item \textbf{星盾セキュリティアーキテクチャ}：全く新しいセキュリティ体系で、ハードウェアからソフトウェアまでの全リンク保護。より細粒度の権限制御をサポート、例えば「あいまい測位」，アプリはあなたの大体の位置しか分からず、正確な位置は分からない。
   \item \textbf{AI深融合}：システムレベルのAI能力で、単なる特定のアプリにAIがあるのではない。例えばAI字幕は動画をリアルタイム翻訳し、AI切り抜きは主体をスマート認識。
   \item \textbf{デバイス間シームレス移行}：さらに進んだ分散能力。アプリ状態はデバイス間でシームレスに切り替えられ、スマートフォンで編集したドキュメントがパソコンの前に来ると自動的にパソコンで開く。
   \item \textbf{元サービス}：インストール不要で使用可能な軽量サービス。例えばQRコードをスキャンして直接特定機能を開き、アプリを先にダウンロードする必要がない。
@@ -106,3 +106,15 @@ HarmonyOSシステムは絶えず更新反復されており、バージョン�
 \end{enumerate}
 
 \end{tcbpractice}
+
+\begin{tcbsummary}{この章のまとめ}
+\begin{itemize}
+  \item HarmonyOS＝分散型OS、設計段階から複数デバイスを考慮
+  \item HarmonyOS 4.3はAOSP互換、Androidアプリが動く
+  \item HarmonyOS NEXTは完全に独自、Androidアプリは非対応
+  \item アップグレード前に常用アプリのネイティブ版の有無を必ず確認
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}この章に誤りがありましたら、勘誤ページへ（古いパス、違う事実、読みにくい表現、すべて歓迎）。QQ グループ 1074995524 でも報告できます。\end{center}

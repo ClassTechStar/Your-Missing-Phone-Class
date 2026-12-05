@@ -19,13 +19,13 @@ Anteprima SwiftUI + debugger & Vedere in tempo reale l'interfaccia e la gerarchi
 \begin{center}\small\color{gray}I tre strumenti del debug\end{center}
 
 \begin{tcbinfo}{Consiglio: come leggere un crash?}
-Quando Swift crasha, la console stampa “Fatal error” con la causa e Xcode si ferma sulla riga incriminata evidenziandola. I crash passati su dispositivo reale si consultano in Xcode Window Organizer Crashes (serve un account a pagamento). Cerca prima di tutto “la prima frase della causa dell'errore + swiftui”: solo una domanda precisa produce una risposta precisa.
+Quando Swift crasha, la console stampa “Fatal error” con la causa e Xcode si ferma sulla riga incriminata evidenziandola. I crash passati su dispositivo reale si consultano in Xcode Window Organizer Crashes (serve un account a pagamento). Cerca prima di tutto “la prima frase della causa dell'errore + swiftui”. Solo una domanda precisa produce una risposta precisa.
 
 \end{tcbinfo}
 
 \booksection{I test: l'assicurazione del codice}
 
-I test a mano non sono affidabili — correggi una funzione e un'altra si rompe senza farsi notare. I test sono la “pillola dei rimpianti” e il “giubbotto antiproiettile”. Su iOS si usa il framework XCTest, in due varianti:
+I test a mano non sono affidabili, correggi una funzione e un'altra si rompe senza farsi notare. I test sono la “pillola dei rimpianti” e il “giubbotto antiproiettile”. Su iOS si usa il framework XCTest, in due varianti:
 
 \begin{center}
 \begin{tabularx}{\linewidth}{|X|X|X|X|}
@@ -46,21 +46,21 @@ import XCTest
 
 // Estrai la logica tipo "stringa importo in numero" in una funzione pura
 func parseAmount(_ input: String) -> Double? {
-    guard let v = Double(input.trimmingCharacters(in: .whitespaces)),
-          v > 0 else { return nil }
-    return v
+ guard let v = Double(input.trimmingCharacters(in: .whitespaces)),
+ v > 0 else { return nil }
+ return v
 }
 
 final class AmountTests: XCTestCase {
-    func testEmptyInputReturnsNil() {
-        XCTAssertNil(parseAmount(""))
-    }
-    func testNegativeReturnsNil() {
-        XCTAssertNil(parseAmount("-5"))
-    }
-    func testNormalValueParses() {
-        XCTAssertEqual(parseAmount("12.5"), 12.5)
-    }
+ func testEmptyInputReturnsNil() {
+ XCTAssertNil(parseAmount(""))
+ }
+ func testNegativeReturnsNil() {
+ XCTAssertNil(parseAmount("-5"))
+ }
+ func testNormalValueParses() {
+ XCTAssertEqual(parseAmount("12.5"), 12.5)
+ }
 }
 \end{lstlisting}
 
@@ -68,7 +68,7 @@ Eseguire i test: CmdU. Quando è tutto verde puoi modificare il codice con seren
 
 \booksection{Firma e pacchetto: mettere il “sigillo” all'app}
 
-Ogni app iOS deve essere firmata per poter essere installata — prova che “questo pacchetto viene da te e non è stato manomesso”. I rapporti di gerarchia:
+Ogni app iOS deve essere firmata per poter essere installata, prova che “questo pacchetto viene da te e non è stato manomesso”. I rapporti di gerarchia:
 
 \begin{itemize}
   \item Fase di apprendimento: Apple ID gratuito + firma automatica di Xcode (Personal Team), funziona su dispositivo reale ma va rinnovata ogni 7 giorni;
@@ -99,24 +99,28 @@ Pubblicato
 
 \begin{itemize}
   \item Registrazione: developer.apple.com, account personale 99 dollari/anno;
-  \item Materiali: icona (1024×1024, senza angoli arrotondati — li taglia Apple), screenshot (per le varie dimensioni di iPhone), descrizione, link all'informativa sulla privacy;
-  \item Questionario sulla privacy: dichiara con onestà quali dati raccogli — un registro delle spese senza rete può dichiarare "nessun dato raccolto";
-  \item Revisione: alla prima sottomissione l'attesa è spesso di 1-7 giorni; se vieni respinto, correggi punto per punto secondo le "note di revisione" — le motivazioni del rifiuto di Apple sono di solito scritte in modo molto specifico, basta metterle in pratica;
-  \item TestFlight: prima della pubblicazione, manda la versione di prova agli amici per il beta testing (fino a 10000 persone), raccogli un giro di feedback e poi sottometti ufficialmente: tutto da professionisti.
+  \item Materiali: icona (1024×1024, senza angoli arrotondati, li taglia Apple), screenshot (per le varie dimensioni di iPhone), descrizione, link all'informativa sulla privacy;
+  \item Questionario sulla privacy: dichiara con onestà quali dati raccogli, un registro delle spese senza rete può dichiarare "nessun dato raccolto";
+  \item Revisione: alla prima sottomissione l'attesa è spesso di 1-7 giorni; se vieni respinto, correggi punto per punto secondo le "note di revisione", le motivazioni del rifiuto di Apple sono di solito scritte in modo molto specifico, basta metterle in pratica;
+  \item TestFlight: prima della pubblicazione, manda la versione di prova agli amici per il beta testing (fino a 10000 persone), raccogli un giro di feedback e poi sottometti ufficialmente: tutto da professionisti
 \end{itemize}
 
-\booksection{Come fare i materiali dello store: la prima impressione vale i download}
+\begin{enumerate}
+  \item Come fare i materiali dello store: la prima impressione vale i download
+\end{enumerate}
 
 La pagina dello store è la vetrina che l'utente vede mentre “gira per i negozi”. Tre materiali decidono la prima impressione:
 
 \begin{itemize}
   \item Icona: 1024×1024, non improvvisare con uno screenshot. Se non hai competenze di design, genera una forma essenziale con uno strumento di IA: è valida solo se, ridotta sul desktop, resta riconoscibile a colpo d'occhio;
   \item Screenshot: almeno 2 set (per le dimensioni principali di iPhone), che mostrino le scene funzionali più importanti; a ognuno una frase in parole semplici ("Registra una voce in un secondo" vale dieci volte "Efficiente soluzione di contabilità");
-  \item Descrizione: la prima frase chiarisca "cos'è + per chi è", senza accumulare "il più professionale, il più potente" — la sincerità funziona meglio dell'esagerazione.
+  \item Descrizione: la prima frase chiarisca "cos'è + per chi è", senza accumulare "il più professionale, il più potente" — la sincerità funziona meglio dell'esagerazione
 \end{itemize}
 
 \begin{tcbpractice}{Mettiti alla prova: "consegna" una volta il registro delle spese}
-\booksection{Segnalazione dei crash e piccola lista per l'ottimizzazione delle prestazioni}
+\begin{enumerate}
+  \item Segnalazione dei crash e piccola lista per l'ottimizzazione delle prestazioni
+\end{enumerate}
 
 Prima di portare l'app sullo store, queste due cose meritano mezz'ora ciascuna:
 
@@ -128,9 +132,9 @@ Se non crasha nei tuoi test, non significa che non crashi sul telefono dell'uten
 
 \begin{enumerate}
   \item Per gli elenchi usa LazyVStack / List: non impaginare liste lunghe con un normale VStack — il caricamento pigro è la prima lezione di prestazioni;
-  \item Non imporre le immagini originali: usa AsyncImage (immagini remote) e la cache di sistema — un originale da 5MB basta a bloccare i modelli più datati;
+  \item Non imporre le immagini originali: usa AsyncImage (immagini remote) e la cache di sistema: un originale da 5MB basta a bloccare i modelli più datati;
   \item Niente lavori pesanti sul thread principale: rete e file grandi passano per async/await;
-  \item Misura con Instruments: il profiler incluso in Xcode (Time Profiler, controllo delle perdite di memoria) — prima misura, poi ottimizza, non fidarti delle sensazioni.
+  \item Misura con Instruments: il profiler incluso in Xcode (Time Profiler, controllo delle perdite di memoria), prima misura, poi ottimizza, non fidarti delle sensazioni
 \end{enumerate}
 
 (1) Aggiungi 3 test unitari alla logica di parseAmount e simili (verdi con CmdU); (2) con un breakpoint cattura con le tue mani un crash provocato da te e risolvilo; (3) crea un pacchetto con Product Archive e usa TestFlight per invitare gli amici al beta testing; (4) se hai energie in più, registrati come sviluppatore e sottometti davvero il registro delle spese allo store. I primi tre passi si possono completare stasera.
@@ -147,3 +151,5 @@ Se non crasha nei tuoi test, non significa che non crashi sul telefono dell'uten
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Trovato un errore in questo capitolo?Segnalalo sulla pagina delle correzioni— percorso superato, fatto impreciso, frase poco chiara: tutto benvenuto. Puoi anche scrivere nel gruppo QQ 1074995524.\end{center}

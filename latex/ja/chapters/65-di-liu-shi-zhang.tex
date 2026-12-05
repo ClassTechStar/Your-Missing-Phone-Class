@@ -1,10 +1,10 @@
 \bookchapter{第六十章：開発環境を整える——Xcodeと最初のプロジェクト}
 
-\chapterintro{仕事をうまくやるには、まず道具をととのえること。この章では「キッチン」を整えます：Xcodeを入れて、シミュレータを動かして、人生初のiOSプロジェクトを作り、さらにプロジェクトの構造をばらして丸ごと理解します。環境が整えば、自分が書いたコードが「押せるボタン」になる瞬間に初めて出会えます——この瞬間を一生覚えている人は多いものです。}
+\chapterintro{仕事をうまくやるには、まず道具をととのえること。この章では「キッチン」を整えます：Xcodeを入れて、シミュレータを動かして、人生初のiOSプロジェクトを作り、さらにプロジェクトの構造をばらして丸ごと理解します。環境が整えば、自分が書いたコードが「押せるボタン」になる瞬間に初めて出会えます，この瞬間を一生覚えている人は多いものです。}
 
 \booksection{Macを1台用意する}
 
-まずハードルの話：iOS開発はmacOS上で行う必要があります。Macを持っていない場合、選択肢は3つ。1台買う（中古のMac miniやMacBook Airでも十分）、短期だけクラウドMacを借りる、あるいは先に第8編『Android開発実践編』（WindowsでOK）を読む——この3つです。
+まずハードルの話：iOS開発はmacOS上で行う必要があります。Macを持っていない場合、選択肢は3つ。1台買う（中古のMac miniやMacBook Airでも十分）、短期だけクラウドMacを借りる、あるいは先に第8編『Android開発実践編』（WindowsでOK）を読む，この3つです。
 
 \begin{center}
 \begin{tabularx}{\linewidth}{|X|X|X|}
@@ -31,13 +31,13 @@ iPadの無料アプリSwift Playgroundsなら、MacなしでSwiftの基礎が学
 XcodeはApple公式の統合開発環境で、無料です。3ステップで入れましょう：
 
 \begin{enumerate}
-  \item MacでApp Storeを開き、「Xcode」と検索してインストールをクリック——数GBあるので、ネットが快適な時間帯を選びましょう。
+  \item MacでApp Storeを開き、「Xcode」と検索してインストールをクリック：数GBあるので、ネットが快適な時間帯を選びましょう。
   \item インストール後の初回起動で規約に同意し、必要なコンポーネントを入れます（自動で完了します）。
-  \item メニューのXcode Settings Locationsで、Command Line Toolsが選択されているか確認します——コマンドラインツールは、多くのスクリプトやサードパーティツールの前提になるものです。
+  \item メニューのXcode Settings Locationsで、Command Line Toolsが選択されているか確認します，コマンドラインツールは、多くのスクリプトやサードパーティツールの前提になるものです。
 \end{enumerate}
 
 \begin{tcbwarn}{注意：バージョンとOSの「組み合わせゲーム」}
-新しいXcodeはたいてい最新のmacOSを求め、古いMacは古いバージョンで止まってしまいます。App Storeに公開するとき、Appleは比較的新しいXcodeでのビルドを求めます（たいてい猶予期間はあります）。だからOSの更新はサボらないでください——iOS開発者は「最新版を追いかける」のがいちばん勤勉な集団なのです。
+新しいXcodeはたいてい最新のmacOSを求め、古いMacは古いバージョンで止まってしまいます。App Storeに公開するとき、Appleは比較的新しいXcodeでのビルドを求めます（たいてい猶予期間はあります）。だからOSの更新はサボらないでください，iOS開発者は「最新版を追いかける」のがいちばん勤勉な集団なのです。
 
 \end{tcbwarn}
 
@@ -61,25 +61,23 @@ Language & Swift & 説明は不要でしょう \tabularnewline
 
 \begin{center}\small\color{gray}プロジェクト作成で入力する5つの項目\end{center}
 
-Createを押すと、Xcodeはそのまま実行できるプロジェクトを生成します。左上でシミュレータを1台選び（たとえばiPhone 17）、>を押して実行——数秒後、シミュレータの画面に「Hello, world!」と書かれたウィンドウが現れます。あなたの初めてのiOSアプリが誕生した瞬間です。
+Createを押すと、Xcodeはそのまま実行できるプロジェクトを生成します。左上でシミュレータを1台選び（たとえばiPhone 17）、>を押して実行，数秒後、シミュレータの画面に「Hello, world!」と書かれたウィンドウが現れます。あなたの初めてのiOSアプリが誕生した瞬間です。
 
 \booksection{プロジェクト構造の分解：ファイルごとの役割}
 
 左側はプロジェクトナビゲータです。初心者がまず知っておけばいいのはこのくらい：
 
 \begin{center}
-\includegraphics[width=0.92\linewidth]{figures/fig-di-liu-shi-zhang-1}
+\includegraphics[width=0.92\linewidth]{figures/fig-di-liu-shi-zhang-1.pdf}
 \\[2pt]\small 図2：初心者が必ず知りたいXcodeのプロジェクト構造
 \end{center}
 
 \begin{itemize}
   \item MyFirstAppApp.swift：プログラムの入口。SwiftUIではわずか数行——「起動して、メイン画面を表示する」だけです。
   \item ContentView.swift：メイン画面のビュー。いまあなたが見ているものは、ぜんぶここにあります。
-  \item Assets.xcassets：リソースの倉庫——アイコン·画像·色はここに置きます。
+  \item Assets.xcassets：リソースの倉庫：アイコン·画像·色はここに置きます。
   \item Targetの設定：左側の青いプロジェクトアイコンをクリックして入ります。バージョン番号、対応最低iOSバージョン、署名はぜんぶここにあります。アプリの表示名やアイコンもここで設定します。
 \end{itemize}
-
-\booksection{実機デバッグ：アプリをあなたのiPhoneに入れる}
 
 \booksection{Xcodeの時短テクニック：初心者に効く「ショートカット裏ワザ」5選}
 
@@ -101,7 +99,7 @@ Createを押すと、Xcodeはそのまま実行できるプロジェクトを生
 
 \begin{center}\small\color{gray}Xcodeのよく使うショートカット（初心者の基本5選）\end{center}
 
-さらに2つの隠れた特典：シミュレータの複数起動（iPhoneとiPadを同時に動かしてレイアウトを比較）と、コードスニペット庫（よく使う数行を右側のSnippetsパネルにドラッグしておけば、次からワンクリックで挿入）——効率化ツールはまず使ってみると、手感は自然についてきます。
+さらに2つの隠れた特典：シミュレータの複数起動（iPhoneとiPadを同時に動かしてレイアウトを比較）と、コードスニペット庫（よく使う数行を右側のSnippetsパネルにドラッグしておけば、次からワンクリックで挿入），効率化ツールはまず使ってみると、手感は自然についてきます。
 
 \booksection{実機デバッグ：アプリをあなたのiPhoneに入れる}
 
@@ -121,9 +119,7 @@ Createを押すと、Xcodeはそのまま実行できるプロジェクトを生
 
 \booksection{さっそく試す＋よくあるエラーの応急処置}
 
-\booksection{さっそく試す＋よくあるエラーの応急処置}
-
-ContentView.swiftを開いて、Text(“Hello, world!”)の中の文字を自分の名前に変え、CmdRでもう一度実行——数秒後、シミュレータに自分の名前が表示されます。おめでとうございます。「コードを直す ビルド インストール 実行」という、最初の完全なサイクルを終えました。
+ContentView.swiftを開いて、Text(“Hello, world!”)の中の文字を自分の名前に変え、CmdRでもう一度実行：数秒後、シミュレータに自分の名前が表示されます。おめでとうございます。「コードを直す ビルド インストール 実行」という、最初の完全なサイクルを終えました。
 
 \begin{center}
 \begin{tabularx}{\linewidth}{|X|X|X|}
@@ -155,3 +151,5 @@ Xcodeのダウンロードが遅い／インストールできない & App Store
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}この章に誤りがありましたら、勘誤ページへ（古いパス、違う事実、読みにくい表現、すべて歓迎）。QQ グループ 1074995524 でも報告できます。\end{center}

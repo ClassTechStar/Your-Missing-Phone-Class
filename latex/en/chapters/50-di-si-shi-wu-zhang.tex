@@ -1,35 +1,35 @@
-\bookchapter{Chapter 45: Quality Assurance — Making AI-Written Code Reliable}
+\bookchapter{Chapter 45: AI Wrote It, Now Make It Work}
 
-\chapterintro{AI-written code has a telltale trait: it usually 'looks right' — tidy variable names, thorough comments, clear logic. But 'looking right' is not the same as 'being right.' Hidden problems in AI code are often harder to catch than in hand-written code, precisely because its surface quality is so high that it lulls you into lowering your guard. This chapter shows you how to build an effective quality assurance system for AI code — three lines of defense (testing, review, and version control) to turn 'looks right' into 'is right.'}
+\chapterintro{AI-written code has a telltale trait: it usually 'looks right' — tidy variable names, thorough comments, clear logic. But 'looking right' is not the same as 'being right.' Hidden problems in AI code are often harder to catch than in hand-written code, precisely because its surface quality is so high that it lulls you into lowering your guard. This chapter shows you how to build an effective quality assurance system for AI code, three lines of defense (testing, review, and version control) to turn 'looks right' into 'is right.'}
 
 \booksection{Test-Driven: Have the AI Write the Tests}
 
-Testing is the first line of defense for quality in AI coding. The good news: having the AI write tests is easier and more reliable than having it write feature code — because a test's expected behavior is well defined, it rarely produces code that 'looks right but isn't.'
+Testing is the first line of defense for quality in AI coding. The good news: having the AI write tests is easier and more reliable than having it write feature code, because a test's expected behavior is well defined, it rarely produces code that 'looks right but isn't.'
 
-The test-driven AI coding flow: first have the AI write the feature code; once the basic functionality passes, immediately have it write test cases. The test cases should cover the normal path, boundary cases, and error cases. Then have the AI fix the feature code based on the test feedback. The beauty of this flow: once the tests are written, they become a standing verification tool — any later change can be checked by running the tests to confirm no regressions slipped in.
+The test-driven AI coding flow: first have the AI write the feature code; once the basic functionality passes, immediately have it write test cases. The test cases should cover the normal path, boundary cases, and error cases. After that, have the AI fix the feature code based on the test feedback. The beauty of this flow: once the tests are written, they become a standing verification tool: any later change can be checked by running the tests to confirm no regressions slipped in.
 
 \begin{lstlisting}
 Write unit tests for the calculate_discount function.
 The test cases should cover:
 1. Happy path:
-   - 100-yuan item at 20% off -> 80
-   - 200-yuan item at 50% off -> 100
+ - 100-yuan item at 20% off -> 80
+ - 200-yuan item at 50% off -> 100
 2. Edge cases:
-   - 0-yuan item at 20% off -> 0
-   - 100-yuan item at 0% off -> 100 (no discount)
-   - 100-yuan item at 10% off -> 100 (full price)
+ - 0-yuan item at 20% off -> 0
+ - 100-yuan item at 0% off -> 100 (no discount)
+ - 100-yuan item at 10% off -> 100 (full price)
 3. Error cases:
-   - negative price -> should throw an error
-   - discount rate > 1 -> should throw an error
-   - non-numeric input -> should throw an error
+ - negative price -> should throw an error
+ - discount rate > 1 -> should throw an error
+ - non-numeric input -> should throw an error
 Use the Vitest framework and give the complete test file.
 \end{lstlisting}
 
-Notice what makes this instruction work: it explicitly lists the three categories of test cases (normal, boundary, and error), leaving the AI no room to 'test selectively.' Sometimes an AI will write only happy-path tests to 'get it done fast' — spelling out every category prevents that.
+Notice what makes this instruction work: it explicitly lists the three categories of test cases (normal, boundary, and error), leaving the AI no room to 'test selectively.' Sometimes an AI will write only happy-path tests to 'get it done fast', spelling out every category prevents that.
 
 \booksection{Code Review Techniques}
 
-Even with test coverage, you still need to review the AI's code yourself. Code review does not mean reading line by line — that is too slow and too dependent on your own coding skill. Effective AI code review focuses on these key dimensions:
+Even with test coverage, you still need to review the AI's code yourself. Code review does not mean reading line by line, that is too slow and too dependent on your own coding skill. Effective AI code review focuses on these key dimensions:
 
 \begin{center}
 \begin{tabularx}{\linewidth}{|X|X|X|}
@@ -47,7 +47,7 @@ Dependency management & Whether the dependencies brought in are actually needed 
 
 \begin{center}\small\color{gray}Key dimensions for reviewing AI code\end{center}
 
-When reviewing, you don't have to check everything one by one yourself — you can have the AI do the first pass. An instruction like: “Please review this code for security, error handling, and performance, and point out potential issues.” AI's self-review ability keeps improving; it can't fully replace human review, but it helps you filter out most of the obvious problems.
+When reviewing, you don't have to check everything one by one yourself, you can have the AI do the first pass. An instruction like: “Please review this code for security, error handling, and performance, and point out potential issues.” AI's self-review ability keeps improving; it can't fully replace human review, but it helps you filter out most of the obvious problems.
 
 \booksection{III. Version Control: Git's Role in AI Coding}
 
@@ -70,11 +70,11 @@ A few pitfalls show up again and again in AI coding, and almost every beginner s
 
 \booksubsection{Pitfall One: The Trust Trap}
 
-“Code written by AI looks so professional — it must be fine, right?” This is the most dangerous trap. AI-generated code is very tidy on the surface — proper naming, complete comments, clear structure — and that “surface polish” makes people lower their guard. But a tidy surface doesn't mean the logic is correct. The antidote: always verify through testing, never judge by “does it look right.”
+“Code written by AI looks so professional, it must be fine, right?” This is the most dangerous trap. AI-generated code is very tidy on the surface: proper naming, complete comments, clear structure: and that “surface polish” makes people lower their guard. But a tidy surface doesn't mean the logic is correct. The antidote: always verify through testing, never judge by “does it look right.”
 
 \booksubsection{Pitfall Two: The Bloat Trap}
 
-“Since AI can write my code, why not make the features more complete?” That leads to code bloat. AI is great at “giving extra”: ask it for a login page and it hands you a full user management system. Extra features don't just add complexity — they raise the odds of bugs too. The antidote: strictly follow the Simplicity First principle and tell the AI explicitly to “build only this feature, add nothing extra.”
+“Since AI can write my code, why not make the features more complete?” That leads to code bloat. AI is great at “giving extra”: ask it for a login page and it hands you a full user management system. Extra features don't just add complexity: they raise the odds of bugs too. The antidote: strictly follow the Simplicity First principle and tell the AI explicitly to “build only this feature, add nothing extra.”
 
 \booksubsection{Pitfall Three: The Understanding Trap}
 
@@ -82,10 +82,10 @@ A few pitfalls show up again and again in AI coding, and almost every beginner s
 
 \booksubsection{Pitfall Four: The Context Trap}
 
-“I said this earlier in the conversation — the AI should still remember, right?” It very likely doesn't. As conversations get longer or you start new sessions, the AI loses earlier context. If a key constraint isn't written into the project memory file, it will very likely be ignored in later changes. The antidote: write key constraints into the project memory file instead of relying on conversational memory.
+“I said this earlier in the conversation, the AI should still remember, right?” It very likely doesn't. As conversations get longer or you start new sessions, the AI loses earlier context. If a key constraint isn't written into the project memory file, it will very likely be ignored in later changes on the project. The antidote is simple: write the key constraints into the project memory file.
 
 \begin{tcbwarn}{The Four Traps at a Glance}
-Trust trap — don't trust “it looks right”; Bloat trap — AI loves to “give extra”; Understanding trap — vague requirements make it “guess”; Context trap — conversational memory “forgets.” The matching antidotes: verify with tests, cut the extras, give full details, write to the memory file.
+Trust trap, don't trust “it looks right”; Bloat trap — AI loves to “give extra”; Understanding trap, vague requirements make it “guess”; Context trap — conversational memory “forgets.” The matching antidotes: verify with tests, cut the extras, give full details, write to the memory file.
 
 \end{tcbwarn}
 
@@ -96,7 +96,7 @@ If you've already started Project One (the tool site): (1) have the AI write the
 
 \begin{tcbsummary}{Chapter Summary}
 \begin{itemize}
-  \item AI code that "looks right" $\neq$ "is right" — when the surface looks too good, it's easy to lower your guard
+  \item AI code that "looks right" $\neq$ "is right": when the surface looks too good, it's easy to lower your guard
   \item Have the AI write tests: explicitly list the three case types (normal / boundary / error) to prevent "selective testing"
   \item Five review dimensions: security, error handling, performance, maintainability, dependency management
   \item Git is your "undo button": commit often, move in small steps, isolate with branches, check the diff often
@@ -104,3 +104,5 @@ If you've already started Project One (the tool site): (1) have the AI write the
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Found an error in this chapter?Report it on the errata page— outdated path, wrong fact, unclear wording, all welcome. You can also reach us on QQ group 1074995524.\end{center}

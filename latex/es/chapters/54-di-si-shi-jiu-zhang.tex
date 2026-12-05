@@ -10,7 +10,7 @@ Android Studio es el entorno de desarrollo integrado (IDE) oficial de Google: gr
   \item Abre la web oficial developer.android.com/studio y descarga la última versión estable (en agosto de 2026, la posterior a Narwhal; hay para Windows/Mac/Linux);
   \item Ejecuta el instalador y dale a "Siguiente" todo el camino: el asistente incluye automáticamente el Android SDK y los componentes del emulador;
   \item Al arrancar por primera vez, descarga los componentes del SDK como te pida el programa (con las casillas por defecto basta; puede llevar unos minutos y varios GB de espacio);
-  \item Al terminar verás la pantalla de bienvenida. Enhorabuena: la "cocina" ya está montada.
+  \item Al terminar verás la pantalla de bienvenida. Enhorabuena: la "cocina" ya está montada
 \end{enumerate}
 
 \begin{tcbwarn}{Atención: ten claros los requisitos de hardware}
@@ -59,19 +59,21 @@ Un dispositivo real es siempre el entorno de pruebas más auténtico: el tacto d
   \item En el móvil, abre [Ajustes] [Acerca del teléfono] y toca 7 veces seguidas el "Número de compilación" para activar las "Opciones de desarrollador";
   \item En [Opciones de desarrollador], activa la Depuración por USB;
   \item Conecta el móvil al ordenador con un cable de datos y, en la ventana emergente del móvil, elige "Permitir depuración por USB";
-  \item Vuelve a Android Studio: tu móvil aparecerá en el desplegable de dispositivos de la barra de herramientas. Pulsa Run.
+  \item Vuelve a Android Studio: tu móvil aparecerá en el desplegable de dispositivos de la barra de herramientas. Pulsa Run
 \end{enumerate}
 
 \textbf{Aviso para esquivar problemas: no dejes la Depuración por USB siempre activada}\par
 
 La Depuración por USB equivale a abrir una “puerta trasera” en el móvil. Cuando cargues en lugares públicos o te conectes a ordenadores poco fiables, desactívala sin falta para que nadie pueda leer tus datos a través de ella. Apágala cada vez que termines de desarrollar; hazlo costumbre.
 
-\booksection{Desmontar la estructura del proyecto: para qué sirve cada archivo}
+\begin{enumerate}
+  \item Desmontar la estructura del proyecto: para qué sirve cada archivo
+\end{enumerate}
 
 La primera vez que abras el proyecto, el árbol de archivos de la izquierda puede marearte. Tranquilo: en el día a día, el 90 \% de tu tiempo lo pasarás solo con estos:
 
 \begin{center}
-\includegraphics[width=0.92\linewidth]{figures/fig-di-si-shi-jiu-zhang-1}
+\includegraphics[width=0.92\linewidth]{figures/fig-di-si-shi-jiu-zhang-1.pdf}
 \\[2pt]\small Figura 2: la estructura del proyecto que un principiante debe conocer (regla para recordar: solo se toca la carpeta app/)
 \end{center}
 
@@ -88,18 +90,20 @@ Abre MainActivity.kt y verás el código generado por la plantilla de Compose. L
 
 \begin{lstlisting}[language=Kotlin]
 setContent {
-    MyFirstAppTheme {
-        Surface(modifier = Modifier.fillMaxSize()) {
-            // v cambia aquí por tu propio texto
-            Text("¡Hola, Luis! Esta es mi primera app")
-        }
-    }
+ MyFirstAppTheme {
+ Surface(modifier = Modifier.fillMaxSize()) {
+ // v cambia aquí por tu propio texto
+ Text("¡Hola, Luis! Esta es mi primera app")
+ }
+ }
 }
 \end{lstlisting}
 
 Enhorabuena: acabas de completar un ciclo entero de “cambiar código compilar instalar ejecutar”. Ese ciclo será el pan de cada día del desarrollo. Aprovecha la racha y prueba a cambiar algo más: sube el tamaño de la letra, cambia el color; en el próximo capítulo descubrirás de dónde sale esa “magia”.
 
-\booksection{Primeros auxilios con errores habituales: la “sala de urgencias” de tus dos primeras semanas}
+\begin{enumerate}
+  \item Primeros auxilios con errores habituales: la "sala de urgencias" de tus dos primeras semanas
+\end{enumerate}
 
 Montando el entorno y durante la primera compilación es muy probable que te cruces con estos tres errores. Tranquilo: todos tienen antídoto:
 
@@ -137,3 +141,5 @@ La primera línea del mensaje de error es la más valiosa: cópiala tal cual en 
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}¿Has encontrado un error en este capítulo?Repórtalo en la página de erratas— ruta obsoleta, dato incorrecto, frase confusa: todo bienvenido. También puedes escribir en el grupo QQ 1074995524.\end{center}

@@ -9,25 +9,27 @@ La idea central de Compose cabe en una frase: interfaz = función. Cada cosa que
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun Greeting(name: String) {
-    Text(text = "¡Hola, $name!")     // un "bloque de texto"
+ Text(text = "¡Hola, $name!") // un "bloque de texto"
 }
 
 // composición anidada: bloques grandes que contienen bloques pequeños
 @Composable
 fun HomeScreen() {
-    Column {                          // apilados en vertical
-        Greeting(name = "Luis")
-        Greeting(name = "María")
-        Button(onClick = { /* qué hacer al pulsar */ }) {
-            Text("Púlsame")
-        }
-    }
+ Column { // apilados en vertical
+ Greeting(name = "Luis")
+ Greeting(name = "María")
+ Button(onClick = { /* qué hacer al pulsar */ }) {
+ Text("Púlsame")
+ }
+ }
 }
 \end{lstlisting}
 
 Fíjate en ese “sombrero” llamado @Composable: le dice al compilador “esto es una pieza de interfaz”. Las piezas se pueden anidar sin límite, y ese es todo el secreto de Compose.
 
-\booksection{Componentes básicos: texto, botón, campo de texto e imagen}
+\begin{enumerate}
+  \item Componentes básicos: texto, botón, campo de texto e imagen
+\end{enumerate}
 
 Los componentes de Compose son “bloques de construcción”; los cuatro más habituales:
 
@@ -49,18 +51,18 @@ Image & Mostrar imagen & painter (recurso de imagen) \tabularnewline
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun BasicWidgets() {
-    Column {
-        Text(text = "Esto es un texto")
-        Button(onClick = { println("¡Pulsado!") }) {
-            Text("Botón")
-        }
-        var input by remember { mutableStateOf("") }
-        TextField(
-            value = input,
-            onValueChange = { input = it },
-            label = { Text("Escribe algo") }
-        )
-    }
+ Column {
+ Text(text = "Esto es un texto")
+ Button(onClick = { println("¡Pulsado!") }) {
+ Text("Botón")
+ }
+ var input by remember { mutableStateOf("") }
+ TextField(
+ value = input,
+ onValueChange = { input = it },
+ label = { Text("Escribe algo") }
+ )
+ }
 }
 \end{lstlisting}
 
@@ -73,20 +75,20 @@ Ya tienes los componentes, ¿cómo se colocan? Recuerda tres “cajas”:
 \begin{itemize}
   \item Column: apila en vertical (como la cola del comedor);
   \item Row: alinea en horizontal (como sentados lado a lado);
-  \item Box: coloca en capas (como un mazo de cartas apiladas; ideal para insignias y superposiciones).
+  \item Box: coloca en capas (como un mazo de cartas apiladas; ideal para insignias y superposiciones)
 \end{itemize}
 
 \begin{lstlisting}[language=Kotlin]
 Column {
-    Text("Primera fila")
-    Row {
-        Text("Izquierda")
-        Text("Derecha")
-    }
-    Box {
-        Text("Capa inferior")
-        Text("etiqueta superpuesta encima")
-    }
+ Text("Primera fila")
+ Row {
+ Text("Izquierda")
+ Text("Derecha")
+ }
+ Box {
+ Text("Capa inferior")
+ Text("etiqueta superpuesta encima")
+ }
 }
 \end{lstlisting}
 
@@ -94,12 +96,12 @@ Column {
 
 \begin{lstlisting}[language=Kotlin]
 Text(
-    text = "Texto bonito",
-    modifier = Modifier
-        .padding(16.dp)          // margen en los cuatro lados
-        .fillMaxWidth()          // ocupa todo el ancho
-        .background(Color.Blue)  // color de fondo
-        .clickable { /* al pulsar */ }// se puede pulsar
+ text = "Texto bonito",
+ modifier = Modifier
+ .padding(16.dp) // margen en los cuatro lados
+ .fillMaxWidth() // ocupa todo el ancho
+ .background(Color.Blue) // color de fondo
+ .clickable { /* al pulsar */ }// se puede pulsar
 )
 // llamadas encadenadas: una tras otra; el orden importa (primero padding y luego fondo; el fondo no incluye el margen)
 \end{lstlisting}
@@ -116,15 +118,15 @@ Una interfaz estática es sosa. Para que un botón sume +1 al pulsarlo o que un 
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun Counter() {
-    // remember + mutableStateOf: recuerda este valor que cambia
-    var count by remember { mutableStateOf(0) }
+ // remember + mutableStateOf: recuerda este valor que cambia
+ var count by remember { mutableStateOf(0) }
 
-    Column {
-        Text(text = "Has pulsado $count veces")
-        Button(onClick = { count++ }) {   // cambia el estado
-            Text("Púlsame +1")                // la interfaz se actualiza sola
-        }
-    }
+ Column {
+ Text(text = "Has pulsado $count veces")
+ Button(onClick = { count++ }) { // cambia el estado
+ Text("Púlsame +1") // la interfaz se actualiza sola
+ }
+ }
 }
 \end{lstlisting}
 
@@ -140,14 +142,16 @@ Redibuja la interfaz (recomposición)
 
 \begin{center}\small\color{gray}Figura 3: el flujo de datos unidireccional “estado interfaz” de Compose\end{center}
 
-\booksection{Temas y modo oscuro: se configura una vez y manda en toda la app}
+\begin{enumerate}
+  \item Temas y modo oscuro: se configura una vez y manda en toda la app
+\end{enumerate}
 
 El MyFirstAppTheme \{ ... \} del proyecto de plantilla es el tema. Se apoya en las directrices de diseño Material 3 y te ayuda a llevar colores, tipografías y formas con un mismo criterio. Dar soporte al modo oscuro solo exige tres pasos:
 
 \begin{enumerate}
   \item definir en el tema las dos paletas, clara y oscura (la plantilla ya genera sola el ColorScheme);
   \item isSystemInDarkTheme() detecta solo cuando el sistema pasa al modo oscuro;
-  \item usar los colores que da el tema (por ejemplo, MaterialTheme.colorScheme.primary) en vez de valores clavados a mano.
+  \item usar los colores que da el tema (por ejemplo, MaterialTheme.colorScheme.primary) en vez de valores clavados a mano
 \end{enumerate}
 
 \begin{tcbinfo}{Consejo: el color dinámico de Material 3}
@@ -155,28 +159,30 @@ El MyFirstAppTheme \{ ... \} del proyecto de plantilla es el tema. Se apoya en l
 
 \end{tcbinfo}
 
-\booksection{Vista previa, animaciones y edición en vivo: los “extras” de Compose}
+\begin{enumerate}
+  \item Vista previa, animaciones y edición en vivo: los "extras" de Compose
+\end{enumerate}
 
 Tres “extras” de Compose para la experiencia de desarrollo: una vez probados, ya no hay vuelta atrás:
 
 \begin{itemize}
   \item Vista previa con @Preview: al añadir la anotación @Preview a un Composable, Android Studio dibuja la interfaz al momento en el panel de la derecha: ves lo que escribes sin tener que instalar cada vez en el móvil;
   \item Edición en vivo (Live Edit): Android Studio en 2026 admite "recargar en caliente" ciertos cambios sobre el emulador o el dispositivo real; retoques pequeños como cambiar el color de un texto se ven al segundo en el dispositivo;
-  \item APIs de animación: con unas pocas líneas de animateFloatAsState o AnimatedVisibility los elementos pasan de un estado a otro con suavidad; esa "sensación premium" suele estar a esas pocas líneas de distancia.
+  \item APIs de animación: con unas pocas líneas de animateFloatAsState o AnimatedVisibility los elementos pasan de un estado a otro con suavidad; esa "sensación premium" suele estar a esas pocas líneas de distancia
 \end{itemize}
 
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun AnimatedBox() {
-    var big by remember { mutableStateOf(false) }
-    // cuando el valor cambia, transita suavemente al valor objetivo
-    val size by animateDpAsState(if (big) 120.dp else 60.dp)
+ var big by remember { mutableStateOf(false) }
+ // cuando el valor cambia, transita suavemente al valor objetivo
+ val size by animateDpAsState(if (big) 120.dp else 60.dp)
 
-    Box(Modifier
-        .size(size)
-        .background(MaterialTheme.colorScheme.primary)
-        .clickable { big = !big }
-    )
+ Box(Modifier
+ .size(size)
+ .background(MaterialTheme.colorScheme.primary)
+ .clickable { big = !big }
+ )
 }
 \end{lstlisting}
 
@@ -201,3 +207,5 @@ Transforma el proyecto de plantilla en un conmutador de humor: un botón que al 
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}¿Has encontrado un error en este capítulo?Repórtalo en la página de erratas— ruta obsoleta, dato incorrecto, frase confusa: todo bienvenido. También puedes escribir en el grupo QQ 1074995524.\end{center}

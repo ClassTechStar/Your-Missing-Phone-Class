@@ -1,6 +1,6 @@
 \bookchapter{บทที่ 51: พัฒนาหน้าจอ — เริ่มต้นกับ Jetpack Compose}
 
-\chapterintro{หน้าจอคือทุกสิ่งที่ผู้ใช้เห็น ก่อน Compose จะเกิดขึ้น หน้าจอ Android เขียนด้วย XML — ยุ่งยากเหมือนทำโจทย์เติมช่องว่าง; ปี 2021 Google เปิดตัว Jetpack Compose: เขียนโค้ด Kotlin “วาด” หน้าจอไปตรง ๆ เห็นอย่างไรได้อย่างนั้น แก้โค้ดหนึ่งบรรทัดพรีวิวก็เด้งใหม่ทันที มาถึงปี 2026 Compose กลายเป็นกระแสหลักของโปรเจกต์ใหม่เด็ดขาด ในบทนี้ เราจะเรียน “วาดรูป” กัน}
+\chapterintro{หน้าจอคือทุกสิ่งที่ผู้ใช้เห็น ก่อน Compose จะเกิดขึ้น หน้าจอ Android เขียนด้วย XML, ยุ่งยากเหมือนทำโจทย์เติมช่องว่าง; ปี 2021 Google เปิดตัว Jetpack Compose: เขียนโค้ด Kotlin “วาด” หน้าจอไปตรง ๆ เห็นอย่างไรได้อย่างนั้น แก้โค้ดหนึ่งบรรทัดพรีวิวก็เด้งใหม่ทันที มาถึงปี 2026 Compose กลายเป็นกระแสหลักของโปรเจกต์ใหม่เด็ดขาด ในบทนี้ เราจะเรียน “วาดรูป” กัน}
 
 \booksection{แนวคิดของ Compose: หน้าจอก็คือฟังก์ชัน}
 
@@ -9,23 +9,23 @@
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun Greeting(name: String) {
-    Text(text = "สวัสดี $name!")     // บล็อก "ข้อความ" หนึ่งชิ้น
+ Text(text = "สวัสดี $name!") // บล็อก "ข้อความ" หนึ่งชิ้น
 }
 
 // ประกอบซ้อนกัน: ชิ้นใหญ่ครอบชิ้นเล็ก
 @Composable
 fun HomeScreen() {
-    Column {                          // เรียงตามแนวตั้ง
-        Greeting(name = "ซานผวน")
-        Greeting(name = "ลี่ซือ")
-        Button(onClick = { /* แตะแล้วทำอะไร */ }) {
-            Text("แตะฉัน")
-        }
-    }
+ Column { // เรียงตามแนวตั้ง
+ Greeting(name = "ซานผวน")
+ Greeting(name = "ลี่ซือ")
+ Button(onClick = { /* แตะแล้วทำอะไร */ }) {
+ Text("แตะฉัน")
+ }
+ }
 }
 \end{lstlisting}
 
-สังเกต “หมวก” ที่ชื่อ @Composable — มันบอกคอมไพเลอร์ว่า “นี่คือบล็อกต่อหน้าจอ” บล็อกซ้อนกันได้ไม่จำกัด นี่คือความลับทั้งหมดของ Compose
+สังเกต “หมวก” ที่ชื่อ @Composable, มันบอกคอมไพเลอร์ว่า “นี่คือบล็อกต่อหน้าจอ” บล็อกซ้อนกันได้ไม่จำกัด นี่คือความลับทั้งหมดของ Compose
 
 \booksection{คอมโพเนนต์พื้นฐาน: ข้อความ ปุ่ม ช่องกรอก รูปภาพ}
 
@@ -49,22 +49,22 @@ Image & แสดงรูปภาพ & painter (ทรัพยากรรู
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun BasicWidgets() {
-    Column {
-        Text(text = "นี่คือข้อความ")
-        Button(onClick = { println("ถูกแตะแล้ว") }) {
-            Text("ปุ่ม")
-        }
-        var input by remember { mutableStateOf("") }
-        TextField(
-            value = input,
-            onValueChange = { input = it },
-            label = { Text("พิมพ์อะไรก็ได้") }
-        )
-    }
+ Column {
+ Text(text = "นี่คือข้อความ")
+ Button(onClick = { println("ถูกแตะแล้ว") }) {
+ Text("ปุ่ม")
+ }
+ var input by remember { mutableStateOf("") }
+ TextField(
+ value = input,
+ onValueChange = { input = it },
+ label = { Text("พิมพ์อะไรก็ได้") }
+ )
+ }
 }
 \end{lstlisting}
 
-ในสองบรรทัดของช่องกรอกนั้นปรากฏ remember \{ mutableStateOf(“”) \} — นี่คือเวทมนตร์เรื่อง “สถานะ” ของ Compose จะอธิบายละเอียดในหัวข้อที่ 5 ของบทนี้ ตอนนี้แค่ทำหน้าคลุกเคล้าก่อน
+ในสองบรรทัดของช่องกรอกนั้นปรากฏ remember \{ mutableStateOf(“”) \}, นี่คือเวทมนตร์เรื่อง “สถานะ” ของ Compose จะอธิบายละเอียดในหัวข้อที่ 5 ของบทนี้ ตอนนี้แค่ทำหน้าคลุกเคล้าก่อน
 
 \booksection{สามชิ้นเลย์เอาต์: Column, Row, Box}
 
@@ -78,34 +78,34 @@ fun BasicWidgets() {
 
 \begin{lstlisting}[language=Kotlin]
 Column {
-    Text("บรรทัดแรก")
-    Row {
-        Text("ซ้าย")
-        Text("ขวา")
-    }
-    Box {
-        Text("ชั้นล่าง")
-        Text("ป้ายเล็กที่ซ้อนอยู่ด้านบน")
-    }
+ Text("บรรทัดแรก")
+ Row {
+ Text("ซ้าย")
+ Text("ขวา")
+ }
+ Box {
+ Text("ชั้นล่าง")
+ Text("ป้ายเล็กที่ซ้อนอยู่ด้านบน")
+ }
 }
 \end{lstlisting}
 
-อยากให้เลย์เอาต์สวยขึ้น? เพิ่ม Modifier (ตัวแต่งแต้ม) ให้คอมโพเนนต์ — เหมือนแต่งหน้าให้บล็อก:
+อยากให้เลย์เอาต์สวยขึ้น? เพิ่ม Modifier (ตัวแต่งแต้ม) ให้คอมโพเนนต์, เหมือนแต่งหน้าให้บล็อก:
 
 \begin{lstlisting}[language=Kotlin]
 Text(
-    text = "ข้อความสวย ๆ",
-    modifier = Modifier
-        .padding(16.dp)          // เว้นรอบด้าน
-        .fillMaxWidth()          // กว้างเต็มแถว
-        .background(Color.Blue)  // สีพื้นหลัง
-        .clickable { /* แตะ */ }// แตะได้
+ text = "ข้อความสวย ๆ",
+ modifier = Modifier
+ .padding(16.dp) // เว้นรอบด้าน
+ .fillMaxWidth() // กว้างเต็มแถว
+ .background(Color.Blue) // สีพื้นหลัง
+ .clickable { /* แตะ */ }// แตะได้
 )
 // ลูกโซ่: เรียงต่อกันทีละตัว ลำดับมีผล (padding ก่อน แล้วพื้นหลัง พื้นหลังไม่รวมช่องว่าง)
 \end{lstlisting}
 
 \begin{tcbwarn}{ข้อควรรู้: ลำดับของ Modifier มีผล}
-padding(16.dp).background(Blue) กับ background(Blue).padding(16.dp) ผลลัพธ์ต่างกัน — แบบแรกคือ “เว้นระยะก่อนแล้วค่อยราบสี” (พื้นหลังไม่รวมขอบ) ส่วนแบบหลังคือ “ราบสีก่อนแล้วค่อยเว้นระยะ” (พื้นหลังรวมขอบ) มือใหม่เจอ “ขอบขาวประหลาด” ที่วาดผิดตรงนี้บ่อยที่สุด ถ้าไม่แน่ใจ ลองสลับลำดับดู พรีวิวจะบอกคำตอบทันที
+padding(16.dp).background(Blue) กับ background(Blue).padding(16.dp) ผลลัพธ์ต่างกัน: แบบแรกคือ “เว้นระยะก่อนแล้วค่อยราบสี” (พื้นหลังไม่รวมขอบ) ส่วนแบบหลังคือ “ราบสีก่อนแล้วค่อยเว้นระยะ” (พื้นหลังรวมขอบ) มือใหม่เจอ “ขอบขาวประหลาด” ที่วาดผิดตรงนี้บ่อยที่สุด ถ้าไม่แน่ใจ ลองสลับลำดับดู พรีวิวจะบอกคำตอบทันที
 
 \end{tcbwarn}
 
@@ -116,15 +116,15 @@ padding(16.dp).background(Blue) กับ background(Blue).padding(16.dp) ผล
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun Counter() {
-    // remember + mutableStateOf: จำค่าที่เปลี่ยนได้นี้ไว้
-    var count by remember { mutableStateOf(0) }
+ // remember + mutableStateOf: จำค่าที่เปลี่ยนได้นี้ไว้
+ var count by remember { mutableStateOf(0) }
 
-    Column {
-        Text(text = "คุณแตะไป $count ครั้ง")
-        Button(onClick = { count++ }) {   // แก้สเตต
-            Text("แตะฉัน +1")                // หน้าจอเด้งเอง
-        }
-    }
+ Column {
+ Text(text = "คุณแตะไป $count ครั้ง")
+ Button(onClick = { count++ }) { // แก้สเตต
+ Text("แตะฉัน +1") // หน้าจอเด้งเอง
+ }
+ }
 }
 \end{lstlisting}
 
@@ -162,26 +162,26 @@ MyFirstAppTheme \{ ... \} ในโปรเจกต์เทมเพลตน
 \begin{itemize}
   \item พรีวิว @Preview: ใส่ annotation @Preview ให้ Composable Android Studio จะเรนเดอร์หน้าจอทางขวาทันที — แก้โค้ดเห็นผลทันทีทันใด ไม่ต้องติดตั้งลงมือถือทุกครั้ง;
   \item การแก้สด (Live Edit): Android Studio ปี 2026 รองรับ "อัปเดตร้อน" การแก้บางส่วนบนโปรแกรมจำลอง/เครื่องจริง ปรับเล็ก ๆ อย่างเปลี่ยนสีข้อความ เห็นผลบนเครื่องภายในวินาทีเดียว;
-  \item API อนิเมชัน: animateFloatAsState, AnimatedVisibility ใช้แค่ไม่กี่บรรทัดก็ให้เอฟเฟกต์เนียน ๆ — "ความพรีเมียม" มักขาดแค่สิบกว่าบรรทัดแบบนี้เอง
+  \item API อนิเมชัน: animateFloatAsState, AnimatedVisibility ใช้แค่ไม่กี่บรรทัดก็ให้เอฟเฟกต์เนียน ๆ, "ความพรีเมียม" มักขาดแค่สิบกว่าบรรทัดแบบนี้เอง
 \end{itemize}
 
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun AnimatedBox() {
-    var big by remember { mutableStateOf(false) }
-    // เปลี่ยนค่าแล้วเลื่อนไปค่าใหม่อย่างนุ่มนวลอัตโนมัติ
-    val size by animateDpAsState(if (big) 120.dp else 60.dp)
+ var big by remember { mutableStateOf(false) }
+ // เปลี่ยนค่าแล้วเลื่อนไปค่าใหม่อย่างนุ่มนวลอัตโนมัติ
+ val size by animateDpAsState(if (big) 120.dp else 60.dp)
 
-    Box(Modifier
-        .size(size)
-        .background(MaterialTheme.colorScheme.primary)
-        .clickable { big = !big }
-    )
+ Box(Modifier
+ .size(size)
+ .background(MaterialTheme.colorScheme.primary)
+ .clickable { big = !big }
+ )
 }
 \end{lstlisting}
 
 \begin{tcbinfo}{เคล็ดลับ: ฟังก์ชันก่อน อนิเมชันทีหลัง}
-โรคประจำตัวของมือใหม่คือ “หน้าจอยังไม่ถูก ก็ไปจุกจิกกับอนิเมชัน” ให้ฟังก์ชันรันผ่านก่อน แล้วค่อยใส่เอฟเฟกต์ทีเดียวท้ายสุด — นี่ก็คือหลัก “เรียบง่ายเหนือสิ่งใด”: อนิเมชันคือดอกไม้ประดับ ฟังก์ชันคือถ่านยามหนาว
+โรคประจำตัวของมือใหม่คือ “หน้าจอยังไม่ถูก ก็ไปจุกจิกกับอนิเมชัน” ให้ฟังก์ชันรันผ่านก่อน แล้วค่อยใส่เอฟเฟกต์ทีเดียวท้ายสุด: นี่ก็คือหลัก “เรียบง่ายเหนือสิ่งใด”: อนิเมชันคือดอกไม้ประดับ ฟังก์ชันคือถ่านยามหนาว
 
 \end{tcbinfo}
 
@@ -195,9 +195,11 @@ fun AnimatedBox() {
   \item แนวคิด Compose: หน้าจอ = ฟังก์ชัน @Composable ซ้อนกันแบบต่อบล็อก
   \item คอมโพเนนต์หลักสี่ตัว: Text / Button / TextField / Image
   \item เลย์เอาต์สามชิ้น: Column เรียงแนวตั้ง, Row เรียงแนวนอน, Box วางซ้อน
-  \item Modifier แต่งตัวแบบลูกโซ่: padding, fillMaxWidth, background, clickable — ลำดับมีความหมาย
+  \item Modifier แต่งตัวแบบลูกโซ่: padding, fillMaxWidth, background, clickable, ลำดับมีความหมาย
   \item สถานะคือดวงวิญญาณ: remember + mutableStateOf แก้ข้อมูลเมื่อไรหน้าจอวาดใหม่เอง
   \item ธีมใช้ Material 3 + สีไดนามิก โหมดมืดตั้งครั้งเดียวมีผลทั้งแอป
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}พบข้อผิดพลาดในบทนี้หรือไม่?แจ้งได้ที่หน้าแก้ไข— เส้นทางล้าสมัย ข้อเท็จจริงไม่ถูกต้อง ถ้อยคำกำกวม: ทั้งหมดยินดีรับ. แจ้งผ่านกลุ่ม QQ 1074995524 ก็ได้.\end{center}

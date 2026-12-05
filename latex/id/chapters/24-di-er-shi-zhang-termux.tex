@@ -12,7 +12,7 @@ Keunggulan inti Termux terletak pada ringan dan sangat dapat diperluas, cocok un
 
 \subsubsection*{Lingkungan Linux lengkap}
 
-Termux\textbf{Hanya Built-in Bash}satu jenis Shell ini. Jika ingin memakai Zsh atau fish dan Shell lain, perlu via package manager install manual, misalnya:\texttt{pkg install zsh}atau\texttt{pkg install fish}. Bersamaan Termux mendukung editor Vim, Nano, Emacs, dll., memberikan pengalaman command line mendekati native. Pengguna bisa via “pkg install” install 2000+ package, termasuk GCC, OpenSSH, SQLMap, dan tool development serta security lain.
+Termux\textbf{Hanya Built-in Bash}satu jenis Shell ini. Jika ingin memakai Zsh atau fish dan Shell lain, perlu via package manager install manual, misalnya:\texttt{pkg install zsh}atau\texttt{pkg install fish}. Bersamaan Termux mendukung editor Vim, Nano, Emacs, dll.. memberikan pengalaman command line mendekati native. Pengguna bisa via “pkg install” install 2000+ package, termasuk GCC, OpenSSH, SQLMap, dan tool development serta security lain.
 
 \subsubsection*{Manajemen paket yang kuat}
 
@@ -31,7 +31,7 @@ Fungsi keamanan dan jaringan
 \begin{itemize}
   \item Memanggil fungsi perangkat keras Android seperti sensor, kamera melalui plugin Termux:API.
   \item Mendukung koneksi keyboard Bluetooth dan layar eksternal, memiliki dukungan mouse lengkap.
-  \item 3. Ekosistem plugin
+  \item 3. Ekosistem plugin.
 \end{itemize}
 
 \booksubsection{Ekosistem plugin}
@@ -43,11 +43,11 @@ Nama plugin
 \hline
 \textbf{Deskripsi fungsi} & \textbf{Termux:API} \tabularnewline
 \hline
-Mengekspos fungsi Android API ke program command line & Termux: Boot \tabularnewline
-Memungkinkan menjalankan script saat perangkat booting & Termux: Float \tabularnewline
-Menyediakan jendela terminal mengambang & Termux: Styling \tabularnewline
-Mengaktifkan skema warna dan kustomisasi font untuk terminal & Termux: Tasker \tabularnewline
-Mengintegrasikan script Termux dengan aplikasi otomasi Tasker & Termux: Widget \tabularnewline
+Mengekspos fungsi Android API ke program command line & Termux:Boot \tabularnewline
+Memungkinkan menjalankan script saat perangkat booting & Termux:Float \tabularnewline
+Menyediakan jendela terminal mengambang & Termux:Styling \tabularnewline
+Mengaktifkan skema warna dan kustomisasi font untuk terminal & Termux:Tasker \tabularnewline
+Mengintegrasikan script Termux dengan aplikasi otomasi Tasker & Termux:Widget \tabularnewline
 Memungkinkan menjalankan script dari widget layar utama & Penting \tabularnewline
 \hline
 \end{tabularx}
@@ -89,7 +89,7 @@ Belajar operasi Linux
 
 \subsubsection*{Belajar operasi Linux}
 
-Menyediakan environment Linux nyata, adalah platform ideal untuk belajar command line dan manajemen sistem, bisa latih Shell scripting, manajemen permission file Linux (seperti\texttt{chmod 755}setel permission bit rwxr-xr-x,\texttt{chown user: group}modifikasi ownership file,\texttt{ls -\allowbreak l}lihat permission tiga kelompok sembilan bit owner/group/other) dan perintah dasar lain. Perhatikan ini adalah model permission “tiga kelompok sembilan bit” klasik Unix/Linux (owner / group / other × read / write / execute), berbeda total dengan ACL access control list Windows NTFS, dua sistem yang berbeda.
+Menyediakan environment Linux nyata, adalah platform ideal untuk belajar command line dan manajemen sistem, bisa latih Shell scripting, manajemen permission file Linux (seperti\texttt{chmod 755}setel permission bit rwxr-xr-x,\texttt{chown user:group}modifikasi ownership file,\texttt{ls -\allowbreak l}lihat permission tiga kelompok sembilan bit owner/group/other) dan perintah dasar lain. Perhatikan ini adalah model permission “tiga kelompok sembilan bit” klasik Unix/Linux (owner / group / other × read / write / execute), berbeda total dengan ACL access control list Windows NTFS, dua sistem yang berbeda.
 
 \subsubsection*{Pengujian keamanan jaringan}
 
@@ -108,8 +108,10 @@ Mari praktik: Jalankan perintah Linux pertama di ponsel
 \begin{enumerate}
   \item Jalankan
   \item pkg update \&\& pkg upgrade\texttt{untuk memperbarui paket perangkat lunak.\allowbreak }Pasang Python:
-  \item pkg install python\texttt{.\allowbreak }.
+  \item pkg install python\texttt{.\allowbreak }
   \item python3 -c "print('Hello from Termux!')"\texttt{, rasakan keseruan menjalankan kode di ponsel.\allowbreak }IV. Bagian Melampaui (Bab 21-26)
 \end{enumerate}
 
 \end{tcbpractice}
+
+\begin{center}\small\color{gray}Menemukan kesalahan di bab ini?Laporkan di halaman koreksi— jalur yang usang, fakta yang keliru, kalimat yang membingungkan: semuanya diterima. Anda juga bisa menghubungi kami di grup QQ 1074995524.\end{center}

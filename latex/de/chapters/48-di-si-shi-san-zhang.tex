@@ -1,4 +1,4 @@
-\bookchapter{Kapitel 43: Dialog-Engineering – Dialogtechniken für effiziente Zusammenarbeit mit der KI}
+\bookchapter{Kapitel 43: So redest du mit der KI, dass sie zuhört}
 
 \chapterintro{Dialog ist die zentrale Interaktionsform beim KI-Programmieren. Aber Achtung: „Dialog“ ist nicht gleich „Plaudern“ – ein effizientes KI-Programmiergespräch ist eine strukturierte Kommunikationstechnik, die wir „Dialog-Engineering“ nennen. Es untersucht: Wie bekommt man mit möglichst wenigen Dialogrunden die höchste Codequalität? Ganz platt gesagt: Dieses Kapitel zeigt dir, wie du mit der KI „klar redest“.}
 
@@ -27,7 +27,9 @@ Eine praktische Feedback-Vorlage lautet: „Problem benennen + Erwartung erklär
 
 \end{tcbinfo}
 
-\booksection{Debug-Dialoge: Fehler so beschreiben, dass die KI sie schnell findet}
+\begin{enumerate}
+  \item Debug-Dialoge: Fehler so beschreiben, dass die KI sie schnell findet
+\end{enumerate}
 
 Debugging ist eine der häufigsten Situationen beim KI-Programmieren. Wenn du auf einen Bug stößt, entscheidet die Beschreibung des Problems gegenüber der KI direkt darüber, wie schnell sie es eingrenzen und beheben kann. Hier die vier Kernpunkte für Debug-Dialoge:
 
@@ -50,7 +52,9 @@ Gute Fehlerbeschreibung
 Nach dem Klick auf den Anmelde-Button reagiert die Seite nicht. Erwartetes Verhalten: Nach dem Klick wird zur Seite /home navigiert Tatsächliches Verhalten: Nach dem Klick passiert nichts, die Konsole zeigt keinen Fehler Reproduktionsschritte: 1. Auf der Login-Seite Benutzername admin und Passwort 123456 eingeben 2. Auf den Button „Anmelden“ klicken 3. Die Seite reagiert nicht Bereits geprüft: - Netzwerkanfrage normal, Rückgabe 200 - onClick-Ereignis ist gebunden - Code der Komponente LoginButton geprüft Relevante Dateien: @src/components/LoginButton.tsx @src/pages/Login.tsx
 \end{lstlisting}
 
-\booksection{Iterationsstrategie: Kleine schnelle Schritte vs. großes Refactoring}
+\begin{enumerate}
+  \item Iterationsstrategie: Kleine schnelle Schritte vs. großes Refactoring
+\end{enumerate}
 
 Beim KI-Programmieren gibt es zwei grundlegende Iterationsstrategien für unterschiedliche Situationen. Wer den Unterschied versteht, trifft in jeder Lage die richtige Wahl.
 
@@ -103,3 +107,5 @@ Baue absichtlich eine kleine Seite im Browser und erzeuge einen Bug (etwa einen 
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Fehler in diesem Kapitel gefunden?Melden Sie ihn auf der Errata-Seite— veralteter Pfad, falsche Angabe, unklarer Satz: alles willkommen. Sie erreichen uns auch in der QQ-Gruppe 1074995524.\end{center}

@@ -1,4 +1,4 @@
-\bookchapter{Chapitre 36 : Téléphone et maison intelligente — une maison qui pense}
+\bookchapter{Chapitre 36 : Relier tous les appareils de la maison}
 
 \chapterintro{Le téléphone assume une tâche de plus en plus importante : devenir la « télécommande » de toute la maison. D'une simple ampoule ou prise à la serrure de porte, la maison intelligente passe du « jouet de geek » au confort quotidien. Ce chapitre clarifie protocoles, écosystèmes, hub et kit de démarrage, puis se termine par une liste de sécurité pour que le « smart » ne se retourne pas contre vous.}
 
@@ -15,7 +15,7 @@ Avant d'acheter un objet connecté, vérifiez son protocole : c'est lui qui dét
 \end{itemize}
 
 \begin{tcbinfo}{En une phrase}
-En 2026, pour un nouvel appareil, privilégiez la mention « Matter over Thread » — le choix le plus durable. Un ancien appareil Wi-Fi ou Bluetooth peut rester en service ; pour les prochains achats, orientez-vous vers Matter.
+En 2026, pour un nouvel appareil, privilégiez la mention « Matter over Thread »: le choix le plus durable. Un ancien appareil Wi-Fi ou Bluetooth peut rester en service ; pour les prochains achats, orientez-vous vers Matter.
 
 \end{tcbinfo}
 
@@ -36,7 +36,7 @@ Huawei HiLink (HarmonyOS) & Continuité fluide téléphone/tablette/montre Harmo
 \end{center}
 
 \begin{tcbinfo}{Conseils de choix d'écosystème}
-Choisissez selon votre téléphone : iPhone HomeKit en priorité ; Huawei HiLink ; autres Android Mi Home, le plus simple. Grâce à Matter, des appareils d'écosystèmes différents restent contrôlables depuis le même téléphone — inutile de choisir un camp tout de suite.
+Choisissez selon votre téléphone : iPhone HomeKit en priorité ; Huawei HiLink ; autres Android Mi Home, le plus simple. Grâce à Matter, des appareils d'écosystèmes différents restent contrôlables depuis le même téléphone: inutile de choisir un camp tout de suite.
 
 \end{tcbinfo}
 
@@ -51,10 +51,12 @@ Dans la plupart des usages débutants, le téléphone est votre « hub » : via 
   \item Mode « Nuit » : chaque soir à 23 h éteindre les lumières principales, fermer les stores, clim à 26 °C, allumer la veilleuse.
 \end{itemize}
 
-NFC « tap » : collez une étiquette NFC près de la porte ; un contact déclenche le scénario (allumer l'entrée, puis basculer en mode nuit). Sur iPhone, via les Raccourcis ; sur Android, via le Portefeuille ou l'application de la marque.
+\begin{itemize}
+  \item NFC « tap » : collez une étiquette NFC près de la porte ; un contact déclenche le scénario (allumer l'entrée, puis basculer en mode nuit). Sur iPhone, via les Raccourcis ; sur Android, via le Portefeuille ou l'application de la marque.
+\end{itemize}
 
 \begin{tcbpractice}{Essayez : créez un mode « À la maison »}
-Dans « Automatisation » de l'application maison intelligente, ajoutez : déclencheur « Arrivée à un lieu » (domicile), actions « allumer l'entrée », « clim 26 °C », « fermer les stores ». Sortez, rentrez, et regardez les lumières s'allumer seules — la première réussite est plus satisfaisante qu'une nouvelle commande.
+Dans « Automatisation » de l'application maison intelligente, ajoutez : déclencheur « Arrivée à un lieu » (domicile), actions « allumer l'entrée », « clim 26 °C », « fermer les stores ». Sortez, rentrez, et regardez les lumières s'allumer seules, la première réussite est plus satisfaisante qu'une nouvelle commande.
 
 \end{tcbpractice}
 
@@ -63,7 +65,7 @@ Dans « Automatisation » de l'application maison intelligente, ajoutez : décle
 Inutile de tout acheter d'un coup : ces quatre appareils couvrent déjà 80 \% des besoins quotidiens :
 
 \begin{itemize}
-  \item Enceinte connectée : Xiao Ai (Mi Home, bon rapport qualité-prix) / HomePod mini (Apple, hub Thread) / Alexa (large écosystème international). Attention : l'enceinte fixe l'écosystème vocal — choisissez d'abord l'écosystème.
+  \item Enceinte connectée : Xiao Ai (Mi Home, bon rapport qualité-prix) / HomePod mini (Apple, hub Thread) / Alexa (large écosystème international). Attention : l'enceinte fixe l'écosystème vocal, choisissez d'abord l'écosystème.
   \item Ampoule connectée : Yeelight (Mi Home/Matter, température et luminosité réglables, abordable) / Philips Hue (belles couleurs, stable, mais passerelle Hue et prix plus élevé). Vérifiez le culot (E27/B22) et le besoin de couleur.
   \item Prise connectée : Xiaomi Smart Plug (abordable, mesure de consommation) / TP-Link Kasa (bonne compatibilité Matter à l'international). Pour les appareils puissants (chauffe-eau, radiateur), vérifiez la puissance admissible et évitez les surcharges.
   \item Serrure connectée : Lockin/Xiaomi (rapport qualité-prix, Mi Home) / Kaadas (fabricant traditionnel, mécanique robuste). Vérifiez la compatibilité Matter ou votre écosystème, l'autonomie de la batterie et l'emplacement de la serrure de secours.
@@ -79,7 +81,7 @@ Enceinte d'abord (choix de l'écosystème) ampoules et prises (simple, retour im
 Plus il y a d'objets connectés, plus la surface d'attaque est large. Quatre règles non négociables :
 
 \begin{enumerate}
-  \item Changez les mots de passe par défaut : caméras, routeurs, serrures — leurs identifiants d'usine sont publics en ligne. Premier réflexe : un mot de passe long et unique.
+  \item Changez les mots de passe par défaut : caméras, routeurs, serrures, leurs identifiants d'usine sont publics en ligne. Premier réflexe : un mot de passe long et unique.
   \item Mettez à jour le firmware : les mises à jour corrigent souvent des failles ; activez « Mise à jour automatique » ou vérifiez au moins une fois par mois.
   \item Isolez le réseau : placez les objets IoT sur un Wi-Fi dédié (ou réseau invités), séparé de téléphone et ordinateur. Un appareil compromis menacera moins vos données sensibles.
   \item Vie privée : activez les « zones privées » des caméras (ne pas filmer chambre ou salle de bains), désactivez l'enregistrement cloud 24 h/24 ; ne laissez pas le flux d'une caméra ouvert en permanence à des applications tierces.
@@ -90,7 +92,7 @@ Plus il y a d'objets connectés, plus la surface d'attaque est large. Quatre rè
 \begin{itemize}
   \item N'utilisez pas le « déverrouillage à distance » pour un inconnu — préférez un code temporaire qui expire après usage.
   \item Ne pointez pas la caméra vers le lit ou la fenêtre — vous exposez votre propre intimité.
-  \item Évitez les appareils « blancs » sans marque — souvent sans mises à jour, une vraie porte dérobée chez vous.
+  \item Évitez les appareils « blancs » sans marque, souvent sans mises à jour, une vraie porte dérobée chez vous.
 \end{itemize}
 
 \begin{tcbsummary}{Résumé du chapitre}
@@ -99,7 +101,9 @@ Plus il y a d'objets connectés, plus la surface d'attaque est large. Quatre rè
   \item Trois écosystèmes, trois forces : Apple pour la vie privée et l'expérience, Mi Home pour le prix, Huawei pour la synergie multi-appareils
   \item Le téléphone peut servir de hub : configurez « à la maison / absent / nuit » et la maison vit seule
   \item Kit de démarrage : enceinte, ampoule, prise, serrure — dans cet ordre
-  \item Mots de passe par défaut, firmware, isolation réseau, confidentialité — quatre lignes rouges à ne pas négliger
+  \item Mots de passe par défaut, firmware, isolation réseau, confidentialité, quatre lignes rouges à ne pas négliger
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Une erreur dans ce chapitre ?Signalez-la sur la page des errata— chemin obsolète, fait inexact, phrase confuse : tout est bienvenu. Vous pouvez aussi écrire dans le groupe QQ 1074995524.\end{center}

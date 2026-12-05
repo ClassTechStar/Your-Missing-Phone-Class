@@ -1,4 +1,4 @@
-\bookchapter{Bab 4: Memasang dan Mengelola Aplikasi — “Paket Keterampilan” Ponsel}
+\bookchapter{Bab 4: Sebelum pasang aplikasi, lihat-lihat dulu}
 
 \chapterintro{Aplikasi membuat ponsel bisa melakukan apa saja, tetapi juga perlu dikelola dengan baik. Sama seperti Anda memberikan meja kerja dan mengalokasikan izin kepada karyawan baru, memasang aplikasi juga memerlukan proses standar.}
 
@@ -25,7 +25,7 @@ Fungsi inti Mode Murni (juga disebut “Mode Proteksi”) adalah memblokir pemas
 \begin{itemize}
   \item \textbf{: Tidak bisa membedakan iklan "resmi" dan "palsu", Mode Murni adalah jimat paling aman.}Pengguna yang tidak sensitif terhadap izin aplikasi
   \item \textbf{: Tidak perlu memasang aplikasi niche, beta, game server luar negeri.}Semua pengguna yang ingin meningkatkan keamanan perangkat
-  \item \textbf{: Bahkan penggemar, lebih baik aktif daripada tidak — jika benar-benar butuh sementara, matikan sebentar saja.}3. Jalur Aktivasi (contoh Huawei/Xiaomi)
+  \item \textbf{: Bahkan penggemar, lebih baik aktif daripada tidak: jika benar-benar butuh sementara, matikan sebentar saja.}3. Jalur Aktivasi (contoh Huawei/Xiaomi)
 \end{itemize}
 
 \booksubsection{Huawei/HarmonyOS}
@@ -47,7 +47,9 @@ Pemindaian virus
   \item \textbf{: Aplikasi yang sudah dipublikasikan juga akan terus dipindai ulang, perilaku berbahaya yang baru ditemukan akan dipaksa ditarik.}3. Sumber Pihak Ketiga dan "Parasit Elektronik": Risiko Sangat Tinggi!
 \end{itemize}
 
-\booksection{Sumber Pihak Ketiga dan “Parasit Elektronik”: Risiko Sangat Tinggi!}
+\begin{enumerate}
+  \item Sumber Pihak Ketiga dan "Parasit Elektronik": Risiko Sangat Tinggi!
+\end{enumerate}
 
 “parasit elektronik”\textbf{.}.
 
@@ -57,18 +59,18 @@ perangkat lunak “versi crack” yang ditanam trojan\textbf{— Anda pikir “m
 
 \begin{itemize}
   \item Alat abu-abu seperti "suka otomatis", "grabs red packet", "cheat game";
-  \item Aplikasi "versi internal" yang direkomendasikan "iklan kecil" di grup chat.
+  \item Aplikasi "versi internal" yang direkomendasikan "iklan kecil" di grup chat
   \item Program-program ini tampak bisa digunakan, di belakang mungkin
 \end{itemize}
 
-mencuri kontak, membaca SMS, menyadap mikrofon, menambang di latar belakang\textbf{. Mode Murni adalah}garis pertahanan pertama\textbf{melawan mereka — langsung tidak membiarkan Anda memasangnya.}Saran garis pertahanan kedua:
+mencuri kontak, membaca SMS, menyadap mikrofon, menambang di latar belakang\textbf{. Mode Murni adalah}garis pertahanan pertama\textbf{melawan mereka, langsung tidak membiarkan Anda memasangnya.}Saran garis pertahanan kedua:
 
 \booksubsection{Pemindaian virus penuh berkala}
 
 \begin{itemize}
   \item \textbf{: Gunakan pusat keamanan bawaan ponsel (seperti Huawei Phone Manager, Mi Security Center) memindai sekali sebulan.}Berhati-hati memberikan izin sensitif
-  \item \textbf{: Kontak, SMS, lokasi, kamera, mikrofon — kelima "izin berisiko tinggi" ini harus diaudit ketat.}Perhatikan anomali konsumsi daya dan kuota
-  \item \textbf{: Ponsel tiba-tiba panas, baterai cepat berkurang, kuota berjalan tengah malam — kemungkinan besar ada "parasit" tersembunyi di latar belakang.}Jika terpaksa harus memasang aplikasi pihak ketiga:
+  \item \textbf{: Kontak, SMS, lokasi, kamera, mikrofon, kelima "izin berisiko tinggi" ini harus diaudit ketat.}Perhatikan anomali konsumsi daya dan kuota
+  \item \textbf{: Ponsel tiba-tiba panas, baterai cepat berkurang, kuota berjalan tengah malam: kemungkinan besar ada "parasit" tersembunyi di latar belakang.}Jika terpaksa harus memasang aplikasi pihak ketiga:
 \end{itemize}
 
 Pastikan sumber benar-benar tepercaya.
@@ -108,12 +110,12 @@ Opsi izin
   \item Lokasi real-time: Mungkin dilacak pergerakannya.
   \item Kamera/mikrofon: Mungkin diam-diam mengambil foto/rekaman.
   \item Akses file: Mungkin membaca file pribadi Anda.
-  \item 6. Komponen Paket Instalasi Perangkat Lunak
+  \item 6. Komponen Paket Instalasi Perangkat Lunak.
 \end{itemize}
 
 \end{tcbwarn}
 
-\booksection{Pernahkah Anda bertanya-tanya, paket instalasi yang diunduh dari toko aplikasi, apa sebenarnya isinya? Memahami komposisi paket instalasi dapat membantu Anda lebih memahami cara kerja aplikasi, juga dapat membantu saat mengalami masalah mengetahui dari mana harus memeriksa.}
+Pernahkah Anda bertanya-tanya, paket instalasi yang diunduh dari toko aplikasi, apa sebenarnya isinya? Memahami komposisi paket instalasi dapat membantu Anda lebih memahami cara kerja aplikasi, juga dapat membantu saat mengalami masalah mengetahui dari mana harus memeriksa.
 
 1. Struktur File APK Android
 
@@ -183,6 +185,21 @@ Praktik: Audit Izin 3 Aplikasi
 \end{tcbinfo}
 
 \begin{tcbpractice}{Pilih 3 aplikasi yang sering digunakan (seperti sosial, belanja, alat), masuk ke halaman manajemen izin aplikasi di [Pengaturan], audit satu per satu, matikan izin sensitif yang tidak perlu atau ubah menjadi "Izinkan hanya saat digunakan".}
-Bab 5: Membuat Ponsel Lebih Memahami Anda — Pengaturan Dasar
+Bab 5: Membuat Ponsel Lebih Memahami Anda, Pengaturan Dasar
 
 \end{tcbpractice}
+
+\begin{tcbsummary}{Ringkasan bab}
+\begin{itemize}
+  \item Pasang aplikasi terutama dari toko resmi
+  \item Paket APK = sertifikat + sumber daya + konfigurasi + biner
+  \item Hati-hati aplikasi "pembersih-pengakselerasi"; aplikasi bertahan di latar belakang bisa jadi wajar
+  \item Verifikasi tanda tangan aplikasi mencegah manipulasi: perlindungan di level sistem
+  \item Mode murni = pemasangan hanya dari toko resmi: tembok pertama melawan malware
+  \item "Parasit digital" berarti aplikasi bajakan yang ditanami trojan
+  \item Mekanisme tinjauan toko aplikasi: pemindaian virus + tinjauan izin + verifikasi pengembang
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}Menemukan kesalahan di bab ini?Laporkan di halaman koreksi— jalur yang usang, fakta yang keliru, kalimat yang membingungkan: semuanya diterima. Anda juga bisa menghubungi kami di grup QQ 1074995524.\end{center}

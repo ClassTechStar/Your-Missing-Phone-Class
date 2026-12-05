@@ -1,10 +1,10 @@
 \bookchapter{第四十二章：大模型全景與 API 實戰}
 
-\chapterintro{前數章所言皆「如何與 AI 協作」，本章解一更基之問：「用何 AI？如何用之？」2026 年 8 月大模型之格局已極豐——國際有 GPT、Claude、Gemini 三強爭霸，國內有 DeepSeek、通義千問、GLM、Kimi、豆包百花齊放。每模型各有其性與長：擇之得當則事半功倍，擇之失宜則事倍功半。本章非惟導君識此諸模型，且教君如何以 API 接之入己之應用，及如何依己之需擇合宜之 Token Plan（用量套餐）。}
+\chapterintro{前數章所言皆「如何與 AI 協作」，本章解一更基之問：「用何 AI？如何用之？」2026 年 8 月大模型之格局已極豐：國際有 GPT、Claude、Gemini 三強爭霸，國內有 DeepSeek、通義千問、GLM、Kimi及豆包百花齊放。每模型各有其性與長：擇之得當則事半功倍，擇之失宜則事倍功半。本章非惟導君識此諸模型，且教君如何以 API 接之入己之應用，及如何依己之需擇合宜之 Token Plan（用量套餐）。}
 
 \booksection{一、國際主流大模型：三強格局}
 
-2026 年 8 月國際大模型之市場，已形成 OpenAI（GPT 系列）、Anthropic（Claude 系列）、Google（Gemini 系列）三強鼎立之局。每家各有鮮明之特色——吾儕逐一識之。
+2026 年 8 月國際大模型之市場，已形成 OpenAI（GPT 系列）、Anthropic（Claude 系列）、Google（Gemini 系列）三強鼎立之局。每家各有鮮明之特色，吾儕逐一識之。
 
 \booksubsection{OpenAI GPT-5.6 系列：全能均衡之六邊形戰士}
 
@@ -24,7 +24,7 @@ GPT-5.6 Luna & 輕量低成本 & US\$1.00（約7元） & US\$6.00（約44元） 
 
 \begin{center}\small\color{gray}OpenAI GPT-5.6 系列定價（2026 年 8 月）\end{center}
 
-GPT 系列之核心優勢於「均衡」——推理、編程、寫作、多模態，無明顯短板。加以 OpenAI 龐大之插件生態與開發者社區，適配文檔與工具鏈最為完善。於「不知所擇」之場景，GPT 乃「閉目擇之亦不誤」之默認答案。然其短於：國內訪問需特殊網絡，中文表達偶有「翻譯腔」，API 價格居中高之列。
+GPT 系列之核心優勢於「均衡」，推理、編程、寫作、多模態，無明顯短板。加以 OpenAI 龐大之插件生態與開發者社區。適配文檔與工具鏈最為完善。於「不知所擇」之場景，GPT 乃「閉目擇之亦不誤」之默認答案。然其短於：國內訪問需特殊網絡，中文表達偶有「翻譯腔」，API 價格居中高之列。
 
 \textbf{好消息}\par
 
@@ -32,9 +32,9 @@ OpenAI 於 2026 年 8 月宣佈免費用戶默認模型升為 GPT-5.6 Luna，且
 
 \booksubsection{Anthropic Claude 系列：編程與嚴謹之天花板}
 
-若 GPT 乃全能之選手，則 Claude 為編程領域之「天花板」。Anthropic 之 Claude 系列於 SWE-bench（軟體工程基準測試）長期斷層領先，代碼生成之質與工程級專案落地之能業界第一。尤難得者，Claude 之幻覺率（生成虛假信息之概率）全網最低，僅約 1\%——故特宜學術、法務諸高精度之場景。
+若 GPT 乃全能之選手，則 Claude 為編程領域之「天花板」。Anthropic 之 Claude 系列於 SWE-bench（軟體工程基準測試）長期斷層領先，代碼生成之質與工程級專案落地之能業界第一。尤難得者，Claude 之幻覺率（生成虛假信息之概率）全網最低，僅約 1\%，故特宜學術、法務諸高精度之場景。
 
-Claude 之另一殺手鐧乃超長上下文：支援 100 萬 Token 之上下文窗口，能一次「讀完」數百頁之合同或整個代碼庫而不漏細節。此於代碼重構、長文檔分析諸場景幾無可替代。Claude Code 為終端 AI 編程之具，至 2026 年中期年化收入已達 25 億美元——此乃 Claude 編程之能最受認可之證也。
+Claude 之另一殺手鐧乃超長上下文：支援 100 萬 Token 之上下文窗口，能一次「讀完」數百頁之合同或整個代碼庫而不漏細節。此於代碼重構、長文檔分析諸場景幾無可替代。Claude Code 為終端 AI 編程之具，至 2026 年中期年化收入已達 25 億美元：此乃 Claude 編程之能最受認可之證也。
 
 \begin{center}
 \begin{tabularx}{\linewidth}{|X|X|X|X|X|}
@@ -50,11 +50,11 @@ Claude Sonnet 5 & 性價比款 & US\$2.00（約14元） & US\$10.00（約72元�
 
 \begin{center}\small\color{gray}Anthropic Claude 系列定價（2026 年 8 月，Sonnet 5 為優惠價）\end{center}
 
-Claude 之短於價格——Fable 5 之輸出價為所有模型中至高者，每百萬 Token 需 50 美元。多模態之能（圖像、影片理解）亦較弱。於預算有限之個人開發者，Sonnet 5 優惠期內之性價比甚為突出。
+Claude 之短於價格，Fable 5 之輸出價為所有模型中至高者，每百萬 Token 需 50 美元。多模態之能（圖像、影片理解）亦較弱。於預算有限之個人開發者，Sonnet 5 優惠期內之性價比甚為突出。
 
 \booksubsection{Google Gemini 系列：多模態之王}
 
-Google 之 Gemini 系列至 2026 年已迭代至 3.1 Pro 版。Gemini 至大之殺手鐧乃原生多模態——圖文解析精準、OCR 表格辨識無誤、影片幀擷取高效，且支援音訊影片深度解析。其與 Google 生態（搜索、郵箱、雲服務）深度綁定，於實時信息檢索與跨模態理解表現突出。Gemini 亦支援 200 萬 Token 超長上下文之輸入，為今上下文窗口至大之模型。
+Google 之 Gemini 系列至 2026 年已迭代至 3.1 Pro 版。Gemini 至大之殺手鐧乃原生多模態，圖文解析精準、OCR 表格辨識無誤、影片幀擷取高效，且支援音訊影片深度解析。其與 Google 生態（搜索、郵箱、雲服務）深度綁定，於實時信息檢索與跨模態理解表現突出。Gemini 亦支援 200 萬 Token 超長上下文之輸入，為今上下文窗口至大之模型。
 
 Gemini 定位為「科學推理與多模態場景之首選」。若君專案涉大量圖像分析、影片理解或科學計算，Gemini 幾無對手。然其於純文本代碼生成稍遜於 Claude，中文表達亦不如國產模型自然。
 
@@ -87,9 +87,9 @@ API 生態 & 最完善 & 成長中 & 綁於 Google 生態 \tabularnewline
 
 \booksubsection{DeepSeek V4：性價比之王}
 
-DeepSeek（深度求索）者，國產大模型中現象級之存在也。2025 年初，DeepSeek-V3 以「較 GPT 廉十之一而能力相當」之定位震撼市場，業內稱之「通用 AI 大模型斬殺線」——廉於彼者不及其好用，貴於彼者不及其量大管飽。至 2026 年 8 月，DeepSeek V4-Pro 正式版發布：1.6 萬億參數 MoE 架構，激活約 49B，支援 100 萬無損上下文，代碼性價比世所廣認為全球天花板。
+DeepSeek（深度求索）者，國產大模型中現象級之存在也。2025 年初，DeepSeek-V3 以「較 GPT 廉十之一而能力相當」之定位震撼市場，業內稱之「通用 AI 大模型斬殺線」：廉於彼者不及其好用，貴於彼者不及其量大管飽。至 2026 年 8 月，DeepSeek V4-Pro 正式版發布：1.6 萬億參數 MoE 架構，激活約 49B，支援 100 萬無損上下文，代碼性價比世所廣認為全球天花板。
 
-DeepSeek V4 於 Agent 能力大躍升——DeepSWE 基準自 12.8 躍至 62.7（+390\%），NL2Repo 自 38.5 升至 61.5。API 新增 Responses API 與 Anthropic API 雙協議支援，已兼容 Codex 與 Claude Code 等主流編程工具。為則君可 DeepSeek 之 API 代 Claude 之 API，用於 Claude Code——成本降數倍，體驗幾乎一致。
+DeepSeek V4 於 Agent 能力大躍升，DeepSWE 基準自 12.8 躍至 62.7（+390\%），NL2Repo 自 38.5 升至 61.5。API 新增 Responses API 與 Anthropic API 雙協議支援，已兼容 Codex 與 Claude Code 等主流編程工具。為則君可 DeepSeek 之 API 代 Claude 之 API，用於 Claude Code——成本降數倍，體驗幾乎一致。
 
 \begin{center}
 \begin{tabularx}{\linewidth}{|X|X|X|X|X|}
@@ -108,7 +108,7 @@ DeepSeek V4 Flash & 輕量快速 & 1元（約US\$0.14） & 2元（約US\$0.28）
 
 \textbf{避坑提醒：DeepSeek 將漲價}\par
 
-DeepSeek 官方已於 2026 年 8 月 6 日公告「計劃近期大幅上調 API 定價」，促銷價恐難持久。部分媒體傳聞漲幅或達 30 倍，至 8 月 14 日官方尚未公佈最終調價方案。此外，DeepSeek V4 正式版引入峯谷定價之制——高峯時段調用價格徑倍。宜留意官方公告以取最新定價。
+DeepSeek 官方已於 2026 年 8 月 6 日公告「計劃近期大幅上調 API 定價」，促銷價恐難持久。部分媒體傳聞漲幅或達 30 倍。至 8 月 14 日官方尚未公佈最終調價方案。此外，DeepSeek V4 正式版引入峯谷定價之制——高峯時段調用價格徑倍。宜留意官方公告以取最新定價。
 
 \booksubsection{通義千問 Qwen3.7 Max：阿里雲企業級之選}
 
@@ -130,11 +130,11 @@ qwen3.7-max & 36.0元 & 旗艦中文能力、複雜任務 \tabularnewline
 
 \begin{center}\small\color{gray}通義千問 Qwen 系列階梯定價（2026 年 8 月）\end{center}
 
-Qwen 定價用階梯之策——自極低成本之 qwen-turbo（輸出 0.6 元/百萬 Token）至旗艦 qwen3.7-max（輸出 36 元/百萬 Token），蓋自輕量問答至複雜推理全場景之需。已用阿里雲之企業，Qwen 乃至順手之集成選擇。
+Qwen 定價用階梯之策：自極低成本之 qwen-turbo（輸出 0.6 元/百萬 Token）至旗艦 qwen3.7-max（輸出 36 元/百萬 Token），蓋自輕量問答至複雜推理全場景之需。已用阿里雲之企業，Qwen 乃至順手之集成選擇。
 
 \booksubsection{智譜 GLM-5.1：國產 SWE-bench 第一}
 
-智譜 AI 之 GLM 系列 2026 年表現亮眼。GLM-5.1 於 SWE-bench 摘國產第一之績：744B MoE 稠密混合架構，支援 100 萬上下文。其長於中文語義理解精準，支援國內合規私有化部署——此於資料安全要求高之金融、政務場景至要。GLM-5.1 定價輸入 6 元、輸出 24 元每百萬 Token，居國產模型中遊之列。
+智譜 AI 之 GLM 系列 2026 年表現亮眼。GLM-5.1 於 SWE-bench 摘國產第一之績：744B MoE 稠密混合架構，支援 100 萬上下文。其長於中文語義理解精準，支援國內合規私有化部署，此於資料安全要求高之金融、政務場景至要。GLM-5.1 定價輸入 6 元、輸出 24 元每百萬 Token，居國產模型中遊之列。
 
 \booksubsection{Kimi K3：超長文本之王}
 
@@ -162,16 +162,16 @@ Qwen 定價用階梯之策——自極低成本之 qwen-turbo（輸出 0.6 元/�
 
 \begin{center}\small\color{gray}國產五大模型橫向對比（2026 年 8 月）\end{center}
 
-一重要趨勢：國產模型與 GPT/Claude 之「代差感」已消。於邏輯推理與數學競賽，國產旗艦與 GPT-5 之分差大抵於個位數。於系統化架構思維與複雜工程推理，Claude 仍領先——其架構方案更有「靈氣」，國產模型時顯「教條」。然於中文場景、成本控制與合規部署，國產模型有壓倒性優勢。
+一重要趨勢：國產模型與 GPT/Claude 之「代差感」已消。於邏輯推理與數學競賽，國產旗艦與 GPT-5 之分差大抵於個位數。於系統化架構思維與複雜工程推理，Claude 仍領先，其架構方案更有「靈氣」，國產模型時顯「教條」。然於中文場景、成本控制與合規部署，國產模型有壓倒性優勢。
 
 \begin{center}
-\includegraphics[width=0.92\linewidth]{figures/fig-di-si-shi-er-zhang-1}
+\includegraphics[width=0.92\linewidth]{figures/fig-di-si-shi-er-zhang-1.pdf}
 \\[2pt]\small 圖 4：五款模型之價格與性能對比（價愈低愈好，分愈高愈好）
 \end{center}
 
 \booksection{三、模型選擇決策框架}
 
-既識諸模型之特點，如何為己之專案擇模型？此授君一套「四問決策法」——答四問，即得鎖定至宜君之模型。
+既識諸模型之特點，如何為己之專案擇模型？此授君一套「四問決策法」，答四問，即得鎖定至宜君之模型。
 
 汝之項目於國內抑國際部署？
 
@@ -214,7 +214,7 @@ Qwen 定價用階梯之策——自極低成本之 qwen-turbo（輸出 0.6 元/�
 
 \booksection{四、API 調用入門：從零接入大模型}
 
-諸多 AI 編程教程惟教對話界面之用，然真「AI 編程」——使君之應用調用大模型——須經 API。API（Application Programming Interface，應用程序編程接口）者，程序之間通信之協議也。經 API，君之代碼可如調用一函數然，調用大模型之能。
+諸多 AI 編程教程惟教對話界面之用，然真「AI 編程」，使君之應用調用大模型，須經 API。API（Application Programming Interface，應用程序編程接口）者，程序之間通信之協議也。經 API，君之代碼可如調用一函數然，調用大模型之能。
 
 \booksubsection{何謂 Token}
 
@@ -229,7 +229,7 @@ Token 非字數，亦非字符數。大模型用專門分詞器（Tokenizer）�
 
 \booksubsection{獲取 API Key}
 
-用大模型 API 之首步乃獲 API Key——驗證身份之密鑰也。每模型提供商各有其 API 平臺，君須註冊帳號並創建 API Key。以下乃主流模型 API 平臺入口與獲取流程：
+用大模型 API 之首步乃獲 API Key，驗證身份之密鑰也。每模型提供商各有其 API 平臺，君須註冊帳號並創建 API Key。以下乃主流模型 API 平臺入口與獲取流程：
 
 \begin{center}
 \begin{tabularx}{\linewidth}{|X|X|X|X|}
@@ -251,11 +251,11 @@ Anthropic Claude & console.anthropic.com & 註冊 綁卡 創建 API Key & 新用
 
 \textbf{安全提示：API Key = 錢囊密碼}\par
 
-API Key 同於君錢囊之密碼——凡得 Key 者皆可君之額度調用模型。故：永勿書 API Key 於代碼中（以環境變數管理之）；永勿以含 Key 之代碼提交於公開之 Git 倉庫；永勿於社羣媒體分享含 Key 之截圖。若 Key 洩露，即於平臺刪之而重新創建。
+API Key 同於君錢囊之密碼：凡得 Key 者皆可君之額度調用模型。故：永勿書 API Key 於代碼中（以環境變數管理之）；永勿以含 Key 之代碼提交於公開之 Git 倉庫；永勿於社羣媒體分享含 Key 之截圖。若 Key 洩露，即於平臺刪之而重新創建。
 
 \booksubsection{首次 API 調用}
 
-既獲 API Key，君可任何編程語言調用大模型 API。下以 Python 示至簡之調用——向 DeepSeek 發送一訊並取其覆。
+既獲 API Key，君可任何編程語言調用大模型 API。下以 Python 示至簡之調用，向 DeepSeek 發送一訊並取其覆。
 
 \begin{lstlisting}[language=Python]
 # 安裝SDK：pip install openai
@@ -265,17 +265,17 @@ import os
 
 # 1. 建客戶端（API Key從環境變量讀取）
 client = OpenAI(
-    api_key=os.environ.get("DEEPSEEK_API_KEY"),
-    base_url="https://api.deepseek.com"
+ api_key=os.environ.get("DEEPSEEK_API_KEY"),
+ base_url="https://api.deepseek.com"
 )
 
 # 2. 發送請求
 response = client.chat.completions.create(
-    model="deepseek-chat",  # 指定模型
-    messages=[
-        {"role": "system", "content": "汝乃Python編程之助。"},
-        {"role": "user", "content": "寫一個快速排序函數。"}
-    ]
+ model="deepseek-chat", # 指定模型
+ messages=[
+ {"role": "system", "content": "汝乃Python編程之助。"},
+ {"role": "user", "content": "寫一個快速排序函數。"}
+ ]
 )
 
 # 3. 取回覆
@@ -287,58 +287,58 @@ print(f"輸出Token: {response.usage.completion_tokens}")
 print(f"總Token: {response.usage.total_tokens}")
 \end{lstlisting}
 
-此代碼核心邏輯：創建客戶端（攜 API Key 與模型之址） 構造訊息列表（system 設角色，user 為用戶輸入） 發送請求 獲取回覆。此式幾遍用於兼容 OpenAI 格式之模型——只需換 api\_key 與 base\_url 即可切換模型。此故諸多國產模型擇兼容 OpenAI SDK 格式：開發者只需改兩行代碼即切換模型，遷移成本至低。
+此代碼核心邏輯：創建客戶端（攜 API Key 與模型之址） 構造訊息列表（system 設角色，user 為用戶輸入） 發送請求 獲取回覆。此式幾遍用於兼容 OpenAI 格式之模型：只需換 api\_key 與 base\_url 即可切換模型。此故諸多國產模型擇兼容 OpenAI SDK 格式：開發者只需改兩行代碼即切換模型，遷移成本至低。
 
-下乃切換至他模型之代碼之異——注意只需改兩行：
+下乃切換至他模型之代碼之異，注意只需改兩行：
 
 \begin{lstlisting}[language=Python]
 # DeepSeek
 client = OpenAI(
-    api_key=os.environ.get("DEEPSEEK_API_KEY"),
-    base_url="https://api.deepseek.com"
+ api_key=os.environ.get("DEEPSEEK_API_KEY"),
+ base_url="https://api.deepseek.com"
 )
 # model="deepseek-chat"
 
 # 通義千問（百鍊平臺）
 client = OpenAI(
-    api_key=os.environ.get("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
+ api_key=os.environ.get("DASHSCOPE_API_KEY"),
+ base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
 )
 # model="qwen-plus"
 
 # 智譜GLM
 client = OpenAI(
-    api_key=os.environ.get("GLM_API_KEY"),
-    base_url="https://open.bigmodel.cn/api/paas/v4"
+ api_key=os.environ.get("GLM_API_KEY"),
+ base_url="https://open.bigmodel.cn/api/paas/v4"
 )
 # model="glm-4"
 
 # OpenAI GPT
 client = OpenAI(
-    api_key=os.environ.get("OPENAI_API_KEY"),
-    # base_url用默認值即可
+ api_key=os.environ.get("OPENAI_API_KEY"),
+ # base_url用默認值即可
 )
 # model="gpt-5.6-terra"
 \end{lstlisting}
 
 \booksubsection{流式回應處理}
 
-實用之中，君常不欲待 AI 寫完所有內容方一次示之——為令用戶待之過久。流式回應（Streaming）可使君於 AI 生成之同時逐字顯示，大增用戶體驗。如打字機然，字一一蹦出，用戶之感全然不同也。
+實用之中，君常不欲待 AI 寫完所有內容方一次示之，為令用戶待之過久。流式回應（Streaming）可使君於 AI 生成之同時逐字顯示，大增用戶體驗。如打字機然，字一一蹦出，用戶之感全然不同也。
 
 \begin{lstlisting}[language=Python]
 # 流式之應：逐字而輸
 stream = client.chat.completions.create(
-    model="deepseek-chat",
-    messages=[
-        {"role": "user", "content": "著Python冒泡排序之教程"}
-    ],
-    stream=True  # 開啓流式響應
+ model="deepseek-chat",
+ messages=[
+ {"role": "user", "content": "著Python冒泡排序之教程"}
+ ],
+ stream=True # 開啓流式響應
 )
 
 # 逐塊接收並打印
 for chunk in stream:
-    if chunk.choices[0].delta.content is not None:
-        print(chunk.choices[0].delta.content, end="", flush=True)
+ if chunk.choices[0].delta.content is not None:
+ print(chunk.choices[0].delta.content, end="", flush=True)
 # 輸出如打字機然，逐字而顯
 \end{lstlisting}
 
@@ -365,7 +365,7 @@ for chunk in stream:
 
 \begin{center}\small\color{gray}二計費方式之對比\end{center}
 
-初學者宜自按量計費始——不必預付費用，用幾許花幾許。月使用量既穩於一水平（如每月逾 50 元），乃考慮切換至套餐訂閱以得更低單價。
+初學者宜自按量計費始，不必預付費用，用幾許花幾許。月使用量既穩於一水平（如每月逾 50 元），乃考慮切換至套餐訂閱以得更低單價。
 
 \booksubsection{主流訂閱套餐一覽}
 
@@ -388,7 +388,7 @@ Cursor Business & US\$40/月/人 & 團隊協作、管理後臺、隱私模式 & 
 
 \begin{center}\small\color{gray}主流 AI 工具訂閱套餐（2026 年 8 月）\end{center}
 
-國內模型訂閱之方案略異。DeepSeek 主按量計費，無月度訂閱套餐——君儲值後按實際使用量扣費。通義千問於百煉平臺供預付費資源包（購一定量之 Token 額度，享折扣價）。豆包於火山引擎亦有相類預付費方案。於國內開發者，至經濟之組合通常為：DeepSeek 按量計費（日常開發）+ 豆包免費額度（體驗測試）。
+國內模型訂閱之方案略異。DeepSeek 主按量計費，無月度訂閱套餐，君儲值後按實際使用量扣費。通義千問於百煉平臺供預付費資源包（購一定量之 Token 額度，享折扣價）。豆包於火山引擎亦有相類預付費方案。於國內開發者，至經濟之組合通常為：DeepSeek 按量計費（日常開發）+ 豆包免費額度（體驗測試）。
 
 \booksubsection{API 聚合平臺}
 
@@ -411,15 +411,15 @@ Azure OpenAI（微軟代理） & 微軟 Azure 代理之 OpenAI API & Batch API �
 
 \textbf{避坑提醒：勿購「共享 Key」}\par
 
-勿於淘寶、閒魚等平臺購所謂「共享 API Key」——此等 Key 通常來路不明，或隨時被封號，且有資料洩露之險。恆經官方平臺或正規聚合平臺獲取 API Key。
+勿於淘寶、閒魚等平臺購所謂「共享 API Key」，此等 Key 通常來路不明，或隨時被封號，且有資料洩露之險。恆經官方平臺或正規聚合平臺獲取 API Key。
 
 \booksubsection{成本優化策略}
 
 擇模型得當僅為首步，如何「用得省錢」亦同要。下乃數條經實踐驗證之成本優化策略：
 
 \begin{enumerate}
-  \item 善用緩存命中。諸多模型供「緩存」功能——君之請求若含之前已處理之內容（如系統提示詞），此部分僅以至低價格計費。DeepSeek 緩存命中之價僅為常價之 1/60。置固定之系統提示於訊息列表之首，可極大化緩存命中。
-  \item 分級路由——以廉價模型處理簡單任務，貴模型處理複雜任務。如以 DeepSeek V4 Flash 為文本分類（輸出 2 元/百萬 Token），以 Claude 為架構設計（輸出 181 元/百萬 Token）。一專案中 80\% 之調用可用廉價模型。
+  \item 善用緩存命中。諸多模型供「緩存」功能，君之請求若含之前已處理之內容（如系統提示詞），此部分僅以至低價格計費。DeepSeek 緩存命中之價僅為常價之 1/60。置固定之系統提示於訊息列表之首，可極大化緩存命中。
+  \item 分級路由，以廉價模型處理簡單任務，貴模型處理複雜任務。如以 DeepSeek V4 Flash 為文本分類（輸出 2 元/百萬 Token），以 Claude 為架構設計（輸出 181 元/百萬 Token）。一專案中 80\% 之調用可用廉價模型。
   \item 限制輸出長度。API 按輸出 Token 計費，輸出愈長愈貴。於不需長篇大論之場景，設 max\_tokens 參數以限輸出長度，免 AI「廢話過多」。
   \item 以 Batch API 處理非實時任務。若君有大量不需即時回應之任務（如批量資料標註、文檔摘要），用 Batch API 可享 50\% 折扣。OpenAI 與 Azure 皆供此功能。
   \item 監察 Token 用量。多數 API 平臺供用量統計面板。定期察用量之分佈，尋耗 Token 至多之調用，因之優化。一小小 Prompt 之調整（如改「請詳解」為「請以 3 句解之」）可省 50\% 之 Token。
@@ -443,7 +443,7 @@ Prompt優化 & 20\%-50\% & 中 & 精簡 Prompt，減少冗餘 \tabularnewline
 
 \booksection{六、實戰：於專案中接入大模型 API}
 
-請以一完整實戰終本章——創一「AI 摘要生成器」：用戶輸入一段長文本，調用大模型 API 生成摘要。此實戰將示 API 調用之完整流程：環境配置、API 調用、錯誤處理、成本控制。
+請以一完整實戰終本章：創一「AI 摘要生成器」：用戶輸入一段長文本，調用大模型 API 生成摘要。此實戰將示 API 調用之完整流程：環境配置、API 調用、錯誤處理、成本控制。
 
 \begin{lstlisting}[language=Python]
 # ai_summarizer.py - AI摘要生成器
@@ -452,74 +452,74 @@ from openai import OpenAI
 
 # 1. 配置（API Key從環境變量讀取，絕不硬編碼）
 client = OpenAI(
-    api_key=os.environ.get("DEEPSEEK_API_KEY"),
-    base_url="https://api.deepseek.com"
+ api_key=os.environ.get("DEEPSEEK_API_KEY"),
+ base_url="https://api.deepseek.com"
 )
 
 def summarize(text: str, max_length: int = 200) -> dict:
-    """生成文本摘要
+ """生成文本摘要
 
-    Args:
-        text: 要摘要之原文
-        max_length: 摘要最大長度（Token數）
+ Args:
+ text: 要摘要之原文
+ max_length: 摘要最大長度（Token數）
 
-    Returns:
-        dict: 包含摘要與Token消耗信息
-    """
-    try:
-        response = client.chat.completions.create(
-            model="deepseek-chat",
-            messages=[
-                {
-                    "role": "system",
-                    "content": "汝為一個摘要生成器。"
-                               "請用簡潔之中文總結用戶提供之文本。"
-                               "摘要不超過3句話。"
-                },
-                {
-                    "role": "user",
-                    "content": f"請摘要以下文本:\n\n{text}"
-                }
-            ],
-            max_tokens=max_length,  # 限制輸出長度
-            temperature=0.3  # 低溫度=更穩定
-        )
+ Returns:
+ dict: 包含摘要與Token消耗信息
+ """
+ try:
+ response = client.chat.completions.create(
+ model="deepseek-chat",
+ messages=[
+ {
+ "role": "system",
+ "content": "汝為一個摘要生成器。"
+ "請用簡潔之中文總結用戶提供之文本。"
+ "摘要不超過3句話。"
+ },
+ {
+ "role": "user",
+ "content": f"請摘要以下文本:\n\n{text}"
+ }
+ ],
+ max_tokens=max_length, # 限制輸出長度
+ temperature=0.3 # 低溫度=更穩定
+ )
 
-        return {
-            "success": True,
-            "summary": response.choices[0].message.content,
-            "input_tokens": response.usage.prompt_tokens,
-            "output_tokens": response.usage.completion_tokens,
-            "total_tokens": response.usage.total_tokens
-        }
+ return {
+ "success": True,
+ "summary": response.choices[0].message.content,
+ "input_tokens": response.usage.prompt_tokens,
+ "output_tokens": response.usage.completion_tokens,
+ "total_tokens": response.usage.total_tokens
+ }
 
-    except Exception as e:
-        return {
-            "success": False,
-            "error": str(e)
-        }
+ except Exception as e:
+ return {
+ "success": False,
+ "error": str(e)
+ }
 
 # 2. 使用示例
 if __name__ == "__main__":
-    long_text = """
-    （粘貼一段長文本...）
-    """
+ long_text = """
+ （粘貼一段長文本...）
+ """
 
-    result = summarize(long_text)
+ result = summarize(long_text)
 
-    if result["success"]:
-        print(f"摘要: {result['summary']}")
-        print(f"消耗Token: {result['total_tokens']}")
-        # 估算成本：DeepSeek V4 Flash
-        cost = result['total_tokens'] * 0.000004  # 約0.4分/千Token
-        print(f"預估成本: {cost:.4f}元")
-    else:
-        print(f"出錯了: {result['error']}")
+ if result["success"]:
+ print(f"摘要: {result['summary']}")
+ print(f"消耗Token: {result['total_tokens']}")
+ # 估算成本：DeepSeek V4 Flash
+ cost = result['total_tokens'] * 0.000004 # 約0.4分/千Token
+ print(f"預估成本: {cost:.4f}元")
+ else:
+ print(f"出錯了: {result['error']}")
 \end{lstlisting}
 
-此代碼現 API 調用數項最佳實踐：API Key 經環境變數讀取，絕不硬編於代碼；函數有明晰文檔與型別提示；設 max\_tokens 限輸出長度；temperature 設低值（0.3）以得更穩輸出；有完整錯誤處理；返 Token 消耗之訊以追成本。君以 AI 作此代碼時，可告以此求——彼全然能助君實現。
+此代碼現 API 調用數項最佳實踐：API Key 經環境變數讀取，絕不硬編於代碼；函數有明晰文檔與型別提示；設 max\_tokens 限輸出長度；temperature 設低值（0.3）以得更穩輸出；有完整錯誤處理；返 Token 消耗之訊以追成本。君以 AI 作此代碼時，可告以此求，彼全然能助君實現。
 
-本章之終極啟示：模型者，"彈藥"也；方法論者，"戰術"也。彈藥之良者可使戰鬥愈順，然戰術不善，彈藥雖美亦不能勝。既悉各模型之性與 API 之法，汝便握一充足之"彈藥庫"——然此仗如何打，終賴前數章所授之思維方法論。
+本章之終極啟示：模型者，"彈藥"也；方法論者，"戰術"也。彈藥之良者可使戰鬥愈順，然戰術不善，彈藥雖美亦不能勝。既悉各模型之性與 API 之法，汝便握一充足之"彈藥庫"，然此仗如何打，終賴前數章所授之思維方法論。
 
 \begin{tcbpractice}{來動手：跑通君首次 API 調用}
 註冊一國產模型平臺（薦 DeepSeek 或智譜，皆贈新用戶額度），創建 API Key，書之於系統環境變數（而非代碼中！），乃運行上「首次 API 調用」之代碼。見 AI 回覆打印而出之刻，君已跨「用 AI」與「造 AI 應用」之界線矣。
@@ -538,3 +538,5 @@ if __name__ == "__main__":
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}此章有誤乎？往勘誤頁言之（路徑過時、事實有訛、不能明言者，皆可言之），或入 QQ 群 1074995524。本頁路徑版本，見章首之錨。\end{center}

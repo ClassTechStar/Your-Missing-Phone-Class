@@ -1,6 +1,6 @@
 \bookchapter{Bab 58: Manual rujukan pantas dan sumber}
 
-\chapterintro{Bab ini ialah manual rujukan pantas yang boleh digunakan secara berasingan. Apabila anda lupa sesuatu sintaks atau perlu membuat keputusan pantas, terus rujuk sini. Disyorkan untuk menjadikannya “kad saku”: rujukan pantas kod biasa, soalan lazim, sumber pembelajaran — tiada halaman tertinggal.}
+\chapterintro{Bab ini ialah manual rujukan pantas yang boleh digunakan secara berasingan. Apabila anda lupa sesuatu sintaks atau perlu membuat keputusan pantas, terus rujuk sini. Disyorkan untuk menjadikannya “kad saku”: rujukan pantas kod biasa, soalan lazim, sumber pembelajaran: tiada halaman tertinggal.}
 
 \booksection{Kad rujukan pantas kod biasa}
 
@@ -35,11 +35,11 @@ Ikuti laluan buku ini: minggu 1-2 pasang persekitaran dan belajar asas Kotlin; m
 
 S2: Adakah Java masih perlu dipelajari?
 
-Tidak perlu. Projek baharu, tutorial baharu dan jawatan baharu pada asasnya semuanya menggunakan Kotlin. Anda hanya akan bertemu banyak Java apabila “menyelenggara projek lama berumur sepuluh tahun”. Selepas menguasai Kotlin, jika kerja memerlukannya, menambah Java akan cepat — kedua-duanya berkongsi ekosistem mesin maya yang sama.
+Tidak perlu. Projek baharu, tutorial baharu dan jawatan baharu pada asasnya semuanya menggunakan Kotlin. Anda hanya akan bertemu banyak Java apabila “menyelenggara projek lama berumur sepuluh tahun”. Selepas menguasai Kotlin, jika kerja memerlukannya, menambah Java akan cepat, kedua-duanya berkongsi ekosistem mesin maya yang sama.
 
 S3: Emulator atau peranti sebenar?
 
-Emulator memang mudah untuk debug semasa pembangunan (snapshot, pelbagai model), tetapi penerimaan akhir mesti melalui peranti sebenar — sentuhan, prestasi, rangkaian sebenar, penderia, semuanya tidak boleh digantikan oleh emulator. Jika berkemampuan, membeli satu peranti sebenar kelas pertengahan sebagai peranti ujian ialah pelaburan paling berbaloi.
+Emulator memang mudah untuk debug semasa pembangunan (snapshot, pelbagai model), tetapi penerimaan akhir mesti melalui peranti sebenar, sentuhan, prestasi, rangkaian sebenar, penderia, semuanya tidak boleh digantikan oleh emulator. Jika berkemampuan, membeli satu peranti sebenar kelas pertengahan sebagai peranti ujian ialah pelaburan paling berbaloi.
 
 S4: Senangkah mendapat kerja dalam pembangunan Android?
 
@@ -83,7 +83,7 @@ Biasanya klik butang sudah cukup, tetapi baris arahan kadangkala lebih cekap (te
 \texttt{.\allowbreak /\allowbreak gradlew test} & Jalankan semua ujian unit \tabularnewline
 \texttt{.\allowbreak /\allowbreak gradlew lint} & Semakan statik: cari bug berpotensi dan gaya kod yang tidak menepati piawaian \tabularnewline
 \texttt{.\allowbreak /\allowbreak gradlew clean} & Kosongkan hasil binaan (versi kompilasi daripada "petua mulakan semula") \tabularnewline
-\texttt{.\allowbreak /\allowbreak gradlew :app: dependencies} & Lihat pepohon kebergantungan (alat ampuh mengesan konflik versi) \tabularnewline
+\texttt{.\allowbreak /\allowbreak gradlew :app:dependencies} & Lihat pepohon kebergantungan (alat ampuh mengesan konflik versi) \tabularnewline
 \hline
 \end{tabularx}
 \end{center}
@@ -91,19 +91,17 @@ Biasanya klik butang sudah cukup, tetapi baris arahan kadangkala lebih cekap (te
 \begin{center}\small\color{gray}Rujukan pantas arahan Gradle biasa\end{center}
 
 \begin{tcbinfo}{Petua: jika binaan bermasalah, jalankan clean dahulu}
-Peristiwa misteri “semalam boleh jalan, hari ini tiba-tiba tidak” — enam atau tujuh daripada sepuluh kali disebabkan cache binaan bercelaru. Jalankan ./gradlew clean kemudian bina semula; ini boleh menyembuhkan lebih separuh masalah “misteri”. Jika masih tidak boleh, mulakan semula Android Studio — petua ini paling berkesan digandingkan dengan File Invalidate Caches.
+Peristiwa misteri “semalam boleh jalan, hari ini tiba-tiba tidak”, enam atau tujuh daripada sepuluh kali disebabkan cache binaan bercelaru. Jalankan ./gradlew clean kemudian bina semula; ini boleh menyembuhkan lebih separuh masalah “misteri”. Jika masih tidak boleh, mulakan semula Android Studio: petua ini paling berkesan digandingkan dengan File Invalidate Caches.
 
 \end{tcbinfo}
 
 \booksection{Penutup: daripada aplikasi pertama ke aplikasi ke-N}
 
-\booksection{Penutup: daripada aplikasi pertama ke aplikasi ke-N}
-
-Bila dilihat semula, anda daripada “tidak tahu apa itu Activity” kepada memasang persekitaran, menguasai Kotlin, melukis antara muka dengan Compose, menyambungkan aplikasi kepada pangkalan data dan rangkaian, kemudian menguji, membungkus dan menerbitkan — di laluan ini, anda telah menamatkan bahagian paling sukar daripada perjalanan sifar ke satu.
+Bila dilihat semula, anda daripada “tidak tahu apa itu Activity” kepada memasang persekitaran, menguasai Kotlin, melukis antara muka dengan Compose. menyambungkan aplikasi kepada pangkalan data dan rangkaian, kemudian menguji, membungkus dan menerbitkan, di laluan ini, anda telah menamatkan bahagian paling sukar daripada perjalanan sifar ke satu.
 
 Dunia teknologi berubah sangat pantas: rangka kerja akan dinaik taraf, alat akan berganti, AI akan mengambil alih lebih banyak kerja “menaip papan kekunci”. Tetapi ada satu perkara yang tidak akan lapuk: kebolehan anda menguraikan idea yang kabar kepada langkah-langkah yang jelas, kemudian melaksanakannya langkah demi langkah. Alat ialah pengganda, pemikiran ialah asas. Pengganda boleh diganti, tetapi asas tidak boleh digoyang.
 
-Anda bukan lagi sekadar "orang yang mahir guna telefon". Anda boleh mengubah idea dalam kepala menjadi aplikasi yang benar-benar berjalan pada ratusan juta peranti Android. Mulai hari ini, berkarya dengan papan kekunci—itulah romantisme pembangun Android.
+Anda bukan lagi sekadar "orang yang mahir guna telefon". Anda boleh mengubah idea dalam kepala menjadi aplikasi yang benar-benar berjalan pada ratusan juta peranti Android. Mulai hari ini, berkarya dengan papan kekunci, itulah romantisme pembangun Android.
 
 \booksection{Rujukan}
 
@@ -115,3 +113,5 @@ Anda bukan lagi sekadar "orang yang mahir guna telefon". Anda boleh mengubah ide
   \item AndroidX Release Notes. (2026). Room / DataStore / Navigation / WorkManager releases.
   \item Square. (2026). Retrofit Documentation. github.com/square/retrofit.
 \end{enumerate}
+
+\begin{center}\small\color{gray}Jumpa ralat dalam bab ini?Laporkan di halaman ralat— laluan lapuk, fakta salah, ayat yang mengelirukan: semuanya dialtrexceka. Anda juga boleh menghubungi kami dalam kumpulan QQ 1074995524.\end{center}

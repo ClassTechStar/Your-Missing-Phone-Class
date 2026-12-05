@@ -26,20 +26,20 @@ SwiftUI의 상태 도구는 @State 하나만이 아니에요. 먼저 이 전체 
 import Observation
 
 @Observable
-class CounterModel {                 // 뷰 모델
-    var count = 0
-    func increment() { count += 1 }
+class CounterModel { // 뷰 모델
+ var count = 0
+ func increment() { count += 1 }
 }
 
 struct CounterView: View {
-    @State private var model = CounterModel()   // 모델 보유
+ @State private var model = CounterModel() // 모델 보유
 
-    var body: some View {
-        VStack {
-            Text("\(model.count)번 눌렀어요")
-            Button("눌러 보세요") { model.increment() }
-        }
-    }
+ var body: some View {
+ VStack {
+ Text("\(model.count)번 눌렀어요")
+ Button("눌러 보세요") { model.increment() }
+ }
+ }
 }
 \end{lstlisting}
 
@@ -51,28 +51,28 @@ iOS 16부터 멀티페이지 내비게이션은 NavigationStack을 써요. 접�
 
 \begin{lstlisting}[language=Swift]
 struct HomeView: View {
-    var body: some View {
-        NavigationStack {
-            List {
-                NavigationLink("김철수의 가계부") {
-                    DetailView(name: "김철수의 가계부")   // 목적지 화면
-                }
-                NavigationLink("이영희의 가계부") {
-                    DetailView(name: "이영희의 가계부")
-                }
-            }
-            .navigationTitle("가계부 목록")   // 상단 큰 제목
-        }
-    }
+ var body: some View {
+ NavigationStack {
+ List {
+ NavigationLink("김철수의 가계부") {
+ DetailView(name: "김철수의 가계부") // 목적지 화면
+ }
+ NavigationLink("이영희의 가계부") {
+ DetailView(name: "이영희의 가계부")
+ }
+ }
+ .navigationTitle("가계부 목록") // 상단 큰 제목
+ }
+ }
 }
 
 struct DetailView: View {
-    let name: String
-    var body: some View {
-        Text("\(name) 상세 화면")
-            .navigationTitle(name)
-            .navigationBarTitleDisplayMode(.inline)
-    }
+ let name: String
+ var body: some View {
+ Text("\(name) 상세 화면")
+ .navigationTitle(name)
+ .navigationBarTitleDisplayMode(.inline)
+ }
 }
 \end{lstlisting}
 
@@ -85,27 +85,27 @@ NavigationLink는 '누를 수 있는 이동 링크'예요. navigationTitle은 �
 \begin{lstlisting}[language=Swift]
 // 1. 아래에서 하프/전체 화면 팝업(입력 폼의 단골)
 struct HomeView: View {
-    @State private var showAdd = false
-    var body: some View {
-        Button("한 줄 기록") { showAdd = true }
-            .sheet(isPresented: $showAdd) {
-                AddRecordView()     // 팝업되는 입력 화면
-            }
-    }
+ @State private var showAdd = false
+ var body: some View {
+ Button("한 줄 기록") { showAdd = true }
+ .sheet(isPresented: $showAdd) {
+ AddRecordView() // 팝업되는 입력 화면
+ }
+ }
 }
 
 // 2. 하단 탭 바(앱의 "뼈대")
 struct MainTabView: View {
-    var body: some View {
-        TabView {
-            RecordListView()
-                .tabItem { Label("가계부", systemImage: "book") }
-            StatsView()
-                .tabItem { Label("통계", systemImage: "chart.pie") }
-            SettingsView()
-                .tabItem { Label("설정", systemImage: "gear") }
-        }
-    }
+ var body: some View {
+ TabView {
+ RecordListView()
+ .tabItem { Label("가계부", systemImage: "book") }
+ StatsView()
+ .tabItem { Label("통계", systemImage: "chart.pie") }
+ SettingsView()
+ .tabItem { Label("설정", systemImage: "gear") }
+ }
+ }
 }
 \end{lstlisting}
 
@@ -120,18 +120,18 @@ iOS에서 가장 많이 쓰이고 '애플맛'이 가장 나는 컴포넌트가 �
 
 \begin{lstlisting}[language=Swift]
 struct RecordListView: View {
-    @State private var records = ["점심 25.5", "지하철 6.0", "월급 +8000"]
+ @State private var records = ["점심 25.5", "지하철 6.0", "월급 +8000"]
 
-    var body: some View {
-        List {
-            ForEach(records, id: \.self) { r in
-                Text(r)
-            }
-            .onDelete { indexSet in          // 왼쪽으로 밀어서 삭제
-                records.remove(atOffsets: indexSet)
-            }
-        }
-    }
+ var body: some View {
+ List {
+ ForEach(records, id: \.self) { r in
+ Text(r)
+ }
+ .onDelete { indexSet in // 왼쪽으로 밀어서 삭제
+ records.remove(atOffsets: indexSet)
+ }
+ }
+ }
 }
 \end{lstlisting}
 
@@ -145,27 +145,27 @@ struct RecordListView: View {
 \begin{lstlisting}[language=Swift]
 @main
 struct MyApp: App {
-    @Environment(\.scenePhase) private var phase
+ @Environment(\.scenePhase) private var phase
 
-    var body: some Scene {
-        WindowGroup {
-            ContentView()
-        }
-        .onChange(of: phase) { _, newPhase in
-            switch newPhase {
-            case .active:    print("포그라운드 복귀, 새로 고침 재개")
-            case .inactive:  print("전환 중(전화 수신/백그라운드 전환 순간)")
-            case .background: print("백그라운드 진입, 임시 저장")
-            @unknown default: break
-            }
-        }
-    }
+ var body: some Scene {
+ WindowGroup {
+ ContentView()
+ }
+ .onChange(of: phase) { _, newPhase in
+ switch newPhase {
+ case .active: print("포그라운드 복귀, 새로 고침 재개")
+ case .inactive: print("전환 중(전화 수신/백그라운드 전환 순간)")
+ case .background: print("백그라운드 진입, 임시 저장")
+ @unknown default: break
+ }
+ }
+ }
 }
 \end{lstlisting}
 
 전형적인 용도: 포그라운드로 돌아올 때 데이터를 새로 고치고, 백그라운드로 갈 때 임시 저장해요. iOS는 백그라운드 실행을 아주 엄격히 관리해요. 일반 앱은 백그라운드에 들어가면 곧 중단(동결)되니 백그라운드에서 몰래 무거운 일을 하려 하지 마세요. 정말 예약 작업이 필요하면 '백그라운드 상주'가 아니라 제68장의 로컬 알림을 쓰세요.
 
-가짜 데이터 버전의 가계부 뼈대를 만들어 보세요. TabView의 세 탭(가계부/통계/설정) 가계부 페이지는 List로 가짜 데이터를 표시하고 행을 누르면 상세로 이동(NavigationStack) 오른쪽 위 '+' 버튼으로 입력 sheet를 띄우기. 데이터를 저장하지도 네트워크에 연결하지도 않는 순수 뼈대 연습이에요. 이 뼈대를 잘 만들어 두면 제65장에서 진짜 데이터를 채우는 건 물 흐르듯 자연스러워요.
+가짜 데이터 버전의 가계부 뼈대를 만들어 보세요. TabView의 세 탭(가계부/통계/설정).가계부 페이지는 List로 가짜 데이터를 표시하고 행을 누르면 상세로 이동(NavigationStack).오른쪽 위 '+' 버튼으로 입력 sheet를 띄우기. 데이터를 저장하지도 네트워크에 연결하지도 않는 순수 뼈대 연습이에요. 이 뼈대를 잘 만들어 두면 제65장에서 진짜 데이터를 채우는 건 물 흐르듯 자연스러워요.
 
 \end{tcbpractice}
 
@@ -179,3 +179,5 @@ struct MyApp: App {
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}이 장에 오류가 있으면오류 신고 페이지로 알려 주세요(오래된 경로, 잘못된 사실, 이해하기 어려운 설명 — 모두 환영). QQ 그룹 1074995524 로도 됩니다.\end{center}

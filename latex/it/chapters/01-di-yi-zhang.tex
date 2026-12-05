@@ -1,8 +1,10 @@
-\bookchapter{Capitolo 1: Ciao, il mio computer personale}
+\bookchapter{Capitolo 1: Conosciamo prima questa macchina}
 
 \chapterintro{Il tuo cellulare, in realtà, è il supercomputer più personale che tu abbia in tasca. È innumerevoli volte più potente dei computer che hanno portato l'uomo sulla Luna, eppure riposa silenzioso nel palmo della tua mano. Oggi conosciamo a fondo questo “gigante silenzioso”.}
 
-\booksection{“Cinque organi e sei viscere” dell'hardware del cellulare: analisi approfondita}
+\begin{enumerate}
+  \item "Cinque organi e sei viscere" dell'hardware del cellulare: analisi approfondita
+\end{enumerate}
 
 Il cellulare è piccolo ma completo. Conosciamo uno per uno questi componenti di precisione, come in una lezione di anatomia.
 
@@ -24,12 +26,12 @@ La CPU è il componente più centrale del SoC, responsabile della maggior parte 
   \item \textbf{Small core / efficiency core}: consumo minimo, per compiti leggeri in background. Standby, ascolto musica, ricezione messaggi, quasi non consuma batteria.
 \end{itemize}
 
-I tre livelli di core collaborano: lo scheduler di sistema assegna automaticamente in base al carico — i compiti leggeri ai small core per risparmiare, i lavori pesanti ai big core a tutta forza, poi si torna ai small core. Ecco perché il cellulare riesce a far girare fluidamente i giochi e a restare in standby tutto il giorno.
+I tre livelli di core collaborano: lo scheduler di sistema assegna automaticamente in base al carico: i compiti leggeri ai small core per risparmiare, i lavori pesanti ai big core a tutta forza, poi si torna ai small core. Ecco perché il cellulare riesce a far girare fluidamente i giochi e a restare in standby tutto il giorno.
 
 \textbf{Caratteristiche delle architetture dei vari brand}:
 
 \begin{itemize}
-  \item \textbf{Qualcomm Snapdragon 8 Elite}: adotta l'architettura CPU Oryon proprietaria (derivata dall'acquisizione di Nuvia), 2 super core (4.32GHz) + 6 performance core (3.53GHz), tutti basati sul processo N3E di seconda generazione a 3nm di TSMC. Dice addio definitivo all'architettura pubblica ARM, con miglioramenti a salti sia single-core sia multi-core. GPU Adreno 830 con architettura a slice, prestazioni grafiche +40\%; Hexagon NPU a circa 45 TOPS, prestazioni di inferenza AI +45\%. (Nota: la versione custom Samsung Galaxy ha frequenze più alte, super core fino a 4.47GHz.)
+  \item \textbf{Qualcomm Snapdragon 8 Elite}: adotta l'architettura CPU Oryon proprietaria (derivata dall'acquisizione di Nuvia), 2 super core (4.32GHz) + 6 performance core (3.53GHz), tutti basati sul processo N3E di seconda generazione a 3nm di TSMC. Dice addio definitivo all'architettura pubblica ARM, con miglioramenti a salti sia single-core sia multi-core. GPU Adreno 830 con architettura a slice, prestazioni grafiche +40\%; Hexagon NPU a circa 45 TOPS, prestazioni di inferenza AI +45\%. (Nota: la versione custom Samsung Galaxy ha frequenze più alte, super core fino a 4.47GHz.).
   \item \textbf{MediaTek Dimensity 9400}: 1 super core (Cortex-X925, 3.62GHz) + 3 performance core (Cortex-X4, 3.3GHz) + 4 efficiency core (Cortex-A720, 2.4GHz), architettura full-big-core continuata, processo N3E di seconda generazione a 3nm di TSMC. GPU Immortalis-G925 (12 core), prestazioni di picco +41\%, ray tracing +40\%. Processore AI di ottava generazione NPU 890, supporta LLM on-device, training LoRA on-device e generazione video on-device.
   \item \textbf{Apple A18 Pro}: 2 performance core (circa 4.04GHz) + 4 efficiency core (circa 2.4GHz), processo N3E di seconda generazione a 3nm di TSMC. GPU a 6 core con ray tracing hardware-level, NPU a 16 core (circa 35 TOPS) che fornisce potenza di calcolo per AI on-device e Apple Intelligence. L'architettura proprietaria Apple resta leader in prestazioni single-core ed efficienza, e l'architettura a memoria unificata offre vantaggi di ampiezza di banda per l'inferenza AI.
   \item \textbf{HiSilicon Kirin 9020 di Huawei}: montato sulla serie Mate 70, adotta l'architettura CPU Taishan proprietaria, con capacità NPU e ISP continuamente potenziate, supporta 5.5G e comunicazione satellitare, rappresenta l'ultima svolta dei chip nazionali cinesi.
@@ -127,7 +129,7 @@ L'HDR in fotografia e quello dello schermo sono due cose diverse. L'HDR fotograf
 \begin{itemize}
   \item \textbf{Principio algoritmico}: allo scatto, il cellulare scatta in realtà più foto con esposizioni diverse (sottoesposizione per conservare i dettagli in luce, sovraesposizione per le ombre, esposizione normale per i toni medi), per poi fonderle in un'unica foto ad alta gamma dinamica.
   \item \textbf{Flusso}: cattura multi-frame allineamento e compensazione (anti-shake) fusione esposizione / tone mapping correzione colore output foto finale.
-  \item \textbf{Ottimizzazione}: oggi i cellulari riescono a fare "HDR in tempo reale" — ciò che vedi nel mirino è l'effetto HDR elaborato, WYSIWYG. Smart HDR di Apple e auto HDR di Android sono entrambi molto maturi.
+  \item \textbf{Ottimizzazione}: oggi i cellulari riescono a fare "HDR in tempo reale", ciò che vedi nel mirino è l'effetto HDR elaborato, WYSIWYG. Smart HDR di Apple e auto HDR di Android sono entrambi molto maturi.
 \end{itemize}
 
 \booksubsection{Batteria e ricarica: sorgente di energia}
@@ -169,7 +171,7 @@ Lo stabilizzatore è una tecnologia chiave per la qualità di foto e video; le d
 
 \begin{itemize}
   \item \textbf{OIS (stabilizzazione ottica)}: compensa il tremore della mano muovendo fisicamente le lenti o il sensore. All'interno della lente c'è un micro giroscopio che rileva direzione e ampiezza del tremore, poi un motore sposta il gruppo di lenti in direzione opposta. Pro: nessuna perdita di qualità; contro: costo elevato, occupa spazio.
-  \item \textbf{EIS (stabilizzazione elettronica)}: compensa il tremore ritagliando e spostando l'immagine via software. Il cellulare registra un'area leggermente più grande e, in base ai dati del giroscopio, ritaglia una zona stabile. Pro: nessun hardware aggiuntivo; contro: ritaglia l'immagine (campo visivo più piccolo), in luce debole può sfocare.
+  \item \textbf{EIS (stabilizzazione elettronica)}: compensa il tremore ritagliando e spostando l'immagine via software. Il cellulare registra un'area leggermente più grande. In base ai dati del giroscopio, ritaglia una zona stabile. Pro: nessun hardware aggiuntivo; contro: ritaglia l'immagine (campo visivo più piccolo), in luce debole può sfocare.
   \item \textbf{Scelta pratica}: in foto privilegia l'OIS, in video la combinazione dei due è la migliore. Oggi molti flagship supportano "Sensor-Shift" (spostamento del sensore), con effetti migliori della tradizionale stabilizzazione delle lenti.
 \end{itemize}
 
@@ -277,16 +279,18 @@ L'interfaccia del cellulare è il ponte con il mondo esterno; le interfacce dive
   \item \textbf{Stato attuale}: la maggior parte dei cellulari di punta ha eliminato il jack 3.5mm, serve un adattatore Type-C o auricolari Bluetooth. Alcuni cellulari di fascia media e da gaming lo mantengono.
 \end{itemize}
 
-\booksection{Sistema di prodotti del cellulare e regole di denominazione}
+\begin{enumerate}
+  \item Sistema di prodotti del cellulare e regole di denominazione
+\end{enumerate}
 
 Di fronte alle linee di prodotto spesso confusionarie dei vari brand, capire le regole di denominazione ti aiuta a posizionare rapidamente il modello adatto a te.
 
 \booksubsection{Serie di prodotti dei principali brand:}
 
 \begin{itemize}
-  \item \textbf{Apple}: iPhone (standard) / iPhone Plus (grande schermo) / iPhone Pro (professionale) / iPhone Pro Max (grande schermo professionale) / iPhone SE (economica) / iPhone 16e (versione AI economica, con chip A18 e baseband C1 proprietaria di Apple). Nel 2026 la serie iPhone 17 monta completamente il chip A19 Pro, con capacità AI ulteriormente migliorate.
-  \item \textbf{Huawei}: serie Mate (flagship business) / serie P/Pura (flagship imaging) / serie Mate X (flagship pieghevole) / serie nova (giovane medio-tier) / serie Enjoy (entry-level)
-  \item \textbf{Xiaomi}: serie numerica Xiaomi (flagship) / Xiaomi MIX (flagship esplorativo/pieghevole) / serie Redmi K (flagship prestazionale) / serie Redmi Note (mid-range) / serie numerica Redmi (entry-level)
+  \item \textbf{Apple}: iPhone (standard) / iPhone Plus (grande schermo), iPhone Pro (professionale) / iPhone Pro Max (grande schermo professionale) / iPhone SE (economica) / iPhone 16e (versione AI economica, con chip A18 e baseband C1 proprietaria di Apple). Nel 2026 la serie iPhone 17 monta completamente il chip A19 Pro, con capacità AI ulteriormente migliorate
+  \item \textbf{Huawei}: serie Mate (flagship business), serie P/Pura (flagship imaging) / serie Mate X (flagship pieghevole) / serie nova (giovane medio-tier) / serie Enjoy (entry-level)
+  \item \textbf{Xiaomi}: serie numerica Xiaomi (flagship), Xiaomi MIX (flagship esplorativo/pieghevole) / serie Redmi K (flagship prestazionale) / serie Redmi Note (mid-range) / serie numerica Redmi (entry-level)
   \item \textbf{OPPO}: serie Find X (flagship) / serie Reno (mid-range) / serie A (entry-level) / serie numerica OnePlus (flagship prestazionale)
   \item \textbf{vivo}: serie X (flagship imaging) / serie iQOO numerica (flagship prestazionale) / serie S (selfie mid-range) / serie Y (entry-level)
   \item \textbf{Samsung}: serie Galaxy S (flagship) / Galaxy Z Fold/Flip (flagship pieghevole) / serie Galaxy A (mid-range)
@@ -305,7 +309,9 @@ Di fronte alle linee di prodotto spesso confusionarie dei vari brand, capire le 
   \item \textbf{Neo}: versione nuova. Di solito si riferisce a modelli mid-range orientati alle prestazioni.
 \end{itemize}
 
-\booksection{Baseband e antenne: i protagonisti dietro le quinte della comunicazione}
+\begin{enumerate}
+  \item Baseband e antenne: i protagonisti dietro le quinte della comunicazione
+\end{enumerate}
 
 Che il cellulare possa chiamare e navigare lo si deve alla coppia formata da chip baseband e antenna.
 
@@ -365,3 +371,17 @@ Pensaci: un piccolo dispositivo, quanta vita porta con sé! Quindi, imparare a u
 In [Impostazioni], vedi se riesci a trovare il modello del processore, la dimensione della RAM e dello storage (ROM). Fatti un'idea delle capacità del tuo cellulare. Gli utenti Android possono scaricare “AnTuTu” o “DevCheck” per informazioni dettagliate sull'hardware.
 
 \end{tcbpractice}
+
+\begin{tcbsummary}{In sintesi}
+\begin{itemize}
+  \item SoC = CPU + GPU + NPU + ISP + modem e altri moduli in un unico chip
+  \item Core grandi e piccoli della CPU lavorano insieme: prestazioni e batteria in equilibrio
+  \item Schermo: OLED/LCD, frequenza di aggiornamento, luminosità automatica
+  \item Cuore dell’imaging: il sensore conta più dei megapixel
+  \item Evoluzione delle porte: Micro USB Lightning USB-C unificato
+  \item Il 5G-A porta la nuova capacità di “unione di comunicazione e sensori”
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}Trovato un errore in questo capitolo?Segnalalo sulla pagina delle correzioni— percorso superato, fatto impreciso, frase poco chiara: tutto benvenuto. Puoi anche scrivere nel gruppo QQ 1074995524.\end{center}

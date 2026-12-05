@@ -4,7 +4,7 @@
 
 \booksubsection{Che cos'è Termux}
 
-Termux è un'applicazione open source di emulatore di terminale e ambiente Linux progettata per dispositivi Android; senza permessi di root offre sul telefono un'esperienza shell Linux completa. Essendo un'app leggera (il pacchetto di installazione è di circa 30 MB), Termux supporta un ecosistema software ricco tramite il sistema di gestione pacchetti APT e permette di eseguire su dispositivo mobile strumenti come Python, Node.js, Git, SSH, persino di allestire server o di fare penetration testing.
+Termux è un'applicazione open source di emulatore di terminale e ambiente Linux progettata per dispositivi Android; senza permessi di root offre sul telefono un'esperienza shell Linux completa. Essendo un'app leggera (il pacchetto di installazione è di circa 30 MB), Termux supporta un ecosistema software ricco tramite il sistema di gestione pacchetti APT , e permette di eseguire su dispositivo mobile strumenti come Python, Node.js, Git, SSH, persino di allestire server o di fare penetration testing.
 
 Il vantaggio principale di Termux è la leggerezza e l'alta estendibilità, adatto a scenari di sviluppo, apprendimento e amministrazione di sistema. Integra pacchetti standard ed emulazione terminale precisa in una soluzione open source.
 
@@ -12,7 +12,7 @@ Il vantaggio principale di Termux è la leggerezza e l'alta estendibilità, adat
 
 \subsubsection*{Ambiente Linux completo}
 
-Termux\textbf{include solo Bash}come shell. Per usare altre shell come Zsh o fish, occorre installarle manualmente col gestore pacchetti, ad esempio:\texttt{pkg install zsh}o\texttt{pkg install fish}. Termux supporta editor come Vim, Nano ed Emacs e offre un'esperienza a riga di comando vicina a quella nativa. Con “pkg install” si possono installare oltre 2000 pacchetti, inclusi strumenti di sviluppo e sicurezza come GCC, OpenSSH, SQLMap.
+Termux\textbf{include solo Bash}come shell. Per usare altre shell come Zsh o fish, occorre installarle manualmente col gestore pacchetti, ad esempio:\texttt{pkg install zsh}o\texttt{pkg install fish}. Termux supporta editor come Vim, Nano ed Emacs e offre un'esperienza a riga di comando vicina a quella nativa. Con “pkg install” si possono installare oltre 2000 pacchetti. Inclusi strumenti di sviluppo e sicurezza come GCC, OpenSSH, SQLMap.
 
 \subsubsection*{Gestione pacchetti potente}
 
@@ -44,11 +44,11 @@ L'applicazione principale di Termux può essere estesa con alcune app plugin opz
 \textbf{Nome plugin} & \textbf{Descrizione funzione} \tabularnewline
 \hline
 Termux:API & Espone le funzioni delle API Android ai programmi a riga di comando \tabularnewline
-Termux: Boot & Permette di eseguire script all'avvio del dispositivo \tabularnewline
-Termux: Float & Fornisce una finestra terminale flottante \tabularnewline
-Termux: Styling & Abilita schemi di colore e personalizzazione dei font per il terminale \tabularnewline
-Termux: Tasker & Integrazione degli script Termux con l'app di automazione Tasker \tabularnewline
-Termux: Widget & Permette di eseguire script da un widget sulla schermata home \tabularnewline
+Termux:Boot & Permette di eseguire script all'avvio del dispositivo \tabularnewline
+Termux:Float & Fornisce una finestra terminale flottante \tabularnewline
+Termux:Styling & Abilita schemi di colore e personalizzazione dei font per il terminale \tabularnewline
+Termux:Tasker & Integrazione degli script Termux con l'app di automazione Tasker \tabularnewline
+Termux:Widget & Permette di eseguire script da un widget sulla schermata home \tabularnewline
 \hline
 \end{tabularx}
 \end{center}
@@ -89,7 +89,7 @@ Gestisci da remoto i server tramite SSH, esegui manutenzione di sistema, analisi
 
 \subsubsection*{Apprendimento di Linux}
 
-Offre un ambiente Linux reale, una piattaforma ideale per imparare la riga di comando e l'amministrazione di sistema; puoi esercitarti con la scrittura di script Shell, la gestione dei permessi dei file Linux (ad esempio\texttt{chmod 755}per impostare i permessi rwxr-xr-x,\texttt{chown user: group}per modificare il proprietario del file,\texttt{ls -\allowbreak l}per vedere i nove bit di permesso dei tre gruppi owner/group/other) e altri comandi di base. Nota: questo è il classico modello di permessi “tre gruppi da nove bit” di Unix/Linux (owner / group / other × lettura / scrittura / esecuzione), un sistema completamente diverso dalle ACL di Windows NTFS.
+Offre un ambiente Linux reale, una piattaforma ideale per imparare la riga di comando e l'amministrazione di sistema; puoi esercitarti con la scrittura di script Shell, la gestione dei permessi dei file Linux (ad esempio\texttt{chmod 755}per impostare i permessi rwxr-xr-x,\texttt{chown user:group}per modificare il proprietario del file,\texttt{ls -\allowbreak l}per vedere i nove bit di permesso dei tre gruppi owner/group/other) e altri comandi di base. Nota: questo è il classico modello di permessi “tre gruppi da nove bit” di Unix/Linux (owner / group / other × lettura / scrittura / esecuzione), un sistema completamente diverso dalle ACL di Windows NTFS.
 
 \subsubsection*{Test di sicurezza di rete}
 
@@ -100,7 +100,7 @@ Installa strumenti di sicurezza come Nmap, SQLMap, Hydra, Metasploit per scansio
 L'ultima versione stabile di Termux è la v0.118.2, per dispositivi con Android $\geq$ 7. Si noti che Termux può presentare instabilità su Android 12 e versioni successive; si consiglia di seguire il changelog ufficiale per le informazioni più aggiornate sulla compatibilità.
 
 \begin{tcbinfo}{In sintesi}
-Termux porta la potente esperienza del terminale Linux sui dispositivi Android e trasforma il telefono in uno strumento portatile di sviluppo e apprendimento. Che tu sia uno sviluppatore, un amministratore di sistema o un appassionato di tecnologia, con Termux puoi godere di un'esperienza a riga di comando completa su dispositivo mobile, realizzando l'idea di un “Linux in tasca”.
+Termux porta la potente esperienza del terminale Linux sui dispositivi Android , e trasforma il telefono in uno strumento portatile di sviluppo e apprendimento. Che tu sia uno sviluppatore, un amministratore di sistema o un appassionato di tecnologia, con Termux puoi godere di un'esperienza a riga di comando completa su dispositivo mobile, realizzando l'idea di un “Linux in tasca”.
 
 \end{tcbinfo}
 
@@ -113,3 +113,5 @@ Termux porta la potente esperienza del terminale Linux sui dispositivi Android e
 \end{enumerate}
 
 \end{tcbpractice}
+
+\begin{center}\small\color{gray}Trovato un errore in questo capitolo?Segnalalo sulla pagina delle correzioni— percorso superato, fatto impreciso, frase poco chiara: tutto benvenuto. Puoi anche scrivere nel gruppo QQ 1074995524.\end{center}

@@ -1,6 +1,6 @@
 \bookchapter{第五十五章：プロジェクト2——天気チェックアプリ（ネットワーク版）}
 
-\chapterintro{家計簿が「内功の鍛錬」なら、天気アプリは「外の世界へ出る」プロジェクトです——インターネットと付き合うことになります。ここで学ぶのは、無料APIの申し込み、JSONの解析、「読み込み中／成功／失敗」の3つの画面状態の処理、そしてAPIキーをきちんと隠す方法です。これをやり遂げれば、どんな「ネット接続アプリ」でも作れる力が手に入ります。ニュースも、為替も、翻訳も、やることはまったく同じです。}
+\chapterintro{家計簿が「内功の鍛錬」なら、天気アプリは「外の世界へ出る」プロジェクトです，インターネットと付き合うことになります。ここで学ぶのは、無料APIの申し込み、JSONの解析、「読み込み中／成功／失敗」の3つの画面状態の処理、そしてAPIキーをきちんと隠す方法です。これをやり遂げれば、どんな「ネット接続アプリ」でも作れる力が手に入ります。ニュースも、為替も、翻訳も、やることはまったく同じです。}
 
 \booksection{無料の天気APIを申し込む}
 
@@ -23,21 +23,21 @@ APIキーはあなたの「財布のパスワード」みたいなものです�
 \begin{lstlisting}[language=Kotlin]
 // JSON: {"weather":[{"description":"晴れ"}],"main":{"temp":26.5,"humidity":40},"name":"北京"}
 data class WeatherResponse(
-    val weather: List<Weather>,
-    val main: Main,
-    val name: String
+ val weather: List<Weather>,
+ val main: Main,
+ val name: String
 )
 data class Weather(val description: String)
 data class Main(val temp: Double, val humidity: Int)
 
 interface WeatherApi {
-    @GET("data/2.5/weather")
-    suspend fun getWeather(
-        @Query("q") city: String,
-        @Query("appid") key: String,
-        @Query("units") metric: String = "metric",
-        @Query("lang") lang: String = "zh_cn"
-    ): WeatherResponse
+ @GET("data/2.5/weather")
+ suspend fun getWeather(
+ @Query("q") city: String,
+ @Query("appid") key: String,
+ @Query("units") metric: String = "metric",
+ @Query("lang") lang: String = "zh_cn"
+ ): WeatherResponse
 }
 \end{lstlisting}
 
@@ -49,28 +49,28 @@ GsonはJSONをこれらのdata classへ自動で詰め込みます。フィー�
 
 \begin{lstlisting}[language=Kotlin]
 sealed class UiState {
-    object Loading : UiState()                    // くるくる回る
-    data class Success(val data: WeatherResponse) : UiState()  // 成功
-    data class Error(val message: String) : UiState()          // 失敗
+ object Loading : UiState() // くるくる回る
+ data class Success(val data: WeatherResponse) : UiState() // 成功
+ data class Error(val message: String) : UiState() // 失敗
 }
 
 // ViewModel側：
 fun search(city: String) {
-    viewModelScope.launch {
-        _state.value = UiState.Loading
-        _state.value = try {
-            UiState.Success(api.getWeather(city))
-        } catch (e: Exception) {
-            UiState.Error("その都市が見つかりません。別の名前で試してみて？")
-        }
-    }
+ viewModelScope.launch {
+ _state.value = UiState.Loading
+ _state.value = try {
+ UiState.Success(api.getWeather(city))
+ } catch (e: Exception) {
+ UiState.Error("その都市が見つかりません。別の名前で試してみて？")
+ }
+ }
 }
 
 // 画面側：
 when (val s = state) {
-    is UiState.Loading -> CircularProgressIndicator()   // 回る
-    is UiState.Success -> WeatherContent(s.data)        // 表示
-    is UiState.Error -> Text(s.message)                 // エラー表示
+ is UiState.Loading -> CircularProgressIndicator() // 回る
+ is UiState.Success -> WeatherContent(s.data) // 表示
+ is UiState.Error -> Text(s.message) // エラー表示
 }
 \end{lstlisting}
 
@@ -83,34 +83,32 @@ when (val s = state) {
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun WeatherContent(data: WeatherResponse) {
-    Column(
-        Modifier.fillMaxSize().padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(data.name, fontSize = 28.sp, fontWeight = FontWeight.Bold)
-        Text(
-            "${data.main.temp}°C",
-            fontSize = 72.sp,
-            fontWeight = FontWeight.Light
-        )
-        Text(
-            data.weather.firstOrNull()?.description ?: "不明",
-            fontSize = 20.sp,
-            color = Color.Gray
-        )
-        Spacer(Modifier.height(16.dp))
-        Row {
-            Text(" 湿度 ${data.main.humidity}%")
-            Spacer(Modifier.width(24.dp))
-            Text(" 体感 ${data.main.temp}°C")
-        }
-    }
+ Column(
+ Modifier.fillMaxSize().padding(24.dp),
+ horizontalAlignment = Alignment.CenterHorizontally
+ ) {
+ Text(data.name, fontSize = 28.sp, fontWeight = FontWeight.Bold)
+ Text(
+ "${data.main.temp}°C",
+ fontSize = 72.sp,
+ fontWeight = FontWeight.Light
+ )
+ Text(
+ data.weather.firstOrNull()?.description ?: "不明",
+ fontSize = 20.sp,
+ color = Color.Gray
+ )
+ Spacer(Modifier.height(16.dp))
+ Row {
+ Text(" 湿度 ${data.main.humidity}%")
+ Spacer(Modifier.width(24.dp))
+ Text(" 体感 ${data.main.temp}°C")
+ }
+ }
 }
 \end{lstlisting}
 
 学ぶ価値のある小さな工夫がいくつかあります。firstOrNull() は最初の要素を安全に取り出します（リストが空かもしれないので）。?: “不明” はいざというときの表示を用意しておく——安全に空を扱うという原則は、画面でも同じです。温度は 72.sp の大きい文字で存在感を出し、「細め」のウェイト（Light）で数字を上品に見せる。天気系アプリの定番レシピです。
-
-\booksection{画面と操作の細かい工夫}
 
 \booksection{画面と操作の細かい工夫}
 
@@ -137,7 +135,9 @@ fun WeatherContent(data: WeatherResponse) {
   \item APIキーはlocal.propertiesに隠す。リポジトリには絶対入れない
   \item Retrofitインターフェース＋data class：フィールドが合えば、JSONは自動で解析される
   \item Loading/Success/Errorの三段構えは、ネット接続画面の万能テンプレート
-  \item 切断、空の入力、存在しない都市——エラー処理はネット接続アプリの合格ライン
+  \item 切断、空の入力、存在しない都市，エラー処理はネット接続アプリの合格ライン
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}この章に誤りがありましたら、勘誤ページへ（古いパス、違う事実、読みにくい表現、すべて歓迎）。QQ グループ 1074995524 でも報告できます。\end{center}

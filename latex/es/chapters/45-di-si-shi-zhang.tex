@@ -1,4 +1,4 @@
-\bookchapter{Capítulo 40: Ingeniería de requisitos: convertir ideas en instrucciones que la IA pueda ejecutar}
+\bookchapter{Capítulo 40: Explícalo primero, y luego a la acción}
 
 \chapterintro{Si la ingeniería de contexto resuelve «que la IA conozca el contexto», la ingeniería de requisitos resuelve «que la IA sepa qué hay que hacer exactamente esta vez». Es la etapa donde más se nota la diferencia entre personas en la programación con IA: con las mismas herramientas y los mismos modelos, hay quien logra proyectos impresionantes y quien solo consigue juguetes mediocres. La diferencia suele estar no en la capacidad técnica, sino en la capacidad de expresar los requisitos.}
 
@@ -36,7 +36,7 @@ Tomemos como ejemplo «hacer una app personal de gastos»; una forma razonable d
   \item Implementar la función básica de registro de ingresos y gastos (añadir, ver y eliminar registros);
   \item Añadir la función de categorías (etiquetar cada registro como comida, transporte, etc.);
   \item Implementar el resumen mensual (estadísticas de ingresos y gastos mes a mes);
-  \item Añadir la visualización de datos (mostrar la estructura de gastos con gráficos).
+  \item Añadir la visualización de datos (mostrar la estructura de gastos con gráficos)
 \end{enumerate}
 
 Cada paso es un incremento de funcionalidad que puede ejecutarse y verificarse por separado.
@@ -68,12 +68,12 @@ Una app ligera de control de gastos personales que permite registrar ingresos y 
 - Build: Vite
 ## Modelo de datos
 Record {
-  id: string
-  amount: number
-  type: 'income' | 'expense'
-  category: string
-  note: string
-  date: string  // YYYY-MM-DD
+ id: string
+ amount: number
+ type: 'income' | 'expense'
+ category: string
+ note: string
+ date: string // YYYY-MM-DD
 }
 ## Plan de desarrollo
 Step 1: registro básico de movimientos (CRUD)
@@ -85,7 +85,9 @@ Step 5: exportación de datos
 
 Fíjate en el estilo de escritura de este PRD: listas concisas y formato estructurado, en lugar de discursos interminables. Cada punto de funcionalidad tiene una definición clara y el modelo de datos se describe con tipos sencillos. Un PRD con este estilo no solo lo entiendes tú con facilidad: cuando se lo das a la IA, también comprende con precisión cada punto del requisito.
 
-\booksection{En la práctica: una demostración completa, de la idea al plan}
+\begin{enumerate}
+  \item En la práctica: una demostración completa, de la idea al plan
+\end{enumerate}
 
 Teorizar sin práctica es aburrido; vamos a recorrer todo el proceso de la ingeniería de requisitos con un ejemplo completo. Supongamos que tu idea es: «quiero hacer un rastreador de aprendizaje que registre qué estudio cada día».
 
@@ -105,7 +107,7 @@ Segundo paso: descomponer los requisitos.
   \item Paso 1: implementar la función «registrar entradas de estudio» (fecha, contenido, duración);
   \item Paso 2: añadir las «estadísticas de tiempo de estudio» (hoy y acumulado semanal);
   \item Paso 3: implementar la vista «calendario de estudio» (mostrada como el gráfico de contribuciones de GitHub);
-  \item Paso 4: añadir la función «repaso de estudio» (muestra al azar los registros de un día pasado para ayudarte a repasar).
+  \item Paso 4: añadir la función «repaso de estudio» (muestra al azar los registros de un día pasado para ayudarte a repasar)
 \end{enumerate}
 
 Tercer paso: escribir un PRD breve. No hace falta que sea largo: la descomposición de arriba ya constituye el cuerpo del PRD. Organízalo en un archivo .md, colócalo en la raíz del proyecto y úsalo como referencia compartida entre tú y la IA.
@@ -137,3 +139,5 @@ Elige un pequeño proyecto que llevas tiempo rumiando y dedica 5 minutos a relle
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}¿Has encontrado un error en este capítulo?Repórtalo en la página de erratas— ruta obsoleta, dato incorrecto, frase confusa: todo bienvenido. También puedes escribir en el grupo QQ 1074995524.\end{center}

@@ -2,13 +2,15 @@
 
 \chapterintro{La teoria è finita, ora si passa alle mani. Questo capitolo non è un tutorial da «copia e incolla», ma un metodo operativo su «come pensare, come chiedere, come verificare». Useremo tre progetti di difficoltà diversa per mostrare l'intero processo di ragionamento che porta dai requisiti al prodotto finito. Qualunque strumento tu usi, questo flusso vale lo stesso.}
 
-\booksection{Progetto 1: un sito di strumenti personali minimalista (livello base)}
+\begin{enumerate}
+  \item Progetto 1: un sito di strumenti personali minimalista (livello base)
+\end{enumerate}
 
 \booksubsection{Pensare ai requisiti}
 
 Obiettivo: creare una pagina web di strumenti personali che mostri l'ingresso di 3-4 piccoli strumenti utili. È un progetto di solo frontend, senza backend né database. L'importante non è quanto sono complicati gli strumenti, ma vivere l'intero percorso «dai requisiti al prodotto finito».
 
-Seguendo i cinque elementi dei requisiti: Who — uso personale. What — una pagina web che mostra l'ingresso degli strumenti. Why — raccogliere gli strumenti di uso quotidiano in un'unica pagina per averli comodi da raggiungere. How — un singolo file HTML+CSS+JS, senza framework. Constraint — completare entro 30 minuti, senza deploy.
+Seguendo i cinque elementi dei requisiti: Who, uso personale. What — una pagina web che mostra l'ingresso degli strumenti. Why — raccogliere gli strumenti di uso quotidiano in un'unica pagina per averli comodi da raggiungere. How — un singolo file HTML+CSS+JS, senza framework. Constraint — completare entro 30 minuti, senza deploy.
 
 \booksubsection{Dare le istruzioni}
 
@@ -19,10 +21,10 @@ Crea una pagina web con una cassetta degli attrezzi personale, requisiti:
 1. HTML in un solo file (CSS e JS inline), senza framework
 2. Tema scuro, stile minimale moderno
 3. Mostra 4 card di strumenti:
-   - Riassuntore di testo
-   - Contaparole
-   - Selettore colori
-   - Generatore di QR code
+ - Riassuntore di testo
+ - Contaparole
+ - Selettore colori
+ - Generatore di QR code
 4. Ogni card ha icona, titolo e breve descrizione
 5. Le card hanno un'animazione al passaggio del mouse
 6. Layout responsive, utilizzabile su telefono
@@ -36,7 +38,9 @@ Quando l'AI consegna il codice, fai l'accettazione con la verifica a tre livelli
 
 Se vuoi realizzare anche la funzione di qualche card (e non solo l'ingresso), puoi aggiungerla a poco a poco: a ogni giro aggiungi la funzione di uno strumento, la verifichi e poi passi al successivo. È proprio l'applicazione pratica della strategia dei «piccoli passi veloci».
 
-\booksection{Progetto 2: un sistema di contabilità full stack (livello intermedio)}
+\begin{enumerate}
+  \item Progetto 2: un sistema di contabilità full stack (livello intermedio)
+\end{enumerate}
 
 \booksubsection{Pensare ai requisiti e scrivere il PRD}
 
@@ -82,30 +86,32 @@ Requisiti:
 1. Server Express, porta 3001
 2. Database SQLite, tabella records
 3. Campi della tabella records:
-   id (TEXT PRIMARY KEY)
-   amount (REAL)
-   type (TEXT: 'income'|'expense')
-   category (TEXT)
-   note (TEXT)
-   date (TEXT: YYYY-MM-DD)
+ id (TEXT PRIMARY KEY)
+ amount (REAL)
+ type (TEXT: 'income'|'expense')
+ category (TEXT)
+ note (TEXT)
+ date (TEXT: YYYY-MM-DD)
 4. Endpoint CRUD:
-   GET /api/records - recupera tutte le voci
-   POST /api/records - aggiunge una voce
-   PUT /api/records/:id - aggiorna una voce
-   DELETE /api/records/:id - elimina una voce
+ GET /api/records - recupera tutte le voci
+ POST /api/records - aggiunge una voce
+ PUT /api/records/:id - aggiorna una voce
+ DELETE /api/records/:id - elimina una voce
 5. Middleware di gestione errori
 Fornisci la struttura completa del codice backend.
 \end{lstlisting}
 
-Nota i tratti di questa istruzione: descrive solo il passo in corso (lo scheletro del backend), senza intrecciare richieste sul frontend; elenca esplicitamente campi e interfacce (dando all'AI vincoli a sufficienza), ma lascia all'AI i dettagli realizzativi; segue il principio Goal-Driven Execution — dice «cosa fare» e non «come farlo».
+Nota i tratti di questa istruzione: descrive solo il passo in corso (lo scheletro del backend), senza intrecciare richieste sul frontend; elenca esplicitamente campi e interfacce (dando all'AI vincoli a sufficienza), ma lascia all'AI i dettagli realizzativi; segue il principio Goal-Driven Execution, dice «cosa fare» e non «come farlo».
 
 Appena l'AI consegna il codice, verifica subito: avvia il server e prova con curl o Postman che ogni interfaccia risponda correttamente. Se tutto torna, apri un nuovo dialogo per lo Step 2 (pagine di base del frontend). A ogni passo si ripete il ciclo «istruzione-verifica-nuovo dialogo».
 
-\booksection{Progetto 3: un'applicazione potenziata dall'AI (livello avanzato)}
+\begin{enumerate}
+  \item Progetto 3: un'applicazione potenziata dall'AI (livello avanzato)
+\end{enumerate}
 
 \booksubsection{Immaginare il progetto}
 
-Obiettivo: un'applicazione collegata alle API dei grandi modelli — per esempio un «assistente di studio AI»: l'utente inserisce il materiale da studiare e l'AI genera il riassunto, collega i concetti, consiglia risorse per lo studio. La particolarità del progetto è questa: la tua applicazione in prima persona chiama l'AI, e quindi devi affrontare problemi nuovi come le chiamate API, il prompt engineering e la gestione degli errori.
+Obiettivo: un'applicazione collegata alle API dei grandi modelli: per esempio un «assistente di studio AI»: l'utente inserisce il materiale da studiare e l'AI genera il riassunto, collega i concetti, consiglia risorse per lo studio. La particolarità del progetto è questa: la tua applicazione in prima persona chiama l'AI, e quindi devi affrontare problemi nuovi come le chiamate API, il prompt engineering e la gestione degli errori.
 
 La lezione più importante che questo progetto ti insegna è: quando «usi l'AI per scrivere codice che chiama l'AI», devi fare particolare attenzione al prompt engineering. Anche i prompt che la tua applicazione usa per chiamare le API dei grandi modelli devono rispettare i principi discussi in questa guida: chiarezza, essenzialità, orientamento all'obiettivo.
 
@@ -117,10 +123,10 @@ Questo progetto tocca alcuni punti tecnici che non hai incontrato nei due proget
   \item Gestione delle chiavi API: le chiavi non vanno mai scritte direttamente nel codice, si gestiscono con le variabili d'ambiente;
   \item Gestione delle risposte in streaming: le risposte dei grandi modelli di solito arrivano in streaming e vanno mostrate parola dopo parola;
   \item Controllo del consumo di token: i grandi modelli fatturano a token, quindi il consumo va controllato a livello di applicazione;
-  \item Gestione dei template di prompt: funzioni diverse usano template di prompt diversi, e vanno gestiti in modo strutturato.
+  \item Gestione dei template di prompt: funzioni diverse usano template di prompt diversi, e vanno gestiti in modo strutturato
 \end{itemize}
 
-Tutti questi punti tecnici puoi farli realizzare dall'AI, ma devi capirne il «perché» — perché le chiavi non si scrivono nel codice? Perché servono le risposte in streaming? Perché il consumo di token va controllato? Solo capendo il «perché» potrai giudicare se la soluzione proposta dall'AI è sensata.
+Tutti questi punti tecnici puoi farli realizzare dall'AI, ma devi capirne il «perché», perché le chiavi non si scrivono nel codice? Perché servono le risposte in streaming? Perché il consumo di token va controllato? Solo capendo il «perché» potrai giudicare se la soluzione proposta dall'AI è sensata.
 
 \booksection{La checklist operativa universale}
 
@@ -154,9 +160,11 @@ Prendi il «sito di strumenti personali» della prima sezione del Capitolo 44 co
 \begin{itemize}
   \item Progetto 1 (base): sito di strumenti in puro frontend — per percorrere l'intero flusso, completabile in 30 minuti
   \item Progetto 2 (intermedio): sistema di contabilità full stack — PRD + file di memoria + realizzazione in 5 passi, ogni passo «utilizzabile»
-  \item Progetto 3 (avanzato): assistente di studio AI — usare l'AI per scrivere codice che chiama l'AI, con attenzione al prompt engineering
+  \item Progetto 3 (avanzato): assistente di studio AI, usare l'AI per scrivere codice che chiama l'AI, con attenzione al prompt engineering
   \item Il flusso universale in 8 passi: requisiti scomposizione PRD file di memoria realizzazione passo a passo test revisione iterazione
   \item Ogni passo segue il ciclo «istruzione-verifica-nuovo dialogo»
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Trovato un errore in questo capitolo?Segnalalo sulla pagina delle correzioni— percorso superato, fatto impreciso, frase poco chiara: tutto benvenuto. Puoi anche scrivere nel gruppo QQ 1074995524.\end{center}

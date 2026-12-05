@@ -1,4 +1,4 @@
-\booksection{Capítulo 20: Modo desarrollador y permisos avanzados}
+\booksection{Capítulo 20:Modo desarrollador y permisos avanzados}
 
 \chapterintro{Inestabilidad del sistema}
 
@@ -11,7 +11,7 @@ Apps bancarias inútilizables
 \begin{itemize}
   \item \textbf{Android}: es posible que no puedas recibir normalmente las actualizaciones oficiales del sistema.
   \item \textbf{HarmonyOS}Las operaciones de Root conllevan ciertos riesgos y podrían dejar el móvil "brickeado" (no arranca). Si eres principiante, te recomiendo informarte bien primero y asegúrate de tener una copia de seguridad completa. Antes de operar, lee cuidadosamente el tutoríal y confirma tu modelo y versión del sistema.
-  \item \textbf{iOS}Modo desarrollador
+  \item \textbf{iOS}Modo desarrollador.
 \end{itemize}
 
 \subsubsection*{Lista de funciones habituales:}
@@ -41,7 +41,9 @@ Siente si el móvil se volvio más rápido.
 
 \end{tcbwarn}
 
-\booksubsection{Desbloqueo OEM: el “interruptor de flasheo” en opciones de desarrollador}
+\begin{enumerate}
+  \item Desbloqueo OEM: el "interruptor de flasheo" en opciones de desarrollador
+\end{enumerate}
 
 En las opciones de desarrollador hay un interruptor discreto pero importante: “Desbloqueo OEM” (algunas marcas lo llaman “Permitir desbloqueo OEM” o “Desbloqueo de dispositivo”). No desbloquea el BL por si mismo, sino que concede el “permiso previo”: solo al activarlo el fabricante permite desbloquear el BL mediante fastboot o su herramienta.
 
@@ -64,7 +66,7 @@ Si crees que el modo desarrollador no es suficientemente “hardcore” y quiere
 \subsubsection*{I. Que es Termux}
 
 \begin{itemize}
-  \item \textbf{Termux es un emulador de terminal y entorno Linux de código abierto disenado para Android. No necesita permisos Root para ofrecer una experiencia completa de shell Linux en el móvil. Como App ligera (unos 30 MB), Termux soporta un rico ecosistema de software via gestor de paquetes APT, permitiendo ejecutar Python, Node.js, Git, SSH e incluso montar servidores o hacer pruebas de penetracion.}La ventaja principal de Termux es su ligereza y alta escalabilidad, adecuada para desarrollo, aprendizaje y administración de sistemas. Combina paquetes estándar con emulación de terminal precisa en una solución de código abierto.
+  \item \textbf{Termux es un emulador de terminal y entorno Linux de código abierto disenado para Android. No necesita permisos Root para ofrecer una experiencia completa de shell Linux en el móvil. Como App ligera (unos 30 MB), Termux soporta un rico ecosistema de software via gestor de paquetes APT, permitiendo ejecutar Python, Node.js, Git, SSH e incluso montar servidores o hacer pruebas de penetracion.}La ventaja principal de Termux es su ligereza y alta escalabilidad, adecuada para desarrollo, aprendizaje y administración de sistemas. Combina paquetes estándar con emulación de terminal precisa en una solución de código abierto
   \item \textbf{II. Funciones principales y carácterísticas}Entorno Linux completo
   \item \textbf{Termux incluye Bash, Zsh, fish y otros entornos Shell; soporta Vim, Nano, Emacs y más editores; ofrece una experiencia de línea de comandos cercana a la nativa. Los usuarios pueden instalar 2000+ paquetes con "pkg install", incluyendo GCC, OpenSSH, SQLMap y otras herramientas de desarrollo y seguridad.}Gestor de paquetes potente
 \end{itemize}
@@ -76,11 +78,13 @@ Si crees que el modo desarrollador no es suficientemente “hardcore” y quiere
   \item \textbf{Huawei}Herramientas de cifrado
   \item \textbf{: proporciona herramientas como OpenSSL; soporta cifrado de datos y comunicaciones seguras.}Configuración de servidores
   \item \textbf{: puedes configurar Nginx o Apache para montar servidores web estáticos.}Integración del sistema y extensiones
-  \item \textbf{Samsung}Llamar a sensores, cámara y otras funciones hardware de Android mediante el plugin Termux:API.
+  \item \textbf{Samsung}Llamar a sensores, cámara y otras funciones hardware de Android mediante el plugin Termux:API
   \item \textbf{Apple}III. Ecosistema de plugins
 \end{itemize}
 
-\booksubsection{Comandos ADB utiles: controlar el telefono desde el ordenador}
+\begin{enumerate}
+  \item Comandos ADB utiles: controlar el telefono desde el ordenador
+\end{enumerate}
 
 ADB (Android Debug Bridge) es una herramienta de linea de comandos oficial de Google que permite al ordenador comunicarse con el telefono por USB o Wi-Fi. No requiere Root; basta con activar “Depuracion USB”. Es como un mando a distancia para dar ordenes al telefono: flashear, instalar apps, pasar archivos o ver registros.
 
@@ -141,16 +145,16 @@ El permiso Root equivale al superusuario de Linux (control total sobre / y lectu
 \begin{itemize}
   \item Termux:API
   \item Expone funciones de API de Android a programas de linea de comandos
-  \item Termux: Boot
+  \item Termux:Boot
   \item Permite ejecutar scripts al iniciar el dispositivo
 \end{itemize}
 
-\subsubsection*{Termux: Float}
+\subsubsection*{Termux:Float}
 
 \begin{itemize}
-  \item \textbf{Móviles plegables}Termux: Styling
-  \item \textbf{Habilita esquemas de color y personalizacion de fuentes para la terminal}Termux: Tasker
-  \item \textbf{Integra scripts de Termux con la App de automatización Tasker}Termux: Widget
+  \item \textbf{Móviles plegables}Termux:Styling
+  \item \textbf{Habilita esquemas de color y personalizacion de fuentes para la terminal}Termux:Tasker
+  \item \textbf{Integra scripts de Termux con la App de automatización Tasker}Termux:Widget
   \item \textbf{Permite ejecutar scripts desde widgets de la pantalla principal}Nota importante
   \item \textbf{Termux y sus plugins deben instalarse desde la misma fuente porque comparten el mismo sharedUserId. Mezclar fuentes (F-Droid y GitHub) causará errores de instalación.}IV. Guia de instalación y configuración
 \end{itemize}
@@ -159,7 +163,9 @@ El permiso Root equivale al superusuario de Linux (control total sobre / y lectu
 
 Descargar App
 
-\booksubsection{SafetyNet y Play Integrity: por que las apps de banco no funcionan tras hacer Root}
+\begin{enumerate}
+  \item SafetyNet y Play Integrity: por que las apps de banco no funcionan tras hacer Root
+\end{enumerate}
 
 Muchos usuarios Root han vivido este momento: tras instalar modulos, abren la app del banco y ven “Su dispositivo no es seguro, no se puede usar”; Google Pay tampoco funciona y Netflix se niega a reproducir en HD. Detras estan los dos mecanismos de integridad de Google: el antiguo SafetyNet y el nuevo Play Integrity API.
 
@@ -212,7 +218,7 @@ Google actualiza periódicamente las reglas de detección y los desarrolladores 
 
 \begin{tcbpractice}{pkg update \&\& pkg upgrade}
 \begin{enumerate}
-  \item para actualizar la lista de paquetes.
+  \item para actualizar la lista de paquetes
   \item Optimizacion básica
   \item Cambiar repositorio espejo
   \item :usa el comando
@@ -220,3 +226,15 @@ Google actualiza periódicamente las reglas de detección y los desarrolladores 
 \end{enumerate}
 
 \end{tcbpractice}
+
+\begin{tcbsummary}{En resumen}
+\begin{itemize}
+  \item Modo desarrollador: siete toques al número de compilación para activarlo
+  \item Bloqueo BL: protección del fabricante; desbloquéalo con cautela
+  \item Root: el riesgo supera el beneficio; para usuarios normales no se recomienda
+  \item Magisk sigue necesitando el BL desbloqueado, pero puede ocultar el estado de root
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}¿Has encontrado un error en este capítulo?Repórtalo en la página de erratas— ruta obsoleta, dato incorrecto, frase confusa: todo bienvenido. También puedes escribir en el grupo QQ 1074995524.\end{center}

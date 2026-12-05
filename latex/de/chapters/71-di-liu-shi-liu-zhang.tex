@@ -9,7 +9,7 @@ Zum privaten Üben empfehle ich OpenWeatherMap oder das in China verbreitete QWe
 \begin{enumerate}
   \item Konto registrieren auf der API-keys-Seite einen Schlüssel (apikey) erzeugen;
   \item Die Gratisversion darf den Current-Weather-Endpunkt aufrufen: api.openweathermap.org/data/2.5/weather? q=beijing\&appid=DEIN\_KEY\&units=metric;
-  \item Probiere es zuerst einmal im Browser und schau dir an, wie das zurückkommende JSON aussieht – dieses „Vorbereiten“ ist vor dem Anbinden jeder API Pflicht.
+  \item Probiere es zuerst einmal im Browser und schau dir an, wie das zurückkommende JSON aussieht – dieses „Vorbereiten“ ist vor dem Anbinden jeder API Pflicht
 \end{enumerate}
 
 \textbf{Stolperfalle: Der Schlüssel darf niemals fest in den Code}\par
@@ -23,55 +23,57 @@ Definiere das Modell zuerst nach dem JSON, das die API liefert, und schreibe dan
 \begin{lstlisting}[language=Swift]
 // JSON: {"weather":[{"description":"Klar"}],"main":{"temp":26.5,"humidity":40},"name":"Berlin"}
 struct WeatherResponse: Codable {
-    let weather: [Weather]
-    let main: Main
-    let name: String
+ let weather: [Weather]
+ let main: Main
+ let name: String
 }
 struct Weather: Codable { let description: String }
 struct Main: Codable { let temp: Double; let humidity: Int }
 
 struct WeatherService {
-    let key: String   // aus xcconfig gelesen
+ let key: String // aus xcconfig gelesen
 
-    func fetchWeather(city: String) async throws -> WeatherResponse {
-        var comps = URLComponents(string: "https://api.openweathermap.org/data/2.5/weather")!
-        comps.queryItems = [
-            URLQueryItem(name: "q", value: city),
-            URLQueryItem(name: "appid", value: key),
-            URLQueryItem(name: "units", value: "metric"),
-            URLQueryItem(name: "lang", value: "zh_cn")
-        ]
-        let (data, _) = try await URLSession.shared.data(from: comps.url!)
-        return try JSONDecoder().decode(WeatherResponse.self, from: data)
-    }
+ func fetchWeather(city: String) async throws -> WeatherResponse {
+ var comps = URLComponents(string: "https://api.openweathermap.org/data/2.5/weather")!
+ comps.queryItems = [
+ URLQueryItem(name: "q", value: city),
+ URLQueryItem(name: "appid", value: key),
+ URLQueryItem(name: "units", value: "metric"),
+ URLQueryItem(name: "lang", value: "zh_cn")
+ ]
+ let (data, _) = try await URLSession.shared.data(from: comps.url!)
+ return try JSONDecoder().decode(WeatherResponse.self, from: data)
+ }
 }
 \end{lstlisting}
 
-\booksection{Die drei Oberflächenzustände: lädt / erfolgreich / fehlgeschlagen}
+\begin{enumerate}
+  \item Die drei Oberflächenzustände: lädt / erfolgreich / fehlgeschlagen
+\end{enumerate}
 
 Die Seele einer vernetzten App liegt im „State-Management“. Langsames Netz, keine Verbindung, falsch geschriebener Stadtname … In jedem Fall muss die Oberfläche dem Nutzer Rechenschaft geben. Eleganz erreichst du mit enum + switch:
 
 \begin{lstlisting}[language=Swift]
 enum LoadState {
-    case loading                  // lädt
-    case success(WeatherResponse) // Erfolg
-    case error(String)            // Fehler
+ case loading // lädt
+ case success(WeatherResponse) // Erfolg
+ case error(String) // Fehler
 }
 
 @Observable
 class WeatherViewModel {
-    var state: LoadState = .loading
-    private let service = WeatherService(key: Config.apiKey)
+ var state: LoadState = .loading
+ private let service = WeatherService(key: Config.apiKey)
 
-    func search(city: String) async {
-        state = .loading
-        do {
-            let data = try await service.fetchWeather(city: city)
-            state = .success(data)
-        } catch {
-            state = .error("Stadt nicht gefunden, probier einen anderen Namen?")
-        }
-    }
+ func search(city: String) async {
+ state = .loading
+ do {
+ let data = try await service.fetchWeather(city: city)
+ state = .success(data)
+ } catch {
+ state = .error("Stadt nicht gefunden, probier einen anderen Namen?")
+ }
+ }
 }
 
 // in der View:
@@ -88,24 +90,24 @@ Dieses Dreistufen-Schema loading/success/error ist das „Universalmuster“ fü
 
 \begin{lstlisting}[language=Swift]
 struct WeatherContent: View {
-    let data: WeatherResponse
+ let data: WeatherResponse
 
-    var body: some View {
-        VStack(spacing: 12) {
-            Text(data.name)
-                .font(.title.bold())
-            Text("\(Int(data.main.temp))°C")
-                .font(.system(size: 76, weight: .thin))
-            Text(data.weather.first?.description ?? "Unbekannt")
-                .font(.title3)
-                .foregroundColor(.secondary)
-            HStack(spacing: 24) {
-                Label("Luftfeuchtigkeit \(data.main.humidity)%", systemImage: "humidity")
-                Label("Gefühlt \(Int(data.main.temp))°C", systemImage: "thermometer")
-            }
-        }
-        .padding()
-    }
+ var body: some View {
+ VStack(spacing: 12) {
+ Text(data.name)
+ .font(.title.bold())
+ Text("\(Int(data.main.temp))°C")
+ .font(.system(size: 76, weight: .thin))
+ Text(data.weather.first?.description ?? "Unbekannt")
+ .font(.title3)
+ .foregroundColor(.secondary)
+ HStack(spacing: 24) {
+ Label("Luftfeuchtigkeit \(data.main.humidity)%", systemImage: "humidity")
+ Label("Gefühlt \(Int(data.main.temp))°C", systemImage: "thermometer")
+ }
+ }
+ .padding()
+ }
 }
 \end{lstlisting}
 
@@ -117,7 +119,7 @@ Ein paar kleine Details sind es wert, gelernt zu werden: first? holt sicher das 
   \item Suchfeld: der Modifier .searchable oben; die Suchinteraktion kommt aus dem System, beim Absenden rufst du vm.search auf;
   \item Lieblingsstädte: oft angesehene Städte in UserDefaults speichern, beim nächsten Start automatisch abfragen;
   \item Zum-Aktualisieren-Ziehen: eine Zeile mit .refreshable \{ await vm.search(...) \};
-  \item Wettericons: Mit Image(systemName:) nach Beschreibung zuordnen (sun.max / cloud.rain / snowflake) – die Oberfläche lebt sofort auf.
+  \item Wettericons: Mit Image(systemName:) nach Beschreibung zuordnen (sun.max / cloud.rain / snowflake) – die Oberfläche lebt sofort auf
 \end{itemize}
 
 \begin{tcbinfo}{Tipp: das „Manko“ bei chinesischen Städtenamen}
@@ -126,14 +128,16 @@ OpenWeatherMap unterstützt chinesische Städtenamen nur mäßig: Die Suche nach
 \end{tcbinfo}
 
 \begin{tcbpractice}{Jetzt bist du dran: die Abnahme-Checkliste für die Wetter-App}
-\booksection{Netzwerkanfragen debuggen: Ausgabe, Mitschnitt und simuliertes langsames Netz}
+\begin{enumerate}
+  \item Netzwerkanfragen debuggen: Ausgabe, Mitschnitt und simuliertes langsames Netz
+\end{enumerate}
 
 Wenn eine vernetzte App Probleme macht, liegt es in neun von zehn Fällen daran, dass „die Anfrage falsch abgesetzt“ oder „die Antwort falsch geparst“ wurde. Drei Debug-Mittel:
 
 \begin{enumerate}
   \item Rohdaten ausgeben: String(data: data, encoding: .utf8) per print ausgeben und das Roh-JSON ansehen – Feldnamen und Typen auf einen Blick, zehnmal schneller als Raten;
   \item Mitschnitt-Tools: Auf dem Mac fängt das kostenlose Proxyman beziehungsweise das Open-Source-Charles alle Anfragen und Antworten der App ab – die Netzwerkschicht wird sichtbar wie auf einem Röntgenbild;
-  \item Schwaches Netz simulieren: Im Simulator-Menü unter Features Network Link Conditioner (das Tool musst du von der Entwickler-Website laden) lassen sich 3G und hohe Latenz simulieren – so entlarvst du Erfahrungsprobleme wie das „endlose Warten mit Ladekreisen“.
+  \item Schwaches Netz simulieren: Im Simulator-Menü unter Features Network Link Conditioner (das Tool musst du von der Entwickler-Website laden) lassen sich 3G und hohe Latenz simulieren – so entlarvst du Erfahrungsprobleme wie das „endlose Warten mit Ladekreisen“
 \end{enumerate}
 
 \begin{tcbinfo}{Tipp: Die Anfrage scheitert an ATS?}
@@ -155,3 +159,5 @@ Kommt direkt beim Absenden der Anfrage ein „App Transport Security“-Fehler, 
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Fehler in diesem Kapitel gefunden?Melden Sie ihn auf der Errata-Seite— veralteter Pfad, falsche Angabe, unklarer Satz: alles willkommen. Sie erreichen uns auch in der QQ-Gruppe 1074995524.\end{center}

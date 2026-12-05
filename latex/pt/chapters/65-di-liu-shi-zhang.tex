@@ -31,13 +31,13 @@ O Swift Playgrounds, gratuito no iPad, ensina o básico da linguagem Swift (sem 
 O Xcode é o ambiente de desenvolvimento integrado oficial da Apple, e é gratuito. Instalação em três passos:
 
 \begin{enumerate}
-  \item No Mac, abra a App Store, busque “Xcode” e clique em instalar — atenção, ele tem vários GB, então escolha um horário com boa conexão;
+  \item No Mac, abra a App Store, busque “Xcode” e clique em instalar, atenção, ele tem vários GB, então escolha um horário com boa conexão;
   \item Ao abrir pela primeira vez depois da instalação, aceite o acordo e deixe os componentes terminarem de baixar (é automático);
-  \item No menu Xcode > Settings > Locations, confira se o Command Line Tools está selecionado — as ferramentas de linha de comando são pré-requisito de muitos scripts e ferramentas de terceiros.
+  \item No menu Xcode > Settings > Locations, confira se o Command Line Tools está selecionado, as ferramentas de linha de comando são pré-requisito de muitos scripts e ferramentas de terceiros
 \end{enumerate}
 
 \begin{tcbwarn}{Atenção: o “jogo de encaixe” entre versões e sistema}
-O Xcode novo costuma exigir o macOS mais recente, e Macs antigos ficam presos em versões antigas. Para publicar na App Store, a Apple pede builds feitos com um Xcode relativamente novo (geralmente com um período de tolerância). Por isso, não demore para atualizar o sistema — desenvolvedores iOS estão entre os que mais correm atrás das versões novas.
+O Xcode novo costuma exigir o macOS mais recente, e Macs antigos ficam presos em versões antigas. Para publicar na App Store, a Apple pede builds feitos com um Xcode relativamente novo (geralmente com um período de tolerância). Por isso, não demore para atualizar o sistema. Desenvolvedores iOS estão entre os que mais correm atrás das versões novas.
 
 \end{tcbwarn}
 
@@ -61,27 +61,27 @@ Language & Swift & Fala por si \tabularnewline
 
 \begin{center}\small\color{gray}As cinco coisas a preencher ao criar o projeto\end{center}
 
-Depois de clicar em Create, o Xcode gera um projeto pronto para rodar. No canto superior esquerdo, escolha um simulador (por exemplo, iPhone 17) e clique no > para executar — em poucos segundos, uma janela com “Hello, world!” aparece na tela do simulador. Seu primeiro app iOS acabou de nascer.
+Depois de clicar em Create, o Xcode gera um projeto pronto para rodar. No canto superior esquerdo, escolha um simulador (por exemplo, iPhone 17) e clique no > para executar, em poucos segundos, uma janela com “Hello, world!” aparece na tela do simulador. Seu primeiro app iOS acabou de nascer.
 
 \booksection{Anatomia do projeto: para que serve cada arquivo}
 
 À esquerda fica o navegador do projeto; para começar, você só precisa conhecer estes:
 
 \begin{center}
-\includegraphics[width=0.92\linewidth]{figures/fig-di-liu-shi-zhang-1}
+\includegraphics[width=0.92\linewidth]{figures/fig-di-liu-shi-zhang-1.pdf}
 \\[2pt]\small Figura 2: a estrutura de projeto do Xcode que todo iniciante precisa conhecer
 \end{center}
 
 \begin{itemize}
-  \item MyFirstAppApp.swift: o ponto de entrada do programa; no SwiftUI ele tem só algumas linhas — “inicie e mostre a tela principal”;
+  \item MyFirstAppApp.swift: o ponto de entrada do programa; no SwiftUI ele tem só algumas linhas, “inicie e mostre a tela principal”;
   \item ContentView.swift: a view da tela principal; tudo o que você vê agora está aqui;
-  \item Assets.xcassets: o depósito de recursos — ícones, imagens e cores ficam aqui;
-  \item Configurações do Target: clique no ícone azul do projeto à esquerda para entrar; número da versão, versão mínima do iOS e assinatura ficam aí. O nome de exibição e o ícone do app também se configuram nesse lugar.
+  \item Assets.xcassets: o depósito de recursos, ícones, imagens e cores ficam aqui;
+  \item Configurações do Target: clique no ícone azul do projeto à esquerda para entrar; número da versão, versão mínima do iOS e assinatura ficam aí. O nome de exibição e o ícone do app também se configuram nesse lugar
 \end{itemize}
 
-\booksection{Testes no aparelho: colocando o app no seu iPhone}
-
-\booksection{Truques de eficiência no Xcode: os cinco “cheats de atalhos” do iniciante}
+\begin{enumerate}
+  \item Truques de eficiência no Xcode: os cinco “cheats de atalhos” do iniciante
+\end{enumerate}
 
 Dominando estes, você vai parecer “bem profissional”:
 
@@ -111,7 +111,7 @@ O simulador é ótimo, mas o aparelho de verdade é o destino final. Dá para te
   \item Conecte o iPhone pelo cabo de dados (ou faça o debug sem fio no mesmo Wi-Fi);
   \item Na lista de aparelhos no topo do Xcode, selecione seu celular; na primeira vez, ele pedirá para entrar com o Apple ID e configurará a assinatura automaticamente;
   \item No iPhone, vá em [Ajustes] > [Geral] > [VPN e Gerenciamento de Dispositivos] e confie no seu certificado de desenvolvedor;
-  \item Clique no > e o app é instalado no aparelho.
+  \item Clique no > e o app é instalado no aparelho
 \end{enumerate}
 
 \begin{tcbwarn}{Atenção: a “regra dos sete dias” da conta gratuita}
@@ -121,9 +121,7 @@ Um app assinado com Apple ID gratuito expira depois de 7 dias (basta rodar de no
 
 \booksection{Um primeiro teste + primeiros socorros para erros comuns}
 
-\booksection{Um primeiro teste + primeiros socorros para erros comuns}
-
-Abra o ContentView.swift, troque o texto de Text(“Hello, world!”) pelo seu nome e pressione CmdR para rodar de novo — em poucos segundos, seu nome aparece no simulador. Parabéns: você acabou de completar o primeiro ciclo completo de “editar código > compilar > instalar > executar”.
+Abra o ContentView.swift, troque o texto de Text(“Hello, world!”) pelo seu nome e pressione CmdR para rodar de novo: em poucos segundos, seu nome aparece no simulador. Parabéns: você acabou de completar o primeiro ciclo completo de “editar código > compilar > instalar > executar”.
 
 \begin{center}
 \begin{tabularx}{\linewidth}{|X|X|X|}
@@ -140,14 +138,14 @@ Xcode baixa devagar / não instala & Instabilidade de rede na App Store & Troque
 \begin{center}\small\color{gray}Tabela de primeiros socorros para erros de ambiente de iniciantes\end{center}
 
 \begin{tcbpractice}{Mãos à obra: complete sua lista de “ritual de desenvolvedor”}
-(1) Instale o Xcode e faça o simulador funcionar; (2) rode seu app no aparelho de verdade e tire uma captura de tela para guardar; (3) troque o texto de Hello pelo seu nome; (4) nas configurações do Target, mude o nome de exibição do app para “Meu primeiro app”. Com esses quatro passos feitos, você já é alguém com uma obra própria.
+(1) Instale o Xcode e faça o simulador funcionar. (2) rode seu app no aparelho de verdade e tire uma captura de tela para guardar. (3) troque o texto de Hello pelo seu nome. (4) nas configurações do Target, mude o nome de exibição do app para “Meu primeiro app”. Com esses quatro passos feitos, você já é alguém com uma obra própria.
 
 \end{tcbpractice}
 
 \begin{tcbsummary}{Resumo do capítulo}
 \begin{itemize}
   \item Exigências: Mac + Xcode; sem Mac, aprenda a linguagem primeiro no Swift Playgrounds do iPad
-  \item Instale o Xcode pela App Store; versões novas exigem sistema novo — não adie a atualização
+  \item Instale o Xcode pela App Store; versões novas exigem sistema novo, não adie a atualização
   \item Os cinco pontos ao criar um projeto: nome, Team, identificador da organização, SwiftUI e Swift
   \item Regra de bolso do projeto: o código fica todo na pasta MyFirstApp/; as configurações do Target cuidam de versão e assinatura
   \item Com Apple ID gratuito, o debug no aparelho tem limite de 7 dias de assinatura; a conta paga não tem essa limitação
@@ -155,3 +153,5 @@ Xcode baixa devagar / não instala & Instabilidade de rede na App Store & Troque
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Encontrou um erro neste capítulo?Reporte na página de erratas— caminho desatualizado, facto incorreto, frase confusa: tudo bem-vindo. Também pode escrever no grupo QQ 1074995524.\end{center}

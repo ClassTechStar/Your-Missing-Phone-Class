@@ -23,7 +23,9 @@ ContentProvider & Berbagi data antar aplikasi & Lemari arsip umum—misalnya mem
 
 Di fase pemula, 95\% waktumu berkutat dengan Activity; Service dan BroadcastReceiver dipakai saat memutar musik atau mengirim push notification; ContentProvider paling jarang dipakai (data yang umum sudah dibungkus rapi oleh sistem). Catatan lagi: keempat komponen utama wajib 'mendaftar' di AndroidManifest.xml; kalau tidak terdaftar, sistem tidak akan menemukannya.
 
-\booksection{Siklus Hidup Activity: 'Peta Harta Karun' Pertama Pengembangan Android}
+\begin{enumerate}
+  \item Siklus Hidup Activity: 'Peta Harta Karun' Pertama Pengembangan Android
+\end{enumerate}
 
 Aplikasi di ponsel kapan pun bisa terinterupsi: ada telepon masuk, pengguna berpindah ke WeChat untuk membalas pesan, sistem kehabisan memori lalu menutupmu... Seumur hidup Activity adalah berkeliling di peta ini:
 
@@ -71,12 +73,12 @@ Intent (niat) adalah 'tiket' komunikasi antar komponen. Ingin berpindah dari sat
 \begin{lstlisting}[language=Kotlin]
 // Cara satu: Intent eksplisit—tentukan halaman tujuan secara jelas
 val intent = Intent(this, DetailActivity::class.java)
-intent.putExtra("name", "Zhang San")     // Seperti menitipkan "barang bawaan" di kendaraan (data)
+intent.putExtra("name", "Zhang San") // Seperti menitipkan "barang bawaan" di kendaraan (data)
 startActivity(intent)
 
 // Cara dua: Intent implisit—cukup bilang mau apa, sistem carikan pelakunya
 val web = Intent(Intent.ACTION_VIEW, Uri.parse("https://developer.android.com"))
-startActivity(web)   // Sistem akan membuka browser/atau meminta Anda memilih
+startActivity(web) // Sistem akan membuka browser/atau meminta Anda memilih
 \end{lstlisting}
 
 Kedua cara masing-masing punya gunanya: eksplisit untuk perpindahan halaman di dalam aplikasi sendiri; implisit untuk memanggil kemampuan sistem atau aplikasi lain (membuka web, menelepon, berbagi). Di proyek Compose, ambil Context dengan LocalContext.current di dalam Composable, lalu bisa startActivity.
@@ -89,16 +91,16 @@ Aplikasi nyata pasti punya banyak halaman. Solusi navigasi yang direkomendasikan
 val navController = rememberNavController()
 
 NavHost(navController, startDestination = "home") {
-    composable("home") { HomeScreen(navController) }
-    composable("detail/{name}") { entry ->
-        val name = entry.arguments?.getString("name")
-        DetailScreen(name ?: "Tidak diketahui")
-    }
+ composable("home") { HomeScreen(navController) }
+ composable("detail/{name}") { entry ->
+ val name = entry.arguments?.getString("name")
+ DetailScreen(name ?: "Tidak diketahui")
+ }
 }
 
 // Berpindah halaman di dalam halaman:
-navController.navigate("detail/Zhang San")     // dengan parameter
-navController.popBackStack()              // kembali ke halaman sebelumnya
+navController.navigate("detail/Zhang San") // dengan parameter
+navController.popBackStack() // kembali ke halaman sebelumnya
 \end{lstlisting}
 
 \begin{tcbinfo}{Tips: Kalau Halamannya Makin Banyak, Bagaimana?}
@@ -106,11 +108,13 @@ Saat proyek membesar, kumpulkan semua rute halaman dalam satu berkas (misalnya A
 
 \end{tcbinfo}
 
-\booksection{Sekalian Kenalan: Apa Itu Fragment (dan Kenapa Buku Ini Tidak Mengajarkannya)}
+\begin{enumerate}
+  \item Sekalian Kenalan: Apa Itu Fragment (dan Kenapa Buku Ini Tidak Mengajarkannya)
+\end{enumerate}
 
-Saat membaca tutorial lama kamu pasti bertemu Fragment—'potongan antarmuka yang bisa dipakai ulang' di dalam Activity, pemeran utama mutlak di arsitektur multi-halaman lama. Tetapi di era Compose, halaman cukup memakai fungsi Composable + rute Navigation, dan secara resmi posisi Fragment pun sudah dikurangi. Karena itu buku ini tidak memasukkannya ke jalur utama.
+Saat membaca tutorial lama kamu pasti bertemu Fragment,'potongan antarmuka yang bisa dipakai ulang' di dalam Activity, pemeran utama mutlak di arsitektur multi-halaman lama. Tetapi di era Compose, halaman cukup memakai fungsi Composable + rute Navigation, dan secara resmi posisi Fragment pun sudah dikurangi. Karena itu buku ini tidak memasukkannya ke jalur utama.
 
-Saran untukmu: pada proyek baru jangan aktif-aktif memakai Fragment; tapi saat membaca kode lama atau ditanya saat wawancara, cukup tahu bahwa ia 'potongan antarmuka yang tertanam di dalam Activity'. Sumber belajar selalu prioritaskan yang terbit 2023 ke atas—'almanak lama' tumpukan teknologi Android ternyata lebih cepat kedaluwarsa dari yang dikira.
+Saran untukmu: pada proyek baru jangan aktif-aktif memakai Fragment; tapi saat membaca kode lama atau ditanya saat wawancara, cukup tahu bahwa ia 'potongan antarmuka yang tertanam di dalam Activity'. Sumber belajar selalu prioritaskan yang terbit 2023 ke atas:'almanak lama' tumpukan teknologi Android ternyata lebih cepat kedaluwarsa dari yang dikira.
 
 \begin{tcbpractice}{Praktik: Memberi 'Ingatan' pada Penghitung}
 Ubah penghitung dari Bab 51: (1) ganti remember dengan rememberSaveable, putar layar dan pastikan angkanya masih ada; (2) tambahkan tombol 'Tentang', pakai Navigation untuk melompat ke halaman kedua yang menampilkan nomor versi; (3) cetak log di onCreate/onPause kedua halaman (Log.d), amati urutan pemanggilan siklus hidup lewat Logcat. Setelah tiga langkah ini, siklus hidup tidak lagi sekadar teori di atas kertas.
@@ -127,3 +131,5 @@ Ubah penghitung dari Bab 51: (1) ganti remember dengan rememberSaveable, putar l
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Menemukan kesalahan di bab ini?Laporkan di halaman koreksi— jalur yang usang, fakta yang keliru, kalimat yang membingungkan: semuanya diterima. Anda juga bisa menghubungi kami di grup QQ 1074995524.\end{center}

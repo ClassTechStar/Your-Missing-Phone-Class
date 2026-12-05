@@ -391,3 +391,24 @@ Ein Passwortmanager ist praktisch, birgt aber auch Risiken: Wenn das Master-Pass
 \end{enumerate}
 
 \end{tcbpractice}
+
+\begin{tcbsummary}{Merksatz}
+\begin{itemize}
+  \item Mit einem Passwort-Manager genügt ein Masterpasswort im Kopf
+  \item Bitwarden ist quelloffen und gratis, 1Password bietet das beste Erlebnis
+  \item Das Masterpasswort muss lang und komplex sein, mit aktivierter 2FA
+  \item Passwortsicherheit regelmäßig prüfen
+  \item Zero-Knowledge-Architektur: selbst der Anbieter sieht deine Passwörter nicht; die Verschlüsselung passiert lokal
+  \item AES-256 + Schlüsselableitung PBKDF2/Argon2 sind das Fundament der Sicherheit eines Passwort-Tresors
+  \item Die Lehre aus dem LastPass-Vorfall 2022: Nutzer mit schwachem Masterpasswort sind am stärksten gefährdet
+  \item Passwortstärke ist „Entropie“: Länge + Zufall schlagen komplizierte Symbole
+  \item HaveIBeenPwned prüft Leaks, 1Password Watchtower überwacht Vorfälle
+  \item Passkeys bauen auf FIDO2/WebAuthn: phishing-resistent, kein Passwort wird übertragen
+  \item Passkey-Geräteübergreifende Synchronisierung: iCloud-Schlüsselbund/Google Password Manager unterstützen sie schon
+  \item Hardware-Schlüssel (YubiKey/Titan) trotzen Phishing und SIM-Hijacking - ideal für besonders Betroffene
+  \item Gemeinsame 1Password-Tresore + Bitwarden-Notzugang machen Familie und Team sicherer
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}Fehler in diesem Kapitel gefunden?Melden Sie ihn auf der Errata-Seite— veralteter Pfad, falsche Angabe, unklarer Satz: alles willkommen. Sie erreichen uns auch in der QQ-Gruppe 1074995524.\end{center}

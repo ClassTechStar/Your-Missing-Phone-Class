@@ -1,6 +1,6 @@
 \bookchapter{第五十四章：プロジェクト1——わたしの家計簿（ローカル版）}
 
-\chapterintro{いよいよ最初の「きちんとしたプロジェクト」です。この家計簿はネットにはつながりませんが、中身はそろっています。記録を付けられて、履歴が見られて、月ごとの集計ができて、削除も編集もできる。作り終える頃には、「データ ロジック 画面」の全工程を一通り歩いたことになります。コードを急いで写そうとしないこと。まず考えてから手を動かす。これが本書のいつもの方針です。}
+\chapterintro{いよいよ最初の「きちんとしたプロジェクト」です。この家計簿はネットにはつながりませんが、中身はそろっています。記録を付けられて、履歴が見られて、月ごとの集計ができて。削除も編集もできる。作り終える頃には、「データ ロジック 画面」の全工程を一通り歩いたことになります。コードを急いで写そうとしないこと。まず考えてから手を動かす。これが本書のいつもの方針です。}
 
 \booksection{要件を考える：まず5つの質問}
 
@@ -31,12 +31,12 @@ Constraint（制約） & 1週間で完成。Android 8以上に対応。ストア
 \begin{lstlisting}[language=Kotlin]
 @Entity(tableName = "records")
 data class Record(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val type: String,        // "income" 収入 | "expense" 支出
-    val amount: Double,      // 金額（元）
-    val category: String,    // カテゴリー：食費、交通、給料……
-    val note: String = "",   // メモ（任意）
-    val date: String         // "2026-08-15"
+ @PrimaryKey(autoGenerate = true) val id: Long = 0,
+ val type: String, // "income" 収入 | "expense" 支出
+ val amount: Double, // 金額（元）
+ val category: String, // カテゴリー：食費、交通、給料……
+ val note: String = "", // メモ（任意）
+ val date: String // "2026-08-15"
 )
 \end{lstlisting}
 
@@ -45,20 +45,20 @@ Daoに「集計用」のクエリを2つ追加します。ここが家計簿の�
 \begin{lstlisting}[language=Kotlin]
 @Dao
 interface RecordDao {
-    @Query("SELECT * FROM records ORDER BY date DESC, id DESC")
-    fun getAll(): Flow<List<Record>>
+ @Query("SELECT * FROM records ORDER BY date DESC, id DESC")
+ fun getAll(): Flow<List<Record>>
 
-    @Insert
-    suspend fun insert(record: Record)
+ @Insert
+ suspend fun insert(record: Record)
 
-    @Delete
-    suspend fun delete(record: Record)
+ @Delete
+ suspend fun delete(record: Record)
 
-    @Query("SELECT COALESCE(SUM(amount),0) FROM records WHERE type='income' AND date LIKE :month || '%'")
-    suspend fun monthIncome(month: String): Double   // monthは「2026-08」の形
+ @Query("SELECT COALESCE(SUM(amount),0) FROM records WHERE type='income' AND date LIKE :month || '%'")
+ suspend fun monthIncome(month: String): Double // monthは「2026-08」の形
 
-    @Query("SELECT COALESCE(SUM(amount),0) FROM records WHERE type='expense' AND date LIKE :month || '%'")
-    suspend fun monthExpense(month: String): Double
+ @Query("SELECT COALESCE(SUM(amount),0) FROM records WHERE type='expense' AND date LIKE :month || '%'")
+ suspend fun monthExpense(month: String): Double
 }
 \end{lstlisting}
 
@@ -69,7 +69,7 @@ interface RecordDao {
 
 \booksection{MVVM：画面とロジックを「別々の家」にする}
 
-画面から直接データベースを操作させたら？　動きはしますが、画面のコードは長くて読みにくくなります。MVVMアーキテクチャなら、それぞれの役割がはっきりします。View（画面）は描くことだけ、ViewModel（ロジックの中枢）はデータを担当、Model（Room）は保存を担当です。
+画面から直接データベースを操作させたら？　動きはしますが、画面のコードは長くて読みにくくなります。MVVMアーキテクチャなら。それぞれの役割がはっきりします。View（画面）は描くことだけ、ViewModel（ロジックの中枢）はデータを担当、Model（Room）は保存を担当です。
 
 View（Composeの画面）
 
@@ -77,26 +77,26 @@ ViewModel（状態とロジック）
 
 Model（Roomのデータ層）
 
-\begin{center}\small\color{gray}図5：MVVMの3層構造——データは一方向に流れ、各層は互いに境界を越えない\end{center}
+\begin{center}\small\color{gray}図5：MVVMの3層構造，データは一方向に流れ、各層は互いに境界を越えない\end{center}
 
 \begin{lstlisting}[language=Kotlin]
 class RecordViewModel(private val dao: RecordDao) : ViewModel() {
 
-    // Flowを画面から観察できる状態に変換
-    val records = dao.getAll()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), emptyList())
+ // Flowを画面から観察できる状態に変換
+ val records = dao.getAll()
+ .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), emptyList())
 
-    // ユーザー操作：suspend関数を呼ぶ
-    fun addRecord(type: String, amount: Double, category: String, note: String, date: String) {
-        viewModelScope.launch {
-            dao.insert(Record(type = type, amount = amount,
-                category = category, note = note, date = date))
-        }
-    }
+ // ユーザー操作：suspend関数を呼ぶ
+ fun addRecord(type: String, amount: Double, category: String, note: String, date: String) {
+ viewModelScope.launch {
+ dao.insert(Record(type = type, amount = amount,
+ category = category, note = note, date = date))
+ }
+ }
 
-    fun deleteRecord(record: Record) {
-        viewModelScope.launch { dao.delete(record) }
-    }
+ fun deleteRecord(record: Record) {
+ viewModelScope.launch { dao.delete(record) }
+ }
 }
 \end{lstlisting}
 
@@ -109,34 +109,34 @@ class RecordViewModel(private val dao: RecordDao) : ViewModel() {
 \begin{lstlisting}[language=Kotlin]
 @Composable
 fun RecordListScreen(vm: RecordViewModel) {
-    val records by vm.records.collectAsState()
+ val records by vm.records.collectAsState()
 
-    Column {
-        // 上部の集計カード（収入-支出=残高）
-        SummaryCard(records)
+ Column {
+ // 上部の集計カード（収入-支出=残高）
+ SummaryCard(records)
 
-        // 明細リスト
-        LazyColumn {
-            items(records, key = { it.id }) { record ->
-                RecordRow(record) { vm.deleteRecord(record) }
-            }
-        }
+ // 明細リスト
+ LazyColumn {
+ items(records, key = { it.id }) { record ->
+ RecordRow(record) { vm.deleteRecord(record) }
+ }
+ }
 
-        // 浮遊する「記帳」ボタン  入力ダイアログを出す
-        FloatingActionButton(onClick = { showAddDialog = true }) {
-            Text("+")
-        }
-    }
+ // 浮遊する「記帳」ボタン  入力ダイアログを出す
+ FloatingActionButton(onClick = { showAddDialog = true }) {
+ Text("+")
+ }
+ }
 }
 
 @Composable
 fun RecordRow(record: Record, onDelete: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(12.dp)) {
-        Text(record.category, fontWeight = FontWeight.Bold)
-        Spacer(Modifier.weight(1f))
-        Text(if (record.type == "income") "+${record.amount}" else "-${record.amount}",
-             color = if (record.type == "income") Color(0xFF27AE60) else Color(0xFFC0392B))
-    }
+ Row(Modifier.fillMaxWidth().padding(12.dp)) {
+ Text(record.category, fontWeight = FontWeight.Bold)
+ Spacer(Modifier.weight(1f))
+ Text(if (record.type == "income") "+${record.amount}" else "-${record.amount}",
+ color = if (record.type == "income") Color(0xFF27AE60) else Color(0xFFC0392B))
+ }
 }
 \end{lstlisting}
 
@@ -167,9 +167,7 @@ suspend fun deleteById(id: Long)
 
 \booksection{検収：3層のチェック＋2つの上級チャレンジ}
 
-\booksection{検収：3層のチェック＋2つの上級チャレンジ}
-
-プロジェクトができたら、「機能 境界 アーキテクチャ」の3層で検収します。記録できるか、削除できるか、アプリを開き直してもデータが残っているか（機能）。金額に0やマイナスを入れてもクラッシュしないか、画面回転でデータが消えないか（境界）。画面とデータが混ざっていないか、値がハードコーディングされていないか（アーキテクチャ）。
+プロジェクトができたら、「機能 境界 アーキテクチャ」の3層で検収します。記録できるか。削除できるか、アプリを開き直してもデータが残っているか（機能）。金額に0やマイナスを入れてもクラッシュしないか、画面回転でデータが消えないか（境界）。画面とデータが混ざっていないか、値がハードコーディングされていないか（アーキテクチャ）。
 
 基本版の検収を通ったら、自分に「上級の一品」を2つ追加しましょう。
 
@@ -194,3 +192,5 @@ suspend fun deleteById(id: Long)
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}この章に誤りがありましたら、勘誤ページへ（古いパス、違う事実、読みにくい表現、すべて歓迎）。QQ グループ 1074995524 でも報告できます。\end{center}

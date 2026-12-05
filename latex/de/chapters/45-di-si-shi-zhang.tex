@@ -1,4 +1,4 @@
-\bookchapter{Kapitel 40: Anforderungsengineering – aus Ideen ausführbare Anweisungen für die KI machen}
+\bookchapter{Kapitel 40: Erst klar sagen, dann anfangen}
 
 \chapterintro{Während es beim Kontext-Engineering darum geht, dass die KI den Hintergrund versteht, sorgt das Anforderungsengineering dafür, dass die KI weiß, was diesmal konkret zu tun ist. Dieser Schritt zeigt beim KI-Programmieren am deutlichsten die Unterschiede zwischen Menschen: Mit denselben Tools und demselben Modell erschafft der eine verblüffende Projekte, der andere bringt nur mittelmäßiges Spielzeug zustande. Der Unterschied liegt selten im technischen Können – sondern darin, wie gut jemand Anforderungen formulieren kann.}
 
@@ -36,7 +36,7 @@ Am Beispiel „Eine private Haushaltsbuch-App bauen“ wäre eine sinnvolle Zerl
   \item Die Grundfunktion zum Erfassen von Einnahmen und Ausgaben umsetzen (Einträge hinzufügen, ansehen, löschen);
   \item Kategorien ergänzen (jeden Eintrag mit Etiketten wie Essen, Verkehr und Co. versehen);
   \item Die monatliche Zusammenfassung umsetzen (Einnahmen und Ausgaben pro Monat auswerten);
-  \item Datenvisualisierung ergänzen (die Ausgabenstruktur in Diagrammen zeigen).
+  \item Datenvisualisierung ergänzen (die Ausgabenstruktur in Diagrammen zeigen)
 \end{enumerate}
 
 Jeder Schritt ist ein Funktions-Zuwachs, der sich eigenständig ausführen und prüfen lässt.
@@ -68,12 +68,12 @@ Eine leichte Ausgaben-App: Einnahmen und Ausgaben erfassen, kategorisieren, Mona
 - Build: Vite
 ## Datenmodell
 Record {
-  id: string
-  amount: number
-  type: 'income' | 'expense'
-  category: string
-  note: string
-  date: string  // YYYY-MM-DD
+ id: string
+ amount: number
+ type: 'income' | 'expense'
+ category: string
+ note: string
+ date: string // YYYY-MM-DD
 }
 ## Entwicklungsplan
 Step 1: Grundfunktionen Buchungen (CRUD)
@@ -105,7 +105,7 @@ Zweiter Schritt: die Anforderungen zerlegen.
   \item Schritt 1: Die Funktion „Lerneintrag erfassen“ umsetzen (Datum, Inhalt, Dauer);
   \item Schritt 2: „Lernzeit-Statistik“ ergänzen (heute, Woche kumuliert);
   \item Schritt 3: Die Ansicht „Lernkalender“ umsetzen (angezeigt wie der GitHub-Beitragsgraph);
-  \item Schritt 4: Die Funktion „Lernrückblick“ ergänzen (zeigt zufällig Einträge eines vergangenen Tages zum Wiederholen).
+  \item Schritt 4: Die Funktion „Lernrückblick“ ergänzen (zeigt zufällig Einträge eines vergangenen Tages zum Wiederholen)
 \end{enumerate}
 
 Dritter Schritt: ein kurzes PRD schreiben. Es muss nicht lang sein – die Zerlegung oben bildet schon den Kern des PRD. Bring es in eine .md-Datei und lege sie ins Projektstammverzeichnis, als gemeinsame Referenz für dich und die KI.
@@ -137,3 +137,5 @@ Such dir ein kleines Projekt aus, das du schon lange mit dir herumträgst, und f
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Fehler in diesem Kapitel gefunden?Melden Sie ihn auf der Errata-Seite— veralteter Pfad, falsche Angabe, unklarer Satz: alles willkommen. Sie erreichen uns auch in der QQ-Gruppe 1074995524.\end{center}

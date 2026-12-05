@@ -1,6 +1,6 @@
 \bookchapter{Bab 60: Menyiapkan persekitaran pembangunan — Xcode dan projek pertama}
 
-\chapterintro{Untuk kerja yang baik, pertajam dahulu alatnya. Dalam bab ini kita “menyiapkan dapur”: memasang Xcode, memastikan simulator berjalan, mencipta projek iOS pertama dalam hidup anda, kemudian mengurai struktur projek sehingga jelas. Selepas persekitaran siap, anda akan buat pertama kali melihat kod yang anda tulis menjadi butang yang boleh ditekan — detik ini, ramai orang ingat seumur hidup.}
+\chapterintro{Untuk kerja yang baik, pertajam dahulu alatnya. Dalam bab ini kita “menyiapkan dapur”: memasang Xcode, memastikan simulator berjalan, mencipta projek iOS pertama dalam hidup anda, kemudian mengurai struktur projek sehingga jelas. Selepas persekitaran siap, anda akan buat pertama kali melihat kod yang anda tulis menjadi butang yang boleh ditekan, detik ini, ramai orang ingat seumur hidup.}
 
 \booksection{Sediakan sebuah Mac}
 
@@ -31,9 +31,9 @@ Swift Playgrounds yang percuma di iPad boleh mengajar asas bahasa Swift (tanpa M
 Xcode ialah persekitaran pembangunan bersepadu rasmi Apple, percuma. Tiga langkah untuk memasang:
 
 \begin{enumerate}
-  \item Di Mac, buka App Store, cari "Xcode", tekan pasang — ingat, saiznya beberapa GB, pilih waktu yang rangkaiannya laju;
+  \item Di Mac, buka App Store, cari "Xcode", tekan pasang, ingat, saiznya beberapa GB, pilih waktu yang rangkaiannya laju;
   \item Selepas terpasang, lancarkan buat kali pertama, setuju dengan perjanjian dan biar komponen selesai dipasang (berlaku secara automatik);
-  \item Menu Xcode Settings Locations, pastikan Command Line Tools telah dipilih — alat baris arahan ialah prasyarat bagi banyak skrip dan alat pihak ketiga.
+  \item Menu Xcode Settings Locations, pastikan Command Line Tools telah dipilih, alat baris arahan ialah prasyarat bagi banyak skrip dan alat pihak ketiga
 \end{enumerate}
 
 \begin{tcbwarn}{Perhatian: "permainan padanan" antara versi dan sistem}
@@ -61,27 +61,27 @@ Language & Swift & Tak perlu dijelaskan \tabularnewline
 
 \begin{center}\small\color{gray}Lima perkara yang diisi semasa mencipta projek\end{center}
 
-Selepas menekan Create, Xcode akan menjana projek yang boleh terus dijalankan. Pilih satu simulator di penjuru kiri atas (contohnya iPhone 17), tekan > untuk menjalankan — beberapa saat kemudian, di skrin simulator muncul satu tetingkap bertulis “Hello, world!”. Aplikasi iOS pertama anda telah dilahirkan.
+Selepas menekan Create, Xcode akan menjana projek yang boleh terus dijalankan. Pilih satu simulator di penjuru kiri atas (contohnya iPhone 17), tekan > untuk menjalankan, beberapa saat kemudian, di skrin simulator muncul satu tetingkap bertulis “Hello, world!”. Aplikasi iOS pertama anda telah dilahirkan.
 
 \booksection{Mengurai struktur projek: apa fungsi setiap fail}
 
 Di sebelah kiri ialah navigator projek; pemula hanya perlu mengenali beberapa ini:
 
 \begin{center}
-\includegraphics[width=0.92\linewidth]{figures/fig-di-liu-shi-zhang-1}
+\includegraphics[width=0.92\linewidth]{figures/fig-di-liu-shi-zhang-1.pdf}
 \\[2pt]\small Rajah 2: Struktur projek Xcode yang wajib difahami pemula
 \end{center}
 
 \begin{itemize}
-  \item MyFirstAppApp.swift: pintu masuk program; dalam SwiftUI ia hanya beberapa baris — "mula, kemudian paparkan antara muka utama";
+  \item MyFirstAppApp.swift: pintu masuk program; dalam SwiftUI ia hanya beberapa baris: "mula, kemudian paparkan antara muka utama";
   \item ContentView.swift: paparan antara muka utama; semua yang anda lihat sekarang ada di sini;
-  \item Assets.xcassets: gudang sumber — ikon, imej dan warna diletakkan di sini;
-  \item Tetapan Target: tekan ikon projek biru di sebelah kiri untuk masuk; nombor versi, versi iOS minimum dan tandatangan semuanya di dalamnya. Nama paparan aplikasi dan ikon juga dikonfigur di sini.
+  \item Assets.xcassets: gudang sumber: ikon, imej dan warna diletakkan di sini;
+  \item Tetapan Target: tekan ikon projek biru di sebelah kiri untuk masuk; nombor versi, versi iOS minimum dan tandatangan semuanya di dalamnya. Nama paparan aplikasi dan ikon juga dikonfigur di sini
 \end{itemize}
 
-\booksection{Debug pada peranti sebenar: memasang aplikasi ke dalam iPhone anda}
-
-\booksection{Petua kecekapan Xcode: lima “senjata rahsia pintasan” pemula}
+\begin{enumerate}
+  \item Petua kecekapan Xcode: lima "senjata rahsia pintasan" pemula
+\end{enumerate}
 
 Kuasai yang berikut, dan anda akan kelihatan “sangat profesional”:
 
@@ -101,9 +101,11 @@ Komen/nyahkomen & Cmd/ & Hidup/matikan kod dengan pantas semasa debug \tabularne
 
 \begin{center}\small\color{gray}Pintasan papan kekunci Xcode yang kerap digunakan (lima serangkai pemula)\end{center}
 
-Dua faedah tersembunyi lagi: menjalankan beberapa simulator serentak (jalankan iPhone dan iPad pada masa yang sama untuk membandingkan susun atur) dan pustaka petikan kod (seret beberapa baris kod biasa ke panel Snippets di sebelah kanan, lain kali sisipkan dengan satu tekanan) — gunakan dahulu alat kecekapan ini, dan kemahiran tangan akan datang dengan sendirinya.
+Dua faedah tersembunyi lagi: menjalankan beberapa simulator serentak (jalankan iPhone dan iPad pada masa yang sama untuk membandingkan ,susun atur) dan pustaka petikan kod (seret beberapa baris kod biasa ke panel Snippets di sebelah kanan, lain kali sisipkan dengan satu tekanan) — gunakan dahulu alat kecekapan ini, dan kemahiran tangan akan datang dengan sendirinya.
 
-\booksection{Debug pada peranti sebenar: memasang aplikasi ke dalam iPhone anda}
+\begin{enumerate}
+  \item Debug pada peranti sebenar: memasang aplikasi ke dalam iPhone anda
+\end{enumerate}
 
 Walaupun simulator bagus, peranti sebenar tetap destinasi akhir. Dengan Apple ID percuma pun boleh debug pada peranti sebenar:
 
@@ -111,15 +113,13 @@ Walaupun simulator bagus, peranti sebenar tetap destinasi akhir. Dengan Apple ID
   \item Sambungkan iPhone dengan kabel data (atau debug secara wayarles melalui Wi-Fi yang sama);
   \item Dalam senarai peranti di bahagian atas Xcode, pilih telefon anda; kali pertama akan diminta log masuk Apple ID dan tandatangan dikonfigur secara automatik;
   \item Di iPhone, [Tetapan] [Am] [VPN \& Pengurusan Peranti] percayai sijil pembangun anda;
-  \item Tekan >, dan aplikasi terpasang pada peranti sebenar.
+  \item Tekan >, dan aplikasi terpasang pada peranti sebenar
 \end{enumerate}
 
 \begin{tcbwarn}{Perhatian: "had tujuh hari" akaun percuma}
 Aplikasi yang ditandatangani dengan Apple ID percuma akan luput selepas 7 hari (jalankan semula sekali untuk memperbaharui). Ini mekanisme cegah penyalahgunaan Apple; untuk peringkat pembelajaran ia sudah cukup; akaun pembangun berbayar (99 dolar AS setahun) tiada had ini, diterangkan terperinci dalam Bab 67.
 
 \end{tcbwarn}
-
-\booksection{Ujian kemahiran pertama + pertolongan cemas ralat biasa}
 
 \booksection{Ujian kemahiran pertama + pertolongan cemas ralat biasa}
 
@@ -140,7 +140,12 @@ Muat turun Xcode perlahan/gagal dipasang & Rangkaian App Store tidak stabil & Tu
 \begin{center}\small\color{gray}Jadual pertolongan cemas ralat persekitaran untuk pemula\end{center}
 
 \begin{tcbpractice}{Praktik: lengkapkan senarai "ritual pembangunan" anda}
-(1) Pasang Xcode dan pastikan simulator berjalan; (2) jalankan aplikasi anda sekali pada peranti sebenar dan simpan tangkapan skrin sebagai kenangan; (3) tukar teks Hello kepada nama anda; (4) dalam tetapan Target, tukar nama paparan aplikasi kepada “Aplikasi Pertama Saya”. Selepas empat langkah ini, anda sudah ialah orang yang berkarya.
+\begin{enumerate}
+  \item Pasang Xcode dan pastikan simulator berjalan;
+  \item jalankan aplikasi anda sekali pada peranti sebenar dan simpan tangkapan skrin sebagai kenangan;
+  \item tukar teks Hello kepada nama anda;
+  \item dalam tetapan Target, tukar nama paparan aplikasi kepada "Aplikasi Pertama Saya". Selepas empat langkah ini, anda sudah ialah orang yang berkarya.
+\end{enumerate}
 
 \end{tcbpractice}
 
@@ -155,3 +160,5 @@ Muat turun Xcode perlahan/gagal dipasang & Rangkaian App Store tidak stabil & Tu
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Jumpa ralat dalam bab ini?Laporkan di halaman ralat— laluan lapuk, fakta salah, ayat yang mengelirukan: semuanya dialtrexceka. Anda juga boleh menghubungi kami dalam kumpulan QQ 1074995524.\end{center}

@@ -1,4 +1,4 @@
-\bookchapter{Capitolo 43: Ingegneria del dialogo — la tecnica di conversazione per collaborare in modo efficace con l'AI}
+\bookchapter{Capitolo 43: Come parlare all'AI perché ti capisca}
 
 \chapterintro{Il dialogo è il modo principale di interazione nella programmazione con l'AI. Ma attenzione: «dialogare» non significa «chiacchierare»: un dialogo efficace per programmare con l'AI è una tecnica di comunicazione strutturata, che chiamiamo «ingegneria del dialogo». Il suo oggetto di studio è come ottenere il codice di massima qualità con il minor numero possibile di turni di conversazione. In parole povere, questo capitolo ti insegna a «farti capire bene» dall'AI.}
 
@@ -20,14 +20,16 @@ Livello di feedback & Valuta e corregge l'output dell'AI & «Al campo password m
 
 \begin{center}\small\color{gray}I tre livelli dei prompt di dialogo\end{center}
 
-Il prompt del livello di sistema di solito vive nel file di memoria del progetto (come CLAUDE.md) e non va ripetuto a ogni dialogo. Il livello di attività è quello che usi più spesso nel dialogo: deve contenere i tre ingredienti «cosa fare», «con quale tecnologia» e «con quali vincoli». Il livello di feedback è quello che mette alla prova la maestria: un buon feedback permette all'AI di correggere con precisione, uno cattivo la fa solo tornare a indovinare.
+Il prompt del livello di sistema di solito vive nel file di memoria del progetto (come CLAUDE.md) e non va ripetuto a ogni dialogo. Il livello di attività è quello che usi più spesso nel dialogo. Deve contenere i tre ingredienti «cosa fare», «con quale tecnologia» e «con quali vincoli». Il livello di feedback è quello che mette alla prova la maestria: un buon feedback permette all'AI di correggere con precisione, uno cattivo la fa solo tornare a indovinare.
 
 \begin{tcbinfo}{Consiglio: le tre mosse vincenti del feedback}
 Un template di feedback pratico è «indicare il problema + spiegare cosa ci si aspetta + fornire il contesto». Per esempio: «la gestione degli errori alla riga 25 usa solo console.log (indicare il problema), in produzione andrebbe usato un gestore degli errori unificato che restituisca messaggi chiari per l'utente (spiegare cosa ci si aspetta), nel progetto c'è una funzione handleError pronta all'uso (fornire il contesto)». Un feedback così vale dieci volte più di «sistemami la gestione degli errori».
 
 \end{tcbinfo}
 
-\booksection{Dialoghi di debug: come descrivere gli errori perché l'AI li individui in fretta}
+\begin{enumerate}
+  \item Dialoghi di debug: come descrivere gli errori perché l'AI li individui in fretta
+\end{enumerate}
 
 Il debug è uno degli scenari più frequenti nella programmazione con l'AI. Quando incontri un bug, il modo in cui descrivi il problema all'AI determina direttamente se riesce a individuarlo e ripararlo in fretta. Ecco i quattro punti chiave del dialogo di debug:
 
@@ -50,7 +52,9 @@ Descrizione di debug ben fatta
 Clic sul pulsante di accesso: la pagina non reagisce. Comportamento atteso: dopo il clic si passa alla pagina /home Comportamento effettivo: dopo il clic non succede nulla e la console non mostra errori Passi di riproduzione: 1. Nella pagina di accesso inserire il nome utente admin e la password 123456 2. Cliccare sul pulsante «Accedi» 3. La pagina non reagisce Verifiche già fatte: - Le richieste di rete funzionano, restituiscono 200 - L'evento onClick è collegato - Ho controllato il codice del componente LoginButton File interessati: @src/components/LoginButton.tsx @src/pages/Login.tsx
 \end{lstlisting}
 
-\booksection{Strategie di iterazione: piccoli passi veloci vs grande refactoring}
+\begin{enumerate}
+  \item Strategie di iterazione: piccoli passi veloci vs grande refactoring
+\end{enumerate}
 
 Nella programmazione con l'AI l'iterazione segue due strategie di base, adatte a scenari diversi. Capirne le differenze ti aiuta a scegliere bene in ogni situazione.
 
@@ -81,7 +85,7 @@ Nella pratica le due strategie si usano spesso in combinazione. Per esempio, nel
 
 Man mano che i turni di dialogo aumentano, devi gestire attivamente il contesto della conversazione per evitare il problema dell'«AI che dimentica le informazioni di inizio dialogo». Ecco alcuni trucchi pratici per gestire il contesto.
 
-Primo: «ancorare» le informazioni chiave. All'inizio del dialogo scrivi chiaramente i vincoli importanti e, nel prosieguo, ripetili al momento giusto. Per esempio: «ricorda che i nostri dati stanno nel localStorage e non possiamo usare un database» — ribadisci questo vincolo nelle richieste di modifica correlate, per impedire che l'AI se lo dimentichi.
+Primo: «ancorare» le informazioni chiave. All'inizio del dialogo scrivi chiaramente i vincoli importanti e, nel prosieguo, ripetili al momento giusto. Per esempio: «ricorda che i nostri dati stanno nel localStorage e non possiamo usare un database», ribadisci questo vincolo nelle richieste di modifica correlate, per impedire che l'AI se lo dimentichi.
 
 Secondo: usa bene il trucco del «riepilogo e ripresa». Quando il dialogo diventa molto lungo, chiedi all'AI di «riepilogare i progressi fatti finora e le cose ancora da fare», poi apri un nuovo dialogo partendo da quel riepilogo. Così conservi il contesto essenziale ed eviti il degrado tipico dei dialoghi lunghi.
 
@@ -90,7 +94,7 @@ Terzo: «un dialogo, un'attività». È la strategia di gestione del contesto pi
 Quarto: sfrutta le funzioni di gestione del contesto degli strumenti. Quasi tutti gli strumenti di programmazione AI hanno un pulsante «cancella contesto» o «nuova sessione»: quando senti che la qualità delle risposte dell'AI sta peggiorando, non esitare, apri una nuova sessione. Perdere un po' di cronologia del dialogo è molto meglio che continuare a faticare in un contesto degradato.
 
 \begin{tcbpractice}{Metti in pratica: fai da «paziente» alla tua AI}
-Crea apposta, nel browser, una piccola pagina con dentro un bug (per esempio un pulsante che non reagisce). Poi descrivi tutto all'AI una volta sola, seguendo il formato della «descrizione di debug ben fatta» di questo capitolo: informazioni originali, atteso contro effettivo, passi di riproduzione, verifiche già fatte. Senti la differenza di velocità con cui l'AI individua il problema — capirai perché «descrivere il problema» è in sé un mestiere.
+Crea apposta, nel browser, una piccola pagina con dentro un bug (per esempio un pulsante che non reagisce). Poi descrivi tutto all'AI una volta sola, seguendo il formato della «descrizione di debug ben fatta» di questo capitolo: informazioni originali, atteso contro effettivo, passi di riproduzione, verifiche già fatte. Senti la differenza di velocità con cui l'AI individua il problema, capirai perché «descrivere il problema» è in sé un mestiere.
 
 \end{tcbpractice}
 
@@ -103,3 +107,5 @@ Crea apposta, nel browser, una piccola pagina con dentro un bug (per esempio un 
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Trovato un errore in questo capitolo?Segnalalo sulla pagina delle correzioni— percorso superato, fatto impreciso, frase poco chiara: tutto benvenuto. Puoi anche scrivere nel gruppo QQ 1074995524.\end{center}

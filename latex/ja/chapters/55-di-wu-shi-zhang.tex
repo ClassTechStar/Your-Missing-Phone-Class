@@ -7,14 +7,14 @@
 プログラムとは「データ＋ロジック」です。変数は、データに名前を付けて保存しておく仕組みのこと。Kotlinには2つの宣言方法があります。
 
 \begin{lstlisting}[language=Kotlin]
-val name = "たろう"        // val：読み取り専用の変数（デフォルトはこれがおすすめ）
-var age = 18             // var：変更できる変数（あとから変えられる）
+val name = "たろう" // val：読み取り専用の変数（デフォルトはこれがおすすめ）
+var age = 18 // var：変更できる変数（あとから変えられる）
 
-age = 19                 // <i class="fas fa-check-circle mr-1"></i> varは変えられる
-// name = "はなこ"         // <i class="fas fa-times-circle mr-1"></i> valは変えられない。コンパイルエラー
+age = 19 // varは変えられる
+// name = "はなこ" // valは変えられない。コンパイルエラー
 
-val score: Int = 100     // 型を明示的に書いてもいい
-val pi = 3.14            // 書かなくても自動で推論される
+val score: Int = 100 // 型を明示的に書いてもいい
+val pi = 3.14 // 書かなくても自動で推論される
 \end{lstlisting}
 
 よく使う型は数えるほど。1枚の表で覚えてしまいましょう。
@@ -42,22 +42,22 @@ Kotlinコミュニティの鉄則です。ふだんはvalを使い、本当に�
 
 \booksection{関数：ロジックを「ボタン」にまとめる}
 
-関数とは、名前のついたロジックのひとかたまりです。リモコンのボタンのようなもの——押す（呼び出す）と、一連の動作が実行されます。Kotlinではfunで宣言します。
+関数とは、名前のついたロジックのひとかたまりです。リモコンのボタンのようなもの：押す（呼び出す）と、一連の動作が実行されます。Kotlinではfunで宣言します。
 
 \begin{lstlisting}[language=Kotlin]
 fun greet(name: String): String {
-    return "こんにちは、$name！"     // $記号で変数を文字列に差し込む
+ return "こんにちは、$name！" // $記号で変数を文字列に差し込む
 }
 
-println(greet("たろう"))        // 出力：こんにちは、たろう！
+println(greet("たろう")) // 出力：こんにちは、たろう！
 
 // 1行の関数は式として簡潔に書ける
 fun add(a: Int, b: Int) = a + b
 
-println(add(3, 5))            // 出力：8
+println(add(3, 5)) // 出力：8
 \end{lstlisting}
 
-ポイントはいくつか。引数はかっこの中に書く（名前が先、型が後、コロンで区切る）。戻り値の型はかっこの後ろに書く。文字列テンプレートの\$変数名は、Kotlin名物の便利機能——Javaのように「文字列＋変数」とつなぎ合わせる必要はありません。
+ポイントはいくつか。引数はかっこの中に書く（名前が先、型が後、コロンで区切る）。戻り値の型はかっこの後ろに書く。文字列テンプレートの\$変数名は、Kotlin名物の便利機能，Javaのように「文字列＋変数」とつなぎ合わせる必要はありません。
 
 \booksection{条件とループ：プログラムに「考える」力をつける}
 
@@ -67,23 +67,23 @@ println(add(3, 5))            // 出力：8
 // 判断：if / else
 val age = 17
 if (age >= 18) {
-    println("大人")
+ println("大人")
 } else {
-    println("未成年者")
+ println("未成年者")
 }
 
 // 多分岐：when（switchの百倍使いやすい）
 val score = 85
 val level = when {
-    score >= 90 -> "優秀"
-    score >= 60 -> "合格"
-    else -> "その調子！"
+ score >= 90 -> "優秀"
+ score >= 60 -> "合格"
+ else -> "その調子！"
 }
 
 // 繰り返し：forループ
 val fruits = listOf("りんご", "バナナ", "オレンジ")
 for (fruit in fruits) {
-    println("$fruitが大好き")
+ println("$fruitが大好き")
 }
 \end{lstlisting}
 
@@ -94,15 +94,15 @@ whenはKotlinでいちばんよく使う多分岐の書き方です。Android開
 Javaの時代でいちばん有名なバグが、NullPointerException（ヌルポインタ例外）です。何も入っていない「空」のものにプログラムがアクセスして、その場でクラッシュします。統計上も、Androidのクラッシュランキングの常連1位です。Kotlinはこれを言語の仕組みレベルで解決しました。デフォルトではnullを許さないのです。
 
 \begin{lstlisting}[language=Kotlin]
-var name: String = "たろう"   // 普通の型：nullは絶対に許されない
-// name = null                // <i class="fas fa-times-circle mr-1"></i> コンパイラが直接止めてくれる
+var name: String = "たろう" // 普通の型：nullは絶対に許されない
+// name = null // コンパイラが直接止めてくれる
 
 var nickname: String? = null // 疑問符を付けると：nullを許す
 nickname = "たーくん"
 
 // null許容型を使うときは、安全に扱う必要がある：
-println(nickname?.length)    // safe call：nullならnullを返すだけで、落ちない
-val len = nickname?.length ?: 0   // Elvis演算子：nullのときはデフォルト値
+println(nickname?.length) // safe call：nullならnullを返すだけで、落ちない
+val len = nickname?.length ?: 0 // Elvis演算子：nullのときはデフォルト値
 println(len)
 \end{lstlisting}
 
@@ -113,22 +113,22 @@ String?は「nullを許す」、a ?: bは「aがnullならbを使う」という
 
 \booksection{クラスとオブジェクト：「部品」を作る鋳型}
 
-クラスはオブジェクトの「鋳型」で、オブジェクトはクラスから作った「製品」です。Androidの世界にあるもの——画面、ボタン、データ——は、すべてオブジェクトです。Kotlinにはdata class（データクラス）という便利な道具があり、データを「入れる」ことに特化していて、Javaなら数十行になるのを1行で済ませます。
+クラスはオブジェクトの「鋳型」で、オブジェクトはクラスから作った「製品」です。Androidの世界にあるもの——画面、ボタン、データ，は、すべてオブジェクトです。Kotlinにはdata class（データクラス）という便利な道具があり、データを「入れる」ことに特化していて、Javaなら数十行になるのを1行で済ませます。
 
 \begin{lstlisting}[language=Kotlin]
 // 普通のクラス：鋳型
 class Dog(val name: String) {
-    fun bark() = println("$name ワンワン！")
+ fun bark() = println("$name ワンワン！")
 }
 
-val dog = Dog("ポチ")      // オブジェクトを作る
-dog.bark()                 // ポチ ワンワン！
+val dog = Dog("ポチ") // オブジェクトを作る
+dog.bark() // ポチ ワンワン！
 
 // data class：データを入れる箱（equals/copyなど付き）
 data class User(val id: Int, val name: String, val email: String)
 
 val me = User(1, "たろう", "zhangsan@example.com")
-val twin = me.copy(name = "たろう丸")   // コピーして1つのフィールドだけ変える
+val twin = me.copy(name = "たろう丸") // コピーして1つのフィールドだけ変える
 \end{lstlisting}
 
 この先、おこづかい帳を作るときは、1件の記録がそのままdata classになります。data class Record(val amount: Double, val category: String, val date: String)。ほら、もう本物のプロジェクトのコード構造が書けるのです。
@@ -143,7 +143,7 @@ fun double(x: Int) = x * 2
 val result = listOf(1, 2, 3).map(::double)
 
 // lambdaの書き方：その場で定義。手軽でストレート
-val result2 = listOf(1, 2, 3).map { it * 2 }   // it = 現在の要素
+val result2 = listOf(1, 2, 3).map { it * 2 } // it = 現在の要素
 
 // 絞り込み + 変換の連携（実際のプロジェクトで非常によくある形）
 val bills = listOf(12.5, 88.0, 5.0, 200.0)
@@ -193,3 +193,5 @@ nullの扱い & \texttt{x?.\allowbreak length ?: 0} \tabularnewline
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}この章に誤りがありましたら、勘誤ページへ（古いパス、違う事実、読みにくい表現、すべて歓迎）。QQ グループ 1074995524 でも報告できます。\end{center}

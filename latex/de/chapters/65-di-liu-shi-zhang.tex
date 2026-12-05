@@ -33,7 +33,7 @@ Xcode ist Apples offizielle integrierte Entwicklungsumgebung – und kostenlos. 
 \begin{enumerate}
   \item Auf dem Mac den App Store öffnen, nach „Xcode“ suchen und auf Installieren klicken – es sind etliche Gigabyte, such dir eine Zeit mit gutem Netz;
   \item Beim ersten Start die Vereinbarung akzeptieren und die Komponenten installieren (läuft automatisch);
-  \item Im Menü Xcode Settings Locations prüfen, dass Command Line Tools ausgewählt ist – die Kommandozeilenwerkzeuge sind Voraussetzung für viele Skripte und Drittanbieter-Tools.
+  \item Im Menü Xcode Settings Locations prüfen, dass Command Line Tools ausgewählt ist – die Kommandozeilenwerkzeuge sind Voraussetzung für viele Skripte und Drittanbieter-Tools
 \end{enumerate}
 
 \begin{tcbwarn}{Achtung: Version und System müssen zusammenpassen}
@@ -68,7 +68,7 @@ Nach einem Klick auf Create erzeugt Xcode ein sofort lauffähiges Projekt. Wähl
 Links ist der Projektnavigator; als Einsteiger brauchst du nur diese zu kennen:
 
 \begin{center}
-\includegraphics[width=0.92\linewidth]{figures/fig-di-liu-shi-zhang-1}
+\includegraphics[width=0.92\linewidth]{figures/fig-di-liu-shi-zhang-1.pdf}
 \\[2pt]\small Abbildung 2: Die Xcode-Projektstruktur, die Einsteiger kennen müssen
 \end{center}
 
@@ -76,12 +76,12 @@ Links ist der Projektnavigator; als Einsteiger brauchst du nur diese zu kennen:
   \item MyFirstAppApp.swift: der Programmeinstieg; in SwiftUI sind es nur ein paar Zeilen – „starten, dann die Hauptoberfläche zeigen“;
   \item ContentView.swift: die Hauptansicht; alles, was du gerade siehst, liegt hier;
   \item Assets.xcassets: das Ressourcenlager – Icons, Bilder und Farben liegen hier;
-  \item Target-Einstellungen: über das blaue Projektsymbol links hinein; Versionsnummer, minimale iOS-Version und Signatur stehen dort. Auch Anzeigename und Icon der App konfigurierst du hier.
+  \item Target-Einstellungen: über das blaue Projektsymbol links hinein; Versionsnummer, minimale iOS-Version und Signatur stehen dort. Auch Anzeigename und Icon der App konfigurierst du hier
 \end{itemize}
 
-\booksection{Debugging auf dem echten Gerät: die App auf dein iPhone bringen}
-
-\booksection{Xcode-Effizienztricks: die fünf „Tastenkürzel-Cheats“ für Einsteiger}
+\begin{enumerate}
+  \item Xcode-Effizienztricks: die fünf „Tastenkürzel-Cheats“ für Einsteiger
+\end{enumerate}
 
 Wenn du diese beherrschst, wirkst du „sehr professionell“:
 
@@ -103,7 +103,9 @@ Kommentieren/Kommentar aufheben & Cmd/ & Beim Debuggen Code nebenbei ein- und au
 
 Zwei weitere versteckte Boni: mehrere Simulatoren gleichzeitig (iPhone und iPad nebeneinander laufen lassen, um Layouts zu vergleichen) und die Snippet-Bibliothek (häufige Codezeilen ins Snippets-Panel rechts ziehen, beim nächsten Mal per Knopfdruck einfügen) – nutz diese Effizienzwerkzeuge einfach, das Gefühl kommt von selbst.
 
-\booksection{Debugging auf dem echten Gerät: die App auf dein iPhone bringen}
+\begin{enumerate}
+  \item Debugging auf dem echten Gerät: die App auf dein iPhone bringen
+\end{enumerate}
 
 So gut der Simulator auch ist, das echte Gerät ist das Ziel. Auch mit einer kostenlosen Apple ID kannst du auf echten Geräten debuggen:
 
@@ -111,15 +113,13 @@ So gut der Simulator auch ist, das echte Gerät ist das Ziel. Auch mit einer kos
   \item iPhone per Datenkabel anschließen (oder kabellos im selben WLAN debuggen);
   \item In der Geräteliste oben in Xcode dein Handy wählen; beim ersten Mal wirst du zum Anmelden mit der Apple ID aufgefordert, die Signatur wird automatisch eingerichtet;
   \item Auf dem iPhone [Einstellungen] [Allgemein] [VPN \& Geräteverwaltung] deinem Entwicklerzertifikat vertrauen;
-  \item > drücken, und die App landet auf dem echten Gerät.
+  \item > drücken, und die App landet auf dem echten Gerät
 \end{enumerate}
 
 \begin{tcbwarn}{Achtung: die „Sieben-Tage-Grenze“ des kostenlosen Kontos}
 Eine App mit Signatur einer kostenlosen Apple ID erlischt nach 7 Tagen (ein erneutes Ausführen verlängert die Gültigkeit). Das ist Apples Missbrauchsschutz und reicht für die Lernphase völlig; ein bezahltes Entwicklerkonto (99 US-Dollar pro Jahr) hat diese Grenze nicht, mehr dazu in Kapitel 67.
 
 \end{tcbwarn}
-
-\booksection{Erste Proben + Erste Hilfe bei häufigen Fehlern}
 
 \booksection{Erste Proben + Erste Hilfe bei häufigen Fehlern}
 
@@ -155,3 +155,5 @@ Xcode lädt langsam/installiert nicht & Netzwerkschwankungen beim App Store & An
 \end{itemize}
 
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}Fehler in diesem Kapitel gefunden?Melden Sie ihn auf der Errata-Seite— veralteter Pfad, falsche Angabe, unklarer Satz: alles willkommen. Sie erreichen uns auch in der QQ-Gruppe 1074995524.\end{center}

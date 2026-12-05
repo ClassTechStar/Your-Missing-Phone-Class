@@ -23,7 +23,7 @@
 
 \booksubsection{AES-256 加密}
 
-AES（高級加密標準）係美國國家標準與技術研究院（NIST）認可嘅對稱加密算法，被銀行、軍方、政府廣泛使用。「256」指密鑰長度為 256 位——理論上需要超過宇宙年齡嘅時間先可以暴力破解。主流密碼管理器（1Password、Bitwarden、KeePass 等）都用 AES-256 加密你嘅密碼庫。
+AES（高級加密標準）係美國國家標準與技術研究院（NIST）認可嘅對稱加密算法，被銀行、軍方、政府廣泛使用。「256」指密鑰長度為 256 位，理論上需要超過宇宙年齡嘅時間先可以暴力破解。主流密碼管理器（1Password、Bitwarden、KeePass 等）都用 AES-256 加密你嘅密碼庫。
 
 \booksubsection{零知識架構（Zero-Knowledge Architecture）}
 
@@ -39,17 +39,17 @@ AES（高級加密標準）係美國國家標準與技術研究院（NIST）認�
 關鍵點：\textbf{主密碼本身從不離開你嘅設備}，伺服器上都冇。所以即使服務商被駭，黑客攞到嘅都淨係一堆無法解密嘅密文——除非佢哋可以猜中你嘅主密碼。
 
 \begin{tcbinfo}{點解「零知識」意味住服務商都睇唔到你嘅密碼？}
-因為解密密鑰由你嘅主密碼派生，而主密碼淨係存在你腦中、淨係喺你本地設備上使用。服務商嘅伺服器上既冇主密碼，都冇解密密鑰，淨係得密文。呢個就係點解 Bitwarden、1Password 等正規服務商都明確聲明「我哋都無法睇到你嘅密碼」——唔係佢哋唔想睇，係技術上做不到。
+因為解密密鑰由你嘅主密碼派生，而主密碼淨係存在你腦中、淨係喺你本地設備上使用。服務商嘅伺服器上既冇主密碼，都冇解密密鑰，淨係得密文。呢個就係點解 Bitwarden、1Password 等正規服務商都明確聲明「我哋都無法睇到你嘅密碼」，唔係佢哋唔想睇，係技術上做不到。
 
 \end{tcbinfo}
 
 \booksubsection{密鑰派生函數：PBKDF2 與 Argon2}
 
-主密碼唔可以直接用作加密密鑰——佢需要經過「密鑰派生函數」處理。呢個函數嘅作用係\textbf{故意等計算變慢}，等黑客暴力破解嘅成本高到不可行。
+主密碼唔可以直接用作加密密鑰，佢需要經過「密鑰派生函數」處理。呢個函數嘅作用係\textbf{故意等計算變慢}，等黑客暴力破解嘅成本高到不可行。
 
 \begin{itemize}
   \item \textbf{PBKDF2}：老牌標準，被 iCloud 鑰匙串、Bitwarden、LastPass 等廣泛使用。通過反覆迭代（通常 10 萬次以上）雜湊嚟拖慢破解。
-  \item \textbf{Argon2}：2015 年密碼雜湊競賽冠軍，比 PBKDF2 更現代。除咗「算力消耗」仲引入咗「記憶體消耗」——等 GPU/ASIC 等專用硬件都難以加速破解。Bitwarden、KeePassXC 等已支援。
+  \item \textbf{Argon2}：2015 年密碼雜湊競賽冠軍，比 PBKDF2 更現代。除咗「算力消耗」仲引入咗「記憶體消耗」，等 GPU/ASIC 等專用硬件都難以加速破解。Bitwarden、KeePassXC 等已支援。
 \end{itemize}
 
 迭代次數越高越安全，但解鎖速度都會變慢。正規服務商都會公開佢使用嘅派生算法同迭代次數，方便安全社區審計。
@@ -59,7 +59,7 @@ AES（高級加密標準）係美國國家標準與技術研究院（NIST）認�
 2022 年 8 月，老牌密碼管理器 LastPass 公告佢嘅開發環境被入侵；同年 11 月進一步披露，黑客攞走咗用戶嘅密碼庫備份（加密後嘅密文）。事件嘅關鍵教訓：
 
 \begin{itemize}
-  \item \textbf{零知識架構守住咗底線}：由於密碼庫本身係加密嘅，黑客攞到密文但解唔開——前提係用戶嘅主密碼足夠強。
+  \item \textbf{零知識架構守住咗底線}：由於密碼庫本身係加密嘅，黑客攞到密文但解唔開，前提係用戶嘅主密碼足夠強。
   \item \textbf{弱主密碼用戶最危險}：黑客可以離線暴力破解弱主密碼，因此使用弱主密碼或重複主密碼嘅用戶面臨實質風險。
   \item \textbf{元數據都洩露}：雖然密碼內容加密，但站點 URL、備註等元數據可能未加密，會暴露用戶使用咗邊啲服務。
 \end{itemize}
@@ -142,7 +142,7 @@ AES（高級加密標準）係美國國家標準與技術研究院（NIST）認�
 
 \booksection{六、Passkey：無密碼登入嘅未來}
 
-2024-2026 年，密碼技術正在經歷一場革命——\textbf{Passkey（通行密鑰）}有望徹底淘汰傳統密碼。Apple、Google、Microsoft 三大平臺聯合推動，FIDO 聯盟同萬維網聯盟（W3C）背書，呢個係數十年嚟登入方式最大嘅一次變革。
+2024-2026 年，密碼技術正在經歷一場革命\textbf{Passkey（通行密鑰）}有望徹底淘汰傳統密碼。Apple、Google、Microsoft 三大平臺聯合推動，FIDO 聯盟同萬維網聯盟（W3C）背書，呢個係數十年嚟登入方式最大嘅一次變革。
 
 \booksubsection{乜嘢係 Passkey？}
 
@@ -180,7 +180,7 @@ Passkey 基於 FIDO2 / WebAuthn 標準，用\textbf{設備上嘅密鑰對}替代
 \end{itemize}
 
 \begin{tcbinfo}{跨設備同步係關鍵突破}
-早期 Passkey 嘅最大痛點係「綁定單台設備」——換手機就要重新創建。2023 年起 Apple、Google、Microsoft 實現咗 Passkey 嘅雲端同步：iCloud 鑰匙串同步跨 Apple 設備，Google 密碼管理器同步跨安卓設備。1Password 等第三方就打通咗跨生態同步。呢個意味住 Passkey 已具備替代密碼嘅實用性。
+早期 Passkey 嘅最大痛點係「綁定單台設備」，換手機就要重新創建。2023 年起 Apple、Google、Microsoft 實現咗 Passkey 嘅雲端同步：iCloud 鑰匙串同步跨 Apple 設備，Google 密碼管理器同步跨安卓設備。1Password 等第三方就打通咗跨生態同步。呢個意味住 Passkey 已具備替代密碼嘅實用性。
 
 \end{tcbinfo}
 
@@ -229,13 +229,13 @@ Passkey 基於 FIDO2 / WebAuthn 標準，用\textbf{設備上嘅密鑰對}替代
 \end{tcbpractice}
 
 \begin{tcbwarn}{過渡期建議}
-Passkey 並未完全取代密碼——好多網站仍處於「Passkey + 密碼」並存階段。建議：高價值帳號優先開啟 Passkey，但\textbf{唔好立即刪除傳統密碼}，留作備用；同時繼續使用密碼管理器，因為唔係所有網站都支援 Passkey。將 Passkey 睇作「密碼管理器嘅強力補充」而唔係「立刻替換」。
+Passkey 並未完全取代密碼，好多網站仍處於「Passkey + 密碼」並存階段。建議：高價值帳號優先開啟 Passkey。但\textbf{唔好立即刪除傳統密碼}，留作備用；同時繼續使用密碼管理器，因為唔係所有網站都支援 Passkey。將 Passkey 睇作「密碼管理器嘅強力補充」而唔係「立刻替換」。
 
 \end{tcbwarn}
 
 \booksection{七、硬件安全密鑰}
 
-如果你對安全嘅要求高過普通用戶——比如持有大量加密貨幣、係高管/記者/活動人士、或保護企業核心帳號——硬件安全密鑰係比短訊驗證碼更可靠嘅選擇。
+如果你對安全嘅要求高過普通用戶，比如持有大量加密貨幣、係高管/記者/活動人士、或保護企業核心帳號，硬件安全密鑰係比短訊驗證碼更可靠嘅選擇。
 
 \booksubsection{乜嘢係硬件安全密鑰？}
 
@@ -262,7 +262,7 @@ Passkey 並未完全取代密碼——好多網站仍處於「Passkey + 密碼�
 \begin{itemize}
   \item 加密貨幣交易所帳號、錢包恢復。
   \item 企業 SSO、遠端辦公 VPN、SSH 登入伺服器。
-  \item 郵箱、GitHub、社交媒體等「主帳號」——一旦被攻破可重置所有其他帳號。
+  \item 郵箱、GitHub、社交媒體等「主帳號」，一旦被攻破可重置所有其他帳號。
   \item 記者、律師、高管等高敏感人羣。
 \end{itemize}
 
@@ -279,10 +279,10 @@ Passkey 並未完全取代密碼——好多網站仍處於「Passkey + 密碼�
   \item 喺「兩步驗證」設定入面，將硬件密鑰設為首選驗證方式，短訊驗證碼作為備用。
 \end{enumerate}
 
-主流支援嘅網站：Google、GitHub、Microsoft、Apple ID、Facebook、Twitter、Dropbox、GitLab、AWS、Coinbase、Binance 等。
+主流支援嘅網站：Google、GitHub、Microsoft、Apple ID、Facebook。Twitter、Dropbox、GitLab、AWS、Coinbase、Binance 等。
 
 \begin{tcbinfo}{雙密鑰策略}
-硬件密鑰最大嘅風險係「遺失」。建議：(1) 同時註冊兩把唔同嘅密鑰；(2) 一把隨身攜帶（鑰匙扣），一把存放喺屋企保險櫃或銀行保管箱；(3) 部分網站允許將「備用恢復碼」列印出嚟離線保存。咁樣即使主密鑰遺失，都唔會被永久鎖喺帳號外。
+硬件密鑰最大嘅風險係「遺失」。建議：(1) 同時註冊兩把唔同嘅密鑰；(2) 一把隨身攜帶（鑰匙扣）。一把存放喺屋企保險櫃或銀行保管箱；(3) 部分網站允許將「備用恢復碼」列印出嚟離線保存。咁樣即使主密鑰遺失，都唔會被永久鎖喺帳號外。
 
 \end{tcbinfo}
 
@@ -330,13 +330,13 @@ Bitwarden 嘅免費版支援個人密碼共享（通過「發送 Send」功能�
 \begin{itemize}
   \item \textbf{1Password Teams / Business}：可按部門、項目組創建多個保險庫，細粒度權限控制，所有訪問行為可審計。
   \item \textbf{Bitwarden Teams / Enterprise}：開源方案，可自託管，企業版支援 SSO 整合、目錄同步。
-  \item \textbf{職責分離原則}：管理員密碼唔應該淨係得一人掌握——設定 2-3 名「緊急聯絡人」，確保關鍵人員離職/休假時業務不中斷。
+  \item \textbf{職責分離原則}：管理員密碼唔應該淨係得一人掌握，設定 2-3 名「緊急聯絡人」，確保關鍵人員離職/休假時業務不中斷。
   \item \textbf{離職流程}：員工離職時立即撤銷其密碼管理器訪問權限，必要時旋轉所有佢接觸過嘅高敏感密碼。
 \end{itemize}
 
 \booksubsection{緊急訪問（Emergency Access）：萬一你出事}
 
-想像一個場景：你獨自管理家庭所有重要帳號，但意外住院或不幸離世，家人無法登入銀行、郵箱、保險帳號。\textbf{「緊急訪問」功能}正係為此設計——授權一位信任嘅家人/朋友，喺你無法響應時獲取你嘅密碼庫。
+想像一個場景：你獨自管理家庭所有重要帳號，但意外住院或不幸離世，家人無法登入銀行、郵箱、保險帳號。\textbf{「緊急訪問」功能}正係為此設計，授權一位信任嘅家人/朋友，喺你無法響應時獲取你嘅密碼庫。
 
 \textbf{Bitwarden 緊急訪問設定：}
 
@@ -351,7 +351,7 @@ Bitwarden 嘅免費版支援個人密碼共享（通過「發送 Send」功能�
 \textbf{1Password 緊急訪問：}
 
 \begin{enumerate}
-  \item 1Password 唔直接叫「緊急訪問」，但通過「家庭/團隊組織」功能可實現——將家人加入家庭版後，將部分條目放入「共享保險庫」。
+  \item 1Password 唔直接叫「緊急訪問」，但通過「家庭/團隊組織」功能可實現，將家人加入家庭版後，將部分條目放入「共享保險庫」。
   \item 對個人版用戶，建議將主密碼告知一位高度信任嘅家人，或寫入密封信封存放於保險櫃。
   \item 1Password 仲提供「恢復碼」，開啟雙重認證時務必列印保存。
 \end{enumerate}
@@ -391,3 +391,24 @@ Bitwarden 嘅免費版支援個人密碼共享（通過「發送 Send」功能�
 \end{enumerate}
 
 \end{tcbpractice}
+
+\begin{tcbsummary}{本章小結}
+\begin{itemize}
+  \item 密碼管理器只需記一個主密碼
+  \item Bitwarden 開源免費，1Password 體驗好
+  \item 主密碼要長而且複雜，並開雙重認證
+  \item 定期做密碼安全審計
+  \item 零知識架構：服務商都睇唔到你嘅密碼，加密喺本地完成
+  \item AES-256 + PBKDF2/Argon2 衍生函數係密碼庫嘅安全基石
+  \item LastPass 2022 事件警示：主密碼弱嘅用戶最危險
+  \item 密碼強度睇「熵」：長度+隨機性 > 複雜符號
+  \item HaveIBeenPwned 查洩漏，1Password Watchtower 監控異常
+  \item Passkey 基於 FIDO2/WebAuthn，防釣魚又唔使傳密碼
+  \item Passkey 跨設備同步：iCloud 鑰匙圈/Google 密碼管理器已支援
+  \item 硬件金鑰（YubiKey/Titan）防釣魚防 SIM 劫持，適合高敏感人群
+  \item 1Password 共享保險庫 + Bitwarden 緊急存取，家庭團隊共用更安全
+\end{itemize}
+
+\end{tcbsummary}
+
+\begin{center}\small\color{gray}呢一章有錯？去勘誤頁講（路徑過時、事實唔啱、講唔明，都歡迎講），或者加 QQ 群 1074995524。本頁路徑版本見章首錨點。\end{center}

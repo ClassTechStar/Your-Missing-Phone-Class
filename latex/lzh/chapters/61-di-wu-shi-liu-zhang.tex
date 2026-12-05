@@ -1,6 +1,6 @@
-\bookchapter{第五十六章：琢磨與發佈——測試、調試與上架 Google Play}
+\bookchapter{第五十六章：App既成，繼之奈何？}
 
-\chapterintro{App 既成，繼之奈何？此章答「自能行」至「能交付」之三事：何以高效調試而得 bug、何以書測試以防回歸、何以送 App 上 Google Play 而使天下皆得下載之。上架非徒儀式之感——乃使一作化為一產之分水嶺也。}
+\chapterintro{App 既成，繼之奈何？此章答「自能行」至「能交付」之三事：何以高效調試而得 bug、何以書測試以防回歸、何以送 App 上 Google Play 而使天下皆得下載之。上架非徒儀式之感，乃使一作化為一產之分水嶺也。}
 
 \booksection{一、調試三板斧：Logcat、斷點、UI 檢查器}
 
@@ -44,22 +44,22 @@ Layout Inspector & 觀運行中界面之構 & 菜單 Tools Layout Inspector，�
 \begin{lstlisting}[language=Kotlin]
 // 將"金額字符串轉數字"此種邏輯抽成純函數
 fun parseAmount(input: String): Double? {
-    val v = input.trim().toDoubleOrNull()
-    return if (v != null && v > 0) v else null
+ val v = input.trim().toDoubleOrNull()
+ return if (v != null && v > 0) v else null
 }
 
 // 測試它（JUnit4）
 @Test
 fun emptyInputReturnsNull() {
-    assertEquals(null, parseAmount(""))
+ assertEquals(null, parseAmount(""))
 }
 @Test
 fun negativeReturnsNull() {
-    assertEquals(null, parseAmount("-5"))
+ assertEquals(null, parseAmount("-5"))
 }
 @Test
 fun normalValueParses() {
-    assertEquals(12.5, parseAmount("12.5"))
+ assertEquals(12.5, parseAmount("12.5"))
 }
 \end{lstlisting}
 
@@ -67,17 +67,17 @@ fun normalValueParses() {
 
 \booksection{三、簽名打包：為 App 蓋「印」}
 
-安卓要求凡安裝之包必簽之——猶蓋公印，以證「此包吾所出，未遭改竄」。調試時 Android Studio 自用 debug 之簽；發佈須用己之 release 簽。其序：
+安卓要求凡安裝之包必簽之，猶蓋公印，以證「此包吾所出，未遭改竄」。調試時 Android Studio 自用 debug 之簽；發佈須用己之 release 簽。其序：
 
 \begin{enumerate}
-  \item 菜單 Build Generate Signed Bundle / APK；
-  \item 創 keystore 之文件（密鑰之庫）——設其密碼而妥藏之；
+  \item 菜單 Build Generate Signed Bundle / APK。
+  \item 創 keystore 之文件（密鑰之庫）：設其密碼而妥藏之。
   \item 擇 release + AAB 之式，構建乃成。
 \end{enumerate}
 
 \textbf{避坑之警：keystore 失則 App 失}\par
 
-上架之後更新 App，必用同一之簽，否則店將拒其新。keystore 之文件與密碼一失，汝惟易新應用而重上架——舊用戶皆無由接焉。務以 keystore 與密碼備於安隱之所（雲盤加密 + 記事之冊），此安卓開發者至昂之教訓之一也。
+上架之後更新 App，必用同一之簽，否則店將拒其新。keystore 之文件與密碼一失，汝惟易新應用而重上架：舊用戶皆無由接焉。務以 keystore 與密碼備於安隱之所（雲盤加密 + 記事之冊），此安卓開發者至昂之教訓之一也。
 
 \booksection{四、上架 Google Play 之全程}
 
@@ -96,40 +96,40 @@ fun normalValueParses() {
 \begin{center}\small\color{gray}圖 6：Google Play 上架六步\end{center}
 
 \begin{itemize}
-  \item 註冊：一次 25 美元之註冊費，須可用之 Google 賬號；
-  \item 素材：應用之圖標（512×512）、截圖（至少二張）、功能之述、私隱政策之鏈（收數據者必填）；
-  \item 數據安全之表：如實申報所收何數據——不連網之記賬冊可「零收集」；
+  \item 註冊：一次 25 美元之註冊費，須可用之 Google 賬號。
+  \item 素材：應用之圖標（512×512）、截圖（至少二張）、功能之述、私隱政策之鏈（收數據者必填）。
+  \item 數據安全之表：如實申報所收何數據，不連網之記賬冊可「零收集」。
   \item 審核：新賬號首番上架恆為人工所審，數時至數日不等，見駁則依議而改。
 \end{itemize}
 
-國內之用戶慎之：Google Play 須特殊網絡之境，且中國大陸之分發常行國內之店（華為、小米、應用寶之屬）。上架國內之店，其程相類，然各店自有其審之好——同一 AAB/APK 可分發於多店。以為練手，先通一家即勝矣。
+國內之用戶慎之：Google Play 須特殊網絡之境，且中國大陸之分發常行國內之店（華為、小米、應用寶之屬）。上架國內之店，其程相類，然各店自有其審之好：同一 AAB/APK 可分發於多店。以為練手，先通一家即勝矣。
 
 \booksection{五、商店素材何由製之：第一印象即繫下載之數}
 
 商店頁者，用戶遊店之時所見之櫥窗也。三材定其第一印象：
 
 \begin{itemize}
-  \item 圖標：512×512，勿以截圖充數。若無設計之能，可以 AI 之器生簡潔幾何之形，縮於手機桌面之上猶能一望而識者，方為合格；
-  \item 截圖：至少二張，以四至六張為佳，以彰最核心之功能場景；每張配一淺白之語（「一秒記一筆」勝「高效記帳之方」十倍）；
-  \item 描述：首句當明「此為何物、予誰用之」，勿堆「最專、最強」之詞——商店搜索之權重，主視關鍵詞與下載轉化，誠實勝於誇張。
+  \item 圖標：512×512，勿以截圖充數。若無設計之能，可以 AI 之器生簡潔幾何之形，縮於手機桌面之上猶能一望而識者，方為合格。
+  \item 截圖：至少二張，以四至六張為佳，以彰最核心之功能場景；每張配一淺白之語（「一秒記一筆」勝「高效記帳之方」十倍）。
+  \item 描述：首句當明「此為何物、予誰用之」，勿堆「最專、最強」之詞，商店搜索之權重，主視關鍵詞與下載轉化，誠實勝於誇張。
 \end{itemize}
 
 \begin{tcbinfo}{小訣：以 A/B 之法觀同行}
-上架之前，遍觀商店同類 App 之前十名，取其截圖比而較之：其圖標何風？其截圖售何賣點？其標題何書？模仿非抄襲也——學其套路而易以己之內容，此凡產品冷啟動至速之一課也。
+上架之前，遍觀商店同類 App 之前十名，取其截圖比而較之：其圖標何風？其截圖售何賣點？其標題何書？模仿非抄襲也：學其套路而易以己之內容，此凡產品冷啟動至速之一課也。
 
 \end{tcbinfo}
 
-\booksection{五、性能優化與崩潰上報小清單}
+\booksection{六、性能優化與崩潰上報小清單}
 
 App 上架之前，此二事宜各費半小時為之：
 
 \booksubsection{一、性能自察四條}
 
 \begin{enumerate}
-  \item 列表當用 LazyColumn：長列切莫以 Column 強排之——懶載者，安卓性能之第一課也；
-  \item 圖勿硬塞原圖：當用 Coil 圖庫自動縮放而緩存之，一張 5MB 之原圖足以令低階之機滯塞；
-  \item 勿於主線程任重事：數據庫、網絡、大文件皆當於協程中為之；
-  \item 當以 Profiler 量之：Android Studio 自帶之性能分析器能觀記憶體、CPU、耗電——先測而後優，勿憑感覺。
+  \item 列表當用 LazyColumn：長列切莫以 Column 強排之：懶載者，安卓性能之第一課也。
+  \item 圖勿硬塞原圖：當用 Coil 圖庫自動縮放而緩存之，一張 5MB 之原圖足以令低階之機滯塞。
+  \item 勿於主線程任重事：數據庫、網絡、大文件皆當於協程中為之。
+  \item 當以 Profiler 量之：Android Studio 自帶之性能分析器能觀記憶體、CPU、耗電，先測而後優，勿憑感覺。
 \end{enumerate}
 
 \booksubsection{二、崩潰上報}
@@ -147,7 +147,19 @@ App 上架之前，此二事宜各費半小時為之：
   \item 讀崩潰：自堆棧之下而上，覓己包名之首行
   \item 測試三層：單元（秒級，先學此）/儀器/手動
   \item 發布必簽名：keystore 與密碼宜善備份之，失之則 App「易主」矣
-  \item 上架六步：註冊 素材 上傳 AAB 數據安全表 審核 上架
 \end{itemize}
 
+上架六步：
+
+\begin{enumerate}
+  \item 註冊
+  \item 素材
+  \item 上傳 AAB
+  \item 數據安全表
+  \item 審核
+  \item 上架
+\end{enumerate}
+
 \end{tcbsummary}
+
+\begin{center}\small\color{gray}此章有誤乎？往勘誤頁言之（路徑過時、事實有訛、不能明言者，皆可言之），或入 QQ 群 1074995524。本頁路徑版本，見章首之錨。\end{center}
