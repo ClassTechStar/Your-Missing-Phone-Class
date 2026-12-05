@@ -27,7 +27,7 @@ OUT_DIR = ROOT / 'docs' / 'promotion' / 'assets'
 TITLE_ZH = '你缺失的那门手机课'
 TITLE_EN = 'YOUR MISSING PHONE CLASS'
 TAGLINE = '从「手机芯片是什么」讲到「上架你的第一个 App」'
-STATS = [('84', '章'), ('11', '篇'), ('19', '种语言'), ('74', '本 PDF')]
+STATS = [('120', '章'), ('16', '篇'), ('19', '种语言'), ('93', '本 PDF')]
 CHIPS = ['防诈骗', '适老化', 'AI 编程', '离线可读']
 FOOTER = 'github.com/ClassTechStar/Your-Missing-Phone-Class · QQ 群 1074995524'
 

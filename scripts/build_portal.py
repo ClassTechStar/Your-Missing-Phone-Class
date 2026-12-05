@@ -33,7 +33,7 @@ toc_html = []
 for pid, ptitle, chs in groups:
     toc_html.append(f'      <li class="toc-part">{ptitle or pid}</li>')
     for sid, ctitle in chs:
-        toc_html.append(f'      <li><a href="v1.9/zh-CN.html#{sid}">{ctitle}</a></li>')
+        toc_html.append(f'      <li><a href="v1.9/zh-CN/{sid}.html">{ctitle}</a></li>')
 toc_html = '\n'.join(toc_html)
 
 TOGGLE = """<script>
@@ -206,25 +206,28 @@ HEAD = f"""<!DOCTYPE html>
 <html lang="zh-CN"><head>
 <meta charset="UTF-8">
 {PREPAINT}<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="你缺失的那门手机课 · 手机是用会的，不是看会的。120 个内容区块，353.8 万字，从找回误删照片讲到亲手做出第一个 App。">
+<meta name="description" content="你缺失的那门手机课 · 手机是用会的，不是看会的。共 120 章 · 371.9 万字，从找回误删照片讲到亲手做出第一个 App。">
 <meta name="author" content="ClassTechStar">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0074d9">
 <meta property="og:type" content="website">
 <meta property="og:title" content="你缺失的那门手机课 · 网页版">
-<meta property="og:description" content="写给普通人的手机使用课程：零门槛、讲原理、能动手。v1.9 最新中文版 120 个内容区块，另有 19 种语言完整翻译版。">
+<meta property="og:description" content="写给普通人的手机使用课程：零门槛、讲原理、能动手。v1.9 最新中文版 120 章 · 371.9 万字，另有 19 种语言完整翻译版。">
 <meta property="og:locale" content="zh_CN">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://classtechstar.github.io/Yihggh.github.io/cover-og.png">
+<meta property="og:url" content="https://classtechstar.github.io/Yihggh.github.io/">
+<meta property="og:image" content="https://classtechstar.github.io/Yihggh.github.io/cover-og.png">
+<link rel="canonical" href="https://classtechstar.github.io/Yihggh.github.io/">
 <title>你缺失的那门手机课 · 网页版</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230074d9'/%3E%3Crect x='20' y='10' width='24' height='44' rx='4' fill='%23ffffff'/%3E%3Crect x='24' y='16' width='16' height='28' rx='2' fill='%230074d9'/%3E%3Ccircle cx='32' cy='49' r='2' fill='%230074d9'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 {CSS}
-{PREPAINT}
 </head>
 <body>
 <header class="top"><div class="bar">
   <a class="brand" href="#top">你缺失的那门<br>手机课</a>
-  <nav><a href="#top">首页</a><a href="#目录">目录</a><a href="#版本">版本</a><a href="#致敬">致敬</a><a href="#反馈">反馈</a></nav>
+  <nav><a href="#top">首页</a><a href="#目录">目录</a><a href="quiz.html">自测</a><a href="errata.html">勘误</a><a href="#版本">版本</a><a href="#致敬">致敬</a><a href="#反馈">反馈</a></nav>
   <div class="theme-toggle" role="group" aria-label="主题切换">
     <button type="button" data-t="light" title="浅色">☀</button>
     <button type="button" data-t="auto" title="跟随系统">◐</button>
@@ -236,7 +239,7 @@ HEAD = f"""<!DOCTYPE html>
   <h1>你缺失的那门手机课（网页版）</h1>
   <p>这是一份写给普通人的手机使用课程。它平易近人，娓娓道来：从找回误删的照片、识破一条诈骗短信讲起，到把手机调成顺手的工具，再到亲手做出第一个 App——安卓、iOS、鸿蒙三个平台都走一遍。</p>
   <p>它也试图回答一些「手机课」之外的问题：AI 时代该怎样指挥机器干活，个人信息是怎样泄露的又该怎么守住，可穿戴设备和健康数据能帮我们做什么。零门槛、讲原理、能动手——这是本书从第一天起就坚持的三件事。</p>
-  <p>最新中文版 v1.9 共 120 个内容区块、353.8 万字；另有 v1.8 完整翻译版，覆盖 19 种语言。</p>
+  <p>最新中文版 v1.9 共 120 章、371.9 万字；另有 v1.8 完整翻译版，覆盖 19 种语言（3 种经人工审校，其余机翻如实标注）。</p>
 
   <h2 id="目录">目录 <a class="head-anchor" href="#目录">#</a></h2>
   <p>点击任一标题，即可跳到 v1.9 的对应章节。着急用的时候，也可以按「你现在遇到的事」直接翻——书里的附录 G 是一张全册速查索引。</p>
@@ -251,6 +254,12 @@ HEAD = f"""<!DOCTYPE html>
     <li><strong>Android 应用</strong>：19 种语言各一个 APK，内置检查更新，见 <a href="https://github.com/ClassTechStar/Your-Missing-Phone-Class/releases/tag/apk-v1.8-r4">apk-v1.8-r4 Release</a>。</li>
     <li><strong>LaTeX 排版 PDF</strong>：五个 Release 共 93 本，见 <a href="https://github.com/ClassTechStar/Your-Missing-Phone-Class/releases">Releases</a>。</li>
     <li><strong>源代码</strong>：<a href="https://github.com/ClassTechStar/Your-Missing-Phone-Class">GitHub 仓库</a>（本页由 <code>bookkit index</code> 维护语言卡片与统计数字）。</li>
+  </ul>
+  <ul class="plain-list">
+    <li><strong>章节自测</strong>：<a href="quiz.html">每章 5 题，即时批改，错题按遗忘曲线复习</a></li>
+    <li><strong>勘误页</strong>：<a href="errata.html">已确认问题与修订状态</a></li>
+    <li><strong>语言分级</strong>：<a href="languages.html">19 种语言的审校等级与差异说明</a></li>
+    <li><strong>PDF 与离线分发</strong>：<a href="pdf.html">LaTeX 排版 PDF、离线包下载</a></li>
   </ul>
   <div class="note">应用与网页都内置了「检查更新」：更新源默认是本仓库的 GitHub Release。应用启动时会自动检查（一天最多一次），也可以随时点应用里的「更新」按钮手动查。</div>
 
@@ -310,7 +319,6 @@ HEAD = f"""<!DOCTYPE html>
 </footer>
 {UPDATER}
 {SWB}
-{TOGGLE}
 </body>
 </html>
 """
