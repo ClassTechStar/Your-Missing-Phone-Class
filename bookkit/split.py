@@ -16,6 +16,7 @@
 
 import json
 import re
+from datetime import date
 from html import escape as _esc
 from pathlib import Path
 
@@ -28,12 +29,14 @@ PAGE_BUDGET = {"max_html_kb": 300, "max_dom_tags": 5000}
 RE_TITLE = re.compile(r'<title>[\s\S]*?</title>')
 RE_HREF = re.compile(r'href="#([\w:.-]+)"')
 RE_CANONICAL = re.compile(r'\s*<link rel="canonical"[^>]*>')
-RE_STYLE = re.compile(r'<style[\s\S]*?</style>')
+RE_STYLE = re.compile(r'<style[^>]*>[\s\S]*?</style>')
 RE_SCRIPT = re.compile(r'<script(?![^>]*\bsrc=)[^>]*>[\s\S]*?</script>')
+RE_TAG_ATTRS = re.compile(r'^<(?:style|script)([^>]*)>')
 RE_SCRIPT_BODY = re.compile(r'<script[^>]*>([\s\S]*?)</script>')
 # 单文件专用的整章懒渲染样式（方案 §5.1）：分章页每页只有一章、本来就秒出，
 # 不需要此规则，反而带来正文占位高度的布局风险，生成章节页前剥掉。
 RE_SINGLEFILE_STYLE = re.compile(r'<style id="singlefile-lazy">[\s\S]*?</style>')
+RE_HTML_ROOT = re.compile(r'<html\b', re.I)
 
 # 单文件里的相对路径比站点根深一层，分章页再深一层。
 # 字体例外：章节页把字体随页面树复制到 <page>/fonts/，HTML 里的预加载链接
@@ -73,10 +76,11 @@ def og_description(body: str) -> str:
         return ''
     text = re.sub(r'<[^>]+>', '', m.group(1))
     text = re.sub(r'\s+', ' ', text).strip()
-    for i, ch in enumerate(text):
-        if ch in '。！？':
-            text = text[:i + 1]
-            break
+    # 中文用全角句末标点；译文用 ASCII 句末标点（要求后面是空白或串尾，
+    # 避免把 "e.g."、"3.5" 这类内部标点当句子边界）
+    m2 = re.search(r'[。！？]|[.!?](?=\s|$)', text)
+    if m2:
+        text = text[:m2.end()]
     return (text[:78] + '…') if len(text) > 80 else text
 
 
@@ -116,11 +120,17 @@ def fix_sw_scope(html: str) -> str:
 
 def _externalize(page: str, assets: dict) -> str:
     """把大块 <style>/<script> 抽到共享资产（外置后浏览器跨页复用缓存）。"""
+    def _attrs(raw: str) -> str:
+        m = RE_TAG_ATTRS.match(raw)
+        return m.group(1) if m else ''
+
     def style_sub(m):
-        inner = re.sub(r'^<style[^>]*>', '', m.group(0))
+        raw = m.group(0)
+        inner = re.sub(r'^<style[^>]*>', '', raw)
         inner = re.sub(r'</style>$', '', inner)
         assets['book.css'] = assets.get('book.css', '') + inner + '\n'
-        return ''
+        # 保留原标签属性（id/media 等），避免依赖这些标识的脚本/样式失配
+        return f'<style{_attrs(raw)}></style>'
     page = RE_STYLE.sub(style_sub, page)
 
     def script_sub(m):
@@ -130,7 +140,7 @@ def _externalize(page: str, assets: dict) -> str:
         if len(body) < 2048:          # 小脚本（no-js shim 等）保持内联
             return raw
         assets['book.js'] = assets.get('book.js', '') + body + '\n'
-        return ''
+        return f'<script{_attrs(raw)}></script>'
     page = RE_SCRIPT.sub(script_sub, page)
     return page
 
@@ -161,10 +171,16 @@ def _id_page_map(tree, pos, chapter_spans: dict) -> dict:
 
 def _rewrite_hrefs(html: str, idmap: dict, page: str, part_ids=frozenset()) -> str:
     """把页内锚点改写为跨页链接；本页锚点（含每页都有的 #top）保持 #x。"""
+    # 本页真实存在的 id（如章节页的 #content）：保持页内跳转，不能被改写成
+    # index.html#content 这类指向错误页面的链接
+    local_ids = set(re.findall(r'\bid="([^"]+)"', html))
+
     def sub(m):
         anchor = m.group(1)
         if anchor == 'top':
             return 'href="#top"'
+        if anchor in local_ids:
+            return f'href="#{anchor}"'
         if anchor in part_ids:          # 篇锚点 → 该篇第一章页
             return f'href="{idmap.get(anchor, "index")}.html"'
         owner = idmap.get(anchor, 'index')
@@ -180,6 +196,22 @@ def _json_ld(data: dict) -> str:
     return ('<script type="application/ld+json">'
             + json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
             + '</script>')
+
+
+def source_lastmod(src_dir: Path, book: dict) -> str:
+    """按源稿最后修改时间给出 sitemap lastmod（日期）；无文件时返回空串。
+
+    不用“构建当天”，否则每次重建 sitemap 都会全站变更，失去增量抓取的意义。
+    """
+    ts = 0.0
+    for ch in book.get('chapters', []):
+        p = src_dir / ch['file']
+        if p.is_file():
+            ts = max(ts, p.stat().st_mtime)
+    bp = src_dir / 'book.json'
+    if bp.is_file():
+        ts = max(ts, bp.stat().st_mtime)
+    return date.fromtimestamp(ts).isoformat() if ts else ''
 
 
 def hreflang_block(alts: dict, x_default: str = '') -> str:
@@ -303,6 +335,7 @@ def split(root: Path, lang: str = 'zh-CN', book_path: Path = None,
           out: Path = None, write_sitemap: bool = True) -> dict:
     book = B.load_book(root, book_path, lang)
     version = book.get('version') or 'v1.9'
+    lastmod = source_lastmod(B.book_path_for(root, lang, book_path).parent, book)
     built = B.build(root, lang=lang, book_path=book_path)['html']
 
     tree = H.parse(built)
@@ -390,7 +423,8 @@ def split(root: Path, lang: str = 'zh-CN', book_path: Path = None,
 
     def page_shell(slim_head: str, title: str, canonical: str, ld: dict,
                    prefetch: str = '', og: dict = None, hreflang: str = '') -> str:
-        h = RE_TITLE.sub(f'<title>{title}</title>', slim_head, count=1)
+        h = RE_TITLE.sub(lambda m: f'<title>{_esc(title)}</title>',
+                         slim_head, count=1)
         if og:
             h = _set_og(h, og)
         # 下一章 prefetch（方案 §5.2）：读完点「下一章」零网络等待。
@@ -451,9 +485,9 @@ def split(root: Path, lang: str = 'zh-CN', book_path: Path = None,
         if src.is_file():
             shutil.copy2(src, out / fname)
     if (root / 'icons').is_dir():
-        if (out / 'icons').exists():
-            shutil.rmtree(out / 'icons')
-        shutil.copytree(root / 'icons', out / 'icons')
+        # 用 dirs_exist_ok 覆盖复制，不再 rmtree：out 被误传成仓库根时
+        # rmtree(out/'icons') 会直接删掉仓库里的图标源
+        shutil.copytree(root / 'icons', out / 'icons', dirs_exist_ok=True)
 
     def emit(name: str, html: str):
         (page_dir / name).write_text(html, encoding='utf-8', newline='\n')
@@ -525,7 +559,8 @@ def split(root: Path, lang: str = 'zh-CN', book_path: Path = None,
         if next_id:
             nav_bits.append(f'<a id="next-link" href="{next_id}.html" class="text-primary hover:underline">'
                             f'{meta[next_id]["title"]} →</a>')
-        prevnext = ('\n<nav id="chapter-nav" class="flex flex-wrap justify-between gap-4 mt-10 mb-6">'
+        # reader-ui：脚本注入的导航不参与搜索语料（审计方案 S2）
+        prevnext = ('\n<nav id="chapter-nav" class="reader-ui flex flex-wrap justify-between gap-4 mt-10 mb-6">'
                     + '<span></span>'.join(nav_bits) + '</nav>')
         title = f'{meta[cid]["title"]} · {book_title}'
         url = f'{site}/{version}/{lang}/{cid}.html' if site else ''
@@ -538,7 +573,11 @@ def split(root: Path, lang: str = 'zh-CN', book_path: Path = None,
               'og:type': 'article',
               'og:url': url}
         descs[cid] = og['og:description']
-        page = page_shell(head_slim, title, url, ld,
+        # 分章页标记：模板据此只恢复“本章”的阅读位置，翻章不再落到页尾（审计方案 S1/P0-1）
+        ch_head = RE_HTML_ROOT.sub(
+            f'<html data-reader-mode="chapter" data-chapter-id="{cid}"',
+            head_slim, count=1)
+        page = page_shell(ch_head, title, url, ld,
                           prefetch=f'{next_id}.html' if next_id else '', og=og,
                           hreflang=hreflang_block(alts_for(cid), x_default=url)) \
             + '\n' + body + prevnext + (path_nav_js if paths else '') + tail
@@ -601,6 +640,11 @@ def split(root: Path, lang: str = 'zh-CN', book_path: Path = None,
             + '\n' + pbody + tail
         emit(f'{pid}.html', _rewrite_hrefs(ppage, idmap, pid, frozenset(part_first)))
 
+    # ---- 过期页清理：章节删除/改名后，旧页面不能继续留在输出目录 ----
+    for old in page_dir.glob('*.html'):
+        if old.name not in pages:
+            old.unlink()
+
     # ---- sitemap ----
     urls = []
     if site:
@@ -614,13 +658,14 @@ def split(root: Path, lang: str = 'zh-CN', book_path: Path = None,
         if write_sitemap:
             sm = ['<?xml version="1.0" encoding="UTF-8"?>',
                   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-            sm += [f'  <url><loc>{u}</loc></url>' for u in urls]
+            lm = f'<lastmod>{lastmod}</lastmod>' if lastmod else ''
+            sm += [f'  <url><loc>{u}</loc>{lm}</url>' for u in urls]
             sm.append('</urlset>')
             (out / 'sitemap.xml').write_text('\n'.join(sm) + '\n',
                                              encoding='utf-8', newline='\n')
 
     return {'version': version, 'lang': lang, 'pages': len(pages),
-            'out': str(page_dir), 'budget': PAGE_BUDGET,
+            'out': str(page_dir), 'lastmod': lastmod, 'budget': PAGE_BUDGET,
             'over_budget': budget_bad,
             'bad_canonical': canon_bad,
             'page_stats': pages, 'urls': urls}

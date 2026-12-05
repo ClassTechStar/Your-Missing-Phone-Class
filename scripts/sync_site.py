@@ -138,6 +138,11 @@ def main():
     if not (dest / '.git').is_dir():
         print(f'目标不是 git 仓库：{dest}')
         return 1
+    # 删除护栏：dest 若误传成仓库根（或它的上级），下面的 rmtree 会删掉源码目录
+    dest_r = dest.resolve()
+    if dest_r == ROOT.resolve() or ROOT.resolve().is_relative_to(dest_r):
+        print(f'拒绝：--dest 不能是仓库根或其上级目录（{dest_r}）')
+        return 1
 
     # 站点首页发布 v1.9 深编版（120 章），不要用 v1.8（会把站点降级回 84 章）
     src_html = ROOT / 'v1.9' / 'zh-CN.html'

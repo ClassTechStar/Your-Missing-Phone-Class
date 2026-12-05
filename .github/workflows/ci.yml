@@ -146,6 +146,27 @@ jobs:
       - name: HTML 全量审计（v1.8 + v1.9；有 issue 即失败）
         run: python scripts/html_audit.py v1.8 v1.9
 
+      - name: 分享封面完整性（1200×630 / PNG / <300KB）
+        run: |
+          python - <<'EOF'
+          import struct, sys
+          from pathlib import Path
+          p = Path('docs/promotion/assets/cover-og.png')
+          if not p.is_file():
+              p = Path('cover-og.png')
+          if not p.is_file():
+              sys.exit('缺少 cover-og.png（运行 scripts/gen_cover.py --only og 并提交）')
+          b = p.read_bytes()
+          if b[:8] != b'\x89PNG\r\n\x1a\n':
+              sys.exit('cover-og.png 不是合法 PNG')
+          w, h = struct.unpack('>II', b[16:24])
+          if (w, h) != (1200, 630):
+              sys.exit(f'cover-og.png 尺寸 {w}×{h}，要求 1200×630')
+          if len(b) > 300 * 1024:
+              sys.exit(f'cover-og.png {len(b)//1024}KB，要求 <300KB')
+          print(f'cover-og.png OK：{w}×{h}，{len(b)//1024}KB')
+          EOF
+
       - name: PDF 目录风格审计（latex/*/main.toc；离群即失败）
         run: python scripts/verify_pdf_toc.py
 

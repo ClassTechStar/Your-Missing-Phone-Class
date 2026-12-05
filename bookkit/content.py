@@ -24,11 +24,14 @@ _BOOKS = {'v1.8': _BOOK}
 def _book(version: str = 'v1.8') -> dict:
     """按版本取书籍结构（v1.8 = source/book.json；v1.9 = source/v1.9/book.json）。"""
     key = version or 'v1.8'
+    if key not in ('v1.8', 'v1.9'):
+        # 未知版本不再静默回退 v1.8：MCP 调用方会把错版内容当成正确答案
+        raise ValueError(f'未知版本 {key!r}，可选：v1.8 / v1.9')
     if key not in _BOOKS:
         rel = 'source/v1.9/book.json' if key == 'v1.9' else 'source/book.json'
         path = ROOT / rel
         if not path.is_file():
-            raise LookupError(f'版本源稿不存在：{rel}')
+            raise ValueError(f'版本源稿不存在：{rel}')
         _BOOKS[key] = json.loads(path.read_text(encoding='utf-8'))
     return _BOOKS[key]
 

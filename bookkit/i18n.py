@@ -128,6 +128,7 @@ def coverage(mf, version: str) -> dict:
     base_raw = _read(base_path)
     base_ids = T.section_ids(base_raw)
     base_toc = T.toc_anchors(base_raw)
+    base_toc_set = set(base_toc)
     expect = mf.expect_sections(version) or len(base_ids)
 
     out = {}
@@ -135,9 +136,10 @@ def coverage(mf, version: str) -> dict:
         raw = _read(path)
         ids = T.section_ids(raw)
         toc = T.toc_anchors(raw)
-        missing = [i for i in base_ids if i not in set(ids)]
-        toc_missing = [a for a in base_toc if a not in set(toc)]
-        toc_extra = [a for a in toc if a not in set(base_toc)]
+        id_set, toc_set = set(ids), set(toc)
+        missing = [i for i in base_ids if i not in id_set]
+        toc_missing = [a for a in base_toc if a not in toc_set]
+        toc_extra = [a for a in toc if a not in base_toc_set]
         if code == base_code:
             status = 'baseline'
         elif not missing and not toc_missing:

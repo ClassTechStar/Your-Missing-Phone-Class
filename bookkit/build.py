@@ -304,7 +304,8 @@ def build(root: Path, lang: str = 'zh-CN', out: Path = None, book_path: Path = N
             .replace('{{TOC}}', toc)
             .replace('{{BODY}}', body_html))
 
-    result = {'version': book.get('version'), 'lang': lang, 'bytes': len(html),
+    result = {'version': book.get('version'), 'lang': lang,
+              'bytes': len(html.encode('utf-8')),
               'chapters': len(book['chapters']),
               'toc_entries': toc.count('<li><a href="#')}
 
@@ -346,6 +347,8 @@ def verify(root: Path, lang: str = 'zh-CN', book_path: Path = None) -> dict:
     book = load_book(root, book_path, lang)
     built = build(root, lang=lang, book_path=book_path)['html']
     published_path = root / book['version'] / f'{lang}.html'
+    if not published_path.is_file():
+        raise BookError(f'成品缺失：{published_path.relative_to(root)}（先运行 bookkit build 生成）')
     published = published_path.read_text(encoding='utf-8')
 
     def sections(html):

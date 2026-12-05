@@ -251,8 +251,12 @@ def check_claims(root: Path, mf) -> list:
     else:
         idx = index_path.read_text(encoding='utf-8')
 
+        # 站点自己的绝对 URL（canonical / og:url / og:image）不算过期字符串：
+        # 它的主机路径本身就是 Pages 仓库名，禁掉会让 SEO 元数据无法写绝对地址。
+        site_url = str(mf.data.get("site_url") or "").rstrip("/")
+        idx_scan = idx.replace(site_url, "") if site_url else idx
         for s in cfg.get("forbidden_strings", {}).get("index", []):
-            if s in idx:
+            if s in idx_scan:
                 line = T.line_of(idx, idx.find(s))
                 issues.append(Issue("claims", ERROR,
                                     f"index.html 含过期字符串 {s!r}", file=index_rel, line=line))

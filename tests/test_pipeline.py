@@ -202,7 +202,8 @@ class TestSplitAssets:
         page = ('<style>body{}</style><script>var x=1;</script>'
                 + '<script>' + 'a' * 3000 + '</script>')
         out = S._externalize(page, assets)
-        assert '<style>' not in out
+        assert 'body{}' not in out          # 样式内容已外置
+        assert '<style></style>' in out     # 空占位保留原标签属性（id/media 等）
         assert 'var x=1;' in out           # 小脚本保留内联
         assert 'book.css' in assets and 'book.js' in assets
         assert 'aaa' not in out

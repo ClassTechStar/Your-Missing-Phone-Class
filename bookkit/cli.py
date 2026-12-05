@@ -23,10 +23,11 @@ from .model import ERROR, RANK, WARN
 
 
 def _prepare_stdout():
-    try:
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
 
 
 def _report(issues, header: str, as_json: bool) -> None:
@@ -133,6 +134,19 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv=None) -> int:
+    """CLI 入口：把可预期的输入/文件错误收敛成友好提示 + 退出码 2。"""
+    _prepare_stdout()
+    try:
+        return _run(argv)
+    except (ValueError, OSError, TypeError, KeyError, json.JSONDecodeError) as e:
+        print(f"错误：{type(e).__name__}: {e}", file=sys.stderr)
+        return 2
+    except RuntimeError as e:  # 含 build.BookError
+        print(f"错误：{e}", file=sys.stderr)
+        return 2
+
+
+def _run(argv=None) -> int:
     _prepare_stdout()
     args = build_parser().parse_args(argv)
 

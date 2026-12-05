@@ -37,7 +37,10 @@ def seg_hash(text: str) -> str:
 
 
 def _book_files(src_root: Path) -> list:
-    book = json.loads((src_root / 'book.json').read_text(encoding='utf-8'))
+    book_path = src_root / 'book.json'
+    if not book_path.is_file():
+        raise ValueError(f'源稿清单不存在：{book_path}（--book 应指向 book.json）')
+    book = json.loads(book_path.read_text(encoding='utf-8'))
     return [(c['id'], src_root / c['file']) for c in book['chapters']]
 
 
@@ -46,6 +49,8 @@ def build_tm(root: Path) -> dict:
     src_root = root / 'source'
     out = {}
     trans_dir = root / 'source' / 'translations'
+    if not trans_dir.is_dir():
+        raise ValueError(f'译文目录不存在：{trans_dir}')
     for lang_dir in sorted(p for p in trans_dir.iterdir() if p.is_dir()):
         lang = lang_dir.name
         tm = {}
@@ -108,6 +113,8 @@ def import_tm(root: Path, lang: str, file: Path) -> dict:
     """译文 JSON（{"<hash>": "<译文段>"} 或 {"segments": {...}}）合并进 TM。"""
     data = json.loads(Path(file).read_text(encoding='utf-8'))
     segs = data.get('segments', data)
+    if not isinstance(segs, dict):
+        raise ValueError('译文 JSON 必须是 {hash: 译文段} 或含 segments 对象的 JSON')
     tm = _load_tm(root, lang)
     added = sum(1 for h in segs if h not in tm)
     tm.update(segs)

@@ -20,6 +20,7 @@ bookkit split 的页级预算门禁铺到全部语言，并让 sitemap 覆盖外
 
 import argparse
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -47,6 +48,11 @@ def main() -> int:
     ap.add_argument('--langs', nargs='*', help='只构建指定语言（默认全部 19 种）')
     args = ap.parse_args()
 
+    dest = args.out.resolve()
+    # 删除护栏：--out 误传成仓库根/家目录时，绝不能 rmtree
+    if dest in (ROOT.resolve(), ROOT.parent.resolve(), Path.home().resolve()) \
+            or str(ROOT.resolve()).startswith(str(dest) + os.sep):
+        raise SystemExit(f'拒绝删除危险路径：{dest}（--out 必须指向独立的站点输出目录）')
     if args.out.exists():
         shutil.rmtree(args.out)
 
@@ -55,12 +61,15 @@ def main() -> int:
     selected = set(args.langs) if args.langs else None
 
     urls, over_budget, bad_canon = [], [], []
+    lastmods = {}
     total_pages = 0
     for lang, book_path in jobs():
         if selected and lang not in selected:
             continue
         result = S.split(ROOT, lang, book_path, args.out, write_sitemap=False)
         urls += result['urls']
+        if result.get('lastmod'):
+            lastmods[lang] = result['lastmod']
         over_budget += [(lang, *row) for row in result['over_budget']]
         bad_canon += [(lang, *row) for row in result['bad_canonical']]
         total_pages += result['pages']
@@ -75,7 +84,16 @@ def main() -> int:
         urls = list(dict.fromkeys(top + urls))
         sm = ['<?xml version="1.0" encoding="UTF-8"?>',
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-        sm += [f'  <url><loc>{u}</loc></url>' for u in urls]
+
+        def lm_for(u: str) -> str:
+            for lg, lm in lastmods.items():
+                if f'/{lg}/' in u or u.endswith(f'/v1.8/{lg}.html'):
+                    return lm
+            return max(lastmods.values(), default='')
+
+        sm += [f'  <url><loc>{u}</loc>'
+               + (f'<lastmod>{lm_for(u)}</lastmod>' if lm_for(u) else '')
+               + '</url>' for u in urls]
         sm.append('</urlset>')
         (args.out / 'sitemap.xml').write_text('\n'.join(sm) + '\n',
                                               encoding='utf-8', newline='\n')
