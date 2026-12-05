@@ -13,6 +13,7 @@
 协议：MCP（initialize / tools/list / tools/call），标准输入输出 JSON-RPC。
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -123,14 +124,29 @@ def _cn_to_int(s):
     return section + num
 
 
-def _chapter_number(meta, ch):
-    """从 frontmatter 注释 / nav / 正文 H3 里提取章节序号（阿拉伯数字）。"""
-    for text in (ch.get('comment') or '', meta.get('title') or ''):
-        m = re.search(r'第\s*([零〇一二两三四五六七八九十百\d]+)\s*章', text)
-        if m:
-            n = _cn_to_int(m.group(1))
-            if n is not None:
-                return n
+def _chapter_number(meta):
+    """从章节标题（nav）里提取章节序号（阿拉伯数字）。"""
+    n = _cn_to_int(meta.get('title') or '')
+    return n
+
+
+def _resolve_chapter_id(raw, lang='zh-CN', version='v1.8'):
+    """把 id /「第20章」/「20」解析为章节 id；无法解析返回 None。"""
+    raw = str(raw).strip()
+    metas = C.chapters(lang=lang, version=version)
+    for m in metas:
+        if m['id'] == raw:
+            return m['id']
+    n = _cn_to_int(raw)
+    if n is None:
+        return None
+    for m in metas:
+        if _chapter_number(m) == n:
+            return m['id']
+    # 标题里没有中文序号的版本：按「chapter 类」章节在书中的顺序兜底（第零章=0）
+    numbered = [m for m in metas if m['kind'] == 'chapter']
+    if 0 <= n < len(numbered):
+        return numbered[n]['id']
     return None
 
 
@@ -140,8 +156,9 @@ def _chapter_number(meta, ch):
 def t_list_parts(args):
     ver = args.get('version', 'v1.8')
     parts = C.parts(ver)
+    all_chapters = C.chapters(version=ver)
     for part in parts:
-        part['chapters'] = [m['id'] for m in C.chapters(version=ver) if m['part'] == part['title']]
+        part['chapters'] = [m['id'] for m in all_chapters if m['part'] == part['title']]
     return parts
 
 
@@ -151,14 +168,24 @@ def t_list_chapters(args):
 
 
 def t_get_chapter(args):
-    return C.load_chapter(args['chapter_id'], args.get('lang', 'zh-CN'),
-                          args.get('version', 'v1.8'))
+    raw = args.get('chapter_id')
+    if not isinstance(raw, str) or not raw.strip():
+        raise ValueError('chapter_id 必填，且必须是章节 id、「第20章」或「20」这样的字符串')
+    lang = args.get('lang', 'zh-CN')
+    version = args.get('version', 'v1.8')
+    cid = _resolve_chapter_id(raw, lang, version)
+    if cid is None:
+        raise ValueError(f'未找到章节：{raw!r}（可用 list_chapters 查询）')
+    return C.load_chapter(cid, lang, version)
 
 
 def t_search(args):
-    return {'query': args['query'], 'lang': args.get('lang', 'zh-CN'),
-            'hits': C.search(args['query'], args.get('lang', 'zh-CN'),
-                             args.get('in_body', False), args.get('version', 'v1.8'))}
+    query = args.get('query')
+    if not isinstance(query, str) or not query.strip():
+        raise ValueError('query 必填，且必须是非空字符串')
+    return {'query': query, 'lang': args.get('lang', 'zh-CN'),
+            'hits': C.search(query, args.get('lang', 'zh-CN'),
+                             bool(args.get('in_body', False)), args.get('version', 'v1.8'))}
 
 
 def t_stats(_):
@@ -186,7 +213,17 @@ def send(msg):
     sys.stdout.flush()
 
 
+def _tool_error(rid, msg):
+    """工具级错误：按 MCP 约定以 isError 结果返回，便于客户端展示而非中断会话。"""
+    send({'jsonrpc': '2.0', 'id': rid, 'result': {
+        'content': [{'type': 'text', 'text': f'错误：{msg}'}], 'isError': True}})
+
+
 def handle(req):
+    if not isinstance(req, dict):
+        send({'jsonrpc': '2.0', 'id': None,
+              'error': {'code': -32600, 'message': '请求必须是 JSON 对象'}})
+        return
     method = req.get('method')
     rid = req.get('id')
     if method == 'initialize':
@@ -200,21 +237,26 @@ def handle(req):
     elif method == 'tools/list':
         send({'jsonrpc': '2.0', 'id': rid, 'result': {'tools': TOOLS}})
     elif method == 'tools/call':
-        name = req['params']['name']
-        args = req['params'].get('arguments', {}) or {}
+        params = req.get('params') or {}
+        name = params.get('name')
+        args = params.get('arguments') or {}
         fn = IMPL.get(name)
         if fn is None:
             send({'jsonrpc': '2.0', 'id': rid,
                   'error': {'code': -32601, 'message': f'unknown tool: {name}'}})
+            return
+        if not isinstance(args, dict):
+            _tool_error(rid, f'{name} 的 arguments 必须是对象')
             return
         try:
             result = fn(args)
             text = json.dumps(result, ensure_ascii=False, indent=1)
             send({'jsonrpc': '2.0', 'id': rid, 'result': {
                 'content': [{'type': 'text', 'text': text}]}})
+        except (ValueError, LookupError) as e:
+            _tool_error(rid, str(e))
         except Exception as e:
-            send({'jsonrpc': '2.0', 'id': rid,
-                  'error': {'code': -32603, 'message': str(e)}})
+            _tool_error(rid, f'{type(e).__name__}: {e}')
     elif method == 'ping':
         send({'jsonrpc': '2.0', 'id': rid, 'result': {}})
     elif rid is not None:
@@ -223,14 +265,26 @@ def handle(req):
 
 
 def main():
+    try:
+        sys.stdout.reconfigure(encoding='utf-8')
+    except Exception:
+        pass
     for line in sys.stdin:
         line = line.strip()
         if not line:
             continue
         try:
-            handle(json.loads(line))
+            req = json.loads(line)
         except json.JSONDecodeError:
+            send({'jsonrpc': '2.0', 'id': None,
+                  'error': {'code': -32700, 'message': 'JSON 解析失败'}})
             continue
+        try:
+            handle(req)
+        except Exception as e:  # 兜底：单条请求异常不影响整个会话
+            rid = req.get('id') if isinstance(req, dict) else None
+            send({'jsonrpc': '2.0', 'id': rid,
+                  'error': {'code': -32603, 'message': f'{type(e).__name__}: {e}'}})
 
 
 if __name__ == '__main__':
