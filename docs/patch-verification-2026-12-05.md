@@ -18,6 +18,9 @@
 | `55208e3` | MCP | 补 `re` 导入、「第20章/20」解析、参数错误 `isError`、单请求异常隔离 |
 | `7ddaa67` | 阅读器 / 字体 | S10 小结全部迁回源稿；S9.3/9.4/9.5 兼容性与主题三态；OPT-1 按语言字体子集 |
 | `c03db99` | LaTeX / PDF | S22 RTL 编译、PDF 元数据编码、插图加载修复、重复管线清理 |
+| `6867c1b` | 阅读器 | S9 主体：共享运行时生成器、v1.9 模板占位与构建注入 |
+| `15c4109` | 阅读器 | 19 语模板统一占位，重建 19 语 v1.8 + v1.9 单文件成品 |
+| `1d9e9e3` | LaTeX / PDF | S22 剩余：抽出 `latex/_preamble.tex`，bookkit 与 typeset 双管线共用 |
 
 ## 2. 关键修复与验收点
 
@@ -61,7 +64,7 @@
 
 | 命令 | 结果 |
 | --- | --- |
-| `py -m pytest tests/ -q` | 116 passed |
+| `py -m pytest tests/ -q` | 124 passed（含共享运行时 5 项、共享序言 3 项） |
 | `py -m bookkit build --lang <L> --verify`（19 语） | 19/19 PASS |
 | `py -m bookkit build --book source/v1.9/book.json --verify` | PASS（120/120 章，可见文本 3,893,025 字符一致） |
 | `py scripts/build_all_sites.py --strict-budget` | 1654 页，全部通过 300KB/5000 标签预算；sitemap 1680 条 |
@@ -93,14 +96,13 @@
 
 以下事项仍未完成或需要外部条件，均已明确原因：
 
-1. **20 份模板抽公共 `reader.js`（S9 主体）**：S9.3 兼容性降级、S9.4 主题三态、S9.5 首帧主题已完成；
-   但把 58KB 主脚本抽成 `source/shared/reader.js` + 19 份 i18n 字符串表仍属结构性重构，
-   需要逐语言校对字符串并全量交互回归，本轮未做。
-2. **LaTeX 双管线合并（S22 剩余）**：已修复 RTL、元数据、文本层、插图与重复目录；但尚未把
-   `手机课-LaTeX-PDF/typeset.py` 的完整版式序言抽成 `latex/_preamble.tex` 并让两条管线共用。
-   该步骤需要同时验证封面、TikZ 扉页与 PDF Release 产物，风险高于本轮改动。
-3. **官方 APK 重签发布（S7 尾巴）**：本机无正式 keystore/口令。已用临时密钥完成编译、打包、签名与元数据验证；
-   正式发布需用轮换后的密钥重新构建，并把 `checksums.sha256` 与 APK 一起上传到同一 Release。
+以下三项已在第三轮完成，见第 7 节：
+
+1. ~~**20 份模板抽公共 `reader.js`（S9 主体）**~~：已抽成 `source/shared/reader.js` + 20 份语言字符串表，
+   20 份模板只留 `{{READER_JS}}` 占位，单文件仍内联、分章外置 `assets/book.js`。
+2. ~~**LaTeX 双管线合并（S22 剩余）**~~：已抽出 `latex/_preamble.tex`，bookkit 与 typeset 共同 `\input`。
+3. ~~**官方 APK 重签发布（S7 尾巴）**~~：已生成轮换后的正式密钥，按 `versionCode 5 / 1.8-r5` 重签
+   19 语 APK 并发布到 GitHub Release `apk-v1.8-r5`（含 `checksums.sha256`）。
 
 ## 5. 第二轮边界项处理（2026-12-05 续）
 
@@ -152,5 +154,58 @@ APK（需自行准备 keystore 与口令）：
 ```powershell
 $env:APK_KS_PASS = '<口令>'
 $env:APK_KS_PATH = '<keystore 路径>'   # 可选
-py dist/apk_build/build_apks.py
+py dist/apk_build/build_apks.py        # 默认 versionCode 5 / 1.8-r5
 ```
+
+## 7. 第三轮：S9 主体 / S22 共享序言 / APK r5
+
+### 7.1 S9 共享阅读器运行时
+
+- 新增 `scripts/build_reader.py`：以 v1.9 主脚本快照 `source/shared/reader-canonical.js` 为规范源，
+  用行级对齐把其余 19 份模板的字符串/模板串槽位映射到规范槽位，生成 `source/shared/reader.js`
+  与 `source/shared/reader-i18n/<lang>.json`（`{"r":[普通串],"t":[[模板片段]]}`）。
+- 20 份模板的主脚本替换为 `<script>{{READER_JS}}</script>`；`bookkit build` 注入运行时并按语言注入字符串表，
+  单文件仍自包含；`split` 继续把共享运行时外置为 `assets/book.js`。
+- 修正：普通串与模板串使用独立索引（`si`/`ti`）；`__T(n)([...])` 辅助函数按数组实参取值；
+  `'use strict'` 保持字面量。
+- 模板检查固化到 `tests/test_shared_reader.py`：20 份模板各含且仅含一个占位符、不再内联主脚本、
+  单模板 <400KB、各语言字符串表覆盖全部 `__R`/`__T` 引用。
+
+### 7.2 S22 共享版式序言
+
+- 新增 `latex/_preamble.tex`：包与配色、版式、页眉页脚、标题层级、`\bookchapter{眉标}{标题}{目录项}`、
+  `\bookchapterone`、`\bookpart`、四色提示框、代码块、流程方框、目录与列表样式。
+- `bookkit latex` 与 `手机课-LaTeX-PDF/typeset.py` 均在本地完成 documentclass/语言/字体设置后
+  `\input{_preamble.tex}`，并把序言复制到各自编译目录；语言标签与提示框图标由管线用宏覆盖。
+- 字体与断词仍按运行环境留在各管线：bookkit 用系统 ctex 字体栈，typeset 用 MiSans 静态实例。
+- 修正 typeset 的 `_mono_paragraph(node, ctx=None)` 签名，与 bookkit 新调用约定对齐。
+- 说明：MiSans 多语言 TTF 与 typeset 字体目录均不入库；本轮 ar/he 用 Arial 临时替代以验证排版管线，
+  正式 PDF 仍需在本地放入 MiSans Arabic/Latin 后重编。zh-CN 使用从历史提交恢复的 MiSans-Normal，结果有效。
+
+### 7.3 APK r5 重签
+
+- 生成轮换后的正式 keystore（RSA 4096 / PKCS12 / 有效期 30 年），口令只写入本机
+  `dist/apk_build/KEYSTORE-README.txt`（`dist/` 不入库），`*.keystore` 由 `.gitignore` 阻止入库。
+- 证书 SHA-256：`19:8A:31:5C:83:6B:C5:1D:0D:8E:29:FA:08:AC:69:0A:DF:5C:3D:61:FA:3B:3E:07:CA:08:AA:34:40:8A:DE:AF`。
+- 19 语全部按 `versionCode 5 / versionName 1.8-r5` 构建，`apksigner verify` 与 `aapt2 dump badging` 通过，
+  `checksums.sha256` 19 条与实际文件逐一比对 0 失配；已发布 Release：`apk-v1.8-r5`（20 个资产）。
+- 注意：签名身份已更换，r4 及更早版本无法原地升级，需卸载后重装；r5 起应用内更新恢复正常。
+
+### 7.4 本轮验证
+
+| 命令 | 结果 |
+| --- | --- |
+| `py -m pytest tests/ -q` | 124 passed |
+| `py -m bookkit build --lang <L> --verify`（19 语） | 19/19 PASS |
+| `py -m bookkit build --book source/v1.9/book.json --verify` | PASS（120/120 章） |
+| 共享版 v1.9 浏览器 E2E（小结/目录/书签/评分/搜索/主题/正文一致/零报错） | 10/10 PASS |
+| `py scripts/build_all_sites.py --strict-budget` | 1654 页全部通过预算 |
+| `py scripts/web_smoke.py` | 35 页，失败 0 |
+| `py scripts/html_audit.py` | 0 个问题文件 |
+| `py scripts/site_lint.py` | OK（中文 124 页 + 外语 1530 页） |
+| `py scripts/extract_translations.py` | 18/18 语言、84/84 区块一致 |
+| `py -m bookkit lint --all-versions` | 0 error / 0 warn / 0 info |
+| `py -m bookkit check --claims --index` | 0 error，index 一致 |
+| bookkit LaTeX 实编译（zh-CN/ar/he） | 402 / 397 / 398 页，0 error |
+| typeset LaTeX 实编译（v1.9 zh-CN；v1.8 ar/he） | 3486 / 408 / 408 页，0 error、0 缺字形 |
+| APK r5（19 语） | 签名/元数据/校验和全部通过，Release 已发布 |
