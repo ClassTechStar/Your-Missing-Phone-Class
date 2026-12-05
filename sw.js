@@ -1,22 +1,25 @@
 /* 你缺失的那门手机课 · Service Worker
  * ------------------------------------------------------------------
- * 目标：阅读门户 + 19 个语言单文件 HTML 全部可离线。
+ * 目标：阅读门户 + 19 个语言单文件 + 分章页全部可离线。
  *
  * 设计：
- * - 安装时只预热「应用外壳」（门户、manifest、自测页与题库），体积小；
- * - 语言正文每本约 1MB，按需缓存（用户点开哪本才存哪本），
- *   避免一次性写 20MB。
- * - 同源 GET：stale-while-revalidate（秒开 + 后台更新）。
- * - 页面导航：network-first，失败回退缓存（保证改版后能拿到新版，
- *   断网时仍可打开）。
- * - 无跨域依赖：Tailwind 已预编译、Font Awesome 已本地子集化，全部同源。
+ * - 安装时只预热「应用外壳」（门户、manifest、自测页与字体子集），体积小；
+ * - 语言正文与分章页按需缓存：导航响应写入**请求自己的 URL**，
+ *   离线时先取本页、再取门户兜底（旧实现全部写进 ./index.html，
+ *   离线打开任何一章都会回到“最后访问的那一页”）；
+ * - 导航网络请求 4 秒超时，弱网不会一直挂在白屏；
+ * - 导航缓存只保留最近 60 页，避免 19 语 × 120 章撑爆配额；
+ * - 其余同源 GET：stale-while-revalidate。
  *
- * 改版本号 CACHE 即可让所有客户端重新预热并清掉旧缓存。
+ * 改版本号 VERSION 即可让所有客户端重新预热并清掉旧缓存。
  */
 'use strict';
 
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = 'phoneclass-' + VERSION;
+const NAV_TIMEOUT = 4000;
+const NAV_MAX_ENTRIES = 60;
+const SHELL_URL = new URL('./index.html', self.registration.scope).href;
 const SHELL = [
   './',
   './index.html',
@@ -24,13 +27,29 @@ const SHELL = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './quiz.html',
-  // 正文字体只有 0.6MB（woff2 子集），预缓存后首屏不等网络；图标已改为纯文字
   './fonts/MiSans-subset.woff2',
 ];
-// 题库 JSON（quiz/zh-CN.json，约 200KB）不进预缓存：壳层要小，
-// 用户点开自测页时同源 GET 会顺手缓存它，第二次起就能离线用。
 // 只有这些跨域域名允许进缓存（其余一概不碰，避免缓存污染）
 const CORS_OK = [];   // 已无跨域依赖（Tailwind 预编译、图标本地子集化）
+
+async function fetchWithTimeout(request, ms) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ms);
+  try {
+    return await fetch(request, { signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** 导航缓存只保留最近 NAV_MAX_ENTRIES 个 HTML，按插入顺序淘汰最旧的。 */
+async function trimNavigationCache(cache) {
+  const keys = await cache.keys();
+  const htmlKeys = keys.filter((r) => (r.headers.get('accept') || '').includes('text/html')
+    || /\.html?($|\?)/.test(r.url));
+  const overflow = htmlKeys.length - NAV_MAX_ENTRIES;
+  for (let i = 0; i < overflow; i++) await cache.delete(htmlKeys[i]);
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
@@ -56,21 +75,23 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   const sameOrigin = url.origin === self.location.origin;
-
   if (!sameOrigin && !CORS_OK.some((o) => url.href.startsWith(o))) return;
 
-  // 页面导航：网络优先，保证改版可见；断网才用缓存
+  // 页面导航：网络优先（带超时），离线回退顺序 = 本页 → 门户
   if (req.mode === 'navigate') {
     event.respondWith((async () => {
+      const cache = await caches.open(CACHE);
       try {
-        const fresh = await fetch(req);
-        const cache = await caches.open(CACHE);
-        cache.put('./index.html', fresh.clone());
+        const fresh = await fetchWithTimeout(req, NAV_TIMEOUT);
+        if (fresh && fresh.ok) {
+          await cache.put(req, fresh.clone());   // 关键：用 req 自己的 URL，而不是固定键
+          event.waitUntil(trimNavigationCache(cache));
+        }
         return fresh;
       } catch (_) {
-        const cache = await caches.open(CACHE);
-        return (await cache.match('./index.html'))
-          || (await cache.match(req))
+        return (await cache.match(req))
+          || (await cache.match(SHELL_URL))
+          || (await cache.match('./index.html'))
           || new Response('离线且缓存为空，请联网后重试。', {
             status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' },
           });
@@ -84,10 +105,7 @@ self.addEventListener('fetch', (event) => {
     const cache = await caches.open(CACHE);
     const cached = await cache.match(req);
     const network = fetch(req).then((res) => {
-      // opaque 响应（跨域 no-cors）状态为 0，同样可缓存
-      if (res && (res.ok || res.type === 'opaque')) {
-        cache.put(req, res.clone());
-      }
+      if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone());
       return res;
     }).catch(() => null);
     if (cached) {
@@ -97,20 +115,5 @@ self.addEventListener('fetch', (event) => {
     const fresh = await network;
     if (fresh) return fresh;
     return new Response('', { status: 504, statusText: 'offline' });
-  })());
-});
-
-// 页面可主动触发「把全部语言正文也存下来」（v1.8 每本约 1–2.6MB；v1.9 中文全本约 12.5MB）
-self.addEventListener('message', (event) => {
-  if (event.data !== 'cache-all-languages') return;
-  event.waitUntil((async () => {
-    const cache = await caches.open(CACHE);
-    const res = await fetch('./index.html');
-    const html = await res.text();
-    // 必须用 [\w-]+：语言码含大写（zh-CN / zh-TW），且 v1.9/ 与分章页
-    // （v1.9/zh-CN/<id>.html）都要命中；旧正则 [a-z\-]+ 把主语言和 v1.9 全漏了。
-    const files = [...html.matchAll(/v[\d.]+\/(?:[\w-]+\/)?[\w-]+\.html/g)]
-      .map((m) => `./${m[0]}`);
-    await Promise.allSettled([...new Set(files)].map((u) => cache.add(u)));
   })());
 });
