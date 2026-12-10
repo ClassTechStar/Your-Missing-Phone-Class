@@ -1518,7 +1518,13 @@ html.lg-adv:not(.lg-off):not(.safe) .search-panel {
  var bar = document.createElement('div');
  bar.id = 'announce-bar';
  bar.setAttribute('data-level', top.level || 'info');
- bar.innerHTML = '<span>' + top.text + '</span><button aria-label="关闭">✕</button>';
+ var span = document.createElement('span');
+ span.textContent = top.text;
+ var closeBtn = document.createElement('button');
+ closeBtn.setAttribute('aria-label', '关闭');
+ closeBtn.textContent = '✕';
+ bar.appendChild(span);
+ bar.appendChild(closeBtn);
  bar.querySelector('button').onclick = function () {
  bar.remove();
  var dis = RS.get('announce-dismissed', {});
