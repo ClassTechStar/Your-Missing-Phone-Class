@@ -13,12 +13,28 @@
 import json
 import re
 import unicodedata
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 _BOOK = json.loads((ROOT / 'source' / 'book.json').read_text(encoding='utf-8'))
 _LANGS = json.loads((ROOT / 'manifest' / 'languages.json').read_text(encoding='utf-8'))['languages']
 _BOOKS = {'v1.8': _BOOK}
+
+
+@lru_cache(maxsize=256)
+def _read_text(path_str: str, mtime_ns: int) -> str:
+    """按 (路径, mtime) 缓存的文本读取；mtime 变化即重新读盘。"""
+    return Path(path_str).read_text(encoding='utf-8')
+
+
+def read_text(path: Path) -> str:
+    """MCP 连续检索的读盘入口：同一文件第二次起走缓存，改稿后按 mtime 失效。"""
+    try:
+        mtime = path.stat().st_mtime_ns
+    except OSError:
+        return ''
+    return _read_text(str(path), mtime)
 
 
 def _book(version: str = 'v1.8') -> dict:
@@ -72,7 +88,7 @@ def chapter_meta(ch: dict, lang: str = 'zh-CN', version: str = 'v1.8') -> dict:
         path = ROOT / 'source' / ch['file']
     title, extras = '', None
     if path.is_file():
-        m = re.match(r'^---\s*\n(.*?)\n---', path.read_text(encoding='utf-8'), re.S)
+        m = re.match(r'^---\s*\n(.*?)\n---', read_text(path), re.S)
         if m:
             nav = re.search(r'^nav:\s*(.+)$', m.group(1), re.M)
             if nav:
@@ -114,7 +130,7 @@ def load_chapter(cid: str, lang: str = 'zh-CN', version: str = 'v1.8') -> dict:
         return {'error': f'该语言暂无此章源稿：{lang}/{cid}'}
     return {'id': cid, 'lang': lang, 'part': meta['part'], 'kind': meta['kind'],
             'title': meta['title'], 'extras': meta['extras'],
-            'file': meta['file'], 'markdown': path.read_text(encoding='utf-8')}
+            'file': meta['file'], 'markdown': read_text(path)}
 
 
 def _fold(s: str) -> str:
@@ -122,8 +138,12 @@ def _fold(s: str) -> str:
 
 
 def search(query: str, lang: str = 'zh-CN', in_body: bool = False,
-           version: str = 'v1.8') -> list:
+           version: str = 'v1.8', max_results: int = 20) -> list:
     terms = [t for t in re.split(r'\s+', _fold(query)) if t]
+    if not terms:
+        return []
+    limit = max_results if isinstance(max_results, int) and max_results > 0 else 20
+    limit = min(limit, 200)
     hits = []
     for ch in _book(version)['chapters']:
         meta = chapter_meta(ch, lang, version)
@@ -133,13 +153,15 @@ def search(query: str, lang: str = 'zh-CN', in_body: bool = False,
         if in_body:
             path = ROOT / meta['file']
             if path.is_file():
-                for line in path.read_text(encoding='utf-8').splitlines():
+                for line in read_text(path).splitlines():
                     f = _fold(line)
                     if all(t in f for t in terms):
                         matched.append(line.strip()[:120])
         if matched:
             hits.append({'chapter': meta['id'], 'title': meta['title'],
                          'matches': matched[:5]})
+            if len(hits) >= limit:
+                break
     return hits
 
 

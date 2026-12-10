@@ -69,6 +69,9 @@ TOOLS = [
                 "version": {"type": "string", "description": "默认 v1.8；传 v1.9 检索最新中文版"},
                 "in_body": {"type": "boolean",
                             "description": "同时检索正文（默认仅标题）"},
+                "max_results": {"type": "integer", "minimum": 1, "maximum": 200,
+                                "default": 20,
+                                "description": "最多返回章节数（默认 20，防止一次拉全量）"},
             },
             "required": ["query"],
         },
@@ -183,9 +186,14 @@ def t_search(args):
     query = args.get('query')
     if not isinstance(query, str) or not query.strip():
         raise ValueError('query 必填，且必须是非空字符串')
+    raw_limit = args.get('max_results', 20)
+    if isinstance(raw_limit, bool) or not isinstance(raw_limit, int) \
+            or not 1 <= raw_limit <= 200:
+        raise ValueError('max_results 必须是 1–200 的整数')
     return {'query': query, 'lang': args.get('lang', 'zh-CN'),
             'hits': C.search(query, args.get('lang', 'zh-CN'),
-                             bool(args.get('in_body', False)), args.get('version', 'v1.8'))}
+                             bool(args.get('in_body', False)),
+                             args.get('version', 'v1.8'), raw_limit)}
 
 
 def t_stats(_):
