@@ -27,6 +27,12 @@ RE_DOC_BADGE = re.compile(r'(\d+)\s*区块\s*/\s*(v[\d.]+)\s*/\s*(\d+)\s*语言'
 RE_DOC_DATA_BLOCK = re.compile(r'\| 内容区块（简体中文基准） \| (\d+) \|')
 RE_DOC_DATA_WAN = re.compile(r'\| 正文字数（简体中文，可见文本） \| ≈ ([\d.]+) 万字 \|')
 RE_DOC_DATA_PARTS = re.compile(r'\| 篇章结构 \| (\d+) 篇')
+# 行为类宣称（P3-5）：文档里出现这些说法即视为与实现漂移。
+# 新增条目须先人工确认实现现状，再登记于此；数字类宣称仍走上表的实测比对。
+BEHAVIOR_FORBIDDEN = [
+    (re.compile(r'按浏览器语言(?:自动)?跳转'),
+     'index.html 已改为 19 种语言卡片入口，不再按浏览器语言跳转'),
+]
 DOC_FORBIDDEN = [
     (re.compile(r'\b84\s*章'), '84 章（v1.8 旧口径）'),
     (re.compile(r'18\.1\s*万字'), '18.1 万字（v1.8 旧口径）'),
@@ -217,10 +223,11 @@ def check_claims(root: Path, mf) -> list:
                                     f"README 提供 {len(apks)} 个 APK 链接，实际 {real['languages']} 种语言",
                                     file=readme_rel))
         # 流水线示意图里残留旧 APK tag（链接检查抓不到纯文本）
-        if 'apk-v1.8-r2' in rd:
-            issues.append(Issue("claims", ERROR,
-                                "README 流水线示意图仍指向旧 APK tag apk-v1.8-r2（应为 r4）",
-                                file=readme_rel, line=T.line_of(rd, rd.find('apk-v1.8-r2'))))
+        for old_tag in ('apk-v1.8-r2', 'apk-v1.8-r4'):
+            if old_tag in rd:
+                issues.append(Issue("claims", ERROR,
+                                    f"README 仍指向旧 APK tag {old_tag}（应为 r5）",
+                                    file=readme_rel, line=T.line_of(rd, rd.find(old_tag))))
 
         # 章数/字数宣称值：badge 与正文 ↔ 最新版基线实测（字数 = 可见文本去空白）
         for label, rx, want in (
@@ -241,6 +248,19 @@ def check_claims(root: Path, mf) -> list:
                     issues.append(Issue("claims", ERROR,
                                         f"README「{label}」宣称 {v}，实测 {want}",
                                         file=readme_rel))
+
+    # ---------- 行为类宣称（P3-5）----------
+    for rel in (readme_rel, 'index.html', 'languages.html'):
+        p = root / rel
+        if not p.is_file():
+            continue
+        text = p.read_text(encoding='utf-8')
+        for rx, why in BEHAVIOR_FORBIDDEN:
+            m = rx.search(text)
+            if m:
+                issues.append(Issue("claims", ERROR,
+                                    f"{rel} 行为宣称过期：{why}",
+                                    file=rel, line=T.line_of(text, m.start())))
 
     # ---------- index.html ----------
     # 统计区以最新版口径标注（ver_dirs / newest 已在上方按双版本口径计算）。
