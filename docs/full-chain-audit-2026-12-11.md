@@ -12,9 +12,10 @@
 | AUD-02 | P2 | `build_pdfs.sh` 路径可移植 + 编译错误门禁 | 方案 P2-2 | 位置推导的仓库根；逐遍检查 exit/`^!`；TOC 未收敛补第三遍 | 干净机器可无干预运行；注入排版错误时非零退出 | 0.5 天 | 完成 |
 | AUD-03 | P2 | 公告横幅去 innerHTML | 20 份 `shell.html` | `textContent` + DOM 构造；冒烟注入断言 | 恶意 feed 的 `<img onerror>` 按纯文本显示、不执行；模板无 `bar.innerHTML` | 0.5 天 | 完成 |
 | AUD-04 | P2 | MCP 正文检索缓存 + 返回上限 | `bookkit/content.py`、`mcp/server.py` | `(path, mtime)` LRU；`max_results`（默认 20，1–200） | 同查询二次读盘命中缓存；改稿后按 mtime 失效；返回不超过上限 | 0.5 天 | 完成 |
-| AUD-05 | P3 | README 行为宣称修正 + 行为门禁 | `README.md`、`bookkit/claims.py` | 删除“按浏览器语言跳转”；新增 `BEHAVIOR_FORBIDDEN`；APK 链接升 r5 | `check --claims` 0 error；旧说法再次出现即报错 | 0.5 天 | 完成 |
+| AUD-05 | P3 | README 行为宣称修正 + 行为门禁 | `README.md`、`bookkit/claims.py` | 删除“按浏览器语言跳转”；新增 `BEHAVIOR_FORBIDDEN`；APK 链接升 r6 | `check --claims` 0 error；旧说法再次出现即报错 | 0.5 天 | 完成 |
 | AUD-06 | P3 | 单文件阅读引导 + 日语题库提示 | `bookkit/build.py`、`split.py`、`quiz.html` | v1.9 单文件页顶 `<details>` 分章版入口；日语题库版本提示 | 提示只在 v1.9 单文件出现、分章页被剥掉；`?lang=ja` 显示 v1.8（77 章）提示 | 0.5 天 | 完成 |
 | AUD-07 | 交付 | 全量回归、文档与发布 | 上述改动 | 本报告 + 6 个提交 + 推送 | 既有 CI 门禁全绿、构建幂等、1654 页预算不退化 | 0.5 天 | 完成 |
+| AUD-08 | 交付 | r6 离线包同步 | `dist/apk_build/build_apks.py`、正式 keystore | 19 语 `versionCode 6 / 1.8-r6` APK + Release | 签名/元数据/校验和全通过；内嵌 HTML 含公告修复；r5 可覆盖升级 | 0.5 天 | 完成 |
 
 说明：AUD-06 中的“懒搜索索引”在基线 `reader-canonical.js` 已按方案 W5 实现（`sec.__search` 按章首次访问才构建、命中 20 章即停），本轮未重复改造，只补页面提示并做实测。
 
@@ -94,6 +95,10 @@
 | `pdfinfo` Subject/Keywords | **84 chapters (8 appendices) · 11 parts**；`smartphone, mobile, tutorial, v1.8` |
 | P3-6 单文件搜索实测 | 120 章；搜索前 `__search`=0，搜索后=20；首搜 **160ms**；提示存在；0 pageerror |
 | 公告注入实测 | 字面 `<img ...>` 显示，`img`=0，`window.__announceXss` 未定义 |
+| r6 APK 元数据（19 语） | `versionCode=6` / `versionName=1.8-r6`，19/19 通过 |
+| r6 APK 签名（19 语） | 证书 SHA-256 与 r5 一致，19/19 通过 |
+| r6 `checksums.sha256` | 19 条，实际文件逐一比对 0 失配 |
+| r6 内嵌页抽查（zh-CN） | `span.textContent = top.text` 存在、`bar.innerHTML` 为 0、无分章提示 |
 
 方案验收标准逐项对照：
 
@@ -119,14 +124,25 @@
 - [x] P3-6 单文件分章版提示（仅 v1.9，分章页剥离）
 - [x] P3-6 日语题库版本提示
 - [x] 全量回归（pytest / build / split / site / browser / translations）
-- [x] 6 个修复提交 + 1 个成品重建提交 + 本报告
+- [x] r6 离线包 19 语重签、校验并发布
+- [x] 6 个修复提交 + 1 个成品重建提交 + r6 同步提交 + 本报告
 
 ## 5. 风险与边界
 
 1. **公告横幅可见性**：模板 CSS 现状为 `#announce-bar { display:none }`，本轮按方案只修注入汇，
    未改变默认可见性（避免未要求的 UX 变更）。是否默认展示需单独产品决策。
-2. **APK 内嵌页**：r5 APK 构建于 2026-12-05，内嵌的 v1.8 HTML 尚未包含本轮公告修复；
-   如需离线包同步，应重新构建并以 r6 发布。
+2. **APK 内嵌页**：已于 2026-12-11 重建 r6 并发布，内嵌 v1.8 HTML 含本轮公告修复；
+   r5 → r6 签名一致可直接覆盖升级，r4 及更早版本仍需卸载重装。
 3. **真机指标**：P3-6 的 160ms 为桌面 Chromium 的 `file://` 实测；低端手机内存峰值需真机复测。
 4. **MCP 缓存**：上限 256 个文件，按 `(path, mtime_ns)` 失效；不做跨进程共享，符合 stdio 单会话场景。
 5. **LaTeX 字体**：`build_pdfs.sh` 依赖本机 MiKTeX 与系统字体；PDF 元数据已验证，视觉版式不在本轮范围。
+
+## 6. r6 离线包同步（2026-12-11）
+
+- `dist/apk_build/build_apks.py` 默认版本升为 `versionCode 6 / versionName 1.8-r6`；
+  README APK 链接、claims 旧 tag 检查同步到 r6。
+- 19 语全部重签：`apksigner verify` 证书 SHA-256 与 r5 一致（同一正式密钥），
+  `aapt2 dump badging` 均为 `versionCode=6 / versionName=1.8-r6`，`checksums.sha256` 19 条 0 失配。
+- 内嵌页抽查（zh-CN）：`span.textContent = top.text` 存在、`bar.innerHTML` 为 0、无 v1.9 分章提示。
+- Release：<https://github.com/ClassTechStar/Your-Missing-Phone-Class/releases/tag/apk-v1.8-r6>（20 个资产）。
+- 升级路径：r5 → r6 可直接覆盖；r4 及更早版本因签名变更仍需卸载后重装。

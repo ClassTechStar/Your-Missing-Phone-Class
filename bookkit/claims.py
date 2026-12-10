@@ -223,10 +223,10 @@ def check_claims(root: Path, mf) -> list:
                                     f"README 提供 {len(apks)} 个 APK 链接，实际 {real['languages']} 种语言",
                                     file=readme_rel))
         # 流水线示意图里残留旧 APK tag（链接检查抓不到纯文本）
-        for old_tag in ('apk-v1.8-r2', 'apk-v1.8-r4'):
+        for old_tag in ('apk-v1.8-r2', 'apk-v1.8-r4', 'apk-v1.8-r5'):
             if old_tag in rd:
                 issues.append(Issue("claims", ERROR,
-                                    f"README 仍指向旧 APK tag {old_tag}（应为 r5）",
+                                    f"README 仍指向旧 APK tag {old_tag}（应为 r6）",
                                     file=readme_rel, line=T.line_of(rd, rd.find(old_tag))))
 
         # 章数/字数宣称值：badge 与正文 ↔ 最新版基线实测（字数 = 可见文本去空白）

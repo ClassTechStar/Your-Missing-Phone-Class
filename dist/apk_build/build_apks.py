@@ -3,8 +3,8 @@
 
 产物：dist/apk_build/out/MissingPhoneClass-1.8-<lang>.apk
   - label 新书名《你缺失的那门手机课 · v1.8》
-  - versionCode 5 / versionName 1.8-r5（r5 起改用轮换后的正式密钥；
-    签名身份变更，已安装 r4 及更早版本需卸载后重装，无法原地覆盖）
+  - versionCode 6 / versionName 1.8-r6（r5 起改用轮换后的正式密钥；
+    r5 → r6 签名一致可直接覆盖升级；r4 及更早版本需卸载后重装）
   - WebView 壳：JS + domStorage + 返回键回退 + 悬浮「更新」按钮
   - 应用内检查更新：更新源默认 GitHub Release（apk-v* 通道，24h 节流自动检查）
     发现新版本 → 下载对应语言 APK → PackageInstaller 安装确认（API≥24）
@@ -54,8 +54,8 @@ APP_LABEL = _app_labels()
 
 # 测试构建可用环境变量覆盖：APK_VC / APK_VN / APK_OUT / APK_LANGS（逗号分隔）/ APK_API（检查更新源）
 import os
-VC = int(os.environ.get('APK_VC', '5'))
-VN = os.environ.get('APK_VN', '1.8-r5')
+VC = int(os.environ.get('APK_VC', '6'))
+VN = os.environ.get('APK_VN', '1.8-r6')
 OUT = Path(os.environ.get('APK_OUT', str(OUT)))
 UPD_API = os.environ.get('APK_API',
     'https://api.github.com/repos/ClassTechStar/Your-Missing-Phone-Class/releases?per_page=20')
