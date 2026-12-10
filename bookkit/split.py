@@ -36,6 +36,8 @@ RE_SCRIPT_BODY = re.compile(r'<script[^>]*>([\s\S]*?)</script>')
 # 单文件专用的整章懒渲染样式（方案 §5.1）：分章页每页只有一章、本来就秒出，
 # 不需要此规则，反而带来正文占位高度的布局风险，生成章节页前剥掉。
 RE_SINGLEFILE_STYLE = re.compile(r'<style id="singlefile-lazy">[\s\S]*?</style>')
+# 单文件专用的「在线阅读请用分章版」提示（P3-6）：分章页自身即是主路径，剥掉。
+RE_SINGLEFILE_HINT = re.compile(r'<details id="singlefile-hint"[\s\S]*?</details>')
 RE_HTML_ROOT = re.compile(r'<html\b', re.I)
 
 # 单文件里的相对路径比站点根深一层，分章页再深一层。
@@ -447,6 +449,9 @@ def split(root: Path, lang: str = 'zh-CN', book_path: Path = None,
     head_slim = RE_SINGLEFILE_STYLE.sub('', head_slim)
     top_matter = RE_SINGLEFILE_STYLE.sub('', top_matter)
     tail = RE_SINGLEFILE_STYLE.sub('', tail)
+    head_slim = RE_SINGLEFILE_HINT.sub('', head_slim)
+    top_matter = RE_SINGLEFILE_HINT.sub('', top_matter)
+    tail = RE_SINGLEFILE_HINT.sub('', tail)
     head_slim = _externalize(head_slim, assets)
     top_matter = _externalize(top_matter, assets)
     tail = _externalize(tail, assets)

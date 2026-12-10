@@ -101,6 +101,7 @@ footer { text-align:center; color:var(--muted); font-size:.84rem; margin-top:28p
   <h1>章节自测</h1>
   <p>《你缺失的那门手机课》· 每章最多 5 题，答完即时批改</p>
   <p style="margin-top:4px" id="bankInfo"></p>
+  <p id="quizNotice" lang="ja" style="margin-top:6px;font-size:.85rem;color:var(--warn);display:none"></p>
   <p style="margin-top:8px"><button class="back" id="revBtn" style="display:none"><i class="fas fa-rotate-right" aria-hidden="true"></i> 开始复习（<span id="revCount">0</span> 题到期）</button></p>
 </header>
 
@@ -208,6 +209,12 @@ async function boot() {
   const totalQ = app.chapters.reduce((s, c) => s + c.questions.length, 0);
   $('bankInfo').textContent = (bv ? `题库版本 ${bv} · ` : '') +
     `共 ${app.chapters.length} 章 · ${totalQ} 题`;
+  // 日语题库基于 v1.8（77 章）；把诚实披露搬到页面上，避免读者以为缺章是 bug。
+  if (lang === 'ja' && app.chapters.length < 100) {
+    const notice = $('quizNotice');
+    notice.style.display = 'block';
+    notice.textContent = `日本語の章末テストは v1.8（${app.chapters.length} 章）準拠です。v1.9 日本語版は制作中です。`;
+  }
   const rl = $('readLink');
   if (rl) {
     const ver = bv || 'v1.9';

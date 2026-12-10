@@ -19,6 +19,20 @@ from . import markdown as M
 DEFAULT_BOOK = 'source/book.json'
 TRANSLATIONS = 'source/translations'
 
+# P3-6：13MB 单文件是离线备选，在线阅读引导到分章版。
+# 只注入 v1.9 单文件；split 构建前会用 RE_SINGLEFILE_HINT 剥掉。
+SINGLEFILE_HINT = (
+    '<details id="singlefile-hint" class="no-print" '
+    'style="max-width:960px;margin:10px auto 0;padding:10px 14px;'
+    'border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;'
+    'color:#1e3a8a;font-size:14px;line-height:1.6">'
+    '<summary style="cursor:pointer;font-weight:600">在线阅读建议</summary>'
+    '<p style="margin:6px 0 0">单文件版需一次加载全书（约 13MB）。'
+    '想更快？打开 <a href="zh-CN/" style="color:#1d4ed8;text-decoration:underline">'
+    '分章版</a>：每页 ≤300KB，支持离线缓存。</p></details>'
+)
+RE_BODY_SKIP_LINK = re.compile(r'(<a class="skip-link[^>]*>[^<]*</a>)')
+
 
 def book_path_for(root: Path, lang: str, book_path: Path = None) -> Path:
     """按语言解析 book.json 路径。显式传入 book_path 时优先。"""
@@ -315,6 +329,9 @@ def build(root: Path, lang: str = 'zh-CN', out: Path = None, book_path: Path = N
             .replace('{{APP_COUNT}}', str(g.get('app_count', '')))
             .replace('{{TOC}}', toc)
             .replace('{{BODY}}', body_html))
+    if book.get('version') == 'v1.9':
+        html = RE_BODY_SKIP_LINK.sub(lambda m: m.group(1) + SINGLEFILE_HINT,
+                                     html, count=1)
 
     result = {'version': book.get('version'), 'lang': lang,
               'bytes': len(html.encode('utf-8')),
@@ -362,6 +379,10 @@ def verify(root: Path, lang: str = 'zh-CN', book_path: Path = None) -> dict:
     if not published_path.is_file():
         raise BookError(f'成品缺失：{published_path.relative_to(root)}（先运行 bookkit build 生成）')
     published = published_path.read_text(encoding='utf-8')
+    # 单文件在线阅读提示是生成期 UI 提示，不属于书稿正文；两侧都剥掉再比对，
+    # 否则首次引入提示时 verify 会把「新增提示」误判成正文漂移。
+    built = built.replace(SINGLEFILE_HINT, '')
+    published = published.replace(SINGLEFILE_HINT, '')
 
     def sections(html):
         tree = H.parse(html)
