@@ -13,6 +13,7 @@
 退出码：0 全过；1 有失败页。
 """
 import http.server
+import json
 import socketserver
 import sys
 import threading
@@ -114,7 +115,8 @@ def main():
     else:
         threading.Thread(target=serve, daemon=True).start()
 
-    targets = ([('index.html', None), ('quiz.html', None), ('v1.8/zh-CN.html?safe=1', None),
+    targets = ([('index.html', None), ('quiz.html', None), ('quiz.html?lang=ja', None),
+                ('v1.8/zh-CN.html?safe=1', None),
                 ('v1.9/zh-CN.html', 120),
                 # 治理页：勘误页、语言诚实分级页、PDF/离线分发页
                 ('errata.html', None), ('languages.html', None), ('pdf.html', None)]
@@ -166,15 +168,24 @@ def main():
                 # 自测页的功能断言：题库 fetch 失败时页面不报错、只是空着，
                 # 「console 零 error」看不出来，所以单独数章节卡片。
                 quiz_bad = None
-                if path.endswith('quiz.html'):
+                if 'quiz.html' in path:
                     page.wait_for_timeout(600)
                     q = page.evaluate("""() => ({
                         chips: document.querySelectorAll('#grid .chip').length,
                         info: (document.getElementById('bankInfo') || {}).textContent || '',
-                        grid: (document.getElementById('grid') || {}).textContent || ''
+                        grid: (document.getElementById('grid') || {}).textContent || '',
+                        notice: (() => {
+                            const n = document.getElementById('quizNotice');
+                            return n ? {show: getComputedStyle(n).display !== 'none',
+                                        text: n.textContent || ''} : null;
+                        })()
                     })""")
                     if q['chips'] < 50:
                         quiz_bad = f'题库未渲染（chips={q["chips"]}，{q["grid"][:40]}）'
+                    # 走查 7：日语题库基于 v1.8，页面必须把版本差异说出来
+                    elif 'lang=ja' in path and not (q['notice'] and q['notice']['show']
+                                                     and 'v1.8' in q['notice']['text']):
+                        quiz_bad = f'日语题库版本提示缺失（{q["notice"]}）'
                 ok = (not errors) and (not missing) and (not pwa) and (not quiz_bad) \
                     and (expect_h3 is None or n_h3 == expect_h3)
                 status = '✓' if ok else '✗'
@@ -195,6 +206,38 @@ def main():
             except Exception as e:
                 print(f'✗ {path}: 加载失败 {str(e)[:80]}')
                 fails.append(path)
+
+        # P2-3 公告防注入：feed 里的 HTML 必须按纯文本显示
+        payload = json.dumps({'items': [{
+            'id': 'smoke-xss', 'priority': 99, 'level': 'info',
+            'text': '<img src=x onerror="window.__announceXss=1">公告'}]})
+        # 用全新 context：主页面已被 SW 接管，fetch 会命中 SW 缓存而绕过 route
+        ctx = browser.new_context()
+        p2 = ctx.new_page()
+        p2.route('**/*', lambda route: route.fulfill(
+            status=200, body='window.tailwind = window.tailwind || {};')
+            if route.request.url.startswith('http') and '127.0.0.1' not in route.request.url
+            else route.continue_())
+        p2.route('**/announcements.json', lambda route: route.fulfill(
+            status=200, content_type='application/json', body=payload))
+        try:
+            p2.goto(f'{base}/v1.9/zh-CN.html', wait_until='domcontentloaded', timeout=30000)
+            # 横幅默认样式为 display:none（沿用现状），这里只验证注入结果
+            p2.wait_for_selector('#announce-bar span', state='attached', timeout=5000)
+            got = p2.evaluate("""() => ({
+                span: (document.querySelector('#announce-bar span') || {}).textContent || '',
+                img: document.querySelectorAll('#announce-bar img').length,
+                xss: !!window.__announceXss
+            })""")
+            ok = '<img' in got['span'] and got['img'] == 0 and not got['xss']
+            print(f'{"✓" if ok else "✗"} 公告防注入: {got}')
+            if not ok:
+                fails.append('announcements-xss')
+        except Exception as e:
+            print(f'✗ 公告防注入: {str(e)[:80]}')
+            fails.append('announcements-xss')
+        finally:
+            ctx.close()
         browser.close()
     print(f'\n== {len(targets)} 页，失败 {len(fails)}')
     sys.exit(1 if fails else 0)
