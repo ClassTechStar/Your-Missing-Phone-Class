@@ -34,6 +34,13 @@ from bookkit import textutil as T      # noqa: E402
 
 BOOK_REL = Path('source') / 'v1.9' / 'book.json'
 BASELINE_HTML = Path('v1.9') / 'zh-CN.html'
+# v1.8 的 LaTeX 元数据也要与 v1.8 book.json 对齐（P2-1：PDF 属性里的章数口径）
+LATEX_BOOK = Path('source') / 'book.json'
+LATEX_MAIN = Path('latex') / 'zh-CN' / 'main.tex'
+RE_LATEX_SUBJECT = re.compile(r'pdfsubject=\{([^}]*)\}')
+RE_LATEX_KEYWORDS = re.compile(r'pdfkeywords=\{([^}]*)\}')
+RE_SUBJECT_COUNTS = re.compile(
+    r'^(\d+)\s+chapters\s+\((\d+)\s+appendices\)\s+·\s+(\d+)\s+parts$')
 
 # 中文数字编号（「一、基础篇」的「一」）
 RE_NUMERAL = re.compile(r'^[一二三四五六七八九十]+、')
@@ -117,6 +124,36 @@ def check_absent(failures: list, rel, needle: str, label: str) -> None:
         failures.append(f'[FAIL] {label}: {rel} 仍含 {needle!r}')
 
 
+def check_latex_meta(failures: list) -> None:
+    """LaTeX PDF 元数据 ↔ v1.8 book.json：章数/附录/篇数不能手写漂移。"""
+    path = ROOT / LATEX_MAIN
+    if not path.is_file():
+        failures.append(f'[FAIL] LaTeX 元数据: 缺少 {LATEX_MAIN.as_posix()}')
+        return
+    text = path.read_text(encoding='utf-8')
+    m = RE_LATEX_SUBJECT.search(text)
+    if not m:
+        failures.append(f'[FAIL] LaTeX 元数据: {LATEX_MAIN.as_posix()} 未找到 pdfsubject')
+        return
+    sm = RE_SUBJECT_COUNTS.match(m.group(1).strip())
+    if not sm:
+        failures.append(
+            f'[FAIL] LaTeX 元数据: pdfsubject 格式无法解析（{m.group(1)!r}）')
+        return
+    book = json.loads((ROOT / LATEX_BOOK).read_text(encoding='utf-8'))
+    want = (len(book['chapters']),
+            sum(1 for c in book['chapters'] if c.get('kind') == 'appendix'),
+            len(book['parts']))
+    for got, exp, name in zip(sm.groups(), want,
+                              ('章数', '附录数', '篇数')):
+        if int(got) != exp:
+            failures.append(
+                f'[FAIL] LaTeX 元数据: pdfsubject {name} 为 {got}，'
+                f'{LATEX_BOOK.as_posix()} 实为 {exp}')
+    if not RE_LATEX_KEYWORDS.search(text):
+        failures.append(f'[FAIL] LaTeX 元数据: {LATEX_MAIN.as_posix()} 缺少 pdfkeywords')
+
+
 def check_lang_registry(failures: list) -> int:
     """语言注册表 ↔ 实际语言版本一一对应，返回语言数。
 
@@ -142,6 +179,7 @@ def main() -> int:
     wan = wan_chars(ROOT)
     failures = []
     n_langs = check_lang_registry(failures)
+    check_latex_meta(failures)
 
     # ---------- README.md：badge / 导语三连 / 小节标题 / 仓库表 ----------
     check(failures, 'README.md', r'badge/章节-(\d+)%20章·([\d.]+)%20万字',

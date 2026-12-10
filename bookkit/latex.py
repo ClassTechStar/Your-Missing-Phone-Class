@@ -702,15 +702,19 @@ def build(root: Path, out_dir: Path = None, lang: str = 'zh-CN',
     lines.append(r'\author{ClassTechStar}')
     lines.append(r'\date{}')
     lines.append('')
-    # 统计口径来自 book.json，不再写死「69 章 + 8 附录」
-    n_ch = sum(1 for c in book['chapters'] if c.get('kind', 'chapter') == 'chapter')
+    # 统计口径来自 book.json，不再写死「69 章 + 8 附录」。
+    # 章数用全部内容区块（含专题/附录/结语），与 README 的「84 章 / 120 章」一致；
+    # 附录数单列说明，避免 70+8≠84 的旧口径。
+    n_total = len(book['chapters'])
     n_ap = sum(1 for c in book['chapters'] if c.get('kind') == 'appendix')
     n_parts = len(book['parts'])
-    subject = f'{n_ch} chapters · {n_ap} appendices · {n_parts} parts'
+    subject = f'{n_total} chapters ({n_ap} appendices) · {n_parts} parts'
+    keywords = f'smartphone, mobile, tutorial, {version}'
     lines.append(r'\hypersetup{pdftitle={' + esc(title) + ' ' + version + r'},')
     lines.append(r'  pdfauthor={ClassTechStar},pdfcreator={XeLaTeX + ctex},'
                  r'  pdfencoding=unicode,pdflang={' + lang + r'},')
-    lines.append(r'  pdfsubject={' + subject + r'},bookmarksnumbered=true}')
+    lines.append(r'  pdfsubject={' + subject + r'},pdfkeywords={' + keywords + r'},'
+                 r'bookmarksnumbered=true}')
     lines.append(r'\begin{document}')
     if lang in LANG_SHORTHANDS_OFF:
         lines.append(r'\shorthandoff{' + LANG_SHORTHANDS_OFF[lang] + '}')
@@ -723,7 +727,8 @@ def build(root: Path, out_dir: Path = None, lang: str = 'zh-CN',
         lines.append(r'{\Large ' + version + r'\par}')
     if lang == 'zh-CN':
         lines.append(r'\vspace{3em}')
-        lines.append(r'{\large ' + f'{n_ch} 章 + {n_ap} 附录' + r' \quad 从零基础到 App 开发者\par}')
+        lines.append(r'{\large ' + f'{n_total} 章（含 {n_ap} 附录）' +
+                     r' \quad 从零基础到 App 开发者\par}')
     lines.append(r'\vfill')
     lines.append(r'{\large ClassTechStar\par}')
     lines.append(r'\end{titlepage}')
