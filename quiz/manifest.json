@@ -16,9 +16,9 @@
     },
     "ja": {
       "bookVersion": "v1.8",
-      "chapters": 77,
-      "questions": 258,
-      "note": "v1.9 尚无日文译本，题库沿用 v1.8 的日文译本（84 章中 77 章能出题，每章最多 5 题）。"
+      "chapters": 78,
+      "questions": 260,
+      "note": "v1.9 尚无日文译本，题库沿用 v1.8 的日文译本（84 章中 78 章能出题，每章最多 5 题）。"
     }
   },
   "note": "题库由 scripts/gen_quiz.py 从源稿自动生成；题库必须与某一版书的源稿对齐（章节 id 是书页锚点，错版会指向不存在的章节）。新增语言题库后在此登记 languages 与 banks，并跑 scripts/quiz_lint.py 校验。"
