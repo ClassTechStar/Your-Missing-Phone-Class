@@ -155,6 +155,26 @@
 
 > 这条与 L2 是同一类问题的两面：**门禁只增不减的前提，是门禁真的会红。**
 
+## L14 GitHub Pages 部署 502 会留下卡住的 deployment
+
+**现象**：站点仓库推上去后，Pages 的 build 成功、deploy 失败，报
+`Failed to create deployment (status: 502) … is githubstatus.com reporting a Pages outage?`
+再推一次，这次报的是另一回事：
+`due to in progress deployment. Please cancel <上一次那个 sha> first or wait for it to complete.`
+——重推并不能解锁，它被上一个失败留下的 deployment 挡住了。
+
+**根因**：502 之后，Pages 后端那次 deployment 停在「进行中」没被收尾，
+于是同仓库的**后续**部署一律被拒。
+
+**口径**：
+- 先看 `gh run list --repo <站点仓>` 与 `gh run view <run> --log-failed`，
+  分清是「本次内容有问题」还是「平台侧故障」；
+- 用 `POST /repos/<owner>/<repo>/deployments/<id>/statuses`（`state=inactive`）
+  把卡住的 deployment 标为 inactive，再 `gh run rerun <run>` 重跑；
+- 站点仓库是**浅克隆**（`--depth 1`）时，`git clone` 容易在 pack 阶段卡住；
+  改用 `git fetch --depth 1 origin main` + `git checkout -B main FETCH_HEAD` 能绕开。
+
+
 ## 维护说明
 
 - 本文件由会话维护，**改内容不需要走门禁**（纯文档）。
