@@ -22,7 +22,15 @@ I18N_LANGS = ['zh-TW', 'yue', 'lzh', 'ja', 'ko', 'en', 'ru', 'it', 'pt',
               'es', 'fr', 'de', 'ar', 'he', 'th', 'id', 'ms', 'el']
 
 
-def gate(name: str, cmd: list[str]) -> tuple[bool, str]:
+def gate(name: str, cmd: list[str]) -> tuple[str, bool, str]:
+    """跑一条闸门。返回 (name, ok, tail)。
+
+    返回值必须是三段：早先这里返回 (ok, tail) 两段，而 main() 里
+    `results.append(gate(...))` 把它当 (name, ok) 解包，于是
+    `bad = [n for n, ok in results if not ok]` 里的 ok 实际取到了 tail 字符串——
+    失败命令只要有输出（tail 非空），`not ok` 就是 False，这条失败会被算成**通过**。
+    表现为：日志里明明打了 [FAIL]，汇总却写「全部通过」，退出码 0。
+    """
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=3600)
     out = (r.stdout or "") + (r.stderr or "")
     tail = "\n".join(out.strip().split("\n")[-6:])
@@ -31,7 +39,7 @@ def gate(name: str, cmd: list[str]) -> tuple[bool, str]:
     if not ok:
         for line in tail.split("\n"):
             print(f"       {line}")
-    return ok, tail
+    return name, ok, tail
 
 
 def main() -> int:
@@ -39,7 +47,7 @@ def main() -> int:
     ap.add_argument("--skip-i18n", action="store_true", help="跳过 18 语译文构建")
     args = ap.parse_args()
 
-    results: list[tuple[str, bool]] = []
+    results: list[tuple[str, bool, str]] = []
 
     # --- 源稿结构 ---
     for label, d in (("v1.9 源稿", "source/v1.9/chapters"),
@@ -90,7 +98,7 @@ def main() -> int:
     results.append(gate("单元测试", [PY, "-m", "pytest", "tests/", "-q"]))
 
     print()
-    bad = [n for n, ok in results if not ok]
+    bad = [n for n, ok, _ in results if not ok]
     print(f"{len(results) - len(bad)}/{len(results)} 项通过")
     if bad:
         print("未通过：")
