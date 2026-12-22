@@ -1,5 +1,7 @@
 """i18n：翻译覆盖率与版本同步状态（堵 ERR-01/07/12 这类"某语言少几章"的漏洞）。"""
 
+import hashlib
+import json
 import re
 from pathlib import Path
 
@@ -213,3 +215,277 @@ def report(mf, path: Path = None) -> str:
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         Path(path).write_text(text, encoding='utf-8', newline='\n')
     return text
+
+
+# ---- 翻译状态表（方案 §13.2 / §13.5）----
+
+# 状态取值固定这五个；判定口径写在 _state() 里，可逐条复核。
+STATE_TODO = '待译'        # 一章都没落地
+STATE_DOING = '翻译中'     # 落地了一部分，还缺章
+STATE_MT = '机翻'          # 全部落地，但来源是机器翻译（不写成「已审校」）
+STATE_SPOT = '已抽查'      # 枚举保留值，当前 manifest 未触发（见 _state 注释）
+STATE_PROOF = '人工审校'   # manifest 的 quality.label 明写人工审校
+
+# 抽检比例只从 manifest 原文取，不推算：例如「每篇 1 章」「未做逐章人工校对」
+RE_SPOT_EVERY = re.compile(r'每(?P<unit>[篇章])[^0-9]{0,8}(?P<n>\d+)\s*章')
+
+
+def _source_dir(mf, version: str) -> Path:
+    """某版本基线语言的源稿目录：优先 source/<version>/，否则 source/。
+
+    v1.8 的中文源稿在 source/，v1.9 在 source/v1.9/——由目录实际内容决定，
+    不写死版本映射；将来加版本只要把源稿放对目录就能用。
+    """
+    root = Path(mf.root)
+    cand = root / 'source' / version
+    if (cand / 'book.json').is_file():
+        return cand
+    return root / 'source'
+
+
+def _load_book(path: Path) -> dict:
+    """读一个 book.json；不存在或读不动就当空目录（状态表要出得来，别在这炸）。"""
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _chapter_ids(book: dict) -> list:
+    """book.json 里的章 id 列表（保持 book.json 顺序）。"""
+    return [c.get('id') for c in (book.get('chapters') or []) if c.get('id')]
+
+
+def _chapter_files(book: dict) -> dict:
+    """{章 id: 相对文件路径}。"""
+    return {c.get('id'): c.get('file')
+            for c in (book.get('chapters') or []) if c.get('id')}
+
+
+def _lang_source(mf, version: str, code: str, baseline: str,
+                 base_dir: Path, base_book: dict):
+    """该语言该版本的源稿目录与 book.json。
+
+    基线语言用自己的源稿目录；译文在 source/translations/<code>/，
+    且 book.json 的 version 必须与目标版本一致——v1.8 的译文不算 v1.9 的进度。
+    """
+    if code == baseline:
+        return base_dir, base_book
+    d = Path(mf.root) / 'source' / 'translations' / code
+    book = _load_book(d / 'book.json')
+    declared = book.get('version')
+    if declared:
+        if declared != version:
+            return None, {}
+    elif version != (mf.default_version or version):
+        # 没声明版本的译文只认默认版本，免得把 v1.8 译文算成 v1.9 的进度
+        return None, {}
+    return d, book
+
+
+def _present_ids(base_ids: list, base_files: dict, lang_dir, lang_book: dict) -> list:
+    """该语言实际存在的章 id（以基线章清单为准，逐个看文件在不在）。
+
+    多出来的孤儿 .md 不算「已译」，少掉的按缺章记。
+    """
+    if lang_dir is None:
+        return []
+    files = _chapter_files(lang_book) or base_files
+    present = []
+    for cid in base_ids:
+        rel = files.get(cid) or base_files.get(cid)
+        if rel and (lang_dir / rel).is_file():
+            present.append(cid)
+    return present
+
+
+def _state(label: str, present: int, total: int) -> str:
+    """状态判定口径（方案 §13.2 / §13.5），顺序固定、可复核：
+
+    1. manifest 的 quality.label 明写「人工审校」→ 人工审校；
+    2. label 明写「抽查」→ 已抽查（机翻 + 人工抽查；翻译主体仍是机翻，
+       所以另列「抽检比例」栏，不写成已审校）；
+    3. 一章都没落地（present == 0）→ 待译；
+    4. 落地了一部分（0 < present < total）→ 翻译中；
+    5. 全部落地（present >= total）→ 机翻。
+
+    状态直接由 manifest 自己的 label 推出，不另设一套判断标准——
+    对外承诺的措辞只有一个事实源，改 label 就改状态。
+    """
+    text = label or ''
+    if '人工审校' in text:
+        return STATE_PROOF
+    if '抽查' in text:
+        return STATE_SPOT
+    if present <= 0:
+        return STATE_TODO
+    if total and present >= total:
+        return STATE_MT
+    return STATE_DOING
+
+
+def translation_status(mf, version: str = 'v1.8') -> dict:
+    """翻译状态表（方案 §13.2）：逐语 × 逐章的翻译状态。
+
+    返回：
+      {"version": 版本,
+       "baseline": 基线语言,
+       "chapter_ids": [基线章 id，按 book.json 顺序],
+       "quality": {语言: manifest 里的 quality 段},
+       "languages": {语言: {"name":…, "chapters_total": N, "chapters_present": M,
+                            "missing": [章 id…], "state": …}}}
+    """
+    base_dir = _source_dir(mf, version)
+    base_book = _load_book(base_dir / 'book.json')
+    base_ids = _chapter_ids(base_book)
+    base_files = _chapter_files(base_book)
+    baseline = mf.baseline_lang(version)
+    # 章数：基线源稿 book.json 的章数（v1.8 = 84，与 manifest 的 expect_sections 一致；
+    # v1.9 = 120，manifest 暂未写 expect_sections）。源稿不在时退回 expect_sections。
+    total = len(base_ids) or (mf.expect_sections(version) or 0)
+
+    languages = {}
+    quality = {}
+    for code, meta in mf.languages.items():
+        q = meta.get('quality') or {}
+        quality[code] = q
+        ldir, lbook = _lang_source(mf, version, code, baseline, base_dir, base_book)
+        present = _present_ids(base_ids, base_files, ldir, lbook)
+        present_set = set(present)
+        languages[code] = {
+            'name': meta.get('name', code),
+            'chapters_total': total,
+            'chapters_present': len(present),
+            'missing': [cid for cid in base_ids if cid not in present_set],
+            'state': _state(q.get('label') or '', len(present), total),
+        }
+    return {
+        'version': version,
+        'baseline': baseline,
+        'chapter_ids': base_ids,
+        'quality': quality,
+        'languages': languages,
+    }
+
+
+def spot_ratio(quality: dict) -> str:
+    """抽检比例（方案 §13.5）：只引用 manifest 里写明的口径，不推算、不美化。
+
+    取自 quality.stars（仓库现有的质量星标）与 quality.note 的原文；
+    仓库没写的地方如实写「未声明」，不换算成百分比。
+    """
+    q = quality or {}
+    stars = (q.get('stars') or '').strip()
+    label = (q.get('label') or '').strip()
+    note = (q.get('note') or '').strip()
+    bits = []
+    if stars:
+        bits.append(stars)
+    m = RE_SPOT_EVERY.search(note)
+    if m:
+        bits.append('每%s %s 章' % (m.group('unit'), m.group('n')))
+    elif '逐章审校' in note or '人工审校' in label:
+        bits.append('逐章人工审校')
+    elif '未做逐章人工校对' in note:
+        bits.append('未做逐章人工校对')
+    elif '关键章' in note:
+        bits.append('关键章（未给比例）')
+    else:
+        bits.append('未声明')
+    return ' · '.join(bits)
+
+
+def _structure_fingerprint(status: dict) -> str:
+    """源稿结构指纹（sha256 前 12 位）。
+
+    只吃「章清单 + 每种语言的落地情况」，不吃章正文：
+    改章文字不该让状态表失效，章清单或落地情况变了才该失效。
+    """
+    payload = {
+        'version': status.get('version', ''),
+        'baseline': status.get('baseline', ''),
+        'chapters': status.get('chapter_ids') or [],
+        'languages': {
+            code: {'present': info.get('chapters_present', 0),
+                   'missing': info.get('missing') or [],
+                   'state': info.get('state', '')}
+            for code, info in (status.get('languages') or {}).items()
+        },
+    }
+    raw = json.dumps(payload, ensure_ascii=False, sort_keys=True).encode('utf-8')
+    return hashlib.sha256(raw).hexdigest()[:12]
+
+
+def render_status_markdown(status: dict, *, generated_at: str = None) -> str:
+    """把翻译状态表渲染成 Markdown（方案 §13.2）。
+
+    三段：语言汇总 / 逐章明细（章 id × 语言 的 ✓–矩阵）/ 缺失章清单。
+    generated_at 只有调用方显式给了才写进正文——默认不写日期，
+    否则幂等门禁（--check）每天都会红。
+    """
+    version = status.get('version', '')
+    languages = status.get('languages') or {}
+    chapter_ids = status.get('chapter_ids') or []
+    quality = status.get('quality') or {}
+
+    lines = ['# 翻译状态表（%s）' % version, '']
+    if generated_at:
+        lines += ['> 生成于 %s' % generated_at, '']
+    lines += [
+        '> 数据基准：源稿结构指纹 `%s`（基线章清单 + 各语言落地情况；'
+        '只改章正文不会让本表失效，章清单或落地情况变了就会）。' % _structure_fingerprint(status),
+        '>',
+        '> **口径**：自动翻译产物一律标「机翻」，不写成「已审校」；'
+        '「人工审校」只在 `manifest/languages.json` 的 `quality.label` 明写人工审校时给出；'
+        '人工抽检比例公开在「抽检比例」列，取自 `quality.stars` 与 `quality.note` 的原文口径，'
+        '仓库没写的地方如实写「未声明」，不推算、不换算百分比。',
+        '>',
+        '> 本文件由 `scripts/gen_translation_status.py` 生成；'
+        '`--check` 是幂等门禁。正文不写生成日期（日期每天变会让门禁每天红），'
+        '需要时间戳看 CI 日志。',
+        '',
+    ]
+
+    # ---- 一、语言汇总 ----
+    lines += ['## 一、语言汇总', '',
+              '| 语言 | 章数 | 缺失章数 | 状态 | 抽检比例 |',
+              '| --- | --- | --- | --- | --- |']
+    for code, info in languages.items():
+        total = info.get('chapters_total', 0)
+        present = info.get('chapters_present', 0)
+        ratio = spot_ratio(quality.get(code, {})) if quality else '未声明'
+        lines.append('| %s（`%s`） | %d/%d | %d | %s | %s |'
+                     % (info.get('name', code), code, present, total,
+                        len(info.get('missing') or []), info.get('state', ''), ratio))
+    lines.append('')
+
+    # ---- 二、逐章明细 ----
+    lines += ['## 二、逐章明细（章 id × 语言）', '']
+    codes = list(languages.keys())
+    if chapter_ids and codes:
+        lines.append('| 章 id | ' + ' | '.join('`%s`' % c for c in codes) + ' |')
+        lines.append('| --- |' + ' --- |' * len(codes))
+        missings = {c: set(languages[c].get('missing') or []) for c in codes}
+        for cid in chapter_ids:
+            cells = ['–' if cid in missings[c] else '✓' for c in codes]
+            lines.append('| `%s` | ' % cid + ' | '.join(cells) + ' |')
+    else:
+        lines.append('_（没有基线章清单，给不出逐章明细）_')
+    lines.append('')
+
+    # ---- 三、缺失章清单 ----
+    lines += ['## 三、缺失章清单', '']
+    gaps = [(c, i) for c, i in languages.items() if i.get('missing')]
+    if not gaps:
+        lines.append('本版本没有缺章：各语言的章文件与基线章清单一一对应。')
+    else:
+        for code, info in gaps:
+            missing = info['missing']
+            lines.append('- **%s（`%s`）**：缺 %d 章 —— %s'
+                         % (info.get('name', code), code, len(missing),
+                            '、'.join('`%s`' % c for c in missing)))
+    lines.append('')
+    return '\n'.join(lines) + '\n'

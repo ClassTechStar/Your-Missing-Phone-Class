@@ -41,8 +41,11 @@ DEFAULT_DEST = Path.home() / 'Documents' / 'GitHub' / 'Yihggh.github.io'
 # robots.txt 是搜索引擎入口（方案 §6.4，sitemap 坐标写在里面）。
 ASSETS = ['sw.js', 'manifest.webmanifest', 'announcements.json',
           'errata.html', 'languages.html', 'quiz.html', 'pdf.html',
-          'checksums.sha256', 'robots.txt']
+          'checksums.sha256', 'robots.txt', 'search.html']
 ASSET_DIRS = ['icons', 'quiz']
+# 跨章搜索索引（方案 §12.1）：派生产物，落在 dist/ 下不入库，
+# 发布时拷到站点根 search-index/，搜索页按 './search-index/…' 读它。
+SEARCH_INDEX_DIR = ('dist/search-index', 'search-index')
 # 字体只发布 woff2 子集（0.6MB）：7.8MB 的 TTF 母本只在仓库里留档，
 # 不上网——CSS 双源声明下浏览器永远优先 woff2，省掉 90% 的字体流量。
 FONT_SUBSET = 'MiSans-subset.woff2'
@@ -58,6 +61,8 @@ REWRITES = [
     ('../errata.html', 'errata.html'),
     ('../languages.html', 'languages.html'),
     ('../fonts/', 'fonts/'),   # MiSans 字体：书页 ../fonts/ → 站点根 fonts/
+    # 搜索页的索引路径：仓库里在 dist/search-index/，站点根是 search-index/
+    ('./dist/search-index/', './search-index/'),
 ]
 
 
@@ -91,6 +96,7 @@ def patch_sitemap(xml: str, base: str) -> str:
            f'{base}/errata.html',             # 勘误页
            f'{base}/languages.html',         # 语言诚实分级页
            f'{base}/quiz.html',               # 章节自测页
+           f'{base}/search.html',             # 跨章全文搜索页
            f'{base}/pdf.html',                # PDF/离线/纸书分发页
            f'{base}/v1.9/zh-CN/',             # 分章目录（首页主入口）
            f'{base}/v1.9/zh-CN.html']        # 单文件整本书（离线备选）
@@ -207,6 +213,11 @@ def main():
     for a in ASSETS:
         if a == 'manifest.webmanifest':
             continue          # manifest 最后单独写（要按站点内容裁剪快捷方式）
+        if a == 'search.html':
+            # 搜索页的索引路径要改写：仓库里 ./dist/search-index/ → 站点根 ./search-index/
+            (dest / a).write_text(rewrite((ROOT / a).read_text(encoding='utf-8')),
+                                  encoding='utf-8', newline='')
+            continue
         shutil.copy2(ROOT / a, dest / a)
     if (ROOT / COVER[0]).is_file():
         shutil.copy2(ROOT / COVER[0], dest / COVER[1])
@@ -221,6 +232,17 @@ def main():
         if tgt.exists():
             shutil.rmtree(tgt)
         shutil.copytree(ROOT / d, tgt)
+    # 跨章搜索索引：派生产物在 dist/ 下，发布时拷到站点根 search-index/
+    # （搜索页按 './search-index/<version>-<lang>.json' 读；没有索引时搜索页
+    #  会给出「先跑 gen_search_index.py」的提示，不会静默空白）
+    idx_src, idx_dst = SEARCH_INDEX_DIR
+    idx_files = sorted((ROOT / idx_src).glob('*.json')) if (ROOT / idx_src).is_dir() else []
+    if idx_files:
+        tgt = dest / idx_dst
+        if tgt.exists():
+            shutil.rmtree(tgt)
+        shutil.copytree(ROOT / idx_src, tgt)
+        plan.append((idx_dst + '/', f'{len(idx_files)} 个索引文件'))
     font_dir = dest / 'fonts'
     font_dir.mkdir(exist_ok=True)
     src_font = ROOT / 'fonts' / FONT_SUBSET

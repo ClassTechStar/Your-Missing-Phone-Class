@@ -397,7 +397,8 @@
         "orphan": "error",
         "social": "off",
         "schema": "error",
-        "perf": "error"
+        "perf": "error",
+        "learn": "error"
       }
     },
     "v1.9": {
@@ -420,7 +421,8 @@
         "orphan": "error",
         "social": "off",
         "schema": "error",
-        "perf": "error"
+        "perf": "error",
+        "learn": "error"
       }
     }
   },

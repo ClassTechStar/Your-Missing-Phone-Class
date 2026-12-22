@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "description": "变更路径 → 必跑检查的映射。CI 用它保证改动不会被漏检。",
+  "rules": [
+    {"paths": ["source/v1.9/chapters/**", "source/chapters/**"],
+     "checks": ["lint", "claims", "build-verify", "quiz-lint", "i18n-align"]},
+    {"paths": ["bookkit/**"], "checks": ["pytest", "lint", "build-verify"]},
+    {"paths": ["quiz/**", "scripts/gen_quiz.py"], "checks": ["quiz-lint", "quiz-sync"]},
+    {"paths": ["manifest/**"], "checks": ["index-check", "lint", "claims"]},
+    {"paths": ["docs/**"], "checks": []},
+    {"paths": ["scripts/**"], "checks": ["pytest"]},
+    {"paths": ["source/translations/**"], "checks": ["build-verify", "i18n-align", "i18n-spacing"]},
+    {"paths": ["tests/**"], "checks": ["pytest"]},
+    {"paths": [".github/workflows/**", "scripts/check_map.py"], "checks": ["map-validate", "pytest"]},
+    {"paths": ["docs/translation-status.md"], "checks": ["translation-status"]}
+  ]
+}

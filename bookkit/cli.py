@@ -106,6 +106,10 @@ def build_parser() -> argparse.ArgumentParser:
     i18.add_argument("--report", type=Path, default=None, help="报告输出路径（Markdown）")
     i18.add_argument("--check-spacing", action="store_true",
                      help="检查译文中 ASCII 标点后缺空格（配合 --fail-on error 做 CI 门禁）")
+    i18.add_argument("--status", type=Path, default=None,
+                     help="翻译状态表输出路径（Markdown，逐章 × 逐语；方案 §13.2）")
+    i18.add_argument("--status-version", default="v1.8",
+                     help="状态表对应的书籍版本（v1.8 = 19 语已发布；v1.9 目前只有中文）")
 
     tm = common(sub.add_parser("tm", help="翻译记忆库：build（构建）/ report（增量待译导出）/ import（译文合并）"))
     tm.add_argument("action", choices=["build", "report", "import"])
@@ -251,6 +255,15 @@ def _run(argv=None) -> int:
             print(text)
             if args.report:
                 print(f"（报告已写入 {args.report}）")
+        if args.status:
+            # 翻译状态表（方案 §13.2）：逐章 × 逐语，缺失章要写清是哪几章
+            status = I.translation_status(mf, args.status_version)
+            md = I.render_status_markdown(status)
+            args.status.parent.mkdir(parents=True, exist_ok=True)
+            args.status.write_text(md, encoding='utf-8', newline='\n')
+            langs = status.get('languages') or {}
+            if not args.json:
+                print(f"（翻译状态表已写入 {args.status}：{len(langs)} 种语言）")
         issues = I.issues(mf)
         if issues:
             print(f"-- 缺章告警：{len(issues)} 条（详见报告）")

@@ -152,9 +152,12 @@ python -m bookkit release --release-version v1.8   # → dist/release/
 | --- | --- |
 | `python scripts/extract_translations.py` | 18 语言翻译反解到 `source/translations/<lang>/` 并逐章验证（应 18/18 全保真） |
 | `python scripts/web_smoke.py` | Playwright 浏览器冒烟：35 页 console 零报错 + 侧栏锚点全解析 + h3 计数（曾抓到折叠丢 id 的真 bug） |
+| `python scripts/gen_search_index.py` | 生成跨章全文搜索索引（中文二元 + 术语表优先，方案 §12.1）：`--version/--lang/--out/--check`；`--check` 做幂等门禁 |
+| `python scripts/gen_translation_status.py` | 生成翻译状态表 `docs/translation-status.md`（方案 §13.2）：逐章 × 逐语的状态与缺失章；`--check` 做幂等门禁 |
+| `python scripts/check_map.py` | 变更路径 → 必跑检查的映射（方案 §14.2）：`--changed/--from-git-diff/--list/--run/--validate`；`--validate` 校验映射自身与 CI 覆盖 |
 | `python scripts/gen_cover.py` | 生成传播封面三件套（OG 1200×630 / 小红书 1080×1440 / B 站 1920×1080），HTML 排版截图而非 AI 生图；改章数或版本号后要重跑 |
 | `python scripts/sync_site.py` | 把 19 语分章树（v1.9 中文 + v1.8 外语）+ 单文件 + PWA 资产 + 题库 + `pdf.html` 同步到站点仓库（相对路径降一级 + canonical/SW scope/题库/外语章页自检）；`og:image` 指向站点根，漏拷就没有缩略图 |
 | `python mcp/server.py` | 本书结构 MCP 服务器（list_parts / list_chapters / get_chapter / search / stats），`.mcp.json` 已配置 |
-| `quiz.html` + `quiz/zh-CN.json` | 章节自测答题页与题库（zh-CN 对齐 v1.9：120 章 600 题；ja 对齐 v1.8 译本：77 章 258 题） |
+| `quiz.html` + `quiz/zh-CN.json` | 章节自测答题页与题库（zh-CN 对齐 v1.9：120 章 600 题；ja 对齐 v1.8 译本：78 章 260 题） |
 
 CI 的 `audit` job 已包含 html_audit / verify_pdf_toc / extract_translations / web_smoke 四道闸门。

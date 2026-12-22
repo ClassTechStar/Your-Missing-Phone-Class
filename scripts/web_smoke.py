@@ -118,8 +118,9 @@ def main():
     targets = ([('index.html', None), ('quiz.html', None), ('quiz.html?lang=ja', None),
                 ('v1.8/zh-CN.html?safe=1', None),
                 ('v1.9/zh-CN.html', 120),
-                # 治理页：勘误页、语言诚实分级页、PDF/离线分发页
-                ('errata.html', None), ('languages.html', None), ('pdf.html', None)]
+                # 治理页：勘误页、语言诚实分级页、PDF/离线分发页、跨章搜索页
+                ('errata.html', None), ('languages.html', None), ('pdf.html', None),
+                ('search.html', None)]
                + [(f'v1.8/{l}.html', EXPECT_H3) for l in LANGS])
     # 分章页（bookkit split 构建存在时纳入冒烟）：书首页 + 首个章节页
     if (ROOT / 'dist' / 'site' / 'v1.9' / 'zh-CN' / 'index.html').is_file():
@@ -186,12 +187,29 @@ def main():
                     elif 'lang=ja' in path and not (q['notice'] and q['notice']['show']
                                                      and 'v1.8' in q['notice']['text']):
                         quiz_bad = f'日语题库版本提示缺失（{q["notice"]}）'
+                # 跨章搜索页的功能断言：索引 fetch 失败时页面也不报错、只是空着，
+                # 「console 零 error」看不出来，所以直接查命中条数。
+                search_bad = None
+                if path.endswith('search.html'):
+                    page.wait_for_timeout(400)
+                    page.fill('#q', '存储')
+                    page.wait_for_timeout(1500)
+                    s = page.evaluate("""() => ({
+                        hits: document.querySelectorAll('#results li').length,
+                        status: (document.getElementById('status') || {}).textContent || ''
+                    })""")
+                    if s['hits'] < 1:
+                        search_bad = (f'搜索无命中（hits={s["hits"]}）'
+                                      f'：{s["status"][:60]}')
                 ok = (not errors) and (not missing) and (not pwa) and (not quiz_bad) \
+                    and (not search_bad) \
                     and (expect_h3 is None or n_h3 == expect_h3)
                 status = '✓' if ok else '✗'
                 detail = []
                 if quiz_bad:
                     detail.append(quiz_bad)
+                if search_bad:
+                    detail.append(search_bad)
                 if errors:
                     detail.append(f'console×{len(errors)}: {errors[0][:60]}')
                 if missing:

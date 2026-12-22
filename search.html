@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="《你缺失的那门手机课》全书搜索：跨 120 章检索正文片段与小节标题，命中词高亮并直达小节。">
+<title>全书搜索 · 你缺失的那门手机课</title>
+<!-- 索引路径：仓库里在 dist/ 下；部署到站点根时由 scripts/sync_site.py 改写成 search-index/ -->
+<meta name="search-index" content="./dist/search-index/v1.9-zh-CN.json">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23165DFF'/%3E%3Ccircle cx='28' cy='28' r='13' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M38 38l12 12' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:'MiSans';src:url('fonts/MiSans-subset.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+/* 全书搜索页 · 独立页（不依赖阅读器运行时） */
+:root { --bg:#f7f8fa; --card:#fff; --text:#1f2937; --muted:#6b7280; --primary:#165DFF;
+  --ok:#16a34a; --no:#dc2626; --warn:#b45309; --line:#e5e7eb; --soft:rgba(22,93,255,.07);
+  --mark:#fff2a8; --mark-ink:#4a3600; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#111827; --card:#1f2937; --text:#f3f4f6; --muted:#9ca3af; --line:#374151;
+    --soft:rgba(22,93,255,.16); --mark:#7a5c00; --mark-ink:#fff7d6; }
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'MiSans',system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--text); line-height:1.7; padding:24px 16px 56px;
+  max-width:860px; margin:0 auto; -webkit-text-size-adjust:100%; }
+a { color:var(--primary); text-decoration:none; }
+a:hover { text-decoration:underline; }
+:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration:.01ms !important; } }
+header { text-align:center; margin-bottom:20px; }
+header h1 { font-size:1.55rem; }
+header p { color:var(--muted); font-size:.92rem; margin-top:6px; }
+main { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+form[role="search"] { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+label { font-size:.9rem; color:var(--muted); }
+input[type="search"] { flex:1 1 240px; min-width:0; padding:10px 13px; font:inherit; font-size:.95rem;
+  color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:10px; }
+input[type="search"]:focus-visible { border-color:var(--primary); }
+button { padding:10px 18px; font:inherit; font-size:.92rem; cursor:pointer; border-radius:10px;
+  border:1px solid var(--primary); background:var(--primary); color:#fff; }
+button.secondary { background:transparent; color:var(--muted); border-color:var(--line); }
+.note { margin-top:12px; font-size:.82rem; color:var(--muted); background:var(--soft);
+  border-radius:10px; padding:9px 12px; }
+#status { margin-top:12px; font-size:.9rem; color:var(--muted); }
+#status.err { color:var(--no); }
+#status.warn { color:var(--warn); }
+#results { list-style:none; margin-top:10px; }
+#results li { padding:12px 0; border-top:1px solid var(--line); }
+#results li:first-child { border-top:0; }
+.chapter { font-size:.8rem; color:var(--muted); }
+.section { font-weight:600; font-size:.97rem; margin:2px 0 4px; }
+.snippet { font-size:.9rem; color:var(--text); }
+mark { background:var(--mark); color:var(--mark-ink); padding:0 2px; border-radius:3px; }
+.open { display:inline-block; margin-top:6px; font-size:.86rem; font-weight:600; }
+#more { margin-top:12px; font-size:.86rem; color:var(--muted); }
+footer { text-align:center; color:var(--muted); font-size:.84rem; margin-top:26px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>全书搜索</h1>
+  <p>《你缺失的那门手机课》· 跨 v1.9 中文 120 章检索正文片段与小节标题</p>
+</header>
+
+<main>
+  <form id="form" role="search" autocomplete="off">
+    <label for="q">搜索关键词</label>
+    <input id="q" name="q" type="search" placeholder="例如：隐私政策 / 电池 / 刷新率"
+           spellcheck="false" aria-describedby="status">
+    <button type="submit">搜索</button>
+    <button type="button" class="secondary" id="reset">清空</button>
+  </form>
+
+  <p class="note">
+    索引覆盖 <b>v1.9 中文 120 章</b>；正文片段<b>按小节截断</b>（每个小节保留开头约 45 字 + 小节标题），
+    <b>不是全文</b>——某个词落在小节正文中段时可能搜不到。索引由源稿离线生成，属于派生数据。
+  </p>
+
+  <p id="status" role="status" aria-live="polite">输入关键词开始搜索。</p>
+  <ul id="results"></ul>
+  <p id="more" hidden></p>
+</main>
+
+<footer>
+  <p><a href="index.html">← 返回书目</a> · <a href="v1.9/zh-CN.html">读 v1.9 单文件版</a> · <a href="quiz.html">章节自测</a></p>
+</footer>
+
+<script>
+/* 全书搜索：索引是派生层（由 scripts/gen_search_index.py 从源稿生成）。
+   分词口径必须与 bookkit/search_index.py 一致，中英双语都要能命中。
+
+   索引路径由 <meta name="search-index"> 声明：仓库里是 dist/search-index/，
+   部署到站点根时由 scripts/sync_site.py 改写成 search-index/。
+   只取一条路径、不做多路径回退——回退会在浏览器控制台留下 404 的
+   console error，冒烟测试的「console 零 error」就会红。 */
+var VERSION = 'v1.9';
+var LANG = 'zh-CN';
+var INDEX_PATH = (function () {
+    var m = document.querySelector('meta[name="search-index"]');
+    return (m && m.getAttribute('content')) ||
+        ('./search-index/' + VERSION + '-' + LANG + '.json');
+})();
+var DEBOUNCE_MS = 250;
+var MAX_RESULTS = 50;
+
+var STOP_CHARS = new Set('的了是在和与或就都而及其这那们不也都很更最被把从为你我他她它要没会能可让使过为以于对'.split(''));
+var STOP_WORDS = new Set(('the and for you that this with from are was were have has had not but all ' +
+    'can will would could should its his her our their they them he she we us ' +
+    'do does did been being there here when where what which who whom how').split(' '));
+var RE_CJK_RUN = /[\u3400-\u9fff\uf900-\ufaff]+/g;
+var RE_ASCII_WORD = /[a-z0-9][a-z0-9\-.+]*/g;
+
+var $ = function (id) { return document.getElementById(id); };
+var state = { index: null, loading: null, timer: null, seq: 0 };
+
+function fold(s) { return (s || '').normalize('NFKC').toLowerCase(); }
+
+/* 与 bookkit/search_index.py 的 tokenize() 同口径：英文词 + 中文单字 + 中文二元组（+ 术语整词） */
+function tokenize(text, terms) {
+    var t = fold(text), out = [], m, i, run, bg;
+    RE_ASCII_WORD.lastIndex = 0;
+    while ((m = RE_ASCII_WORD.exec(t)) !== null) {
+        if (m[0].length >= 2 && !STOP_WORDS.has(m[0])) out.push([m[0], 'word']);
+    }
+    RE_CJK_RUN.lastIndex = 0;
+    while ((m = RE_CJK_RUN.exec(t)) !== null) {
+        run = m[0];
+        for (i = 0; i < run.length; i++) {
+            /* 单字也保留（便于单字检索）；虚词单字没有检索价值，丢掉 */
+            if (!STOP_CHARS.has(run.charAt(i))) out.push([run.charAt(i), 'unigram']);
+            if (i + 1 < run.length) {
+                bg = run.substr(i, 2);
+                if (STOP_CHARS.has(run.charAt(i)) || STOP_CHARS.has(run.charAt(i + 1))) continue;
+                out.push([bg, 'bigram']);
+            }
+        }
+    }
+    if (terms) {
+        for (i = 0; i < terms.length; i++) {
+            if (terms[i] && t.indexOf(terms[i]) !== -1) out.push([terms[i], 'whole']);
+        }
+    }
+    return out;
+}
+
+function weightOf(kind) {
+    if (kind === 'whole' || kind === 'word') return 3.0;
+    if (kind === 'bigram') return 1.0;
+    return 0.4;
+}
+
+/* 与 bookkit/search_index.py 的 search() 同口径：纯函数，只读 index */
+function searchIndex(index, query, limit) {
+    var q = fold(query).trim();
+    if (!q) return [];
+    var terms = index.terms || [];
+    var tokens = tokenize(q, terms);
+    if (!tokens.length) return [];
+    var postings = index.postings || {};
+    var strong = {}, weak = {}, key, posting, cid, idxs, si, i;
+    for (i = 0; i < tokens.length; i++) {
+        posting = postings[tokens[i][0]];
+        if (!posting) continue;
+        var w = weightOf(tokens[i][1]);
+        var target = (tokens[i][1] === 'unigram') ? weak : strong;
+        for (cid in posting) {
+            if (!Object.prototype.hasOwnProperty.call(posting, cid)) continue;
+            idxs = posting[cid];
+            for (var j = 0; j < idxs.length; j++) {
+                si = idxs[j];
+                key = cid + ' ' + si;
+                target[key] = (target[key] || 0) + w;
+            }
+        }
+    }
+    var scores = Object.keys(strong).length ? strong : weak;
+    if (!Object.keys(strong).length && Object.keys(weak).length) {
+        /* 只有单字命中时更严一档：查询里的实义词至少两个出现在同一小节 */
+        var qChars = {}, need = 1;
+        for (var qc = 0; qc < q.length; qc++) {
+            var qch = q.charAt(qc);
+            if (!STOP_CHARS.has(qch) && /[\u3400-\u9fff\uf900-﫿]/.test(qch)) qChars[qch] = true;
+        }
+        var qcKeys = Object.keys(qChars);
+        need = qcKeys.length <= 1 ? 1 : 2;
+        var kept = {};
+        for (var wk in weak) {
+            if (!Object.prototype.hasOwnProperty.call(weak, wk)) continue;
+            var wparts = wk.split(' ');
+            var wsec = index.chapters[wparts[0]].sections[parseInt(wparts[1], 10)];
+            var whay = fold(wsec.title) + ' ' + fold(wsec.text);
+            var hitCount = 0;
+            for (var qk = 0; qk < qcKeys.length; qk++) {
+                if (whay.indexOf(qcKeys[qk]) !== -1) hitCount++;
+            }
+            if (hitCount >= need) kept[wk] = weak[wk];
+        }
+        scores = kept;
+    }
+    /* 单字回退：单字倒排没有时，用含该字的二元组兜底 */
+    if (!Object.keys(scores).length && q.length === 1 && /[\u3400-\u9fff\uf900-\ufaff]/.test(q)) {
+        for (var term in postings) {
+            if (!Object.prototype.hasOwnProperty.call(postings, term)) continue;
+            if (term.length !== 2 || term.indexOf(q) === -1) continue;
+            var per = postings[term];
+            for (cid in per) {
+                if (!Object.prototype.hasOwnProperty.call(per, cid)) continue;
+                idxs = per[cid];
+                for (var j2 = 0; j2 < idxs.length; j2++) {
+                    key = cid + ' ' + idxs[j2];
+                    scores[key] = (scores[key] || 0) + 0.25;
+                }
+            }
+            if (Object.keys(scores).length > 500) break;
+        }
+    }
+    if (!Object.keys(scores).length) return [];
+
+    /* 短语加成：查询整串出现在片段里 */
+    if (q.length > 1) {
+        for (key in scores) {
+            if (!Object.prototype.hasOwnProperty.call(scores, key)) continue;
+            var parts = key.split(' ');
+            cid = parts[0]; si = parseInt(parts[1], 10);
+            var sec = index.chapters[cid].sections[si];
+            var hay = fold(sec.title) + ' ' + fold(sec.text);
+            if (hay.indexOf(q) !== -1) scores[key] += 2.5;
+        }
+    }
+
+    var order = (index.meta && index.meta.chapter_order) || Object.keys(index.chapters);
+    var rank = {};
+    for (i = 0; i < order.length; i++) rank[order[i]] = i;
+    var hits = [];
+    for (key in scores) {
+        if (!Object.prototype.hasOwnProperty.call(scores, key)) continue;
+        var ps = key.split(' ');
+        var c = ps[0], s = parseInt(ps[1], 10);
+        var chap = index.chapters[c];
+        var sec2 = chap.sections[s];
+        hits.push({
+            cid: c,
+            chapter_title: chap.title,
+            section_title: sec2.title,
+            anchor: sec2.anchor,
+            url: VERSION + '/' + LANG + '/' + c + '.html#' + sec2.anchor,
+            snippet: sec2.text,
+            score: Math.round(scores[key] * 1000) / 1000,
+            _rank: rank[c] === undefined ? 9999 : rank[c]
+        });
+    }
+    hits.sort(function (a, b) {
+        if (b.score !== a.score) return b.score - a.score;
+        if (a._rank !== b._rank) return a._rank - b._rank;
+        if (a.cid !== b.cid) return a.cid < b.cid ? -1 : 1;
+        return a.anchor < b.anchor ? -1 : 1;
+    });
+    return hits.slice(0, limit);
+}
+
+/* 命中词高亮：把片段里出现的查询词包进 <mark> */
+function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function escapeHtml(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function highlight(snippet, query, terms) {
+    var q = fold(query).trim();
+    var found = {};
+    var toks = tokenize(q, terms || []);
+    for (var i = 0; i < toks.length; i++) found[toks[i][0]] = true;
+    if (q.length > 1) found[q] = true;
+    var list = Object.keys(found).filter(function (t) {
+        return t && fold(snippet).indexOf(t) !== -1;
+    });
+    if (!list.length) return escapeHtml(snippet);
+    list.sort(function (a, b) { return b.length - a.length; });
+    var re = new RegExp('(' + list.map(escapeRe).join('|') + ')', 'gi');
+    return escapeHtml(snippet).replace(re, '<mark>$1</mark>');
+}
+
+/* ---------------------------------------------------------------- 索引加载 */
+function loadIndex() {
+    if (state.index) return Promise.resolve(state.index);
+    if (state.loading) return state.loading;
+    state.loading = new Promise(function (resolve, reject) {
+        fetch(INDEX_PATH, { cache: 'no-cache' }).then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+        }).then(function (data) {
+            if (!data || !data.postings || !data.chapters) throw new Error('索引格式不对');
+            resolve(data);
+        }).catch(function (err) {
+            reject(new Error('索引文件缺失或无法解析（' + INDEX_PATH + '）：' + err.message +
+                '。请先跑 python scripts/gen_search_index.py 生成索引。'));
+        });
+    });
+    return state.loading;
+}
+
+function setStatus(text, cls) {
+    var el = $('status');
+    el.textContent = text;
+    el.className = cls || '';
+}
+
+function render(hits, total, query) {
+    var list = $('results');
+    list.innerHTML = '';
+    var terms = (state.index && state.index.terms) || [];
+    for (var i = 0; i < hits.length; i++) {
+        var h = hits[i];
+        var li = document.createElement('li');
+        var chap = document.createElement('p');
+        chap.className = 'chapter';
+        chap.textContent = h.chapter_title || h.cid;
+        var sec = document.createElement('p');
+        sec.className = 'section';
+        sec.textContent = h.section_title || '（本章导读）';
+        var snip = document.createElement('p');
+        snip.className = 'snippet';
+        snip.innerHTML = highlight(h.snippet, query, terms);
+        var link = document.createElement('a');
+        link.className = 'open';
+        link.href = h.url;
+        link.textContent = '打开这一节 →';
+        li.appendChild(chap);
+        li.appendChild(sec);
+        li.appendChild(snip);
+        li.appendChild(link);
+        list.appendChild(li);
+    }
+    var more = $('more');
+    if (total > hits.length) {
+        more.hidden = false;
+        more.textContent = '还有更多：共 ' + total + ' 条命中，上面只显示前 ' +
+            hits.length + ' 条。换个更具体的词通常更快定位。';
+    } else {
+        more.hidden = true;
+        more.textContent = '';
+    }
+}
+
+function run(query) {
+    var q = (query || '').trim();
+    if (!q) {
+        $('results').innerHTML = '';
+        $('more').hidden = true;
+        setStatus('输入关键词开始搜索。');
+        return;
+    }
+    var seq = ++state.seq;
+    setStatus('正在加载索引…');
+    loadIndex().then(function (index) {
+        state.index = index;
+        if (seq !== state.seq) return;
+        var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+        var hits = searchIndex(index, q, MAX_RESULTS);
+        var all = searchIndex(index, q, 1000);
+        var t1 = (window.performance && performance.now) ? performance.now() : Date.now();
+        if (!hits.length) {
+            $('results').innerHTML = '';
+            $('more').hidden = true;
+            setStatus('没有找到「' + q + '」。索引只覆盖每个小节的开头片段，换个更常见的说法或直接去目录里找。');
+            return;
+        }
+        render(hits, all.length, q);
+        var meta = index.meta || {};
+        setStatus('「' + q + '」命中 ' + all.length + ' 条，显示前 ' + hits.length +
+            ' 条（用时 ' + Math.max(1, Math.round(t1 - t0)) + ' ms）。索引覆盖 ' +
+            (meta.chapter_count || 0) + ' 章 / ' + (meta.section_count || 0) + ' 个小节。');
+    }).catch(function (err) {
+        if (seq !== state.seq) return;
+        $('results').innerHTML = '';
+        $('more').hidden = true;
+        setStatus(err.message, 'err');
+    });
+}
+
+function updateUrl(q) {
+    if (!window.history || !history.replaceState) return;
+    var url = new URL(window.location.href);
+    if (q) url.searchParams.set('q', q);
+    else url.searchParams.delete('q');
+    history.replaceState(null, '', url.pathname + url.search + url.hash);
+}
+
+/* ---------------------------------------------------------------- 交互 */
+var input = $('q');
+var timer = null;
+input.addEventListener('input', function () {
+    var v = input.value;
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function () {
+        updateUrl(v);
+        run(v);
+    }, DEBOUNCE_MS);
+});
+$('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (timer) clearTimeout(timer);
+    updateUrl(input.value);
+    run(input.value);
+});
+$('reset').addEventListener('click', function () {
+    input.value = '';
+    updateUrl('');
+    run('');
+    input.focus();
+});
+
+/* 带 ?q= 进来：自动填入并执行 */
+(function init() {
+    var q = '';
+    try {
+        q = new URL(window.location.href).searchParams.get('q') || '';
+    } catch (e) { q = ''; }
+    if (q) {
+        input.value = q;
+        run(q);
+    }
+})();
+</script>
+</body>
+</html>

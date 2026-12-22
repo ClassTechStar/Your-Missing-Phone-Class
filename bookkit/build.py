@@ -13,6 +13,7 @@ import json
 import re
 from pathlib import Path
 
+from . import learn as L
 from . import manifest as MF
 from . import markdown as M
 
@@ -285,6 +286,8 @@ def build(root: Path, lang: str = 'zh-CN', out: Path = None, book_path: Path = N
         ch['nav'] = meta.get('nav', '')
         ch['toc'] = meta.get('toc', 'default')
         ch['_body'] = body
+        # 学习卡数据在 front matter 的 extras.learn 里；没有就是没有，不改产物
+        ch['_learn'] = L.chapter_learn(meta)
 
     toc = render_toc(book)
 
@@ -300,6 +303,10 @@ def build(root: Path, lang: str = 'zh-CN', out: Path = None, book_path: Path = N
         for cid in part['chapters']:
             ch = next(c for c in book['chapters'] if c['id'] == cid)
             body = M.from_markdown(ch['_body']).rstrip('\n')
+            # 学习卡插在正文之前；该语言没有文案时 card 为空串，产物逐字节不变
+            card = L.card_html(ch.get('_learn'), lang=lang)
+            if card:
+                body = card + '\n' + body
             comment = ch.get('comment') or ''
             if comment:
                 blocks.append('                ' + comment)
@@ -310,6 +317,9 @@ def build(root: Path, lang: str = 'zh-CN', out: Path = None, book_path: Path = N
         for cid in part.get('orphans', []):
             ch = next(c for c in book['chapters'] if c['id'] == cid)
             body = M.from_markdown(ch['_body']).rstrip('\n')
+            card = L.card_html(ch.get('_learn'), lang=lang)
+            if card:
+                body = card + '\n' + body
             comment = ch.get('comment') or ''
             if comment:
                 blocks.append('            ' + comment)

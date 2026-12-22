@@ -63,6 +63,17 @@
           "sizes": "192x192"
         }
       ]
+    },
+    {
+      "name": "全书搜索",
+      "short_name": "搜索",
+      "url": "./search.html",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

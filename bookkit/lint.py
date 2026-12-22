@@ -4,6 +4,7 @@
 """
 
 import hashlib
+import json
 import re
 from pathlib import Path
 
@@ -38,6 +39,73 @@ def _emit(issues, version, check, level, message, file="", line=0, detail=""):
         return
     issues.append(Issue(check=check, severity=level, message=message,
                         file=file, line=line, detail=detail))
+
+
+# 每个版本的源稿位置（学习卡数据在 front matter 里，不在成品 HTML 里）：
+# v1.9 有自己的源稿目录，v1.8 用 source/ 根。
+_LEARN_SOURCE = {
+    "v1.8": ("source/book.json", "source"),
+    "v1.9": ("source/v1.9/book.json", "source/v1.9"),
+}
+
+
+def _lint_learn(root: Path, version: str, lvl: str) -> list:
+    """校验源稿 front matter 里的 extras.learn（学习卡数据契约）。
+
+    只在写了 learn 数据的章节上检查；今天没有任何章填这张卡，
+    所以这条规则对现有 120 章是空转的（向后兼容，不动既有产物）。
+    """
+    from . import learn as L
+    from . import markdown as M
+
+    issues = []
+    spec = _LEARN_SOURCE.get(version)
+    if spec is None:
+        return issues
+    book_rel, src_rel = spec
+    book_path = root / book_rel
+    if not book_path.is_file():
+        return issues
+    try:
+        book = json.loads(book_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return issues
+    chapters = [c for c in (book.get("chapters") or []) if isinstance(c, dict)]
+    ids = {c.get("id") for c in chapters if isinstance(c.get("id"), str)}
+
+    learn_by_chapter = {}
+    for ch in chapters:
+        cid, rel_file = ch.get("id"), ch.get("file")
+        if not cid or not rel_file:
+            continue
+        path = root / src_rel / rel_file
+        if not path.is_file():
+            continue
+        meta, _body = M.split_front_matter(path.read_text(encoding="utf-8"))
+        extras_raw = meta.get("extras")
+        if extras_raw is None:
+            continue
+        rel = path.relative_to(root).as_posix()
+        extras = L.parse_extras(extras_raw)
+        if extras is None:
+            _emit(issues, version, "learn", WARN,
+                  f"{cid}（{rel}）: extras 不是合法 JSON，学习卡数据无法校验",
+                  file=rel)
+            continue
+        for problem in L.learn_problems(extras, chapter_ids=ids,
+                                        label=f"{cid}（{rel}）", chapter_id=cid):
+            # 未知键只是提示，不该卡住发布；其余按本规则等级走
+            sev = WARN if L.LEARN_UNKNOWN_MARK in problem else lvl
+            _emit(issues, version, "learn", sev, problem, file=rel)
+        learn = L.chapter_learn({"extras": extras})
+        if learn is not None:
+            learn_by_chapter[cid] = learn.get("prereq") or []
+
+    for cycle in L.find_prereq_cycles(learn_by_chapter):
+        _emit(issues, version, "learn", lvl,
+              "先修依赖成环：" + " → ".join(cycle),
+              detail="先修关系必须是有向无环图")
+    return issues
 
 
 def lint_version(root: Path, mf, version: str) -> list:
@@ -224,6 +292,13 @@ def lint_version(root: Path, mf, version: str) -> list:
         if not cover.is_file():
             _emit(issues, version, "social", lvl,
                   f"分享图不存在：{cover.relative_to(root).as_posix()}（先运行 python scripts/gen_cover.py）")
+
+    # --- learn：学习卡数据契约（源稿 front matter 的 extras.learn） ---
+    # 数据在源稿里、不在成品 HTML 里，所以这条规则单独读源稿；
+    # 等级缺键即 off（与既有规则一致）。
+    lvl = mf.check_level(version, "learn")
+    if lvl != OFF:
+        issues.extend(_lint_learn(root, version, lvl))
 
     # --- source_sync：根目录源文件与规范文件一致 ---
     lvl = mf.check_level(version, "source_sync")

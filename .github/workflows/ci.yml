@@ -212,9 +212,32 @@ jobs:
       - name: 构建分章页（中文 + en/ar/ja 供浏览器冒烟覆盖）
         run: python scripts/build_all_sites.py --langs zh-CN en ar ja --strict-budget
 
-      - name: 浏览器冒烟（35 页 console 零报错 + 锚点解析 + h3 计数）
+      - name: 构建跨章搜索索引（搜索页的功能断言依赖它）
+        run: python scripts/gen_search_index.py --version v1.9 --lang zh-CN --out dist/search-index/v1.9-zh-CN.json
+
+      - name: 浏览器冒烟（36 页 console 零报错 + 锚点解析 + h3 计数 + 题库/搜索功能断言）
         run: python scripts/web_smoke.py
 
       - name: 题库与结构 schema 校验（quiz / book.json）
         if: always()
         run: python scripts/quiz_lint.py
+
+  map:
+    name: 变更映射与翻译状态表门禁
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: 变更→检查映射自检（映射里说必跑的检查，CI 里都要有 job 在跑）
+        run: python scripts/check_map.py --validate
+
+      - name: 翻译状态表幂等门禁（重新生成并与仓库内文件比对）
+        run: python scripts/gen_translation_status.py --check --out docs/translation-status.md

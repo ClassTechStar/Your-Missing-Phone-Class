@@ -15,7 +15,7 @@
  */
 'use strict';
 
-const VERSION = 'v5';
+const VERSION = 'v6';
 const CACHE = 'phoneclass-' + VERSION;
 const NAV_TIMEOUT = 4000;
 const NAV_MAX_ENTRIES = 60;
@@ -27,6 +27,7 @@ const SHELL = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './quiz.html',
+  './search.html',
   './fonts/MiSans-subset.woff2',
 ];
 // 只有这些跨域域名允许进缓存（其余一概不碰，避免缓存污染）
