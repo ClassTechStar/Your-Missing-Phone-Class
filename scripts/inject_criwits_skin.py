@@ -34,8 +34,8 @@ SKIN = """<style id="criwits-skin">
 .dark .bg-primary{background-color:#1b6ac9!important}
 .border-primary{border-color:#0074d9!important}
 .dark .border-primary{border-color:#66b5f2!important}
-.hover\:text-primary:hover{color:#0074d9!important}
-.dark .hover\:text-primary:hover{color:#66b5f2!important}
+.hover\\:text-primary:hover{color:#0074d9!important}
+.dark .hover\\:text-primary:hover{color:#66b5f2!important}
 .content-section a,.markdown a{color:#0074d9}
 .content-section a:hover,.markdown a:hover{text-decoration:underline}
 .dark .content-section a,.dark .markdown a{color:#66b5f2}
